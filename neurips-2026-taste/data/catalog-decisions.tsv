@@ -1,0 +1,226 @@
+official_id	scope	bucket	modality	compression_location	rationale
+148422	core	01-pruning-selection	not-inspected	kv_cache	从完整解码构建视觉缓存未来效用监督，部署时在预填充后按问题淘汰视觉 KV，保留文本 KV。
+148537	core	01-pruning-selection	not-inspected	llm_layers	面向无 ViT 原生 MLLM，按 M-RoPE 高宽轴和空间覆盖联合选择视觉 token，并决定压缩深度。
+148735	core	01-pruning-selection	video_only	kv_cache	在视频记忆 KV 中自适应保留低冗余视觉 token，另结合多模型帧检索。
+148821	core	05-transform-coding	video_only	not-inspected	用预测代价分配 I 帧完整视觉输入或动作和残差 P-token，在匹配视觉预算下评测视频 MLLM。
+148801	core	01-pruning-selection	image_only	not-inspected	RGB 和红外两路编码后，各空间位置路由至一个视觉 token，供 MLLM 做检测及指称检测。作者回应比较了同为 N 槽的拼接投影控制，N 槽属于语言解码器入口，两路视觉编码仍执行。
+149000	core	04-resampling-latent	video_only	not-inspected	视频历史经固定容量潜在证据图保存，查询后注入少量潜在视觉证据，当前观测单独保留。
+149028	core	06-hybrid	not-inspected	multi_stage	线性状态压缩长程视觉上下文，稀疏注意力检索细节，另有长视频和流式专用变体。
+149812	core	01-pruning-selection	not-inspected	llm_layers	扩散式 MLLM 在去噪中剪视觉输入 token，另按注意力稳定性提早停止去噪。
+149986	core	06-hybrid	3d_or_other	multi_stage	多帧 VLA 将相同静态 token 折叠为一份，按门控复用静态 KV。
+150068	core	04-resampling-latent	video_only	not-inspected	流式音视频历史压缩至固定证据记忆预算，另外研究响应触发与评测。
+150182	core	01-pruning-selection	both_image_and_video	not-inspected	基于视觉键多样性在预填充前移除冗余视觉 token，另联合分配推理轨迹数。
+150488	core	01-pruning-selection	not-inspected	llm_layers	搜索注意力和 FFN 中的逐 token 跳算策略，预算是有效计算，物理序列长度待正文确认。
+150712	core	04-resampling-latent	both_image_and_video	projector	为不同语义复杂度用不同压缩率的 MLP connector 表示图像。arXiv:2510.12793v2 PDF p.6 表 2、p.11 表 6 核对视频评测。
+150799	core	01-pruning-selection	video_only	not-inspected	以时间生命周期确定视觉 token 优先度，在固定预算的层次化视觉记忆中选择 token。
+150961	core	01-pruning-selection	not-inspected	llm_layers	跨层 bypass 缓解不可逆删 token，在不同网络层对视觉输入采用可变计算路径。
+151159	core	02-merging-clustering	image_only	vision_encoder	在 ViT 内用注意力 sink 导向的径向聚类和转移权重池化缩减视觉 token。arXiv:2605.22372v2 PDF p.8 表 6–7 核对 LLaVA 和 LLaVA-NeXT。视频分类使用独立 ViT，口径只计 VLM。
+151130	core	01-pruning-selection	not-inspected	multi_stage	同一密度信号指导预填充视觉 token 选择和解码视觉 KV 淘汰，分开设计评分探针。
+151287	core	06-hybrid	video_only	not-inspected	按照视频 GoP 保留部分关键帧视觉 token，其余帧用压缩思考 token 载入记忆。
+151346	core	01-pruning-selection	3d_or_other	llm_layers	按 VLA 推理阶段动态安排视觉 token 剪枝，避免阶段无关的固定剪枝日程。
+151663	core	06-hybrid	image_only	not-inspected	用变换基截断和坐标重参数化构造可学习的视觉 token 压缩器。arXiv:2609.35232v2 PDF p.7 表 1 和 pp.21–23 核对本版图像评测。
+151650	core	01-pruning-selection	not-inspected	not-inspected	用传递熵近似指标做层、视觉 token、注意力头的多粒度剪枝。NeurIPS 作者回应明确报告 LLaVA 在 VQAv2 的视觉 token 剪枝条件，推理算子形状与独立时延待查。
+151793	core	06-hybrid	video_only	multi_stage	事件相机引导关键帧采样与后续视觉特征筛选，保留第一人称动态运动信息。
+151828	core	04-resampling-latent	video_only	not-inspected	在理解模型的紧凑上下文中编码 RGB、运动和残差，压低视频上下文 token 需求。
+151851	core	06-hybrid	3d_or_other	multi_stage	文本和动作引导选择视觉 token，按 VLA 执行阶段调整剪枝和缓存复用。
+151910	core	06-hybrid	video_only	not-inspected	先全局压缩视频，再按问题用跨模态和时间关联对视觉 token 细化选择。
+152195	core	01-pruning-selection	both_image_and_video	llm_layers	分解查询与视觉 token 的低秩交互，并用该结构指导剪枝。论文 PDF p.8 表 3 给出 LLaVA-OV-7B 的 MVBench 和 VideoMME。
+152441	core	01-pruning-selection	not-inspected	not-inspected	FlashPruner 无需显式注意力图选视觉 token，另以自推测解码和蒸馏减少解码开销。
+152600	core	04-resampling-latent	video_only	vision_encoder	通过轻量视觉编码器将视频编码器运动向量与残差汇聚为少量替代 token。
+152879	core	01-pruning-selection	both_image_and_video	vision_encoder	编解码稀疏结构用于原生视觉编码器，报告固定 patch/token 预算下图像、文档和视频理解。
+153041	core	05-transform-coding	3d_or_other	kv_cache	在医疗体数据 VLM 的视觉 KV 上做逐轴余弦变换，利用三轴空间相关性压缩。
+153328	core	01-pruning-selection	not-inspected	llm_layers	在解码层执行一次性视觉剪枝，以查询相关性、DPP 多样性和不确定性精炼候选。
+153388	core	01-pruning-selection	video_only	not-inspected	从时序重复中识别可删视觉 token，固定 LLM 视觉预算下提高时间覆盖。
+153551	core	01-pruning-selection	video_only	not-inspected	按问题评估音频与视频相关性，再在时间组中自适应压缩输入 token。
+153565	core	06-hybrid	video_only	not-inspected	将流出帧历史写入频带系数和稀疏空间缩略图记忆，为问答回读。
+153844	core	01-pruning-selection	video_only	kv_cache	以 coreset 代表性选一小组视觉 KV，覆盖流式历史缓存几何。
+153858	core	06-hybrid	video_only	multi_stage	运动和眼动信号分别引导跨帧去冗余和视觉压缩。
+153877	core	02-merging-clustering	not-inspected	not-inspected	用渐进物体 slot 汇聚图像 patch，并按 slot 加权合并视觉 token。
+153885	core	04-resampling-latent	3d_or_other	not-inspected	将变长外部相机图像集合压到固定数量辅助场景 token，基座 VLA 还有独立原生路径。
+153958	core	01-pruning-selection	not-inspected	llm_layers	用强化学习决定逐阶段视觉 token 淘汰策略，以任务效果奖励决策。
+154191	core	01-pruning-selection	video_only	not-inspected	在模态编码器与 LLM 之间按相关性、重要性与多样性做学习式 top-K。摘要的定位不足以区分投影前后。
+154583	core	01-pruning-selection	video_only	not-inspected	用前景焦点与变化的环境上下文打分，预填充前在匹配预算下保留视觉 token。
+155265	core	06-hybrid	video_only	not-inspected	依据此前各帧已保留的支持集，选择后续帧残差信息并融合邻域。
+155277	core	01-pruning-selection	image_only	vision_encoder	以强化学习决策分裂图像块并保留混合尺度 patch token。LLaVA-1.5 迁移中冻结语言模型，训练决策器和视觉语言投影，以 0.7 为保留比例目标。arXiv:2611.05742v1 §4.2 表 5 与附录 B Visual QA。
+155578	core	01-pruning-selection	video_only	not-inspected	用时空曲率分配保留视觉证据，压缩视频预填充 token。
+155624	core	06-hybrid	not-inspected	not-inspected	用生成侧表征为理解侧视觉 token 选择和合并提供评估信号，保留理解和图像编辑能力。接口相对投影层的精确先后待核对。
+155661	core	01-pruning-selection	both_image_and_video	kv_cache	先建立完整视觉 KV，问后按图像或帧评分，答题时读取入选整帧的缓存。压缩的是本问实际使用的视觉上下文；初建缓存仍含全部帧。本研究将这种编码后取回计入核心。arXiv:2607.28627v2 pp.5–6 Figs.3–4。
+155676	core	04-resampling-latent	both_image_and_video	vision_encoder	统一图像视频视觉 tokenizer 采用时序压缩，并在视觉理解及生成两侧评估。
+148225	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	选并行去噪时提交的输出位置；视觉重叠用于度量输出，视觉输入序列是邻接点。
+148266	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	将 3D 场景重投影到全景图以利用预训练 VLM 看场景，属于视觉输入表示重组。
+148334	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	模型专家是压缩对象，视觉 token 作为专家重要性的估计信号。
+148460	adjacent	07-input-acquisition	video_only	input_preprocessing	用带历史窗口的帧嵌入选择输入帧，KV 用于选择器内部。
+148497	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	更新变化的陈述、程序和工作记忆内容对应的 KV，复用未变上下文。预算单元是推理时的重复 KV 计算。
+148612	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	隔离 VLM 场景拓扑的潜在子空间，以 Dirichlet 能量作几何正则。
+148706	adjacent	07-input-acquisition	not-inspected	input_preprocessing	以跨轮外部图组织与总结多模态记忆，通过检索动作获取所需上下文。
+148680	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	将 ViT 表征量化为离散词表，比较完整和量化特征的理解能力。论文摘要及项目页聚焦词表或代码本容量。
+148393	adjacent	08-analysis-benchmark	both_image_and_video	na_non_compressor	长上下文多模态课程和实证分析，压缩是训练后迁移任务之一。
+148210	adjacent	07-input-acquisition	image_only	input_preprocessing	视觉模型学会跨轮调用专家，动态存档用于减轻训练期间工具交互造成的视觉 token 积累。
+148545	adjacent	08-analysis-benchmark	image_only	na_non_compressor	以多图检索探针研究 VLM 哪些头定位图像和写入信息，未描述视觉压缩器。
+148503	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	诊断潜在视觉推理能力，研究对象是推理表征。
+148946	adjacent	08-analysis-benchmark	video_only	na_non_compressor	跨长视频关联问答基准，考查长上下文证据关联。
+149054	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	隐式视觉思考，相邻问题是缩短推理链。
+149002	adjacent	07-input-acquisition	video_only	input_preprocessing	用叙事外部记忆和音视频工具按需感知；节约来自用时检索而非离线全量处理。
+149058	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	紧凑 latent 载体从视觉教师迁移表征、语义与几何知识，主要解决驾驶认知与能力迁移。
+149127	adjacent	07-input-acquisition	video_only	input_preprocessing	用高频姿态弥补稀疏视觉流，增加运动感知的独立输入通道。
+149160	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	压缩对象为驾驶动作意图词典，用以减少操作标注需求。
+149339	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	3D 点云八叉树和稀疏跨模态 anchor 侧重尺度对齐与 3D 生成，评测 3D caption 共用同一底座。
+149351	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	从视觉基础模型特征提取紧凑的任务动态空间，用于世界模型与机器人规划。
+149354	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	视觉几何网络的流式 3D 重建压缩 KV，与视觉语言理解的实验宿主不同。
+149375	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	诊断多模态模型文本主导与视觉证据利用。
+149416	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	视觉几何 Transformer 逐帧和逐层删 token，以几何重建速度和准确度评价。
+149428	adjacent	08-analysis-benchmark	image_only	na_non_compressor	头粒度去冗余和重分配注意力用于降低幻觉，摘要没有展示物理保留预算。
+149433	adjacent	08-analysis-benchmark	video_only	na_non_compressor	将目标轨迹和框渲染至视频画面，保留简短身份图例以节约文本 token，视频输入本身保留完整时间分辨率。
+149438	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	诊断医学小模型的视觉依赖下降，训练时加入针对三类失败的损失。
+149512	adjacent	07-input-acquisition	video_only	input_preprocessing	通过视觉提示选择解决视频时刻检索，属于按需提取输入。
+149556	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	跨任务共享和跨帧批处理 VLA KV，缩减重复计算的单位是任务或请求。
+149577	adjacent	07-input-acquisition	3d_or_other	na_non_compressor	可迁移操控经验存成多层连续记忆，用于搜索先前轨迹。
+149669	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	用视野覆盖图筛掉空间冗余，再按任务选取图像记忆。取舍单位是观测图像，见 arXiv:2512.02458v2 PDF pp.6–7 图 4 和式 1。
+149765	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	研究已有 VLA 剪枝方法对视觉注意力变化的脆弱性，属于压缩诊断。
+149784	adjacent	07-input-acquisition	video_only	input_preprocessing	视频树检索选择证据片段回答问题。
+149786	adjacent	07-input-acquisition	image_only	input_preprocessing	全局模型选出疑似区域后交给外部局部验证器，验证器返回外观和几何标量。arXiv:2610.29174v1 PDF pp.3、9。
+149868	adjacent	08-analysis-benchmark	image_only	na_non_compressor	在原图像 token 后追加少量可学习的 3D 摘要 token，监督模型生成求解用的空间结构。arXiv:2609.38177v1 PDF p.1。
+149922	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	控制实验显示世界动作模型可省掉推理时未来帧生成，同时保留训练时视频建模。
+149994	adjacent	07-input-acquisition	video_only	input_preprocessing	用后验探测决定使用哪些长视频证据与推理预算。
+150085	adjacent	07-input-acquisition	image_only	input_preprocessing	视觉思考链引入可连续定位视觉区域的数值动作。
+150102	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	将车辆周边行动主体建成紧凑动态世界状态，用于驾驶规划。
+150217	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	体数据报告用潜在世界状态建模病灶演化，摘要未给出输入 token 压缩协议。
+150339	adjacent	08-analysis-benchmark	video_only	na_non_compressor	内部跨域视频定位适配器汇聚实体槽后重建原 token 张量，见作者代码仓库 README 的 EB Adapter 一行。
+150374	adjacent	07-input-acquisition	video_only	input_preprocessing	用动态分辨率保留第一人称 grounding 所需视觉证据。
+150432	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	按 VLA 表征稳定性调度模型调用，并复用动作生成去噪状态。
+150537	adjacent	07-input-acquisition	video_only	input_preprocessing	构建视频实体关系图，按问题检索、重新看视频或听音频。
+150562	adjacent	08-analysis-benchmark	video_only	na_non_compressor	联合音视频潜在思考以处理语言推理信息丢失，感知输入保持参与。
+150587	adjacent	07-input-acquisition	image_only	input_preprocessing	图像质量模型从全局观察决定是否请求高分辨率局部裁块，训练时纠正裁块与退化标签之间的混淆。arXiv:2601.15356v6 PDF pp.4、18–19。
+150969	adjacent	07-input-acquisition	image_only	input_preprocessing	优化视觉思考时观察何处的策略。
+151004	adjacent	07-input-acquisition	video_only	input_preprocessing	调整长视频输入帧采样间隔与层次。
+151028	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	挖掘自错样例作视觉 in-context learning，给高评价邻近对照。
+151182	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	器官查询聚合 3D 医学视觉特征供视觉语言预训练，下游为分类、检测与分割。
+151227	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	驾驶系统生成并反思文本计划与 BEV 未来表示。
+151254	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	ActiveZero 从外部自我中心图像库按任务取历史画面，在线过滤冗余记忆，并主动补录。NeurIPS 官方作者摘要。
+151385	adjacent	07-input-acquisition	video_only	input_preprocessing	工具并行调取多个视频时间窗，分窗收集证据后综合回答。arXiv:2605.20342v3 PDF pp.2、9。
+151372	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	相对姿态识别中诊断 VLM 输出偏差，将输出改为分类头。
+151361	adjacent	08-analysis-benchmark	image_only	na_non_compressor	按每个图像补丁的需求从异构视觉编码器中执行部分专家，主要操作单位是编码器专家。
+151424	adjacent	08-analysis-benchmark	both_image_and_video	na_non_compressor	通过共享语义潜空间取消跨模态推理中的渲染回读，主贡献是理解和生成共享表示。
+151471	adjacent	08-analysis-benchmark	image_only	na_non_compressor	把选中的异常图像块注入潜在思考，主贡献为视觉异常推理。
+151504	adjacent	07-input-acquisition	video_only	input_preprocessing	在密集低分辨率流和稀疏高分辨率图像之间分配输入，含解码前端时延。
+151586	adjacent	07-input-acquisition	video_only	input_preprocessing	通过反复观察和核实显式证据改善长视频回答。
+151623	adjacent	07-input-acquisition	video_only	input_preprocessing	用 Taylor 预测残差衡量输入帧的时序惊奇度并选择帧。
+151626	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	把文本思考链渲染为图像，然后量化为离散思考 token。压缩对象是推理输出。
+151754	adjacent	07-input-acquisition	image_only	input_preprocessing	研究渲染文本和原生文档的选择性展开，核心文本 QA 单元与一般视觉理解需区分。
+151816	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	通过点而非边界盒作为空间提示，验证 3D grounding 中的类别捷径。
+151831	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	通过房间令牌和几何注意力组织 3D 多房间关系，主贡献为多房间感知。
+151867	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	以相机位姿、极线注意力和几何蒸馏减少对外部 3D 模块的依赖。
+151960	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	替换纯视觉几何重建模型的交替注意力以降低推理开销。
+152042	adjacent	07-input-acquisition	video_only	input_preprocessing	利用有界外部历史和证据检索控制流式视频何时作答。
+152087	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	采用澄清监督训练视觉语言接口，作为信息获取邻近对照。
+152130	adjacent	08-analysis-benchmark	video_only	na_non_compressor	从视频和 IMU 形成不同证据源并按可靠性路由，研究重点是传感器融合。
+152136	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	统一二维和三维医学图像编码接口，主贡献为模态和空间维度泛化。
+152176	adjacent	07-input-acquisition	video_only	input_preprocessing	在限定的交互轮数内选择需要看的时间窗，每个窗由工具采样少量帧，再核实线索是否充分。arXiv:2611.04554v1 PDF pp.4–5。
+152183	adjacent	07-input-acquisition	video_only	input_preprocessing	物体轨迹保存语言描述、空间锚点和带时间戳的局部图像，以光流选择场景级稀疏帧，查询在外部记忆执行。arXiv:2609.04802v3 PDF p.5 §3.4。
+152198	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	把视觉特征中的驾驶状态抽象后整理为可按需检索的驾驶经验原型。
+152209	adjacent	07-input-acquisition	image_only	input_preprocessing	以渲染文本为视觉代理输入，再将选取证据压到短视觉前缀，研究对象主要为长文本检索。
+152266	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	重新训练不同视觉编码器的组合以区分容量与必要性，缩减单位是编码器而非输入 patch。NeurIPS 官方作者摘要。
+152333	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	使用文本与想象的未来视觉状态交替规划，预算相关的视觉 token 来自生成的思考轨迹。arXiv:2607.08024v1 PDF pp.2–3。
+152360	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	测量视觉推理是否扎根于中间图像证据。
+152418	adjacent	08-analysis-benchmark	video_only	na_non_compressor	用可控的跨视频局部差异构建监督与评测，检查长视频视觉证据判别。
+152564	adjacent	08-analysis-benchmark	video_only	na_non_compressor	流式视频训练、工具和评测体系，摘要仅概述视觉历史记忆能力。
+152684	adjacent	08-analysis-benchmark	image_only	na_non_compressor	在文本和对应图像内容之间互换等价信息，测量视觉语言的模态性能差。
+152348	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	用空间物体描述的不确定性评估并选择高质量视角，受限的是查询次数。
+152643	adjacent	08-analysis-benchmark	image_only	na_non_compressor	诊断潜在思考 token 对最终答案受抑制，主贡献为推理信号利用。
+152846	adjacent	07-input-acquisition	video_only	input_preprocessing	学习查询相关的长视频帧采样策略。
+152870	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	按场景分配有效层参数和选择计算层，路由对象为模型层。
+152883	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	通过视觉重放和深度路由强化多模态潜在推理，目标是潜在训练。
+152948	adjacent	07-input-acquisition	video_only	input_preprocessing	分层外部场景图按问题定位最有用的视觉帧及文本证据。
+152986	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	按输入选内部 readout，并用等池化的最终层对照检验诊断。
+153023	adjacent	07-input-acquisition	video_only	input_preprocessing	基于下游效用将直播视频片段划入大小受控的外部事件记忆。
+153057	adjacent	08-analysis-benchmark	image_only	na_non_compressor	用于空间推理的程序化诊断和混淆因素控制。
+153080	adjacent	08-analysis-benchmark	image_only	na_non_compressor	根据幻觉前兆按需开展对比解码，改动对象为生成阶段。
+153107	adjacent	07-input-acquisition	image_only	input_preprocessing	长文档检索之后按问题识别所需页面与感兴趣区域，在原始页面上按需展开。
+153187	adjacent	08-analysis-benchmark	image_only	na_non_compressor	同一 patch 数下路由低层到高层视觉表征，用于精细视觉。
+153414	adjacent	07-input-acquisition	video_only	input_preprocessing	在长视频上以贝叶斯搜索决定向 VLM 提交哪些时间位置。
+153494	adjacent	08-analysis-benchmark	image_only	na_non_compressor	通过教师与学生答案分布差距选择视觉蒸馏数据，主要作用于训练样本。
+153514	adjacent	08-analysis-benchmark	image_only	na_non_compressor	用因果干预分辨视觉证据在回答中的直接路径和文本中介路径，测量信息流机制。
+153557	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	把动作意图和环境语义抽象用于 VLA 动作学习，预算压缩未给定。
+153622	adjacent	07-input-acquisition	video_only	input_preprocessing	视频评价器先以稀疏全局样本提议异常时间窗，再将该窗加密采样并回送 VLM 细查。arXiv:2605.11723v1 §3.4。
+153680	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	压缩持续学习的部署状态，选择训练前缀作为任务 KV 记忆。
+153732	adjacent	08-analysis-benchmark	image_only	na_non_compressor	从选定图像 patch 学习可解释的视觉概念向量，研究视觉证据如何驱动输出。
+153731	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	视觉世界模型在规划代价下选择空间 token，任务宿主是视觉世界模型。
+153787	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	研究驾驶动作递归记忆和策略效率。
+153954	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	用子任务依赖图检索记忆并挑选先前观测关键帧。
+153955	adjacent	08-analysis-benchmark	video_only	na_non_compressor	追踪音视频感知信息如何在模型内部流动。
+153957	adjacent	07-input-acquisition	video_only	input_preprocessing	选帧并按不同分辨率打包装入恒定长度视觉上下文。
+154094	adjacent	08-analysis-benchmark	image_only	na_non_compressor	用生成的视觉中间结果改善 HOI 推理。
+154086	adjacent	08-analysis-benchmark	video_only	na_non_compressor	将增加帧数与增加输出链比较，用带时间定位的评测减少语言捷径。
+154149	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	测量视觉 token 语义一致性，未由摘要确认其提出预算压缩。
+154224	adjacent	07-input-acquisition	image_only	input_preprocessing	按疑问在病理切片按需选择观察区域。
+154230	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	约束流式视觉几何网络的历史缓存，评估长期 3D 几何重建一致性。
+154288	adjacent	08-analysis-benchmark	video_only	na_non_compressor	长视频基准诊断语言捷径，并用局部片段反事实估计偏差后干预隐藏态。
+154566	adjacent	08-analysis-benchmark	image_only	na_non_compressor	稀疏桥接锚点恢复视觉分块间信息交互，摘要未给出整个视觉序列的压缩。
+154549	adjacent	07-input-acquisition	image_only	input_preprocessing	用注意力选择需以高分辨率渲染的视觉文本区域。
+154605	adjacent	07-input-acquisition	not-inspected	input_preprocessing	将个体长期视觉证据组织为外部持久记忆，支持跨轮检索。
+154683	adjacent	07-input-acquisition	image_only	input_preprocessing	空间推理工具可按需取局部图像，兼有 OCR、画线与区域标记等。arXiv:2606.12830v2 PDF pp.5、9、20。
+154630	adjacent	07-input-acquisition	image_only	input_preprocessing	以点和框作视觉思考原语，摘要提及较低图像 token 预算，主要贡献为精确视觉引用。
+154721	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	训练阶段迁移几何专家知识并路由表征，核心目标为操控空间理解。
+154773	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	在固定视觉瓶颈前主动构造物体、空间关系和全局状态，摘要未给出相对基线的减少量。
+154838	adjacent	08-analysis-benchmark	image_only	na_non_compressor	诊断 VLM 解谜中的视觉想象，按动作步追加少量视觉思考 token。arXiv:2605.09693v1 PDF pp.1、3。
+154993	adjacent	08-analysis-benchmark	both_image_and_video	na_non_compressor	统一视觉编码器用历史帧选择注意力控制视觉算量，摘要未给出作为语言模型物理输入的 token 数压缩。
+154969	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	视觉码本和哈希查询为嵌入添加容量，检索结果回注骨干。
+154994	adjacent	07-input-acquisition	video_only	input_preprocessing	多机器人按动态性选帧和融合视角，主要贡献为合作空间推理和基准。
+155092	adjacent	08-analysis-benchmark	not-inspected	na_non_compressor	研究注意力和值的作用以缓解幻觉，主要目标不是视觉预算。
+155180	adjacent	08-analysis-benchmark	video_only	na_non_compressor	从长视频提取有限预算的互补片段，输出是查询相关的视频摘要；可对照按查询选帧的覆盖问题。
+155216	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	对动作自验证所依赖 token 的概率分桶，研究对象为动作决策。
+155293	adjacent	07-input-acquisition	video_only	input_preprocessing	在视频分割提出框点视觉提示并选取关键结构。
+155415	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	按 VLA 执行阶段门控并增强视觉 token，目标是防止动作策略过度依赖低维状态。
+155307	adjacent	08-analysis-benchmark	image_only	na_non_compressor	视觉语言模型与独立文本小模型间传递潜在前缀，压缩对照主要为文本通信瓶颈。
+155391	adjacent	07-input-acquisition	video_only	input_preprocessing	匹配平均预算，按问题难度选择输入帧数量。
+155426	adjacent	08-analysis-benchmark	image_only	na_non_compressor	将词典稀疏分解后的查询视觉概念回注原视觉 token，主要目标是证据利用。
+155583	adjacent	07-input-acquisition	video_only	input_preprocessing	用最优传输挑选长视频输入帧。
+155735	adjacent	07-input-acquisition	video_only	input_preprocessing	在全局低分辨率和局部高分辨率视频输入之间按问题分配预算。
+155749	adjacent	07-input-acquisition	image_only	input_preprocessing	对渲染文本表示作传输分析及视觉选区增强，原始目标主要为 NLP。
+155665	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	自适应选择输入视频的帧和细节区域，用于 3D 可供性定位。
+155785	adjacent	07-input-acquisition	video_only	input_preprocessing	借助时间索引和策略检索流式视频历史。
+155833	adjacent	07-input-acquisition	3d_or_other	input_preprocessing	先定位规划相关区域，再从外部几何模型只采这些区域的稠密特征用于 VLA。arXiv:2610.10390v1 PDF pp.4–5。
+155919	adjacent	08-analysis-benchmark	image_only	na_non_compressor	用稠密隐藏态改善视线热图预测，添加头部特征支持多人并行。
+155954	adjacent	08-analysis-benchmark	3d_or_other	na_non_compressor	在纯视觉 3D 几何重建模型上保护位置线索并进行分层合并和 KV 下采样。
+156021	adjacent	07-input-acquisition	video_only	input_preprocessing	构建外部事件图并压缩重复事件，查询时迭代检索。
+156067	adjacent	08-analysis-benchmark	image_only	na_non_compressor	压缩语义表示的通道维度以服务统一生成及理解，分析区分空间 token 减少。
+156072	adjacent	07-input-acquisition	video_only	input_preprocessing	为超长视频构建基于实体和活动的摘要及外部记忆图。
+156077	adjacent	08-analysis-benchmark	image_only	na_non_compressor	用噪声替换视觉 token 诊断相似性量表是否有效。
+156097	adjacent	08-analysis-benchmark	image_only	na_non_compressor	按时间、模态、语义标签量化全上下文 KV，视觉 KV 是系统中的一部分。
+156120	adjacent	08-analysis-benchmark	image_only	na_non_compressor	辅助视觉与文本思考统一为短潜在思考 token，主要构造新推理轨迹。
+148692	exclude		not-inspected	na_non_compressor	摘要以连续时间序列为主要动态 patching 应用。
+148687	exclude		not-inspected	na_non_compressor	工具返回图像保存为可引用的图像库，以训练开放多模态检索代理。摘要中的方法重点是图像复用接口和训练数据演进，未提供视觉帧或 token 预算操作。
+148758	exclude		not-inspected	na_non_compressor	3D 表面生成管线。
+149029	exclude		not-inspected	na_non_compressor	多模态推理自奖训练，摘要未显示视觉压缩贡献。
+149277	exclude		not-inspected	na_non_compressor	用几何监督对齐视频基础模型和人类社会感知。
+149424	exclude		not-inspected	na_non_compressor	分子相互作用基础模型。
+149762	exclude		not-inspected	na_non_compressor	多视角动物行为几何重建和神经编码。
+149953	exclude		not-inspected	na_non_compressor	文本 LLM 预训练。
+150042	exclude		not-inspected	na_non_compressor	状态空间模型结构的一般理论。
+150719	exclude		not-inspected	na_non_compressor	双视角扩散并行文本输出生成。
+151188	exclude		not-inspected	na_non_compressor	面向低层视觉识别训练 ViT 的 token 选择器。
+151404	exclude		not-inspected	na_non_compressor	多语言文本 tokenizer。
+151484	exclude		not-inspected	na_non_compressor	视觉位置编码，重点为长度外推。
+151196	exclude		not-inspected	na_non_compressor	压缩对象为家庭场景图的文本序列化。arXiv:2605.18109v1 PDF p.20 §C.4 表 5 核对预算。
+151923	exclude		not-inspected	na_non_compressor	多通道成像聚合 patch 内通道以供独立 ViT 使用，摘要范围是图像编码。
+154749	exclude		not-inspected	na_non_compressor	用查询池化将视觉、语音与文本通道压到固定表示，训练专用情感识别模型。本文的核心定义限于通用视觉语言理解或 VLA。
+151876	exclude		not-inspected	na_non_compressor	扩散语言模型文本安全对齐。
+152145	exclude		not-inspected	na_non_compressor	文本长上下文生成的 KV 淘汰。
+152186	exclude		not-inspected	na_non_compressor	面向图像编解码而训练的噪声正则。
+152364	exclude		not-inspected	na_non_compressor	模型合并后的特征校准。
+153024	exclude		not-inspected	na_non_compressor	文生图的补丁计算策略。
+153185	exclude		not-inspected	na_non_compressor	三模态扩散建模，摘要未证实视觉预算压缩。
+153373	exclude		not-inspected	na_non_compressor	VLM 权重和激活的量化与无损编码，压缩对象为通用数值精度。
+153417	exclude		not-inspected	na_non_compressor	基于可微模拟器的推断。
+153426	exclude		not-inspected	na_non_compressor	纯视觉多类异常检测的跨模态特征重建，摘要任务为图像检测和定位。
+153899	exclude		not-inspected	na_non_compressor	4D 网格生成。
+153990	exclude		not-inspected	na_non_compressor	一般推理服务的分块预填充 KV 选择。
+154548	exclude		not-inspected	na_non_compressor	字典学习稀疏编码的一般理论。
+150314	exclude		not-inspected	na_non_compressor	高分辨率图像生成的压缩隐变量。
+154883	exclude		not-inspected	na_non_compressor	选择训练时多模态 draft 输出 token，目标为推测解码接受率。
+150441	exclude		not-inspected	na_non_compressor	按样例选择自推测解码草稿配置，效率指标是输出解码吞吐。
+154908	exclude		not-inspected	na_non_compressor	基于下一序列预测的快速权重。
+154941	exclude		not-inspected	na_non_compressor	减少注意力查询和键映射参数。
+155440	exclude		not-inspected	na_non_compressor	扩散 Transformer 的生成路径 token 减少。
+155736	exclude		not-inspected	na_non_compressor	4D 运动重建方法。
+155775	exclude		not-inspected	na_non_compressor	推理对齐的稀疏干预。

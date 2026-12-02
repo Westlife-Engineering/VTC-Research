@@ -1,0 +1,62 @@
+# 哪些工业标签可以训练分块路由器？
+
+静态核查日期 2026-12-02。优先从有真实训练正例的表面缺陷库和有表盘关键点/数值的仪表库建立训练集，再以完整未见类别或实体表做终评。下表是发布方说明或论文数据，记为 `primary-paper` 或官方数据卡；划分方案属于 `workspace-inference`。只核元数据与入口，下载资格、文件内容和原始组键的本机可用性均未实测。所有数据资源状态为 `requirements-listed`，执行 `not-run`。
+
+## 15 项数据交付形态
+
+| 数据及来源 | 尺度与可用标签 | 训练权限、官方划分与留组方法 |
+|---|---|---|
+| MVTec AD · [发布方与许可](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [CVPR 2019 表1](https://www.mvtec.com/fileadmin/Redaktion/mvtec.com/05_research_teaching/datasets/mvtec_ad.pdf#page=4) | 15类、5354图，700²–1024²，每类分辨率不同；图标签和缺陷像素掩码。 | 3629 正常训练，1725测试（467正常、1258异常），常规协议中真异常掩码只作测试。CC BY-NC-SA 4.0。若源域重划做监督则清楚命名新协议，并剔除该源库的同域终评。 |
+| VisA · [ECCV 2022 §4/表1](https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136900389.pdf#page=9) · [AWS 数据卡](https://registry.opendata.aws/visa/) · [作者仓库与划分](https://github.com/amazon-science/spot-diff) | 10821图、12对象、3种场景结构，带缺陷像素掩码。4000×6000 是采集传感器规格，交付图分辨率逐图待查。 | 官方 1-class / 2-class 划分分开。可用 2-class 的训练异常做监督，1-class 原协议维持正常训练。再以整个对象类别留出，PCB 的正常边缘单列。公开 S3，图像 CC BY 4.0。 |
+| MVTec AD 2 · [IJCV 2026 §3/表3](https://link.springer.com/article/10.1007/s11263-026-02743-0) · [数据页](https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2) | 8004图、8场景。正文 §3.1 末段概述为 2.6–5 MP，[正式表3](https://link.springer.com/content/pdf/10.1007/s11263-026-02743-0.pdf#page=6)给出的逐类尺寸约 2.29–5.01 MP。含极小边缘缺陷、高反光金属和光照改变。 | 训练/验证只有正常；TESTpub 1084图公开掩码；TESTpriv 与 TESTpriv,mix 各2045，私有标签由服务器打分。同场景不同光照配对，绑定组键；无私标时只能做可由服务支持的指标。公开部分 CC BY-NC-SA 4.0。 |
+| MVTec LOCO AD · [IJCV §3/表1](https://link.springer.com/article/10.1007/s11263-022-01578-9) · [官方](https://www.mvtec.com/research-teaching/datasets/mvtec-loco-ad) | 3644图、5类，分辨率随类，结构与逻辑异常测试标注。 | 正常 train/val 1772/304、test 1568；物理物体官方三组互斥。全局缺件、数量和错装检验背景被压后能否保持关系。CC BY-NC-SA 4.0。 |
+| Real-IAD · [CVPR 作者稿 §3–5](https://arxiv.org/html/2403.12580v1) · [原始发布](https://realiad4ad.github.io/Real-IAD/) · [HF](https://huggingface.co/datasets/Real-IAD/Real-IAD) | 150k+图、30类，一件产品5个视角，像素标注；提供1024²及原分辨率版本。 | 每件 sample ID 全视角绑定。无监督版本仅正常训练，污染的无标签训练与有标签监督分开。HF gated，数据 CC BY-NC-SA 4.0；网页素材另计。 |
+| KolektorSDD2 · [ViCoS 发布](https://vicos.si/resources/kolektorsdd2/) | 3335图，约230×630；表面缺陷像素级标注，train 有246正/2085负，test 110正/894负。 | 源训练集可训练 scorer，保留官方测试。产线/同物件关联待核，单一生产场景单列。CC BY-NC-SA 4.0。 |
+| DeepPCB · [官方仓库](https://github.com/tangsanli5201/DeepPCB) | 1500对模板/测试图，约16k²母图切成640²；6类 XYXY 框，含人工添加的缺陷。 | 1000/500 官方训练/测试。绑定模板、母板及相邻裁片，母图映射未核时只主张公开切分。仓库 MIT，数据单独适用范围待确认。 |
+| MPDD · [仓库](https://github.com/stepanje/MPDD) · [许可](https://github.com/stepanje/MPDD/blob/main/LICENSE) | 金属部件 1000+ 图，正常及瑕疵检测；用于复杂背景、反光负例。逐图分辨率、物件 ID 和掩码文件内容本轮未读。 | 正常训练，官方 validation 含正常和缺陷图，有像素级缺陷掩码。SharePoint 下载入口，CC BY-NC-SA 4.0。按件类划分，跨产线需额外元数据。 |
+| MMAD · [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/d91ffbe9c126765755ff52d36b715683-Abstract-Conference.html) · [官方和修订](https://github.com/jam-cc/MMAD) | 38类、8366图，原 ICLR 版39672问、7任务，作者 HF 修订版39670问；空间位置问答，原图来自含 VisA/MVTec 的四库。 | 按上游源图去重及分组，若上游图入监督，则排除其所有问答和派生图。问答不是新增像素掩码，分辨率和图像权利随源。签出时锁问题更正版。 |
+| SyntheticGauges · [作者数据页](https://www.jjcvision.com/projects/gauge_reading.html) | 合成11k、1024²、10000/1000，COCO 框、透视/刻度点、轴心与针尖。 | 模板、字体、刻度、渲染背景与随机种子共同分组；适合监督几何评分器。公开 Drive，CC BY-NC 4.0。 |
+| RealGauges · [同一作者页](https://www.jjcvision.com/projects/gauge_reading.html) · [正式论文表1–4](https://openaccess.thecvf.com/content/CVPR2021W/MAI/papers/Howells_Real-Time_Analogue_Gauge_Transcription_on_Mobile_Phone_CVPRW_2021_paper.pdf#page=7) | 6 实体表，每表36背景的检测集，另有姿态/读值组，拍摄原图4032×3024。 | 真实设备号、轨迹与背景分组，少设备时按表报告；固定 `meter_a (rev.)` 的更正读值，详见 [Leon-Alcazar 等 WACV 2024 §5.1 / 表1](https://openaccess.thecvf.com/content/WACV2024/papers/Leon-Alcazar_Learning_to_Read_Analog_Gauges_from_Synthetic_Data_WACV_2024_paper.pdf#page=6)，另报返回率。公开 Drive，CC BY-NC 4.0。 |
+| SyncG · [Scientific Data](https://doi.org/10.1038/s41597-026-07308-x) · [固定数据修订 14204c3](https://huggingface.co/datasets/YihengDeng/syncG/tree/14204c3f5b35d160fafa39ad195cd5a63e6e9c12) | 20k 合成 1920×1080，16k/4k，表框、指针 PNG 掩码、JSON 中的刻度分割/关键点、OCR 与几何/读数。 | 固定清单 train_id.txt / test_id.txt，同样式/同环境/相近渲染组绑定，唯一种子不足以隔离样式；部署外推需真实表。数据 CC BY 4.0，代码 MIT。 |
+| UFPR-ADMR-v2 · [作者仓库](https://github.com/gabriel-salomon/ufpr-admr-v2-dataset) | 5000图、22410个子表盘，320×640 或转置，计数器四角、单子盘框和读数。 | 3000/1000/1000；同一实体计量表的多个子盘一组。型号 ID 待核；需机构签署非商业学研协议。 |
+| UFPR-AMR · [官方数据页](https://web.inf.ufpr.br/vri/databases/ufpr-amr/) | 2000实拍，2340×4160–3120×4160，计数器框、10000个字符框及读数，3种相机。 | 800/400/800；相机用于设备切片，不能代替表型号。学研非商业，按官方途径申请。 |
+| TRODO · [Data in Brief](https://pmc.ncbi.nlm.nih.gov/articles/PMC8424208/) · [Mendeley v1](https://data.mendeley.com/datasets/6y8m379mkt/1) | 真实汽车/摩托里程表2389图，其中858滚轮、1531数字，平均886×1173；显示框、逐字符/小数点框与数值 JSON。 | 真实车载数显训练候选。发布材料未核到官方划分和车型 ID；先核仪表实例或模板，按组锁定留出，未核只报随机/模板切分的明细。公开下载，CC BY 4.0。 |
+
+两个 Howells 数据集共享一篇论文，按独立交付的数据对象列两行。真实里程显示与公用事业指针/多字轮表应各自打分；整车仪表盘的独立告警灯、速度针、数字同屏标注，当前材料仍有缺口。类别、型号和产线是三种不同的泛化问题，只有可追溯键的轴才能命名为未见测试。
+## 中小 Qwen 的固定宿主
+
+以下配置为 2026-12-02 直接读取官方 model config、preprocessor_config 与固定实现。括号内为视觉层数×宽度→输出宽度，列出的 revision 只代表元数据定位。原模型、权重分片、依赖、GPU 和评测器未加载验证。
+
+| Instruct 宿主与固定配置 | patch / merge、注意力与多层接口 | LLM 与许可 |
+|---|---|---|
+| [Qwen2.5-VL-3B · 66285546d2b821cf421d4f5eb2576359d3770cd3](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/66285546d2b821cf421d4f5eb2576359d3770cd3/config.json) | 14/2，temporal 2，112px 窗，层 7/15/23/31 全局，32×1280→2048。 | 36层、2 KV头；[Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/66285546d2b821cf421d4f5eb2576359d3770cd3/LICENSE)。 |
+| [Qwen2.5-VL-7B · cc594898137f460bfe9f0759e9844b3ce807cfb5](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/blob/cc594898137f460bfe9f0759e9844b3ce807cfb5/config.json) | 同 14/2 和窗口/全局调度，32×1280→3584。 | 28层、4 KV头；Apache-2.0。 |
+| [Qwen3-VL-2B · 89644892e4d85e24eaac8bacfd4f463576704203](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/config.json) | 16/2，temporal 2，帧内全注意，24×1024→2048，DeepStack 5/11/17。 | 28层、8 KV头；Apache-2.0。 |
+| [Qwen3-VL-4B · ebb281ec70b05090aa6165b016eac8ec08e71b17](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct/blob/ebb281ec70b05090aa6165b016eac8ec08e71b17/config.json) | 与 2B 相同抽层/patch/merge，24×1024→2560。 | 36层、8 KV头；Apache-2.0。 |
+| [Qwen3-VL-8B · 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/blob/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/config.json) | 16/2，帧内全注意，27×1152→4096，DeepStack 8/16/24。 | 36层、8 KV头；Apache-2.0。 |
+
+**从像素到语言。** Transformers v4.57.3，提交 `47b0e478f324b54f177ea7998a0791870fdd0324`，以下链为 `core-path-verified` 的静态源码核查。单图补成两帧供 temporal patch；resize 尺寸对齐 patch×merge，且服从 processor 的面积阈值。视觉输入先重排保证 2×2 patch 四行相邻。2.5 的默认最小/最大面积 3136/12845056，3 的 65536/16777216，实际评测须显式锁定 resize。原生模板按 grid 的乘积除以4展开图像占位。混合分块后，若真实发 K 行就生成 K 个目标位置，源图仍保留原 grid 给视觉塔；单改 grid_thw 会同时破坏分组或位置。[图像预处理 _preprocess](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen2_vl/image_processing_qwen2_vl_fast.py#L205) · [2.5 Processor](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen2_5_vl/processing_qwen2_5_vl.py#L149) · [3 Processor](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/processing_qwen3_vl.py#L162)
+
+**Qwen2.5。** 112px 窗包含 8×8 视觉 patch，即 4×4 个 merger 格。get_window_index 用哨兵填充窗、剔除越界、按整组 gather；视觉特征与二维 RoPE 同步重排，窗口层按真实 cu_seqlens，四个全注意层按帧长。末端 RMSNorm 后 4 行拼 MLP，再按 argsort(window_index) 还原。最小改法是在还原后的 merger 格上选原行或混合；早层若改变 patch 数，必须重建每层窗长、分段、原格 RoPE 和后续四行归属，同窗的四个不相邻点不能自动拼成一块。[VisionTransformer 的 get_window_index / forward](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py#L365)
+
+**Qwen3。** 视觉塔对单张图使用按帧分隔的全注意，插值 learned 48×48 位置表，再叠加二维旋转位置。主 merger 和三次 DeepStack merger 的归一化时点、权重各自独立；主输出与三个旁路必须使用同样的源块→目标行映射和顺序，但各层内容分别计算。语言侧在最初三个 decoder layer **完成之后**分别加相应旁路；有图像和视频时还需遵守联合 mask 的顺序。最小改法为塔后对四张表用同一稀疏行布局，将三条 K×hidden 注入该样本的 K 个视觉位置。提前裁剪时遇到尚未抽取的视觉层只能从实际保留表生成其旁路，不能免费访问 dense 激活。[VisionModel.forward 与 merger](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py#L703) · [Qwen3VLTextModel._deepstack_process](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py#L848-L883)
+
+**文本与缓存。** 混合行表显式保存 (图号、t、h、w、来源和尺度)，按图内 raster 顺序拼，整数锚点在每臂一致。物理 cache_position 按真实行连续推进，文本逻辑位置按保留的空间坐标约定与原图跨度续接，需自定义 mRoPE delta 并验证第二次 decode。2.5 的生成准备可组织一维文本行和三轴旋转位置；3 的顶层 prepare_inputs_for_generation 会重置传入的 position_ids。普通传参无法保证自定义锚生效；接管生成入口、逐层检验实际相位、attention mask、prompt/续写边界。多图、同问换图、两样本 padding 和打包、单图冷启动、生成至少两步需分别查。以下均为未来 `unverified` 的 smoke，不能据此判资源 ready。[2.5 生成入口](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py#L1516) · [3 生成入口](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py#L1375) · [DynamicLayer.update](https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/cache_utils.py#L98)
+
+## 同行方法静态代码
+
+本轮直接从作者仓库取得固定源码，读取下表所列符号。七项均为该文件所述功能的 `core-path-verified`；模型、数据、环境和完整推理尚未验证。DocPedia 的期刊全文与作者 arXiv 页可访问，未从这两个入口核到同论文的可定位实现，代码为 `unchecked`。检索遇到同名 PDF 问答应用，按作者、论文和仓库描述排除。[DocPedia 正式版](https://doi.org/10.1007/s11432-024-4250-y)
+
+| 作者仓库 | 固定提交及符号 | 实际读取的逻辑 |
+|---|---|---|
+| RGB-no-more | `eeba4477a45fb82dc3b5a277516a3493f6c8fd44` · [models/plainvit.py · PatchEmbedding_DCT_Group.forward、apply_subblock](https://github.com/JeongsooP/RGB-no-more/blob/eeba4477a45fb82dc3b5a277516a3493f6c8fd44/models/plainvit.py#L157) | 亮度与色度分别重排/子块变换再合并；直接复用的前提是 JPEG 系数和对应采样格式。 |
+| ImageNetModel | `0b4302e0b10ff12013b03b799dda50393efa69a9` · [classification/wavevit.py · WaveAttention.forward](https://github.com/YehLi/ImageNetModel/blob/0b4302e0b10ff12013b03b799dda50393efa69a9/classification/wavevit.py#L159) | 先 reduce，再 DWT_2D(haar)，经卷积后 IDWT，配合 KV 路和原格输出。 |
+| Bifocal | `e50d76571ac933e641d8259f0f5e6c80953d9d85` · [bifocal/selection.py · residual_pool、select_tokens](https://github.com/EIT-NLP/Bifocal/blob/e50d76571ac933e641d8259f0f5e6c80953d9d85/bifocal/selection.py#L106) | 排除选中细点后补粗池，空块退回原池；粗细槽按原索引合并。固定几何 LLaVA 路径。 |
+| Foveated-Compression | `d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6` · [models/mixed_resolution.py · layout_cells、build_tokens](https://github.com/DongHyun99/Foveated-Compression/blob/d3feaa6701f8b4ab815e8fcbc81f2bcfc28bc1c6/models/mixed_resolution.py#L157) | 先构造细/粗槽来源及布局，按映射取值；与自定义 MixedFrame 相配。 |
+| SpecFlow | `754c563908fa3ee80ce43cc0f8c8181fbfee49b9` · [llava/model/utils.py · heat_flow_simple、prune_tokens_with_quadtree](https://github.com/Lzy-dot/SpecFlow/blob/754c563908fa3ee80ce43cc0f8c8181fbfee49b9/llava/model/utils.py#L83) | llava_arch.py 调用热流与四叉树；固定代码默认先从总预算扣去两个 sinks 再选择，末端补齐或裁到预算。 |
+| VisionWeave | `321a4460e6febb84d10f68cd0ee7bee1fd78c59f` · [visionweave/compressor.py · VisionWeaveCompressionProjector.forward](https://github.com/FFY0/VisionWeave/blob/321a4460e6febb84d10f68cd0ee7bee1fd78c59f/visionweave/compressor.py#L46) | 透明初始化将门控/变换输出置零，从块内各 token 的 LayerNorm 特征均值开始；训练后对变换后的特征逐通道沿空间 softmax 加权。与原值均值比较时须匹配归一化。 |
+| AnomalyGPT | `f21c51b93de1094440172051e48f114fb630a389` · [code/model/openllama.py · OpenLLAMAPEFTModel.forward](https://github.com/CASIA-LMC-Lab/AnomalyGPT/blob/f21c51b93de1094440172051e48f114fb630a389/code/model/openllama.py#L432) | 分层 patch 与文本原型积，恢复二维热图、插值后用 focal 与 Dice 对掩码监督。 |
+
+**预算复核实例。** [SpecFlow v1 式15–16](https://arxiv.org/pdf/2607.10640v1#page=5)的“选 K 个后附摘要”与发布代码的预算变量需分开读。代码先从配置预算扣 n_sinks，选择普通槽，再拼 sinks；不能对论文中每个名义 192 的结果直接统一加二。Bifocal 的固定 LLaVA 网格也不能无改动代表原生 Qwen。[SpecFlow 调用处](https://github.com/Lzy-dot/SpecFlow/blob/754c563908fa3ee80ce43cc0f8c8181fbfee49b9/llava/model/llava_arch.py#L249) · [预算与组装](https://github.com/Lzy-dot/SpecFlow/blob/754c563908fa3ee80ce43cc0f8c8181fbfee49b9/llava/model/utils.py#L83)
+
+数据卡补钉 [Real-IAD · 6713deac4c5fb286c2139b2d674258a25af5ddde](https://huggingface.co/datasets/Real-IAD/Real-IAD/tree/6713deac4c5fb286c2139b2d674258a25af5ddde) 与 [MMAD · 13e5c0e403fb9c9a09babfab20027bc03736fb97](https://huggingface.co/datasets/jiang-cc/MMAD/tree/13e5c0e403fb9c9a09babfab20027bc03736fb97)。后者含 BBox 派生评测脚本，原论文问答、模板修正和后加框任务分别记版本。
