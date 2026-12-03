@@ -1,0 +1,1077 @@
+{
+  "phase": "smoke",
+  "lmms_eval_commit": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+  "fourier_compressor_commit": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+  "hme_casefix_commit": "f54dd288584fba5660b79dc7a2bca4b5dc97435f",
+  "definitions": {
+    "full_score": "Native 1 for OCRBench and ANLS exactly 1 for DocVQA",
+    "stratum_denominator": "Every evaluated question in the stratum. A DocVQA question can carry multiple labels.",
+    "source_image_id": "OCRBench exact original image-byte SHA-256. DocVQA UCSF document-page pair.",
+    "source_resolution": "EXIF-oriented source width × height in pixels before any Qwen resize.",
+    "native_doc_hash": "Native logged value. A constant hash of null carries no per-document identity.",
+    "hme_casefix_score": "Only preserve prediction case for HME100k; keep pinned native scoring elsewhere.",
+    "examples": "Up to 25 questions per benchmark with native W0 score 1 and W1 score below 1. Round-robin by question-type set, largest drops first within each set. Distinct source images take priority; remaining questions on the same images fill any unused slots.",
+    "trace_join": "source_image_tokens.py stable prompt order, all-row grid checks, and independent CPU precompression tensor reconstruction for listed doc IDs."
+  },
+  "tasks": {
+    "ocrbench": {
+      "dataset_revision": "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+      "dataset_shards": [
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/echo840/OCRBench/test-00000-of-00001.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/OCRBench/92a54bd1384387c178d5a07140a2d85e0a3d12e1/data/test-00000-of-00001.parquet"
+        }
+      ],
+      "runs": {
+        "W0": {
+          "tag": "s2a-smoke-ocrbench-W0",
+          "task": "ocrbench",
+          "questions": 4,
+          "unique_input_tensors": 4,
+          "official_raw": {
+            "ocrbench_accuracy,none": 0.003
+          },
+          "avg_original": 267,
+          "avg_actual": 267,
+          "question_weighted_actual": 267,
+          "peak_allocated_bytes": 8131575808,
+          "cli_seconds": 17,
+          "command": "python -m lmms_eval --model qwen2_5_vl --model_args pretrained=/root/autodl-tmp/vtc-lmms-clean/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3\\,min_pixels=200704\\,max_pixels=1806336\\,dtype=bfloat16\\,attn_implementation=sdpa --tasks ocrbench --batch_size 1 --log_samples --output_path /root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/results --limit 4 ",
+          "raw_results": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064106_results.json",
+          "raw_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064106_samples_ocrbench.jsonl",
+          "trace": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/trace.jsonl",
+          "adapter": "ObservedChat",
+          "generate_module": "lmms_eval.models.chat.qwen2_5_vl",
+          "dtype": "torch.bfloat16",
+          "attention": "sdpa",
+          "image_processor": "Qwen2VLImageProcessor",
+          "gen_args": {
+            "eos_token_id": 151645,
+            "pad_token_id": 151643,
+            "do_sample": false,
+            "temperature": null,
+            "top_p": null,
+            "num_beams": 1,
+            "max_new_tokens": 128,
+            "top_k": null,
+            "use_cache": true
+          },
+          "checkpoint_gen": {
+            "max_length": 20,
+            "max_new_tokens": null,
+            "min_length": 0,
+            "min_new_tokens": null,
+            "early_stopping": false,
+            "max_time": null,
+            "stop_strings": null,
+            "do_sample": true,
+            "num_beams": 1,
+            "num_beam_groups": 1,
+            "penalty_alpha": null,
+            "dola_layers": null,
+            "use_cache": true,
+            "cache_implementation": null,
+            "cache_config": null,
+            "return_legacy_cache": null,
+            "prefill_chunk_size": null,
+            "temperature": 1e-06,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": null,
+            "typical_p": 1.0,
+            "epsilon_cutoff": 0.0,
+            "eta_cutoff": 0.0,
+            "diversity_penalty": 0.0,
+            "repetition_penalty": 1.05,
+            "encoder_repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "force_words_ids": null,
+            "renormalize_logits": false,
+            "constraints": null,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "forced_decoder_ids": null,
+            "sequence_bias": null,
+            "token_healing": false,
+            "guidance_scale": null,
+            "low_memory": null,
+            "watermarking_config": null,
+            "num_return_sequences": 1,
+            "output_attentions": false,
+            "output_hidden_states": false,
+            "output_scores": false,
+            "output_logits": null,
+            "return_dict_in_generate": false,
+            "pad_token_id": 151643,
+            "bos_token_id": 151643,
+            "eos_token_id": [
+              151645,
+              151643
+            ],
+            "encoder_no_repeat_ngram_size": 0,
+            "decoder_start_token_id": null,
+            "is_assistant": false,
+            "num_assistant_tokens": 20,
+            "num_assistant_tokens_schedule": "constant",
+            "assistant_confidence_threshold": 0.4,
+            "prompt_lookup_num_tokens": null,
+            "max_matching_ngram_size": null,
+            "assistant_early_exit": null,
+            "assistant_lookbehind": 10,
+            "target_lookbehind": 10,
+            "disable_compile": false,
+            "generation_kwargs": {},
+            "_from_model_config": false,
+            "transformers_version": "4.51.3",
+            "attn_implementation": "sdpa"
+          },
+          "task_gen": {
+            "max_new_tokens": 128,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "num_beams": 1,
+            "do_sample": false,
+            "until": [
+              "\n\n"
+            ]
+          },
+          "split": "test",
+          "task_prompt": {
+            "default": {
+              "pre_prompt": "",
+              "post_prompt": ""
+            },
+            "plm": {
+              "pre_prompt": "",
+              "post_prompt": "\nProvide a short and direct response."
+            },
+            "pre_prompt": "",
+            "post_prompt": ""
+          },
+          "cli_log": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/cli.log",
+          "native_task_hash": "b188f54257d41857f2b4d469ad6567b71552fed6f4748da0f9275fd5a2864e1d",
+          "pixels": [
+            200704,
+            1806336
+          ],
+          "observed_checkpoint": "/root/autodl-tmp/vtc-lmms-clean/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3",
+          "native_ocr_category_file": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W0/results/results/ocrbench_results.txt"
+        },
+        "W1": {
+          "tag": "s2a-smoke-ocrbench-W1",
+          "task": "ocrbench",
+          "questions": 4,
+          "unique_input_tensors": 4,
+          "official_raw": {
+            "ocrbench_accuracy,none": 0.003
+          },
+          "avg_original": 267,
+          "avg_actual": 109.5,
+          "question_weighted_actual": 109.5,
+          "peak_allocated_bytes": 8131575808,
+          "cli_seconds": 23,
+          "command": "python -m lmms_eval --model qwen2_5_vl_fourier --model_args pretrained=/root/autodl-tmp/vtc-lmms-clean/models/Fourier-Qwen2.5-VL-3B-0.67/efa34af7f4a8a63503d700e5e8595235960f8a67\\,min_pixels=200704\\,max_pixels=1806336\\,dtype=bfloat16\\,attn_implementation=sdpa --tasks ocrbench --batch_size 1 --log_samples --output_path /root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/results --limit 4 ",
+          "raw_results": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/results/Fourier-Qwen2.5-VL-3B-0.67__efa34af7f4a8a63503d700e5e8595235960f8a67/20261203_064124_results.json",
+          "raw_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/results/Fourier-Qwen2.5-VL-3B-0.67__efa34af7f4a8a63503d700e5e8595235960f8a67/20261203_064124_samples_ocrbench.jsonl",
+          "trace": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/trace.jsonl",
+          "adapter": "FourierChat",
+          "generate_module": "lmms_eval.models.chat.qwen2_5_vl",
+          "dtype": "torch.bfloat16",
+          "attention": "sdpa",
+          "image_processor": "Qwen2VLImageProcessor",
+          "gen_args": {
+            "eos_token_id": 151645,
+            "pad_token_id": 151643,
+            "do_sample": false,
+            "temperature": null,
+            "top_p": null,
+            "num_beams": 1,
+            "max_new_tokens": 128,
+            "top_k": null,
+            "use_cache": true
+          },
+          "checkpoint_gen": {
+            "max_length": 20,
+            "max_new_tokens": null,
+            "min_length": 0,
+            "min_new_tokens": null,
+            "early_stopping": false,
+            "max_time": null,
+            "stop_strings": null,
+            "do_sample": true,
+            "num_beams": 1,
+            "num_beam_groups": 1,
+            "penalty_alpha": null,
+            "dola_layers": null,
+            "use_cache": true,
+            "cache_implementation": null,
+            "cache_config": null,
+            "return_legacy_cache": null,
+            "prefill_chunk_size": null,
+            "temperature": 1e-06,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": null,
+            "typical_p": 1.0,
+            "epsilon_cutoff": 0.0,
+            "eta_cutoff": 0.0,
+            "diversity_penalty": 0.0,
+            "repetition_penalty": 1.05,
+            "encoder_repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "force_words_ids": null,
+            "renormalize_logits": false,
+            "constraints": null,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "forced_decoder_ids": null,
+            "sequence_bias": null,
+            "token_healing": false,
+            "guidance_scale": null,
+            "low_memory": null,
+            "watermarking_config": null,
+            "num_return_sequences": 1,
+            "output_attentions": false,
+            "output_hidden_states": false,
+            "output_scores": false,
+            "output_logits": null,
+            "return_dict_in_generate": false,
+            "pad_token_id": 151643,
+            "bos_token_id": 151643,
+            "eos_token_id": [
+              151645,
+              151643
+            ],
+            "encoder_no_repeat_ngram_size": 0,
+            "decoder_start_token_id": null,
+            "is_assistant": false,
+            "num_assistant_tokens": 20,
+            "num_assistant_tokens_schedule": "constant",
+            "assistant_confidence_threshold": 0.4,
+            "prompt_lookup_num_tokens": null,
+            "max_matching_ngram_size": null,
+            "assistant_early_exit": null,
+            "assistant_lookbehind": 10,
+            "target_lookbehind": 10,
+            "disable_compile": false,
+            "generation_kwargs": {},
+            "_from_model_config": false,
+            "transformers_version": "4.51.3",
+            "attn_implementation": "sdpa"
+          },
+          "task_gen": {
+            "max_new_tokens": 128,
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "num_beams": 1,
+            "do_sample": false,
+            "until": [
+              "\n\n"
+            ]
+          },
+          "split": "test",
+          "task_prompt": {
+            "default": {
+              "pre_prompt": "",
+              "post_prompt": ""
+            },
+            "plm": {
+              "pre_prompt": "",
+              "post_prompt": "\nProvide a short and direct response."
+            },
+            "pre_prompt": "",
+            "post_prompt": ""
+          },
+          "cli_log": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/cli.log",
+          "native_task_hash": "b188f54257d41857f2b4d469ad6567b71552fed6f4748da0f9275fd5a2864e1d",
+          "pixels": [
+            200704,
+            1806336
+          ],
+          "observed_checkpoint": "/root/autodl-tmp/vtc-lmms-clean/models/Fourier-Qwen2.5-VL-3B-0.67/efa34af7f4a8a63503d700e5e8595235960f8a67",
+          "native_ocr_category_file": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-ocrbench-W1/results/results/ocrbench_results.txt"
+        }
+      },
+      "pairing": {
+        "paired_doc_ids": 4,
+        "checked_prompt_target_and_pixel_hash_grid_by_doc_id": true,
+        "ordered_pair_identity_sha256": "4d871408bb67958540212aa3808ef276db3153c17b25b62c5ed2d14fee79cdff",
+        "independent_cpu_tensor_hash_match_doc_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distinct_native_doc_hashes": 1
+      },
+      "source_weighted_visual_tokens": {
+        "source_images": 4,
+        "distinct_source_file_sha256": 4,
+        "distinct_processed_tensor_sha256": 4,
+        "avg_original": 267,
+        "avg_W0": 267,
+        "avg_W1": 109.5,
+        "reduction_percent": 58.98876404494382
+      },
+      "question_weighted_visual_tokens": {
+        "avg_original": 267,
+        "avg_W0": 267,
+        "avg_W1": 109.5
+      },
+      "overall": {
+        "n_questions": 4,
+        "W0_score_sum": 3.0,
+        "W1_score_sum": 3.0,
+        "W0_score_mean": 0.75,
+        "W1_score_mean": 0.75,
+        "net_score_mean_W1_minus_W0": 0,
+        "full_score_transition": {
+          "both_full": 3,
+          "W0_full_to_W1_below_full": 0,
+          "W0_below_full_to_W1_full": 0,
+          "both_below_full": 1
+        }
+      },
+      "strata": {
+        "question_type": {
+          "Regular Text Recognition": {
+            "n_questions": 4,
+            "W0_score_sum": 3.0,
+            "W1_score_sum": 3.0,
+            "W0_score_mean": 0.75,
+            "W1_score_mean": 0.75,
+            "net_score_mean_W1_minus_W0": 0,
+            "full_score_transition": {
+              "both_full": 3,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 1
+            }
+          }
+        },
+        "source_dataset": {
+          "IIIT5K": {
+            "n_questions": 4,
+            "W0_score_sum": 3.0,
+            "W1_score_sum": 3.0,
+            "W0_score_mean": 0.75,
+            "W1_score_mean": 0.75,
+            "net_score_mean_W1_minus_W0": 0,
+            "full_score_transition": {
+              "both_full": 3,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 1
+            }
+          }
+        },
+        "source_image_resolution": {
+          "1-250000": {
+            "n_questions": 4,
+            "W0_score_sum": 3.0,
+            "W1_score_sum": 3.0,
+            "W0_score_mean": 0.75,
+            "W1_score_mean": 0.75,
+            "net_score_mean_W1_minus_W0": 0,
+            "full_score_transition": {
+              "both_full": 3,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 1
+            }
+          }
+        },
+        "original_visual_tokens": {
+          "1-256": {
+            "n_questions": 2,
+            "W0_score_sum": 1.0,
+            "W1_score_sum": 1.0,
+            "W0_score_mean": 0.5,
+            "W1_score_mean": 0.5,
+            "net_score_mean_W1_minus_W0": 0,
+            "full_score_transition": {
+              "both_full": 1,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 1
+            }
+          },
+          "257-512": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1,
+            "W1_score_mean": 1,
+            "net_score_mean_W1_minus_W0": 0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            }
+          }
+        }
+      },
+      "native_ocr_category_counts": {
+        "W0": {
+          "Text Recognition": {
+            "denominator": 300,
+            "hits": 3
+          },
+          "Regular Text Recognition": {
+            "denominator": 50,
+            "hits": 3
+          },
+          "Irregular Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Artistic Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Handwriting Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Digit String Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Non-Semantic Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Scene Text-centric VQA": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Doc-oriented VQA": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Key Information Extraction": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Handwritten Mathematical Expression Recognition": {
+            "denominator": 100,
+            "hits": 0
+          },
+          "Final Score": {
+            "denominator": 1000,
+            "hits": 3
+          }
+        },
+        "W1": {
+          "Text Recognition": {
+            "denominator": 300,
+            "hits": 3
+          },
+          "Regular Text Recognition": {
+            "denominator": 50,
+            "hits": 3
+          },
+          "Irregular Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Artistic Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Handwriting Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Digit String Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Non-Semantic Text Recognition": {
+            "denominator": 50,
+            "hits": 0
+          },
+          "Scene Text-centric VQA": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Doc-oriented VQA": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Key Information Extraction": {
+            "denominator": 200,
+            "hits": 0
+          },
+          "Handwritten Mathematical Expression Recognition": {
+            "denominator": 100,
+            "hits": 0
+          },
+          "Final Score": {
+            "denominator": 1000,
+            "hits": 3
+          }
+        }
+      },
+      "hme_casefix_check": {
+        "all_questions_with_hme_casefix": {
+          "n_questions": 4,
+          "W0_score_sum": 3.0,
+          "W1_score_sum": 3.0,
+          "W0_score_mean": 0.75,
+          "W1_score_mean": 0.75,
+          "net_score_mean_W1_minus_W0": 0,
+          "full_score_transition": {
+            "both_full": 3,
+            "W0_full_to_W1_below_full": 0,
+            "W0_below_full_to_W1_full": 0,
+            "both_below_full": 1
+          }
+        },
+        "hme_native": null,
+        "hme_casefix": null,
+        "arm_native_to_fix": {
+          "W0": {
+            "gain": 0,
+            "loss": 0
+          },
+          "W1": {
+            "gain": 0,
+            "loss": 0
+          }
+        }
+      },
+      "paired_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-diagnostics/ocrbench-paired.jsonl"
+    },
+    "docvqa_val": {
+      "dataset_revision": "539088ef8a8ada01ac8e2e6d4e372586748a265e",
+      "dataset_shards": [
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00000-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00000-of-00006.parquet"
+        },
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00001-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00001-of-00006.parquet"
+        },
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00002-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00002-of-00006.parquet"
+        },
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00003-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00003-of-00006.parquet"
+        },
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00004-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00004-of-00006.parquet"
+        },
+        {
+          "path": "/root/autodl-tmp/vtc-lmms-clean/datasets/lmms-lab/DocVQA/validation-00005-of-00006.parquet",
+          "resolved_path": "/root/autodl-tmp/vtc-lmms-clean/data/DocVQA/539088ef8a8ada01ac8e2e6d4e372586748a265e/DocVQA/validation-00005-of-00006.parquet"
+        }
+      ],
+      "runs": {
+        "W0": {
+          "tag": "s2a-smoke-docvqa_val-W0",
+          "task": "docvqa_val",
+          "questions": 4,
+          "unique_input_tensors": 3,
+          "official_raw": {
+            "anls,none": 1.0
+          },
+          "avg_original": 1870,
+          "avg_actual": 1870,
+          "question_weighted_actual": 1678,
+          "peak_allocated_bytes": 8402511872,
+          "cli_seconds": 28,
+          "command": "python -m lmms_eval --model qwen2_5_vl --model_args pretrained=/root/autodl-tmp/vtc-lmms-clean/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3\\,min_pixels=200704\\,max_pixels=1806336\\,dtype=bfloat16\\,attn_implementation=sdpa --tasks docvqa_val --batch_size 1 --log_samples --output_path /root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W0/results --limit 4 ",
+          "raw_results": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064146_results.json",
+          "raw_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064146_samples_docvqa_val.jsonl",
+          "trace": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W0/trace.jsonl",
+          "adapter": "ObservedChat",
+          "generate_module": "lmms_eval.models.chat.qwen2_5_vl",
+          "dtype": "torch.bfloat16",
+          "attention": "sdpa",
+          "image_processor": "Qwen2VLImageProcessor",
+          "gen_args": {
+            "eos_token_id": 151645,
+            "pad_token_id": 151643,
+            "do_sample": false,
+            "temperature": null,
+            "top_p": null,
+            "num_beams": 1,
+            "max_new_tokens": 32,
+            "top_k": null,
+            "use_cache": true
+          },
+          "checkpoint_gen": {
+            "max_length": 20,
+            "max_new_tokens": null,
+            "min_length": 0,
+            "min_new_tokens": null,
+            "early_stopping": false,
+            "max_time": null,
+            "stop_strings": null,
+            "do_sample": true,
+            "num_beams": 1,
+            "num_beam_groups": 1,
+            "penalty_alpha": null,
+            "dola_layers": null,
+            "use_cache": true,
+            "cache_implementation": null,
+            "cache_config": null,
+            "return_legacy_cache": null,
+            "prefill_chunk_size": null,
+            "temperature": 1e-06,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": null,
+            "typical_p": 1.0,
+            "epsilon_cutoff": 0.0,
+            "eta_cutoff": 0.0,
+            "diversity_penalty": 0.0,
+            "repetition_penalty": 1.05,
+            "encoder_repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "force_words_ids": null,
+            "renormalize_logits": false,
+            "constraints": null,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "forced_decoder_ids": null,
+            "sequence_bias": null,
+            "token_healing": false,
+            "guidance_scale": null,
+            "low_memory": null,
+            "watermarking_config": null,
+            "num_return_sequences": 1,
+            "output_attentions": false,
+            "output_hidden_states": false,
+            "output_scores": false,
+            "output_logits": null,
+            "return_dict_in_generate": false,
+            "pad_token_id": 151643,
+            "bos_token_id": 151643,
+            "eos_token_id": [
+              151645,
+              151643
+            ],
+            "encoder_no_repeat_ngram_size": 0,
+            "decoder_start_token_id": null,
+            "is_assistant": false,
+            "num_assistant_tokens": 20,
+            "num_assistant_tokens_schedule": "constant",
+            "assistant_confidence_threshold": 0.4,
+            "prompt_lookup_num_tokens": null,
+            "max_matching_ngram_size": null,
+            "assistant_early_exit": null,
+            "assistant_lookbehind": 10,
+            "target_lookbehind": 10,
+            "disable_compile": false,
+            "generation_kwargs": {},
+            "_from_model_config": false,
+            "transformers_version": "4.51.3",
+            "attn_implementation": "sdpa"
+          },
+          "task_gen": {
+            "max_new_tokens": 32,
+            "temperature": 0.0,
+            "do_sample": false,
+            "until": [
+              "\n\n"
+            ]
+          },
+          "split": "validation",
+          "task_prompt": {
+            "default": {
+              "pre_prompt": "",
+              "post_prompt": "\nAnswer the question using a single word or phrase."
+            },
+            "qwen_vl": {
+              "pre_prompt": "",
+              "post_prompt": " Answer:"
+            },
+            "pre_prompt": "",
+            "post_prompt": "\nAnswer the question using a single word or phrase."
+          },
+          "cli_log": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W0/cli.log",
+          "native_task_hash": "b188f54257d41857f2b4d469ad6567b71552fed6f4748da0f9275fd5a2864e1d",
+          "pixels": [
+            200704,
+            1806336
+          ],
+          "observed_checkpoint": "/root/autodl-tmp/vtc-lmms-clean/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3"
+        },
+        "W1": {
+          "tag": "s2a-smoke-docvqa_val-W1",
+          "task": "docvqa_val",
+          "questions": 4,
+          "unique_input_tensors": 3,
+          "official_raw": {
+            "anls,none": 1.0
+          },
+          "avg_original": 1870,
+          "avg_actual": 815,
+          "question_weighted_actual": 730,
+          "peak_allocated_bytes": 8131575808,
+          "cli_seconds": 28,
+          "command": "python -m lmms_eval --model qwen2_5_vl_fourier --model_args pretrained=/root/autodl-tmp/vtc-lmms-clean/models/Fourier-Qwen2.5-VL-3B-0.67/efa34af7f4a8a63503d700e5e8595235960f8a67\\,min_pixels=200704\\,max_pixels=1806336\\,dtype=bfloat16\\,attn_implementation=sdpa --tasks docvqa_val --batch_size 1 --log_samples --output_path /root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W1/results --limit 4 ",
+          "raw_results": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W1/results/Fourier-Qwen2.5-VL-3B-0.67__efa34af7f4a8a63503d700e5e8595235960f8a67/20261203_064218_results.json",
+          "raw_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W1/results/Fourier-Qwen2.5-VL-3B-0.67__efa34af7f4a8a63503d700e5e8595235960f8a67/20261203_064218_samples_docvqa_val.jsonl",
+          "trace": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W1/trace.jsonl",
+          "adapter": "FourierChat",
+          "generate_module": "lmms_eval.models.chat.qwen2_5_vl",
+          "dtype": "torch.bfloat16",
+          "attention": "sdpa",
+          "image_processor": "Qwen2VLImageProcessor",
+          "gen_args": {
+            "eos_token_id": 151645,
+            "pad_token_id": 151643,
+            "do_sample": false,
+            "temperature": null,
+            "top_p": null,
+            "num_beams": 1,
+            "max_new_tokens": 32,
+            "top_k": null,
+            "use_cache": true
+          },
+          "checkpoint_gen": {
+            "max_length": 20,
+            "max_new_tokens": null,
+            "min_length": 0,
+            "min_new_tokens": null,
+            "early_stopping": false,
+            "max_time": null,
+            "stop_strings": null,
+            "do_sample": true,
+            "num_beams": 1,
+            "num_beam_groups": 1,
+            "penalty_alpha": null,
+            "dola_layers": null,
+            "use_cache": true,
+            "cache_implementation": null,
+            "cache_config": null,
+            "return_legacy_cache": null,
+            "prefill_chunk_size": null,
+            "temperature": 1e-06,
+            "top_k": 50,
+            "top_p": 1.0,
+            "min_p": null,
+            "typical_p": 1.0,
+            "epsilon_cutoff": 0.0,
+            "eta_cutoff": 0.0,
+            "diversity_penalty": 0.0,
+            "repetition_penalty": 1.05,
+            "encoder_repetition_penalty": 1.0,
+            "length_penalty": 1.0,
+            "no_repeat_ngram_size": 0,
+            "bad_words_ids": null,
+            "force_words_ids": null,
+            "renormalize_logits": false,
+            "constraints": null,
+            "forced_bos_token_id": null,
+            "forced_eos_token_id": null,
+            "remove_invalid_values": false,
+            "exponential_decay_length_penalty": null,
+            "suppress_tokens": null,
+            "begin_suppress_tokens": null,
+            "forced_decoder_ids": null,
+            "sequence_bias": null,
+            "token_healing": false,
+            "guidance_scale": null,
+            "low_memory": null,
+            "watermarking_config": null,
+            "num_return_sequences": 1,
+            "output_attentions": false,
+            "output_hidden_states": false,
+            "output_scores": false,
+            "output_logits": null,
+            "return_dict_in_generate": false,
+            "pad_token_id": 151643,
+            "bos_token_id": 151643,
+            "eos_token_id": [
+              151645,
+              151643
+            ],
+            "encoder_no_repeat_ngram_size": 0,
+            "decoder_start_token_id": null,
+            "is_assistant": false,
+            "num_assistant_tokens": 20,
+            "num_assistant_tokens_schedule": "constant",
+            "assistant_confidence_threshold": 0.4,
+            "prompt_lookup_num_tokens": null,
+            "max_matching_ngram_size": null,
+            "assistant_early_exit": null,
+            "assistant_lookbehind": 10,
+            "target_lookbehind": 10,
+            "disable_compile": false,
+            "generation_kwargs": {},
+            "_from_model_config": false,
+            "transformers_version": "4.51.3",
+            "attn_implementation": "sdpa"
+          },
+          "task_gen": {
+            "max_new_tokens": 32,
+            "temperature": 0.0,
+            "do_sample": false,
+            "until": [
+              "\n\n"
+            ]
+          },
+          "split": "validation",
+          "task_prompt": {
+            "default": {
+              "pre_prompt": "",
+              "post_prompt": "\nAnswer the question using a single word or phrase."
+            },
+            "qwen_vl": {
+              "pre_prompt": "",
+              "post_prompt": " Answer:"
+            },
+            "pre_prompt": "",
+            "post_prompt": "\nAnswer the question using a single word or phrase."
+          },
+          "cli_log": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-docvqa_val-W1/cli.log",
+          "native_task_hash": "b188f54257d41857f2b4d469ad6567b71552fed6f4748da0f9275fd5a2864e1d",
+          "pixels": [
+            200704,
+            1806336
+          ],
+          "observed_checkpoint": "/root/autodl-tmp/vtc-lmms-clean/models/Fourier-Qwen2.5-VL-3B-0.67/efa34af7f4a8a63503d700e5e8595235960f8a67"
+        }
+      },
+      "pairing": {
+        "paired_doc_ids": 4,
+        "checked_prompt_target_and_pixel_hash_grid_by_doc_id": true,
+        "ordered_pair_identity_sha256": "9d82138e1acb336b9c01c25c1425f63921c610cdcaf181d9636518ac462ce737",
+        "independent_cpu_tensor_hash_match_doc_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "distinct_native_doc_hashes": 1
+      },
+      "source_weighted_visual_tokens": {
+        "source_images": 3,
+        "distinct_source_file_sha256": 3,
+        "distinct_processed_tensor_sha256": 3,
+        "avg_original": 1870,
+        "avg_W0": 1870,
+        "avg_W1": 815,
+        "reduction_percent": 56.417112299465245
+      },
+      "question_weighted_visual_tokens": {
+        "avg_original": 1678,
+        "avg_W0": 1678,
+        "avg_W1": 730
+      },
+      "overall": {
+        "n_questions": 4,
+        "W0_score_sum": 4.0,
+        "W1_score_sum": 4.0,
+        "W0_score_mean": 1.0,
+        "W1_score_mean": 1.0,
+        "net_score_mean_W1_minus_W0": 0.0,
+        "full_score_transition": {
+          "both_full": 4,
+          "W0_full_to_W1_below_full": 0,
+          "W0_below_full_to_W1_full": 0,
+          "both_below_full": 0
+        },
+        "continuous_direction": {
+          "decreased": 0,
+          "unchanged": 4,
+          "increased": 0
+        }
+      },
+      "strata": {
+        "question_type": {
+          "figure/diagram": {
+            "n_questions": 1,
+            "W0_score_sum": 1.0,
+            "W1_score_sum": 1.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 1,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 1,
+              "increased": 0
+            }
+          },
+          "layout": {
+            "n_questions": 1,
+            "W0_score_sum": 1.0,
+            "W1_score_sum": 1.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 1,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 1,
+              "increased": 0
+            }
+          },
+          "others": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 2,
+              "increased": 0
+            }
+          }
+        },
+        "source_image_resolution": {
+          "500001-1000000": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 2,
+              "increased": 0
+            }
+          },
+          ">2000000": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 2,
+              "increased": 0
+            }
+          }
+        },
+        "original_visual_tokens": {
+          "1025-1536": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 2,
+              "increased": 0
+            }
+          },
+          ">2048": {
+            "n_questions": 2,
+            "W0_score_sum": 2.0,
+            "W1_score_sum": 2.0,
+            "W0_score_mean": 1.0,
+            "W1_score_mean": 1.0,
+            "net_score_mean_W1_minus_W0": 0.0,
+            "full_score_transition": {
+              "both_full": 2,
+              "W0_full_to_W1_below_full": 0,
+              "W0_below_full_to_W1_full": 0,
+              "both_below_full": 0
+            },
+            "continuous_direction": {
+              "decreased": 0,
+              "unchanged": 2,
+              "increased": 0
+            }
+          }
+        }
+      },
+      "anls_difference_distribution": {
+        "min": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "histogram_W1_minus_W0": {
+          "=0": 4,
+          "[-1,-0.75)": 0,
+          "[-0.75,-0.5)": 0,
+          "[-0.5,-0.25)": 0,
+          "[-0.25,-0.1)": 0,
+          "[-0.1,-0.01)": 0,
+          "[-0.01,0)": 0,
+          "(0,0.01]": 0,
+          "(0.01,0.1]": 0,
+          "(0.1,0.25]": 0,
+          "(0.25,0.5]": 0,
+          "(0.5,0.75]": 0,
+          "(0.75,1]": 0
+        }
+      },
+      "paired_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-diagnostics/docvqa_val-paired.jsonl"
+    }
+  },
+  "strata_csv": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-smoke-diagnostics/strata.csv"
+}

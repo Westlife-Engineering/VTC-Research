@@ -17,7 +17,7 @@
 
 ## Stage 0 与环境
 
-用户确认将最初的 5 题调整为覆盖其全部题目的最小完整配对前缀。前 6 题共 3 张图；默认 Chat 原生 CLI 两臂分别在新进程完成，输入像素哈希、原始 grid、提示和目标答案逐项一致，实际输出 279→120、290→114、270→120，平均降幅 57.81%。这六题均来自 Cognition。两臂各自的 150.0 只用于验证计分入口。[冒烟汇总](smoke-summary.json) · [W0 trace](smoke-w0-trace.jsonl) · [W1 trace](smoke-w1-trace.jsonl)
+用户确认将最初的 5 题调整为覆盖其全部题目的最小完整配对前缀。前 6 题共 3 张图；默认 Chat 原生 CLI 两臂分别在新进程完成，输入像素哈希、原始 grid、提示和目标答案逐项一致，实际输出 279→120、290→114、270→120，平均降幅 57.81%。这六题均来自 Cognition。两臂各自的 150.0 只用于验证计分入口。[冒烟汇总](smoke-summary.json) · [W0 trace](/root/autodl-tmp/vtc-lmms-clean/logs/smoke-w0-r2/trace.jsonl) · [W1 trace](/root/autodl-tmp/vtc-lmms-clean/logs/smoke-w1/trace.jsonl)
 
 环境为全新 venv，`include-system-site-packages=false`。只读链接基础镜像的 Torch 2.5.1+cu124 / torchvision 0.20.1+cu124 及其 CUDA、Triton 二进制。Transformers 4.51.3、qwen-vl-utils 0.0.11、datasets 3.6.0、PyArrow 17.0.0。历史 NumPy 固定为 1.26.4；首装时自动解析的新 PyArrow 无法导入，切回 17.0.0。原 decord 0.6.0 发布 wheel 内声明 cp36，按上游源码在 Python 3.12 重建 Python 绑定，使用官方 x86_64 原生 C 库及 FFmpeg，实测 FFI 调用并通过 `pip check`。环境与两份固定提交源码包摘要均已留存。[环境快照](environment.txt) · [完整 freeze](freeze.txt) · [安装脚本](setup.sh) · [decord 构建](build_decord.sh)
 

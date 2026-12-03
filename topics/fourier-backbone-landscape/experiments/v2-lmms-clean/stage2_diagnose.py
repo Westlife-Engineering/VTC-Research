@@ -482,7 +482,8 @@ def write_strata(path, results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase", choices=("smoke", "full"), default="full")
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "s2a-diagnostics")
+    parser.add_argument("--raw-out", type=Path, help="Directory for paired JSONL; defaults to external logs for repository reports")
     parser.add_argument("--tasks", nargs="+", choices=RUNS, default=list(RUNS))
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -509,12 +510,15 @@ def main():
     }
     results = {task: diagnose(task, args.phase) for task in args.tasks}
     args.out.mkdir(parents=True, exist_ok=True)
+    code = Path(__file__).resolve().parent
+    raw_out = args.raw_out or (ROOT / "logs" / args.out.name if args.out.resolve().is_relative_to(code) else args.out)
+    raw_out.mkdir(parents=True, exist_ok=True)
     strata_path = args.out / "strata.csv"
     write_strata(strata_path, results)
     summary["strata_csv"] = str(strata_path.resolve())
     examples = {}
     for task, (result, rows, drops) in results.items():
-        path = args.out / f"{task}-paired.jsonl"
+        path = raw_out / f"{task}-paired.jsonl"
         with path.open("w", encoding="utf-8", newline="\n") as stream:
             for row in rows:
                 stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")

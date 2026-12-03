@@ -1,18 +1,17 @@
-"""Run the two native ladders, validate paired results, then isolate each pressure probe."""
+"""Run and validate the paired single-page resolution ladders."""
 import csv
-import json
 import os
 import signal
 import subprocess
 import sys
 from pathlib import Path
-from stage2_eval import ROOT, START, check_budget
+from stage2_eval import ROOT, CODE, check_budget
 
 PROF = ROOT/'logs/s2a-profile'
+TABLES = CODE/'s2a-profile'
 ENV = {**os.environ, 'HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false'}
-SCRIPT = ROOT/'src/profile_latency.py'
-SUMMARY = ROOT/'src/profile_summary.py'
-DEADLINE = START+12600-30
+SCRIPT = CODE/'profile_latency.py'
+SUMMARY = CODE/'profile_summary.py'
 
 def execute(file, args, output):
     check_budget()
@@ -31,37 +30,37 @@ def execute(file, args, output):
                 try: p.wait(timeout=5)
                 except subprocess.TimeoutExpired: os.killpg(p.pid, signal.SIGKILL)
 
-def profile(arm, cap=None):
-    name = f'native-{arm}' if cap is None else f'pressure-{cap}-{arm}'
+def profile(arm):
+    name = f'native-{arm}'
     out = PROF/f'{name}.jsonl'
-    args = ['run','--input-dir',PROF/'input','--arm',arm,'--output',out,'--deadline-epoch',DEADLINE]
-    if cap is not None: args += ['--upsample',cap]
+    args = ['run','--input-dir',PROF/'input','--arm',arm,'--output',out]
     rc = execute(SCRIPT,args,PROF/f'{name}.log')
     if rc:
-        events = [json.loads(s) for s in out.read_text().splitlines()] if out.exists() else []
-        if cap and events and events[-1]['kind']=='oom':
-            return False
         raise RuntimeError(f'{name} exited {rc}')
-    return True
 
 def summary(name):
-    command = [PROF,'--output',PROF/name]
+    TABLES.mkdir(exist_ok=True)
+    command = [PROF,'--output',TABLES/name,'--samples-output',PROF/(Path(name).stem+'-samples.csv')]
     if execute(SUMMARY,command,PROF/(name+'.log')):
         raise RuntimeError('paired profiling validation failed')
-    with (PROF/name).open() as stream: return list(csv.DictReader(stream))
+    with (TABLES/name).open() as stream: return list(csv.DictReader(stream))
 
 if __name__ == '__main__':
-    assert (ROOT/'logs/s2a-diagnostics/summary.json').is_file()
+    assert (CODE/'s2a-diagnostics/summary.json').is_file()
     pids = subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],text=True)
     if pids.strip(): raise RuntimeError('GPU occupied: '+pids)
     PROF.mkdir()
     if execute(SCRIPT,['prepare','--output-dir',PROF/'input'],PROF/'prepare.log'):
         raise RuntimeError('Input selection failed')
     for arm in ('W0','W1'): profile(arm)
-    paired = summary('regular.csv')
-    assert paired and any(row['W0_status']==row['W1_status']=='complete' for row in paired)
-    failed=set()
-    for cap in (3072,4096):
-        for arm in ('W0','W1'):
-            if arm not in failed and not profile(arm,cap): failed.add(arm)
-    summary('summary.csv')
+    paired = summary('summary.csv')
+    completed = {}
+    for row in paired:
+        states = (row["W0_status"], row["W1_status"])
+        if states == ("saturated", "saturated"):
+            continue
+        if states != ("complete", "complete"):
+            raise RuntimeError(f"Incomplete regular profile: {row}")
+        completed.setdefault(row["nominal_visual_token_cap"], set()).add(int(row["output_tokens"]))
+    if not completed or any(lengths != {1, 16, 64} for lengths in completed.values()):
+        raise RuntimeError(f"Missing regular generation lengths: {completed}")

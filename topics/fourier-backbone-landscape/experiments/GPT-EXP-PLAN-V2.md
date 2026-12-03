@@ -12,7 +12,7 @@
    - **仅复用已校验的大权重文件（省去重复下载 15 GB）**：数据盘 `/root/autodl-tmp/vtc-lmms-clean/models/` 下已通过 SHA 校验的两套权重直接只读复用：
      - **W0（Vanilla）**：`Qwen/Qwen2.5-VL-3B-Instruct`（`66285546d2b821cf421d4f5eb2576359d3770cd3`）
      - **W1（Fourier-0.67）**：`whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67`（`efa34af7f4a8a63503d700e5e8595235960f8a67`）
-   - 本 V2 的新源码、数据集缓存与日志统一放数据盘新目录 `/root/autodl-tmp/vtc-lmms-clean/`。
+   - 本 V2 的项目源码位于服务器 Git 仓库；上游固定版本源码、数据集缓存与原始日志位于仓外数据盘目录 `/root/autodl-tmp/vtc-lmms-clean/`。
 2. **只读、Git 单仓同步与放宽后的运行约束（2026-12-03 修订）**：
    - `c:\Users\ZENGZX\Desktop\MLLM` 严格只读（仅本地存在）。
    - **GitHub 单仓工作流（禁止零散 `scp` 同步回本地）**：将 `Westlife-Engineering/VTC-Research` 仓库直接 `git clone` / `git pull` 至服务器数据盘（推荐 `/root/autodl-tmp/VTC-Research/`）。全部有序代码、脚本、配置、摘要表与 Markdown 记录（`BASELINES.md`、`RESULTS.md`、`LOG.md`、`STATUS.md`）均在**服务器仓库内**按目录生成和维护；模型权重、数据集、虚拟环境、`.tar.gz`、`.log` 及大体积逐题 `.jsonl` 留在仓外 `/root/autodl-tmp/vtc-lmms-clean/` 或由根 `.gitignore` 严格忽略。待实验稳定后，再经用户明确授权通过 `git commit / push -> pull` 有选择地同步，不再使用零散 `scp` 把文件拉回本地。
@@ -60,7 +60,11 @@
 - **本轮收尾包（连续跑完，不中途掐断）**：
   1. **仓库就位与整理**：先在 4090 上 `git clone / pull` 仓库，比对服务器现有脚本/配置与仓库中 `experiments/v2-lmms-clean/` 的差异，将活跃代码、配置、紧凑摘要统一迁入服务器仓库目录内有序管理，检查并完善 `.gitignore`（确保权重、数据、venv、`.tar.gz`、`.log`、大体积逐题 `.jsonl` 全部忽略）。
   2. **补齐 `docvqa_val` `W1` 全量 5,349 题**：在完全同一套 `lmms-eval@9a895c44` + `bf16` + `256–2304 × 28²` 下跑完 `W1` 官方全量分数，与已完 `W0 = 92.701` 正式对表，并更新全量双向转移、分桶热区与 Top 25 错例。
-  3. **独立五段延迟 & 受控 OOM 极限压测**：按严格互斥五段口径（`preprocess / vision_encoder / compressor / llm_prefill / llm_decode`，`TPOT = llm_decode / (N-1)`）与无钩子 `e2e_clean`（16 与 64 token 强制等长、每配置 ≥1 预热 + 3 重复、每次重构 `grid_thw`、真实文档有效升档封顶即止），再单开独立进程做受控上采样 OOM 极限上探。
+  3. **单页分辨率阶梯与独立五段延迟（2026-12-03 已实测，见 [单页报告](v2-lmms-clean/s2a-profile/SINGLE-PAGE-LATENCY.md)）**
+     - 常规档固定同一真实 DocVQA 页和问题，按 256 / 512 / 1024 / 1536 / 2304 × 28² 升档，实际网格封顶即止。各档为处理后输入的像素上限，W1 的 Fourier 压缩参数固定为 ratio=2/3。每次从 RGB 重建输入并克隆原始网格。每臂、每有效档、每种计时模式均预热 5 次、正式测 20 次。常规延迟报告中位数及 Q1–Q3（inclusive 四分位数），加速比取 W0 中位数除以 W1 中位数。
+     - 每档额外测无分段钩子的单 token 请求（`clean_one_token_ms`），从 RGB 和问题起算，包含 GPU 同步及 `generate()` 返回开销，作为首 token 延迟的独立近似。与同臂同档 16 / 64 token 的分段 TTFT 核对首 token ID、网格与耗时。单 token 行不计算 TPOT。
+     - 16 / 64 token 强制等长 greedy。无钩子的 `clean_e2e_ms` 为端到端主指标。五段为 preprocess、vision_encoder、compressor、llm_prefill、llm_decode。prefill 从语言模型首次完整 prompt 前向到首 logits；分段 TTFT 延伸到首次选出 token，TPOT = decode / (N−1)。报告 prefill、分段 TTFT、单 token 近似与干净端到端的加速比，另列 vision / 分段 TTFT、干净端到端减五段和，以及 allocated / reserved 基线与峰值。
+     - 单页结果用于分辨率阶梯分析。实现见 [请求计时](v2-lmms-clean/profile_latency.py)、[配对汇总](v2-lmms-clean/profile_summary.py)、[阶梯调度](v2-lmms-clean/stage2_profile_driver.py)。协议参考 [Braco 附录 J.5](https://arxiv.org/pdf/2609.35232v2#page=22)、[VisionZip 作者的计时说明](https://github.com/JIA-Lab-research/VisionZip/issues/16#issuecomment-2742169813) 和 [公开 Qwen 实现的同步计时](https://github.com/HaojingTONG/VLM-Inference/blob/987a8452f0524ba6b7d9269594c5080e39c296ac/src/evaluation/diagnostics.py#L31-L42)。
 - **明确排除项**：本轮**不跑**免训 DCT（Arm 2）、空间池化（Arm 3）与 RefCOCO。
 
 ---

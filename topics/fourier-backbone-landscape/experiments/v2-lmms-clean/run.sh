@@ -2,7 +2,8 @@
 set -euo pipefail
 D=/root/autodl-tmp/vtc-lmms-clean
 E=/root/vtc-lmms-clean/env
-export PATH="$E/bin:$PATH" PYTHONPATH="$D/src:$D/src/lmms-eval-9a895c4424b71c65745cf260c6a6b25b25c3e428" HF_HOME="$D/hf" XDG_CACHE_HOME="$D/cache" TMPDIR="$D/tmp"
+CODE=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
+export PATH="$E/bin:$PATH" PYTHONPATH="$CODE:$D/src/lmms-eval-9a895c4424b71c65745cf260c6a6b25b25c3e428" HF_HOME="$D/hf" XDG_CACHE_HOME="$D/cache" TMPDIR="$D/tmp"
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 WANDB_MODE=offline LMMS_EVAL_PLUGINS=v2plugin TOKENIZERS_PARALLELISM=false
 export V2_PROCESSOR="$D/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3"
 tag=$1 task=$2 arm=$3 mode=$4

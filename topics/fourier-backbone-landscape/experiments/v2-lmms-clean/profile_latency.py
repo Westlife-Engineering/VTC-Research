@@ -22,7 +22,8 @@ W1 = "Fourier-Qwen2.5-VL-3B-0.67/efa34af7f4a8a63503d700e5e8595235960f8a67"
 FOURIER = "3e30ffa8dd24fde54f1326cacf217529344f6a16"
 NATIVE_CAPS = (256, 512, 1024, 1536, 2304)
 LENGTHS = (16, 64)
-TIMED_REPETITIONS = 3
+WARMUPS = 5
+TIMED_REPETITIONS = 20
 FACTOR = 28
 PHASES = ("preprocess", "vision", "compressor", "prefill", "decode")
 
@@ -160,14 +161,11 @@ def configure_generation(model, processor, original):
     return sorted(forbidden)
 
 
-def load_image(raw, upsample_hw, baseline_hw):
+def load_image(raw):
     from PIL import Image
 
     with Image.open(BytesIO(raw)) as source:
         image = source.convert("RGB")
-    if upsample_hw is not None:
-        image = image.resize(baseline_hw[::-1], Image.Resampling.BICUBIC)
-        image = image.resize(upsample_hw[::-1], Image.Resampling.BICUBIC)
     return image
 
 
@@ -175,6 +173,7 @@ def prepare_inputs(processor, image, question):
     messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": question}]}]
     text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = processor(text=[text], images=[image], padding=True, return_tensors="pt")
+    inputs["image_grid_thw"] = inputs.image_grid_thw.clone()
     grid = inputs.image_grid_thw.tolist()
     return inputs.to("cuda"), grid
 
@@ -255,7 +254,7 @@ def one_request(model, processor, native_forward, image, question, length, timed
         raise RuntimeError(f"Fourier did not reduce image tokens: {original} -> {actual}")
     row = {
         "measurement": "segmented" if timed else "clean", "output_tokens": len(generated),
-        "generated_ids_sha256": sha256(json.dumps(generated).encode()),
+        "first_token_id": generated[0], "generated_ids_sha256": sha256(json.dumps(generated).encode()),
         "grid_thw": grid[0], "compressed_grid_thw": compressed_grid[0],
         "original_visual_tokens": original, "prefix_visual_tokens": actual,
         "text_and_special_tokens": n_prompt - actual, "e2e_ms": (end - start) / 1e6,
@@ -297,10 +296,8 @@ def run(args):
         raise RuntimeError(f"Wrong V2 environment: {transformers.__version__}, {torch.__version__}")
     if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
         raise RuntimeError("Expected one exposed RTX 4090")
-    if args.upsample is not None and args.caps is not None:
-        raise ValueError("Use --upsample for an isolated upper tier or --caps for original-image tiers")
-    caps = [args.upsample] if args.upsample else args.caps or NATIVE_CAPS
-    lengths = (args.pressure_length,) if args.upsample else LENGTHS
+    caps = args.caps or NATIVE_CAPS
+    lengths = (1, *LENGTHS)
     if list(caps) != sorted(set(caps)):
         raise ValueError("Pass original-image caps in increasing order without duplicates")
     raw = (args.input_dir / "source-image.bin").read_bytes()
@@ -313,15 +310,15 @@ def run(args):
 
     fourier = args.arm == "W1"
     checkpoint = args.root / "models" / (W1 if fourier else W0)
-    current = {"arm": args.arm, "mode": "upsample" if args.upsample else "native"}
+    current = {"arm": args.arm, "mode": "native"}
     progress = {"phase": "model_load"}
     with args.output.open("x", encoding="utf-8", buffering=1) as stream:
         record(kind="run", **current, source=metadata, checkpoint=str(checkpoint),
                processor_checkpoint=str(args.root / "models" / W0), fourier_revision=FOURIER,
                cuda_device=torch.cuda.get_device_name(0), torch_version=str(torch.__version__),
                transformers_version=transformers.__version__, dtype="bfloat16", attention="sdpa",
-               batch_size=1, caps=caps, lengths=lengths, measured_repetitions=1 if args.upsample else TIMED_REPETITIONS,
-               warmups=0 if args.upsample else 1, repetition_penalty=1.05,
+               batch_size=1, caps=caps, lengths=lengths, measured_repetitions=TIMED_REPETITIONS,
+               warmups=WARMUPS, repetition_penalty=1.05,
                e2e_scope="decoded RGB and raw DocVQA question to GPU token IDs; excludes disk, interpolation, text decode",
                pid=os.getpid(), command=sys.argv, started_utc=datetime.now(timezone.utc).isoformat())
         try:
@@ -336,18 +333,10 @@ def run(args):
                 raise RuntimeError("Loaded model dtype or attention backend differs from V2")
             native_forward = model.visual.forward
             original_generation = model.generation_config
-            baseline_hw = resized_hw(*metadata["source_hw"], NATIVE_CAPS[-1])
             previous_tokens = 0
             for cap in caps:
                 current["cap"] = cap
-                upsample_hw = None
-                if args.upsample:
-                    scale = math.sqrt(cap / (math.prod(baseline_hw) / FACTOR**2))
-                    # Explicit two-pass interpolation from the regular 2304-cap effective image.
-                    upsample_hw = tuple(int(math.floor(side * scale / FACTOR)) * FACTOR for side in baseline_hw)
-                    if math.prod(upsample_hw) <= math.prod(baseline_hw):
-                        raise RuntimeError("The requested upper tier did not increase effective resolution")
-                expected_hw = resized_hw(*(upsample_hw or metadata["source_hw"]), cap)
+                expected_hw = resized_hw(*metadata["source_hw"], cap)
                 expected_tokens = math.prod(expected_hw) // FACTOR**2
                 if expected_tokens <= previous_tokens:
                     record(kind="saturated", **current, previous_visual_tokens=previous_tokens,
@@ -363,16 +352,18 @@ def run(args):
                 eos = configure_generation(model, processor, original_generation)
                 if fourier:
                     apply_to_qwen2_5_vl(model, processor, ratio=2/3)
-                image = load_image(raw, upsample_hw, baseline_hw)
-                record(kind="tier", **current, expected_hw=expected_hw, upsample_hw=upsample_hw,
-                       upsample_baseline_hw=baseline_hw if args.upsample else None, suppressed_eos_ids=eos)
-                repeats = (1,) if args.upsample else range(TIMED_REPETITIONS + 1)
+                image = load_image(raw)
+                record(kind="tier", **current, expected_hw=expected_hw, suppressed_eos_ids=eos)
+                repeats = range(1 - WARMUPS, TIMED_REPETITIONS + 1)
                 for length in lengths:
                     current["length"] = length
                     for repeat in repeats:
                         current["repeat"] = repeat
                         rows = {}
-                        measurements = (True,) if args.upsample else ((False, True) if repeat % 2 == 0 else (True, False))
+                        if length == 1:
+                            measurements = (False,)
+                        else:
+                            measurements = (False, True) if repeat % 2 == 0 else (True, False)
                         for timed in measurements:
                             if args.deadline_epoch is not None and time.time() >= args.deadline_epoch:
                                 record(kind="deadline", **current, phase="before_request")
@@ -383,15 +374,17 @@ def run(args):
                             expected_grid = [1, expected_hw[0] // 14, expected_hw[1] // 14]
                             if row["grid_thw"] != expected_grid or row["original_visual_tokens"] != expected_tokens:
                                 raise RuntimeError(f"Unexpected original grid: {row['grid_thw']} vs {expected_grid}")
-                            record(kind="sample", **current, warmup=repeat == 0, **row)
+                            record(kind="sample", **current, warmup=repeat <= 0, **row)
                             rows[timed] = row
-                        if not args.upsample and rows[False]["generated_ids_sha256"] != rows[True]["generated_ids_sha256"]:
+                        if length > 1 and rows[False]["generated_ids_sha256"] != rows[True]["generated_ids_sha256"]:
                             raise RuntimeError("Instrumentation changed greedy token IDs")
                     current.pop("repeat")
                 current.pop("length")
                 previous_tokens = expected_tokens
         except torch.cuda.OutOfMemoryError as error:
-            record(kind="oom", **current, phase=progress["phase"], error=str(error))
+            record(kind="oom", **current, phase=progress["phase"], error=str(error),
+                   peak_alloc_bytes=torch.cuda.max_memory_allocated(),
+                   peak_reserved_bytes=torch.cuda.max_memory_reserved())
             raise
         except Exception as error:
             record(kind="error", **current, phase=progress["phase"], error=str(error))
@@ -407,13 +400,11 @@ def main():
     select = subs.add_parser("prepare", help="Select one real page from the six existing DocVQA shards")
     select.add_argument("--output-dir", type=Path, required=True)
     select.set_defaults(function=prepare)
-    bench = subs.add_parser("run", help="Run one arm on native tiers or on one isolated upsample tier")
+    bench = subs.add_parser("run", help="Run one arm on the native resolution ladder")
     bench.add_argument("--input-dir", type=Path, required=True)
     bench.add_argument("--output", type=Path, required=True)
     bench.add_argument("--arm", choices=("W0", "W1"), required=True)
     bench.add_argument("--caps", type=int, nargs="+", choices=NATIVE_CAPS)
-    bench.add_argument("--upsample", type=int, choices=(3072, 4096))
-    bench.add_argument("--pressure-length", type=int, choices=LENGTHS, default=16)
     bench.add_argument("--deadline-epoch", type=float)
     bench.set_defaults(function=run)
     args = parser.parse_args()

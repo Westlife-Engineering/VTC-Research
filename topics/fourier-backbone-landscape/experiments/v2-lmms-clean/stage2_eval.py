@@ -3,25 +3,23 @@ import json
 import os
 import signal
 import subprocess
-import time
+import shutil
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
 ROOT = Path('/root/autodl-tmp/vtc-lmms-clean')
 SYSTEM = Path('/root/vtc-lmms-clean')
-START = 1796251184
-BASE = (1528307712, 22381309952)
+CODE = Path(__file__).resolve().parent
 TASKS = {'ocrbench': ('OCRBench', 'echo840/OCRBench', 'default', 'test', 1000),
          'docvqa_val': ('DocVQA', 'lmms-lab/DocVQA', 'DocVQA', 'validation', 5349)}
 
 def check_budget():
-    used = [int(line.split()[0]) for line in subprocess.check_output(
-        ['du', '-sB1', SYSTEM, ROOT], text=True).splitlines()]
-    if time.time() > START + 12600 - 30 or any(
-            u - b > limit * 2**30 - 96 * 2**20
-            for u, b, limit in zip(used, BASE, (1, 5))):
-        raise RuntimeError(f'Budget stop: {used}')
+    for path, minimum_gib in ((SYSTEM, 5), (ROOT, 10)):
+        free = shutil.disk_usage(path).free
+        if free < minimum_gib * 2**30:
+            raise RuntimeError(f"{path}: {free / 2**30:.2f} GiB available, minimum {minimum_gib} GiB")
+
 
 def mount():
     for name, repo, config, split, count in TASKS.values():
@@ -45,9 +43,7 @@ def mount():
 def run(tag, task, arm, limit):
     log = ROOT/'logs'/tag
     if not (log/'end').exists():
-        cmd = ['bash', 'src/run.sh', tag, task, arm, 'chat']
-        if tag == 's2a-full-docvqa_val-W1':
-            cmd += ['--verbosity', 'DEBUG']
+        cmd = ['bash', str(CODE/'run.sh'), tag, task, arm, 'chat']
         if limit: cmd += ['--limit', str(limit)]
         p = subprocess.Popen(cmd, cwd=ROOT, start_new_session=True)
         try:

@@ -1,5 +1,18 @@
 # V2 Stage 2A · 4090 实测与预算停靠
 
+## 2026-12-03 · 两库全量质量诊断完成
+
+OCRBench 1,000 题原生 783 → 719，HME100k 大小写复算 799 → 731。DocVQA validation 5,349 题官方 ANLS ×100 为 92.701 → 85.126。两库共 6,349 条配对记录，分桶与每库 25 条退步例均已验收。按用户指令停在质量诊断，等待审查。
+
+| 全量逐题转移 | 均满分 | 满分→未满 | 未满→满分 | 均未满 |
+|---|---:|---:|---:|---:|
+| OCRBench 原生 | 682 | 101 | 37 | 180 |
+| DocVQA ANLS=1 | 3,843 | 785 | 123 | 598 |
+
+DocVQA 连续 ANLS 降低 895 题，持平 4,270 题，提高 184 题。按源图等权，OCRBench 每图视觉 token 为 656.79 → 281.15（930 张图），DocVQA 为 2,171.05 → 954.31（1,286 页）。每题两臂 prompt、真值、输入张量哈希和压缩前网格已对齐。以下旧版报告保留 2,614 题中断现场。
+
+[全量汇总](s2a-diagnostics/summary.json) · [分桶](s2a-diagnostics/strata.csv) · [每库 25 个退步例](s2a-diagnostics/examples.json)；逐题 JSONL 位于仓外 `/root/autodl-tmp/vtc-lmms-clean/logs/s2a-diagnostics/`。
+
 2026-12-03，AutoDL 北京 B 区单卡 RTX 4090。4 个全量任务中，OCRBench 两臂与 DocVQA W0 完成。DocVQA W1 留下 2,614 条完整回答，随后按 3.5 小时总预算停靠。独立延迟与分辨率压力测试排在质量任务之后，本轮无实测数值。以下质量结果标记为 local-measurement。
 
 ## 全量结果
@@ -51,8 +64,8 @@ DocVQA 在同一批 2,614 题上的 ANLS ×100 为 93.092 → 84.720。这是原
 
 ### 错例、分桶与原始输出
 
-- OCRBench 的逐题表使用历史计分列选错例，并保留修复后的分数。 [全部配对](s2a-ocr-complete/ocrbench-paired.jsonl) · [各桶分母与双向转移](s2a-ocr-complete/strata.csv) · [典型错例](s2a-ocr-complete/examples.json) · [来源和两种评分](s2a-ocr-complete/summary.json) · [完整原始输出和命令](s2a-ocr-complete.tar.gz)
-- DocVQA 的部分配对按 W0 满分、W1 未满分筛选错例。 [配对回答](s2a-docvqa-partial/paired.jsonl) · [分桶](s2a-docvqa-partial/strata.csv) · [典型错例](s2a-docvqa-partial/examples.json) · [连续 ANLS 差分直方图](s2a-docvqa-partial/summary.json) · [W0 全量原生输出](s2a-docvqa-W0.tar.gz) · [W1 已完成的原生回答与 trace](s2a-docvqa-W1-partial.tar.gz)
+- OCRBench 的逐题表使用历史计分列选错例，并保留修复后的分数。 [全部配对](/root/autodl-tmp/vtc-lmms-clean/logs/s2a-ocr-complete/ocrbench-paired.jsonl) · [各桶分母与双向转移](s2a-ocr-complete/strata.csv) · [典型错例](s2a-ocr-complete/examples.json) · [来源和两种评分](s2a-ocr-complete/summary.json) · [完整原始输出和命令](/root/autodl-tmp/vtc-lmms-clean/tmp/s2a-ocr-complete.tar.gz)
+- DocVQA 的部分配对按 W0 满分、W1 未满分筛选错例。 [配对回答](/root/autodl-tmp/vtc-lmms-clean/logs/s2a-docvqa-partial/paired.jsonl) · [分桶](s2a-docvqa-partial/strata.csv) · [典型错例](s2a-docvqa-partial/examples.json) · [连续 ANLS 差分直方图](s2a-docvqa-partial/summary.json) · [W0 全量原生输出](/root/autodl-tmp/vtc-lmms-clean/tmp/s2a-docvqa-W0.tar.gz) · [W1 已完成的原生回答与 trace](/root/autodl-tmp/vtc-lmms-clean/tmp/s2a-docvqa-W1-partial.tar.gz)
 
 ## 资源与复核
 
