@@ -52,3 +52,39 @@ topics/**/experiments/**/*trace*.jsonl
 /topics/fourier-backbone-landscape/PPT_report/assets/preview*/
 /topics/fourier-backbone-landscape/PPT_report/assets/*_inspection.png
 /topics/fourier-backbone-landscape/PPT_report/assets/early_qa.jpg
+
+# Server execution assets. Keep curated JSONL elsewhere in the research repository visible.
+/models/
+/data/
+/hf/
+/logs/
+topics/**/experiments/*/models/
+topics/**/experiments/**/data/
+topics/**/experiments/**/hf/
+topics/**/experiments/**/cache/
+topics/**/experiments/**/tmp/
+topics/**/experiments/**/*.jsonl
+topics/**/experiments/**/*.jsonl.gz
+topics/**/experiments/**/*.bin
+
+# Local SSH, Git, package and Hugging Face credentials
+.ssh/
+.netrc
+.git-credentials
+.pypirc
+id_rsa
+id_ed25519
+*.ppk
+.huggingface/token
+huggingface/token
+
+# Unclassified per-record exports. These directories contain curated research catalogues.
+*.jsonl
+*.jsonl.gz
+!/classic-vtc/papers.jsonl
+!/iccv-2027-taste/data/*.jsonl
+!/neurips-2026-taste/data/*.jsonl
+.aws/credentials
+credentials.json
+service-account*.json
+!/neurips-2026-taste/data/schedule-2026.jsonl.gz

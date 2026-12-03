@@ -1,5 +1,9 @@
 # V2 RESULTS
 
+## 2026-12-03 · 两库全量质量诊断完成
+
+OCRBench 1,000 题原生 783 → 719，HME100k 大小写复算 799 → 731。DocVQA validation 5,349 题官方 ANLS ×100 为 92.701 → 85.126。两库共 6,349 条配对记录，分桶与每库 25 条退步例均已验收。按用户指令停在质量诊断，等待审查。 [全量结果与逐题诊断入口](experiments/v2-lmms-clean/STAGE-2A-REPORT.md)
+
 ## 2026-12-03 · V2 Stage 2A 按预算停靠
 
 OCRBench 原生 783 → 719 / 1000（对→错 101，错→对 37），仅修正 HME100k 后 799 → 731。DocVQA W0 全量 ANLS 92.701/100；W1 完成 2,614/5,349，保留同题前缀，不报全量分。3.5 小时预算停靠，测速与上探尚无 GPU 测量。两库质量、错例与脚本见[实测报告](experiments/v2-lmms-clean/STAGE-2A-REPORT.md)。

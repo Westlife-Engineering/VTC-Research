@@ -17,7 +17,7 @@ sacrebleu==2.6.0
 huggingface-hub==0.36.2
 openai==1.66.3
 setuptools<81
-# Candidate HF stack for the legacy LLaVA inference code with this evaluator.
+# Candidate HF stack for legacy LLaVA inference with this lmms-eval commit.
 transformers==4.40.2
 accelerate==0.30.1
 peft==0.10.0
@@ -27,14 +27,15 @@ shortuuid==1.0.13
 calflops==0.3.2
 
 # Required source-only LLaVA runtime: haotian-liu/LLaVA at
-# c121f0432da27facab705978f83c4ada465e46fd. Place this checkout outside the
-# research repo. Expose its root via PYTHONPATH for model loading and evaluation.
-# Future setup commands (not performed here), with LLAVA_SRC set per host:
-# git clone https://github.com/haotian-liu/LLaVA.git "$LLAVA_SRC"
-# git -C "$LLAVA_SRC" checkout --detach c121f0432da27facab705978f83c4ada465e46fd
-# export PYTHONPATH="$LLAVA_SRC${PYTHONPATH:+:$PYTHONPATH}"
-# LLaVA's full upstream package pins transformers 4.37.2, accelerate 0.21.0,
-# and httpx 0.24.0; this lmms-eval requires >=4.39.2, >=0.29.1, and 0.23.3.
-# Source-only integration needs runtime validation. Before declaring ready:
-# check dependency resolution, pip check, import llava.model.builder, load
-# dense/Fourier independently, verify 576/144 actual tokens on the same image.
+# c121f0432da27facab705978f83c4ada465e46fd.
+# prepare_env.sh clones it cleanly to $LLAVA_SRC (outside Git) and registers it
+# in the venv via site-packages/fourier_llava_src.pth (do not edit upstream LLaVA).
+# LLaVA's upstream pyproject pins transformers 4.37.2, accelerate 0.21.0, and
+# httpx 0.24.0; this lmms-eval requires >=4.39.2, >=0.29.1, and 0.23.3.
+# Because c121f043's LlavaLlamaForCausalLM.forward lacks `cache_position` required
+# by transformers==4.40.2 generation, all five arms load via repo-versioned
+# llava_compat.py (passes `cache_position` to LlamaForCausalLM.forward and binds
+# CLIP to the verified local absolute path).
+# Before declaring ready on GPU: run offline prefill + >=1 cached decode step for
+# Vanilla & F144 from an arbitrary CWD and verify identical padded pixels and
+# 576 / 144 actual visual tokens.
