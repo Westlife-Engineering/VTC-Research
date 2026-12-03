@@ -5,11 +5,15 @@
 ~$*
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
 .cache/
 mpl-cache/
 .venv/
 venv/
+env/
+.DS_Store
+Thumbs.db
 
 # Model weights, dataset caches, and training output
 checkpoints/
@@ -22,6 +26,19 @@ wandb/
 *.onnx
 *.gguf
 pytorch_model*.bin
+*.parquet
+*.arrow
+*.h5
+
+# Raw experiment archives & heavy per-sample prediction/trace dumps
+*.tar.gz
+*.tgz
+*.zip
+*.part
+topics/**/experiments/**/logs/
+topics/**/experiments/**/*paired*.jsonl
+topics/**/experiments/**/*samples*.jsonl
+topics/**/experiments/**/*trace*.jsonl
 
 # Local credentials
 .env
@@ -29,6 +46,7 @@ pytorch_model*.bin
 !.env.example
 *.pem
 *.key
+*.dpapi
 
 # Rendered slide previews and visual inspection sheets
 /topics/fourier-backbone-landscape/PPT_report/assets/preview*/

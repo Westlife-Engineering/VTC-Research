@@ -1,15 +1,12 @@
 # Fourier-Backbone VTC 调研进度
 
-## 2026-12-03 · 首轮低分辨率 Smoke 已完成，下阶段待拍板
+## 2026-12-03 · V2 Stage 2A 按预算停靠
 
-用户已授权在 gpu39 组装固定版本资产、建立隔离环境、校验 RefCOCO 坐标回环并运行单卡低分辨率 Smoke。磁盘上限 80 GiB，单卡累计上限 4 GPU·小时。本轮限 256 × 28² 像素档。00:45 前后复查 10 张卡各余 11,010 MiB，利用率均为 0%。模型及目标划分清单 34 项，共 17,301,338,025 字节。服务器根目录为 `/home/zengzx/vtc-fourier-eval/`。全部资产通过校验，四臂单卡 256 档推理通过，RefCOCO 真值回环 IoU=1；Dense 本题输出越界坐标。当前 `Resources=ready`（本轮），`Execution Milestone=smoke-passed`，`Latest Run Outcome=passed`。升档定容与后续评测协议待拍板。见 [基线与实测记录](BASELINES.md)。
+OCRBench 原生 783 → 719 / 1000（对→错 101，错→对 37），仅修正 HME100k 后 799 → 731。DocVQA W0 全量 ANLS 92.701/100；W1 完成 2,614/5,349，保留同题前缀，不报全量分。3.5 小时预算停靠，测速与上探尚无 GPU 测量。两库质量、错例与脚本见[实测报告](experiments/v2-lmms-clean/STAGE-2A-REPORT.md)。
 
-## 后续决策与实验推进 · 2026-12-03
+## 2026-12-03 · V2 Stage 0–1 完成，停在两库对账点
 
-- **范围与决定**：基于 2026-12-02 导师讨论与终版 PPT 第 16 页，暂不启动全量微调或 Braco 重训，优先推进**细粒度漏测补测**（`Qwen2.5-VL-3B` × `DocVQA / OCRBench / RefCOCO`，4 臂对照 + Arm 2b 逐图 $\sqrt{K/L}$ 幅值校正小切片诊断 + 固定长度五段耗时与 OOM 极限压测）。
-- **目标硬件与实测核查（00:12）**：因 `gpu41`（3090）`/home` 仅剩 `24G`、`/ssd` 无写权限且 `/nas` 离线卡死，切换至 **`gpu39`（10 × RTX 2080 Ti，11 GiB，驱动 `525.105.17`，`/home/zengzx` 剩 `245.3 GiB` 可写）**。实测发现：① 00:12 时 10 卡全满（余 397–409 MiB）；② `hf-mirror.com` 可拉大模型/数据分片（15.02 GB + 2.31 GB），但小配置文件返回 403，改用**服务器拉大分片 + 本机直连官方 HF 补小文件再 `scp` 合并**；③ 候选环境收窄为 `Python 3.11 + torch 2.5.1+cu118`（适配 `glibc 2.27` 与驱动 525）；④ 已将统一处理器断言、低到高定容、RefCOCO `IoU=1` 回环校验、Arm 3 锁定 `adaptive_avg_pool2d`、测速固定长度与 `grid_thw` 克隆防原地改写写入计划书。
-- **当前状态（§4 正交）**：Tier 1–2 调研底座 `已完成`；二期细粒度实验处于 **Tier 2 静态计划已修订就绪（首次 Tier 3 授权建议限定为资产组装 + 建环境 + 单卡低分辨率 Smoke）**，`Resources=blocked`（00:12 检查时无空卡），`Execution Milestone=not-run`，`Latest Run Outcome=n/a`。
-- **执行计划书与细节目录**：[experiments/GPT-EXP-PLAN.md](experiments/GPT-EXP-PLAN.md)（高层结果将按 skill 规范沉淀至本目录 `BASELINES.md` / `RESULTS.md` / `LOG.md`，具体脚本、配置与运行明细收口在 `experiments/`）。
+MME 2148.43 → 2127.02（-21.41 原始分），TextVQA val 78.49 → 76.24（-2.25 个百分点）。 MME 两臂偏差分别为 +10.13 和 +16.22 分，方向与论文一致，满足预设继续条件。TextVQA 两臂偏差为 +0.89 和 +0.14 个百分点，论文的两臂差为 −1.50 个百分点。 MME 每图压缩 56.70%，TextVQA 每图压缩 57.10%。Table 4 给出的 553 → 236（−57.3%）是论文汇总均值，未披露这两库各自的绝对 #I。 [对账表、命令与原始日志定位](experiments/v2-lmms-clean/RUN-REPORT.md)
 
 ## 恢复点 · 2026-11-30
 

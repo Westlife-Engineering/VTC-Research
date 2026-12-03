@@ -1,0 +1,28 @@
+{
+  "hardware": "AutoDL single NVIDIA GeForce RTX 4090",
+  "start_utc": "2026-12-02T20:05:42Z",
+  "limits": {"wall_hours": 3, "new_system_GiB": 8, "new_data_GiB": 15},
+  "initial_data_allocated_bytes": 17301471232,
+  "lmms_eval": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+  "fourier_compressor": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+  "w0": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "w1": "whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67@efa34af7f4a8a63503d700e5e8595235960f8a67",
+  "shared_processor_and_tokenizer": "W0",
+  "transformers": "4.51.3",
+  "torch": "2.5.1+cu124",
+  "dtype": "bfloat16",
+  "attention": "sdpa",
+  "batch_size": 1,
+  "min_pixels": 200704,
+  "max_pixels": 1806336,
+  "ratio_w1": "2/3",
+  "datasets": {
+    "mme": {"revision": "d6c9023f017b564f7b3ccccf5348166bce8fdbcd", "split": "test", "full_count": 2374},
+    "textvqa_val": {"revision": "9c0699cd19768ac5ab97568f6b3cbac4c0062884", "split": "validation", "full_count": 5000, "ocr": false}
+  },
+  "smoke_limit": 6,
+  "mme_reference_totals": [2138.3, 2110.8],
+  "mme_gate": "abs(either arm minus reference)>40 or Fourier>=Vanilla: run both Simple arms once, then stop",
+  "textvqa_val_reference_pct": [77.6, 76.1],
+  "measurements": {"image_unit": "dataset source image ID, equal weight; see source-images.json", "trace_diagnostic": "distinct SHA256 of actual precompression vision input tensor; see stage1-summary.json", "time": "native CLI process wall seconds", "memory": "torch.cuda.max_memory_allocated bytes, entire process lifetime"}
+}

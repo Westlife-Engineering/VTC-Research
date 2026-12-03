@@ -45,7 +45,8 @@ Keep lightweight versioned research records separate from heavy execution artifa
 
 - **Workspace-level references**: `framework.md` (optional multi-axis VTC design-space reference and paper design card for literature mapping, gap/idea discovery, and comparison hygiene; non-mandatory so greenfield exploration is not forced into preset buckets, and illustrative paper notes inside it remain `secondary-relay` until verified against primary sources per §5).
 - **Classic VTC index**: [22-paper index](classic-vtc/INDEX.md) and [five research lineages](classic-vtc/EPIC-SYNTHESIS.md), linking 17 incremental design records and 5 mapped entries to the read-only MLLM originals.
-- **Versioned topic records** (`topics/<topic-slug>/`): `LOG.md`, `LITERATURE.md`, `IDEAS.md`, `BASELINES.md`, `RESULTS.md`, `FINDING.md`, `SCALE-PLAN.md`, compact `configs/`, small runner/eval `scripts/`, and pinned version/manifest files.
+- **Versioned topic records** (`topics/<topic-slug>/`): `LOG.md`, `LITERATURE.md`, `IDEAS.md`, `BASELINES.md`, `RESULTS.md`, `FINDING.md`, `SCALE-PLAN.md`, `STATUS.md`, and organized `experiments/<exp-id>/` containing plans, `configs/`, `scripts/`, and compact summary metrics/tables (`.md`/`.json`/`.csv`).
+- **Git-hubbed server workflow (以 GitHub 仓库为唯一同步枢纽，禁止零散 `scp` 同步回本地)**: Do NOT ad-hoc `scp` or auto-copy remote scripts/outputs back to the local workspace outside Git (which causes version drift). Instead, clone/pull this Git repository directly onto the execution server so experiments run and generate organized code, configs, and Markdown records inside the repo tree; exclude heavy weights, datasets, virtualenvs, `.tar.gz` archives, verbose `.log`, and large raw prediction/trace `.jsonl` dumps via `.gitignore` (or keep heavy shared assets in a separate server data directory outside the repo). Sync between server and local selectively via user-authorized `git commit` / `git push` -> `git pull`. When inspecting unpushed remote files, SSH onto the server directly.
 - **Topic index, authority, and closeout (all workflows, including literature reviews)**:
   - **Single workspace entry**: Maintain [topics/README.md](topics/README.md) as the single index combining the chronological status table and the documented topic relationship map (no separate `RELATIONS.md`). Root snapshots such as `2026-vtc-landscape.md` are reference inputs only and do not track live topic status.
   - **Authoritative per-topic record**: Each topic's latest judgment lives in its own authoritative status file—the top decision/handoff block of `LOG.md` for standard workflows, or the latest `STATUS[-V2].md` final checkpoint (paired with `SYNTHESIS.md` or `READABLE-GUIDE[-V2].md`) for standalone/versioned plans. Do not overwrite frozen historical versions (e.g., V1 archives) or rely on `.tmp/` handoffs as permanent records; record any subsequent user decision with date, scope, and rationale at the top of the topic's authoritative file first, then sync `topics/README.md`. If they disagree, the topic's latest dated authoritative decision wins and `topics/README.md` must be fixed.
@@ -55,6 +56,7 @@ Keep lightweight versioned research records separate from heavy execution artifa
 - **Temporary scratch**: throwaway scripts, extracted PDF text, and intermediate drafts go in the OS temp directory (or a gitignored task temp folder). Only delete reproducible scratch created by the current task.
 - **No agent-chatter archival**: do not commit dispatch prompts, handoff messages, agent IDs, or turn-by-turn transcripts. Keep only decision-bearing facts (scope, exclusions, pinned versions, substantive review findings, and minimal resume state).
 - **Git safety** (when Git is initialized): inspect `git status` and `git diff` first; explicitly stage only intended files (never blind `git add .`); never auto-push, rewrite history, overwrite uncommitted user edits, or commit weights, datasets, caches, or credentials. A commit is not a substitute for verification.
+  - 只有在用户明确授权本次提交后，才可以执行 Git 提交。
 
 ## 4. Orthogonal Status Tracking
 
@@ -126,3 +128,9 @@ Use this Tier 2/Tier 3 reference when designing a baseline, running an ablation,
 - On the lab's wired network, SSH directly. Off-site, connect the `cvlab` profile in Windows OpenVPN GUI first. The local profile is `C:\Users\ZENGZX\OpenVPN\config\cvlab.ovpn`.
 - If SSH times out, check whether the current network is the lab's wired LAN and whether `cvlab` is connected. If off-site, connect it and recheck TCP port 22 before retrying SSH. Use the credentials provided for the relevant login.
 - Both hosts are shared. Check live GPU and disk availability before authorized jobs. Keep your writes in your own workspace and leave other users' files and processes alone.
+
+## 9. AutoDL 实验服务器
+
+2026-12-03 起，Fourier 细粒度补测使用 AutoDL 北京 B 区单卡 RTX 4090。SSH 命令为 `ssh -p 40048 root@connect.bjb1.seetacloud.com`。首次连接观测到的 SSH 主机密钥指纹为 `SHA256:EPstg8jNN+u3Bs1JyQOqlBeq3w+a4VynoJAe48YnIV0`。
+
+当前 Windows 用户的 SSH 密码保存在工作区 Git 忽略的 `.tmp/autodl-40048.dpapi`。自动登录时在内存中使用 `win32crypt.CryptUnprotectData(path.read_bytes(), None, None, None, 1)[1].decode("utf-16-le")` 取得密码并传给 SSH 客户端。数据盘挂载在 `/root/autodl-tmp`，推荐将本 GitHub 仓库（`Westlife-Engineering/VTC-Research`）直接克隆至 `/root/autodl-tmp/VTC-Research/` 在服务器内有序维护脚本、配置与 Markdown 记录；虚拟环境位于系统盘 `/root/vtc-lmms-clean/env`，大体积权重/数据集/原始日志资产保留在数据盘 `/root/autodl-tmp/vtc-lmms-clean/`（由 `.gitignore` 隔离或存于仓外）。基础镜像为 Python 3.12.3、PyTorch 2.5.1+cu124。运行阶段和协议见[V2 实验计划](topics/fourier-backbone-landscape/experiments/GPT-EXP-PLAN-V2.md)。后续通过 GitHub 仓库做有选择的版本同步，不再零散 `scp` 同步回本地。
