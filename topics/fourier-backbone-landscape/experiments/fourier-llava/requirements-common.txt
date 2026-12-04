@@ -1,0 +1,33 @@
+# Evaluation stack. Keep the Qwen run's pins where applicable.
+lmms_eval @ git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git@9a895c4424b71c65745cf260c6a6b25b25c3e428
+Fourier-Compressor @ git+https://github.com/whyisverysmart/Fourier-Compressor.git@3e30ffa8dd24fde54f1326cacf217529344f6a16
+numpy==1.26.4
+datasets==3.6.0
+pyarrow==17.0.0
+av==12.3.0
+sacrebleu==2.6.0
+huggingface-hub==0.36.2
+openai==1.66.3
+setuptools<81
+# Candidate HF stack for legacy LLaVA inference with this lmms-eval commit.
+transformers==4.40.2
+accelerate==0.30.1
+peft==0.10.0
+sentence-transformers==3.0.1
+sentencepiece==0.2.0
+shortuuid==1.0.13
+calflops==0.3.2
+
+# Required source-only LLaVA runtime: haotian-liu/LLaVA at
+# c121f0432da27facab705978f83c4ada465e46fd.
+# prepare_env.sh clones it cleanly to $LLAVA_SRC (outside Git) and registers it
+# in the venv via site-packages/fourier_llava_src.pth (do not edit upstream LLaVA).
+# LLaVA's upstream pyproject pins transformers 4.37.2, accelerate 0.21.0, and
+# httpx 0.24.0; this lmms-eval requires >=4.39.2, >=0.29.1, and 0.23.3.
+# Because c121f043's LlavaLlamaForCausalLM.forward lacks `cache_position` required
+# by transformers==4.40.2 generation, all five arms load via repo-versioned
+# llava_compat.py (passes `cache_position` to LlamaForCausalLM.forward and binds
+# CLIP to the verified local absolute path).
+# Before declaring ready on GPU: run offline prefill + >=1 cached decode step for
+# Vanilla & F144 from an arbitrary CWD and verify identical padded pixels and
+# 576 / 144 actual visual tokens.

@@ -1,6 +1,7 @@
 """Single-page LLaVA probe and independent measurement modes, one process per arm/mode."""
 
 import argparse
+import os
 import csv
 import json
 import time
@@ -17,7 +18,9 @@ from page_probe import inputs, prepare, observe
 
 def event():
     e = torch.cuda.Event(enable_timing=True)
-    e.record()
+    # All boundary modules (including the logits head) produce on cuda:0.
+    # The return transfer from the last decoder block precedes norm/head.
+    e.record(torch.cuda.current_stream(0))
     return e
 
 
@@ -51,15 +54,27 @@ def trial(adapter, image, text, mode, n):
         stack.callback(module.register_forward_pre_hook(start, with_kwargs=True).remove)
         stack.callback(module.register_forward_hook(end).remove)
 
-    torch.cuda.synchronize()
-    base = (torch.cuda.memory_allocated(), torch.cuda.memory_reserved())
-    torch.cuda.reset_peak_memory_stats()
+    devices = (0, 1) if adapter.placement == "turing-pair" else (0,)
+
+    def synchronize():
+        for device in devices:
+            torch.cuda.synchronize(device)
+
+    synchronize()
+    base = {}
+    for device in devices:
+        base[device] = (torch.cuda.memory_allocated(device), torch.cuda.memory_reserved(device))
+        torch.cuda.reset_peak_memory_stats(device)
     with ExitStack() as stack:
         if mode == "segments":
             timing("vit", model.get_vision_tower(), stack)
             timing("projector", model.get_model().mm_projector, stack)
             timing("language", model.get_model(), stack)
-            timing("head", model.lm_head, stack)
+            def logits_ready(m, args, out):
+                if out.logits.dtype != torch.float32:
+                    raise ValueError(f"Unexpected logits dtype {out.logits.dtype}")
+                marks.setdefault("logits", []).append(event())
+            stack.callback(model.register_forward_hook(logits_ready).remove)
             if adapter.arm != "vanilla":
                 from fourier_compressor.integrations.llava import monkey_patch as patch
 
@@ -84,29 +99,30 @@ def trial(adapter, image, text, mode, n):
             stack.callback(
                 model.get_vision_tower().register_forward_pre_hook(begin).remove
             )
-            stack.callback(model.lm_head.register_forward_hook(finish).remove)
+            stack.callback(model.register_forward_hook(finish).remove)
         start = time.perf_counter()
         ids, kw = inputs(adapter, image, text)
         if mode == "segments":
-            torch.cuda.synchronize()
+            synchronize()
         pre = (time.perf_counter() - start) * 1000
         if mode == "continuous":
             model(input_ids=ids, **kw, use_cache=True, return_dict=True)
             output = None
         else:
             output = generate(model, ids, kw, n)
-        torch.cuda.synchronize()
+        synchronize()
         total = (time.perf_counter() - start) * 1000
-    row = dict(
-        allocated=base[0],
-        reserved=base[1],
-        peak_allocated=torch.cuda.max_memory_allocated(),
-        peak_reserved=torch.cuda.max_memory_reserved(),
-    )
-    row.update(
-        delta_allocated=row["peak_allocated"] - base[0],
-        delta_reserved=row["peak_reserved"] - base[1],
-    )
+    row = {}
+    for device in devices:
+        allocated, reserved = base[device]
+        peak_allocated = torch.cuda.max_memory_allocated(device)
+        peak_reserved = torch.cuda.max_memory_reserved(device)
+        prefix = f"cuda{device}_" if len(devices) > 1 else ""
+        row.update({prefix + k: v for k, v in dict(
+            allocated=allocated, reserved=reserved, peak_allocated=peak_allocated,
+            peak_reserved=peak_reserved, delta_allocated=peak_allocated - allocated,
+            delta_reserved=peak_reserved - reserved,
+        ).items()})
     if output is not None:
         row["tokens"] = output[0].tolist()
     if mode == "continuous":
@@ -117,13 +133,14 @@ def trial(adapter, image, text, mode, n):
             a, b = marks[name][0]
             return a.elapsed_time(b)
 
-        first = marks["language"][0][0].elapsed_time(marks["head"][0][1])
-        assert len(marks["language"]) == len(marks["head"]) == n
+        first = marks["language"][0][0].elapsed_time(marks["logits"][0])
+        assert len(marks["language"]) == len(marks["logits"]) == n
         decode = sum(
-            pair[0].elapsed_time(head[1])
-            for pair, head in zip(marks["language"][1:], marks["head"][1:])
+            pair[0].elapsed_time(end)
+            for pair, end in zip(marks["language"][1:], marks["logits"][1:])
         )
         row.update(
+            instrumented_wall_ms=total,
             preprocess_ms=pre,
             vit_ms=elapsed("vit"),
             projector_ms=elapsed("projector"),
@@ -161,6 +178,9 @@ def main():
     if a.mode == "segments" and a.length == 1:
         p.error("segments requires 16 or 64")
     image, text, obj, ids, kw, info = prepare(a.arm, a.mode, a.length)
+    quick = os.environ.get("FOURIER_SHORT_PROFILE") == "1"
+    warmups, repeats = (1, 3) if quick else (20, 100)
+    info["profile_kind"] = "smoke" if quick else "formal"
     if a.mode in ("probe", "counts"):
         observe(a.arm, obj, ids, kw, info)
         model = obj.model
@@ -178,6 +198,15 @@ def main():
                     super().__init__()
                     self.inner = inner
 
+                def to(self, *args, **kwargs):
+                    # calflops calls model.to(first_parameter.device) before counting.
+                    # The validated split model already has its inputs there.
+                    if obj.placement == "turing-pair":
+                        if kwargs or len(args) != 1 or torch.device(args[0]) != ids.device:
+                            raise ValueError("Unexpected calflops placement request")
+                        return self
+                    return super().to(*args, **kwargs)
+
                 def forward(self, token_ids, pixels, mask):
                     return self.inner(
                         input_ids=token_ids,
@@ -194,6 +223,9 @@ def main():
                 output_as_string=False,
                 print_results=False,
             )
+            if obj.placement == "turing-pair":
+                from placement import verify_placement
+                verify_placement(model)
             from math import log2, isqrt
 
             side = isqrt(ARMS[a.arm])
@@ -213,14 +245,14 @@ def main():
         del ids, kw
         with a.output.with_suffix(".csv").open("x", newline="") as f:
             rows = []
-            for i in range(120):
+            for i in range(warmups + repeats):
                 row = trial(obj, image, text, a.mode, a.length)
                 if not i:
                     writer = csv.DictWriter(f, fieldnames=["iteration", "warmup", *row])
                     writer.writeheader()
-                writer.writerow(dict(iteration=i, warmup=i < 20, **row))
+                writer.writerow(dict(iteration=i, warmup=i < warmups, **row))
                 f.flush()
-                if i >= 20:
+                if i >= warmups:
                     rows.append(row)
             if "tokens" in rows[0]:
                 assert all(r["tokens"] == rows[0]["tokens"] for r in rows)
@@ -234,6 +266,7 @@ def main():
                         n=len(values),
                         mean=mean(values),
                         median=median(values),
+                        max=max(values),
                         sd=stdev(values),
                         q1=q1,
                         q3=q3,
