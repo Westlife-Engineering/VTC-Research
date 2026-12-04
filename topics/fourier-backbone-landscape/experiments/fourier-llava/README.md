@@ -74,3 +74,46 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 ```
 
 [权重入口](prepare_weights.py) 使用[官方文件锁](weights.lock.json)校验分片完整性、字节数及 LFS SHA-256 / Git blob ID，并在 `$VTC_ASSETS_HOME/models/` 与 `$VTC_ASSETS_HOME/models-by-rev/` 建立只占一份空间的软链别名。传给评测器的 `pretrained` 指向带 `llava` 名称的别名路径；CLIP 由 `llava_compat.py` 直接绑定到 `$VTC_ASSETS_HOME/models/openai/clip-vit-large-patch14-336` 绝对目录。
+
+## 运行入口与 CPU 验收
+
+gpu41 的执行工作区基于 `d25d01b`。从本目录使用 3090 专属环境。
+
+```bash
+py="$HOME/vtc-envs/fourier-llava/env/bin/python"
+CUDA_VISIBLE_DEVICES="" "$py" offline_tasks.py
+"$py" pipeline.py plan --through 1
+"$py" pipeline.py status
+```
+
+| 入口 | 用途 |
+|---|---|
+| `offline_tasks.py` | 以原生 TaskManager 加载四库，检查题量，并实际读取首、中、末三题的图、prompt、target 和 scorer。重建缓存时使用 `--prepare <固定提交的源码.tar.gz>`，复用仓外快照清单，并补齐安装包遗失的原版 YAML。 |
+| `llava_entry.py`、`protocol.py` | 保留原生 CLI 和任务名 `llava`，按 arm 加载固定 revision 的权重。观察原生生成的视觉塔与 projector 输出、LLM 输入长度、样本 ID、像素和 prompt 指纹。每臂一个新进程。 |
+| `cpu_check.py ARM TASK 绝对输出目录` | 用微型单层 LLaVA、替代视觉塔、真实 tokenizer 和图像处理器验证原生 CLI、生成及样本落盘。输出目录须为新目录。合成回答仅用于接口测试。 |
+| `pipeline.py` | `--through 1` 跑双 CWD 同页探针和四库五臂冒烟。第 2 阶段先验 Vanilla/F144 四格，再补齐十格。任一校准格超过 2 个百分点则停止。第 3 阶段依次跑 OCRBench、DocVQA 并做配对诊断。第 4 阶段选择授权范围内首张实际空闲卡，按设备 UUID 与驱动固定后串行测速，最后输出紧凑报告。 |
+| `quality.py` | 检查 doc_id 覆盖、原始回答、分数重聚合和成对输入，输出双向转移、分桶、Top 25、ANLS 分差与 HME100k 复算。OCRBench 的原生 lmms 数值乘 1000 对应总分。 |
+| `measure.py` | 单页 probe、仅 LLM eager 的 FLOPs、KV 字节、SDPA 连续 prefill、干净 TTFT/e2e 和分段测速。每种延迟配置 20 次预热、100 次统计。分段 decode 计后续 N−1 次语言模型至 logits 的时间，抽样及调度开销进入残差。 |
+
+获准使用 GPU 后，以下命令使用授权范围内的卡号和资源上限。首次建议 `THROUGH=1`；`THROUGH=4` 将按顺序通过全部门槛。可在服务器 tmux 中运行。CPU 审查会话保持 GPU 隐藏，GPU 命令只在获分配卡的会话运行。
+
+```bash
+"$py" pipeline.py run --gpus "$ALLOCATED_GPU_IDS" --through "$THROUGH" \
+  --wall-hours "$WALL_HOURS" --min-free-gib "$MIN_FREE_GIB"
+# 中断后使用相同目录；resume 按单元核验依赖和协议
+"$py" pipeline.py resume --gpus "$ALLOCATED_GPU_IDS" --through "$THROUGH" \
+  --wall-hours "$WALL_HOURS" --min-free-gib "$MIN_FREE_GIB"
+```
+
+原始结果默认在 `$HOME/vtc-runs/fourier-llava/five-arm`。每次尝试单独保存命令、日志及原生样本；验证后写 `done.json`。收尾汇总在本实验目录的 `summaries/<指纹>/`。完成条件以实测的样本覆盖、分数重聚合、配对检查及计时断言为准。
+
+**2026-12-04 CPU 记录。** 原生离线任务分别读到 GQA 12,578 题、ScienceQA-IMG 2,017 题、OCRBench 1,000 题、DocVQA validation 5,349 题。五臂在同两道 GQA 的 CPU 接口测试中得到 576/256/144/64/36 个投影视觉 token。覆盖四库的原生 CLI 小样通过，测试回答未计入研究结果。同一微型模型上，16/64 token 分段与干净模式的生成序列一致；CUDA 事件测试替身的时间值全部丢弃。GPU 权重加载、缓存生成、十格校准、补测与真实效率数字仍待验证。
+
+
+### 无人值守调度
+
+质量队列由当前空闲的授权卡动态领取，保持组间校准门槛。测速选择首张可用卡，已有有效测速结果时继续绑定原设备和驱动。GPU 共享查询无法替代实验室分配；只传获准卡号。全忙时等待，墙钟从启动时开始计。
+
+续跑分别计算质量、同页探针和测速单元的依赖指纹。命令参数、对应模型与数据版本、任务源码和执行实现进入指纹。仅改测速实现可复用质量和同页探针。旧格式或已改变协议的完成标记归档；重跑使用新的尝试目录。验收逻辑修改后重新检查原产物。原生空字符串保留并计入完成记录的 `empty_answers`，缺失或结构异常的回答仍报错。
+
+`--stall-minutes` 默认 30。每单元从启动开始观察逐题 trace、逐次测速 CSV 或最终结果的增长；父进程轮询和普通日志刷新不重置计时。首次加载及末尾评分同样占用这段宽限时间。超时终止本次启动的进程组，先 TERM，再有界等待并按需 KILL，原因见尝试目录的 `exit.json`。
