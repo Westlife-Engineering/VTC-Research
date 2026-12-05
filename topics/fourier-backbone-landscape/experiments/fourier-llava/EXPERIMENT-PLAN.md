@@ -1,12 +1,14 @@
 # Fourier-LLaVA-1.5-7B 实验计划
 
+**gpu39 当前执行版本（2026-12-05，Tier 3）。** 完成 §0–5 的四库评测、正式测速和验收后，执行 [§6 RefCOCO validation 增量评测](#6--refcoco-validation-五臂全量定位评测)。本轮停靠和续跑规则见该节开头，机器进展与实测见 [gpu39 运行记录](RUN-REPORT-GPU39.md)。
+
 2026-12-03 · Tier 2 · 待执行。目标是回答固定 336×336 图像输入时，576 → 256 / 144 / 64 / 36 个视觉 token 的五套模型在论文任务、细粒度文字任务及推理成本上分别表现如何。结论归于“权重＋压缩配置”的组合。
 
 首次在 gpu39 部署用 `pipeline.py run --quick` 验两臂的真实生成、两种注意力入口与各测速模式，短跑结果仅用于部署验收。正式分段终点为根模型返回 FP32 logits；报告分别列插桩墙钟减分段和、插桩墙钟减干净墙钟及干净墙钟减分段和。漂移告警取第二项。[固定 Transformers 前向](https://github.com/huggingface/transformers/blob/v4.40.2/src/transformers/models/llama/modeling_llama.py)
 
 ## 执行顺序与授权
 
-**gpu39 执行变体（Tier 2，待实机验收）。** 对 RTX 2080 Ti 使用 [双卡 FP16 配置](README.md#gpu39--rtx-2080-ti-双卡-fp16)。下文的每臂单卡和单卡测速对应 3090/4090；gpu39 每臂占两张卡、一个进程，五臂测速固定同一对卡。Stage 1 先核验实际层放置、FP16 KV、同页像素与有限 logits，再按原门槛进入全量。Stage 4 独立报告双卡每卡峰值和含跨卡传输的延迟。
+**gpu39 双卡部署。** 对 RTX 2080 Ti 使用 [双卡 FP16 配置](README.md#gpu39--rtx-2080-ti-双卡-fp16)。下文的每臂单卡和单卡测速对应 3090/4090；gpu39 每臂占两张卡、一个进程，五臂测速固定同一对卡。Stage 1 先核验实际层放置、FP16 KV、同页像素与有限 logits，再按原门槛进入全量。Stage 4 独立报告双卡每卡峰值和含跨卡传输的延迟。
 
 | 阶段 | 交付 | 自动放行条件 |
 |---|---|---|
@@ -98,3 +100,30 @@ gpu41 已在基底提交 `d25d01b` 的工作区接入统一入口 [pipeline.py](
 - **恢复。** 每单元记录配置指纹（代码、兼容补丁 SHA、权重、数据、prompt、dtype、后端、预算及主机）、状态、尝试号、开始/结束时间、心跳、退出码、完成题数、命令和日志路径。校验产物后原子写完成标记；相同指纹已验收单元跳过。新尝试写新目录，保留失败原件；无可靠逐题恢复支持时只重跑失败单元。不得跨版本拼分。
 - **例外。** 可恢复的网络超时退避重试最多两次；GPU 被占等资源恢复。进程无心跳时结合样本进度、GPU 利用率和日志确认卡死。遇持续报错、校准偏差未解、数据或权重校验失败、越过授权预算、独占冲突或异常显存增长时停止相关任务，清理本轮子进程，发一条含已完成单元、错误位置、剩余预算与恢复命令的报告。正常阶段只写状态，最终一次汇报。
 - **交付。** 仓内实验目录存参数、脚本、质量对账表、两库诊断及五臂效率表；机器环境、共享权重/数据、原始日志和逐题输出留仓外（`$FOURIER_ENV` / `$VTC_ASSETS_HOME` / `$FOURIER_RUNS_HOME`）。验收覆盖校准 10 格、补测 10 格、五臂效率；缺项说明原因。给出速度/质量权衡，注明论文数、实测数、近似值。最终确认本轮 GPU 进程释放、无重资产暂存；停在全局文档更新和 git commit/push 之前。
+
+## 6 · RefCOCO validation 五臂全量定位评测
+
+### gpu39 顺序与续跑规则
+
+2026-12-05 用户授权追加 RefCOCO。§0–5 的评测、测速和验收全部结束后再开始本节。原计划出现规定的停靠情况时，先按本轮授权处理。校准每格绝对偏差 >2 pp 时保留正式分数、偏差和协议，最多做两次明确假设的单因素诊断。有实现错误则修复、复测受影响格；正式结果有效而仍超限则单列未对齐并继续。Vanilla ScienceQA-IMG 保留原先的正式分数和独立的 CQM-A 对照。补测和测速遇到实际验收错误时，先保留现场、定位并复测，无法修复的缺项标明影响，推进其余可独立验收的工作。正式延迟保持同一有序 2080 Ti 对、每组 20 次预热和 100 次记录，以同卡 Vanilla 为速度比分母。
+
+### 资产、口径与入口
+
+- 使用本目录当前工作树和现有环境 `$HOME/vtc-envs/fourier-llava/env/bin/python`，保留已有效的未提交改动。复用锁定五臂权重、FP16、336×336 视觉输入、`vicuna_v1` 与 SDPA。
+- 仅评测 `lmms-lab/RefCOCO` revision `a5dff0b3194715fda69b2d6a0d2aaafb41eaa407` 的 `val`。执行 `prepare`，核对 36 个分块、8,811 条源标注、每臂 25,080 条展开后的指代表达式。沿用 `lmms-eval@9a895c4424b71c65745cf260c6a6b25b25c3e428` 的 REC 数据预处理、提示、框解析和七项评分。预测与真值使用原生 scorer 规定的原图归一化坐标，禁止按真值逐题选择坐标解释。[固定版 REC 实现](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/9a895c4424b71c65745cf260c6a6b25b25c3e428/lmms_eval/tasks/refcoco)
+- 入口 [refcoco_val.py](refcoco_val.py)。GPU 2/3 已恢复授权，0–9 号卡按实时空闲情况调度。初始方案是每臂一个进程、两张空闲 RTX 2080 Ti。可自主调整并发、运行顺序和模型分层；遇到 OOM 优先在更多空闲卡上重新切分。同一槽位预算保留原权重、FP16、算子、注意力实现、分辨率和解码参数。显存检查和停滞检测持续生效，其他用户作业保持原状。
+
+```bash
+cd ~/VTC-Research/topics/fourier-backbone-landscape/experiments/fourier-llava
+export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+py="$HOME/vtc-envs/fourier-llava/env/bin/python"
+"$py" refcoco_val.py prepare
+"$py" refcoco_val.py run "$ARM" --gpus "$GPU_PAIR"
+"$py" refcoco_val.py summary
+```
+
+### 分块恢复与交付
+
+- 在 tmux 中执行，动态检查空闲 GPU。遇到脚本、数据、适配器、评分、OOM 或中断时，保留 attempt、命令、日志与 trace。先实跑最小失败单元，再续跑尚未过验收的分块。公共推理改动须核对前后输出行为，仅作废受影响的结果。记录实际 GPU UUID、驱动、切分、代码变更、根因和复测证据。
+- 五臂 `vanilla`、`f256`、`f144`、`f64`、`f36` 全量通过后，运行 `summary`。按分块号与 `doc_id` 查每臂 25,080 条无重漏，核对表达式、真值、图片、提示和实际模型输入。核查原生指标重聚合，保留原始回答、视觉 trace 与每次运行日志。
+- 主表逐臂报告有效题数、mean IoU、ACC@0.5、ACC@0.1/0.3/0.7/0.9 和 Center ACC。与原计划完成情况一起记录技术调整、缺项和原因。原始数据输出位于 `~/vtc-runs/fourier-llava/refcoco-val-v1/`；仓内保存紧凑报告。核对本轮 GPU 进程已释放，工作树停在 commit 和 push 之前。

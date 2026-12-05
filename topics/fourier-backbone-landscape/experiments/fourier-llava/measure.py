@@ -178,6 +178,10 @@ def main():
     if a.mode == "segments" and a.length == 1:
         p.error("segments requires 16 or 64")
     image, text, obj, ids, kw, info = prepare(a.arm, a.mode, a.length)
+    if a.mode in ("clean", "segments"):
+        # Transformers 4.40.2 greedy_search falls back to the model's EOS
+        # when the request has no EOS stopping criterion.
+        obj.model.generation_config.eos_token_id = None
     quick = os.environ.get("FOURIER_SHORT_PROFILE") == "1"
     warmups, repeats = (1, 3) if quick else (20, 100)
     info["profile_kind"] = "smoke" if quick else "formal"

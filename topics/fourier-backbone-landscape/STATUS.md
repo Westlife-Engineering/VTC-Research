@@ -1,5 +1,27 @@
 # Fourier-Backbone VTC 调研进度
 
+## 2026-12-05 11:14 · gpu39 Fourier-LLaVA 原计划与 RefCOCO 验收完成
+
+**已完成**（gpu39 Tier 3 本轮）。执行进度 `bounded-repro-verified`，资源 `ready`，最近运行 `passed`。原计划 85/85 单元，20 格全量质量与 3,600 条测速记录验收。Vanilla ScienceQA-IMG +2.66 pp 单列未对齐，保留正式和 CQM-A 对照。RefCOCO validation 180/180 分块，每臂 25,080 条，逐题对齐与七项原生分数重聚合通过。本轮 GPU 进程释放。 [运行与验收报告](experiments/fourier-llava/RUN-REPORT-GPU39.md) · [实验计划](experiments/fourier-llava/EXPERIMENT-PLAN.md)
+
+## 2026-12-05 03:03 · 原计划验收，RefCOCO validation 五臂运行中
+
+**进行中**（gpu39 Tier 3）。四库与正式效率 85/85 单元已验收，原计划 GPU 进程释放。Vanilla ScienceQA-IMG +2.66 pp 为唯一未对齐格。用户授权追加锁定 val 的五臂 RefCOCO，每臂 36 个分块、25,080 条表达式。数据分块与锁定源文件已复核，五臂 tmux 作业已启动。原计划执行进度 `bounded-repro-verified`，RefCOCO 资源 `ready`。继续按分块验收、保留原始输出和故障证据，最终停在 Git 提交前。[原计划结果](experiments/fourier-llava/RUN-REPORT-GPU39.md) · [增量计划](experiments/fourier-llava/EXPERIMENT-PLAN.md#6--refcoco-validation-五臂全量定位评测)
+
+## 2026-12-05 00:06 · gpu39 更新验收停靠规则
+
+**进行中**（gpu39 Tier 3）。用户授权跑完可独立验收的全部单元。校准 ±2 pp 改为诊断阈值，每个超限格最多两次单因素诊断，正式有效但偏差超限就单列未对齐并继续。补测与测速优先定位并复测受影响单元，无法修复的缺项保留证据，其余独立单元继续。Vanilla ScienceQA-IMG 正式 69.46% 与同卡 CQM-A 64.90% 分开留档。资源 `ready`，执行进度 `small-scale-eval-done`（校准运行中）。[gpu39 运行记录](experiments/fourier-llava/RUN-REPORT-GPU39.md)
+
+## 2026-12-04 23:26 · Fourier-LLaVA gpu39 获准续跑
+
+**进行中**（gpu39 Tier 3）。用户授权将 Vanilla ScienceQA-IMG 的 +2.66 pp 单列为未对齐并续跑，其余校准格保留 2 pp 门槛。原评测记录继续作为正式结果，CQM-A 提示对照单独保存。对账偏差优先排查评测协议差异，硬件归因仍缺实证。正式调度器复用 34 个已验收单元，动态配对卡 0–9 的空闲设备。执行进度为 `small-scale-eval-done`，资源为 `ready`。[gpu39 运行记录](experiments/fourier-llava/RUN-REPORT-GPU39.md)
+
+## 2026-12-04 · Fourier-LLaVA gpu39 停在首轮论文校准
+
+**待拍板**（LLaVA 校准门槛）。Tier 3 在双卡 RTX 2080 Ti FP16 上通过短跑、五臂同页探针和四库冒烟，完成 Vanilla/F144 的 GQA 与 ScienceQA-IMG 四格全量校准。Vanilla 的 ScienceQA-IMG 为 69.46%，高于论文参照 2.66 pp，超过 2 pp 门槛。原生逐题重聚合、同题输入和选项解析审查均已通过。其余六格校准、两库补测和正式测速待校准裁决。本轮 GPU 进程已释放。[实测和校准排查](experiments/fourier-llava/RUN-REPORT-GPU39.md)
+
+LLaVA 的执行进度为 `small-scale-eval-done`（首两臂两库全量，五臂冒烟），资源为 `ready`。最近一次调度结果为 `failed`（首轮校准门槛，四个任务单元各自通过产物验收）。续跑从正式根目录已验收的 34 个单元继续，剩余阶段以对该校准偏差的明确裁决为恢复条件。
+
 ## 2026-12-03 · Qwen 单页测速收官；Fourier-LLaVA 3090 方案与配置就绪
 
 Qwen2.5-VL-3B 单页五档分辨率阶梯测速（DocVQA qid 56438，共 1,250 次请求）已完成：最高档纯 LLM prefill 加速 2.36×（116.3 → 49.3 ms），因 ViT 占 TTFT 63–67%，16-token 端到端 1.02×、64-token 0.97×。 [单页测速报告](experiments/v2-lmms-clean/s2a-profile/SINGLE-PAGE-LATENCY.md) · [Qwen 汇总入口](experiments/v2-lmms-clean/README.md)

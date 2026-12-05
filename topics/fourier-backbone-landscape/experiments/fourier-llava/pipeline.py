@@ -220,13 +220,20 @@ def closeout(root, outcomes, eff, counts, fingerprint):
         import csv
 
         with (root / "calibration.csv").open() as f:
-            max_gap = max(abs(float(r["delta"])) for r in csv.DictReader(f))
+            calibration = list(csv.DictReader(f))
+        max_gap = max(abs(float(r["delta"])) for r in calibration)
+        exceptions = [
+            f'{r["task"]} / {r["arm"]} 偏差 {float(r["delta"]):+.2f} pp，按授权列为未对齐。'
+            for r in calibration
+            if r["alignment"] == "unaligned_authorized"
+        ]
         report = [
             "# Fourier-LLaVA 五臂结果",
             "",
             f"设备放置：{next(iter(outcomes.values()))['placement']}。速度比以本表 Vanilla 为基准。",
             "",
             f"校准十格最大绝对偏差 {max_gap:.2f} 个百分点。",
+            *exceptions,
             "",
             "| 臂 | OCRBench 原生总分 / 1000 | DocVQA ANLS ×100 | 16-token 端到端加速 |",
             "|---|---:|---:|---:|",
@@ -287,6 +294,8 @@ def main():
     p.add_argument("--min-card-free-mib", type=int, default=9000,
                    help="Estimated per-card admission floor for turing-pair")
     p.add_argument("--quick", action="store_true", help="Vanilla/F144 deployment smoke, isolated output")
+    p.add_argument("--allow-vanilla-scienceqa-mismatch", action="store_true",
+                   help="Record Vanilla ScienceQA-IMG as unaligned and continue if it exceeds 2 pp")
     p.add_argument("--output", type=Path)
     a = p.parse_args()
     offline()
@@ -554,11 +563,18 @@ def main():
                 if s == stage:
                     ref = ANCHORS[t][arm]
                     score = 100 * r["score"]
+                    delta = score - ref
+                    alignment = "within_tolerance"
+                    if abs(delta) > 2:
+                        alignment = "unaligned_blocked"
+                        if a.allow_vanilla_scienceqa_mismatch and (arm, t) == ("vanilla", "scienceqa_img"):
+                            alignment = "unaligned_authorized"
                     table.append(
-                        dict(arm=arm, task=t, paper=ref, score=score, delta=score - ref)
+                        dict(arm=arm, task=t, n=n, paper=ref, score=score, delta=delta,
+                             absolute_gap_pp=abs(delta), alignment=alignment)
                     )
             write_csv(root / "calibration.csv", table)
-            if any(abs(x["delta"]) > 2 for x in table):
+            if any(x["alignment"] == "unaligned_blocked" for x in table):
                 raise RuntimeError("Calibration exceeds 2 pp: see calibration.csv")
         if stage == "extend":
             for t in sorted({u[2] for u in group}):
@@ -662,7 +678,6 @@ def main():
                             },
                         )
                     )
-            write_csv(root / "efficiency.csv", rows)
             for c in counts:
                 c["raw_relative_gap"] = c["raw_flops"] / 1e12 / c["paper_T"] - 1
                 c["check_operator_coverage"] = abs(c["raw_relative_gap"]) > 0.10
@@ -670,6 +685,7 @@ def main():
                 r["check_timing_drift"] = abs(r["instrumentation_drift_ms"]) > max(
                     25, 0.1 * r["clean_ms"]
                 )
+            write_csv(root / "efficiency.csv", rows)
             write_csv(root / "counts.csv", counts)
             digest = hashlib.sha256()
             for path in (
