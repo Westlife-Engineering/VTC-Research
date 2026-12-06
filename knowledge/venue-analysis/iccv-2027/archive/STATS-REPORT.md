@@ -22,7 +22,7 @@ Tier 1 · 冻结采集批次 2026-11-29。以下计数为 local-measurement，�
 | NeurIPS.cc/2025/Conference / reject | 253 | 33 | 36 | 0 | 0 |
 | NeurIPS.cc/2025/Conference / withdraw | 0 | 0 | 0 | 0 | 0 |
 
-[Findings 2025 征稿](https://iccv25-findings.github.io/)允许 ICCV 撤稿、拒稿和 ICML 拒稿。NeurIPS 拒稿能见度受公开选择影响，表中的零只说明公开索引结果。逐项决定及未决原因见 [语义台账](data/negative-decisions.jsonl)。
+[Findings 2025 征稿](https://iccv25-findings.github.io/)允许 ICCV 撤稿、拒稿和 ICML 拒稿。NeurIPS 拒稿能见度受公开选择影响，表中的零只说明公开索引结果。逐项决定及未决原因见 [语义台账](../data/negative-decisions.jsonl)。
 
 粗筛规则和逐条语义决定见 data/ 下各来源的筛选台账。占目录仅描述这套检索规则的产出。评审公开性、字段覆盖和纳入范围随来源改变。
 
@@ -85,7 +85,7 @@ Tier 1 · 冻结采集批次 2026-11-29。以下计数为 local-measurement，�
 | 狭义贡献（敏感性） | 0.188 | 0.187 | 0.086 |
 | 狭义主桶（敏感性） | 0.355 | 0.089 | 0.259 |
 
-全池贡献轴存在有方向的纳入差异。08 分析与评测桶在 ICCV、ECCV 分别为 0/55、0/79，旧四会为 94/473。例如 ICCV 的 HRScene 研究高分辨率区域利用，因未直接比较压缩器而列为邻近；旧 CVPR 切片将多图拼图诊断纳入 08。这会改变全池贡献角色和主桶分布；共同的 01–06 口径下，三个轴均未呈现 H1 所预期的距离排序。[ICCV 筛选理由](data/iccv2025-screen-decisions.jsonl) · [CVPR 拼图诊断正文](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhu_Will_Multimodal_Models_Be_Dazzled_by_Multi-Image_Visual_Puzzles_CVPR_2026_paper.pdf)
+全池贡献轴存在有方向的纳入差异。08 分析与评测桶在 ICCV、ECCV 分别为 0/55、0/79，旧四会为 94/473。例如 ICCV 的 HRScene 研究高分辨率区域利用，因未直接比较压缩器而列为邻近；旧 CVPR 切片将多图拼图诊断纳入 08。这会改变全池贡献角色和主桶分布；共同的 01–06 口径下，三个轴均未呈现 H1 所预期的距离排序。[ICCV 筛选理由](../data/iccv2025-screen-decisions.jsonl) · [CVPR 拼图诊断正文](https://openaccess.thecvf.com/content/CVPR2026/papers/Zhu_Will_Multimodal_Models_Be_Dazzled_by_Multi-Image_Visual_Puzzles_CVPR_2026_paper.pdf)
 
 ### H3 狭义压缩的展示层级与位置
 
@@ -143,7 +143,7 @@ M4.1 的旧底座限定为本方法只在固定 576-token LLaVA-1.5 测试。M4.
 | ≥2025-05 | 19 | 2/19 (10.5%) | 0/19 (0.0%) | 1.43 / 1 (n=7) | 1.40 / 1 (n=5) |
 | 未知 | 2 | 1/2 (50.0%) | 0/2 (0.0%) | 2.00 / 2 (n=1) | — (n=0) |
 
-按稳定 ID 连接 [WP2 正文编码](data/wp2-coding.jsonl)。尺寸、词表和自建宿主变体按主文配置各计一次；同家族可占多项。仅随机海报列排除了定点海报和所有高展示项。未逐一核全实验矩阵的任务数、预算数与交叉覆盖，两组有选择性缺测，均值比较只描述已核子样本。
+按稳定 ID 连接 [WP2 正文编码](../data/wp2-coding.jsonl)。尺寸、词表和自建宿主变体按主文配置各计一次；同家族可占多项。仅随机海报列排除了定点海报和所有高展示项。未逐一核全实验矩阵的任务数、预算数与交叉覆盖，两组有选择性缺测，均值比较只描述已核子样本。
 
 两整月组在有完整宿主清单的随机海报中的均数差为 0.90 个配置，固定组大小穷举 126 种日期标签分派的双侧描述性置换 p=0.563。该计算假设标签可交换，未控制算子、模态或日期缺测。
 

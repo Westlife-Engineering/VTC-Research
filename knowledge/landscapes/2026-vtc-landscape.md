@@ -252,7 +252,7 @@
 
 #### 方向 1（3-way，打破拥挤双孤岛）｜特征级粗压缩（01–06）× 按需局部展开（07）× 免 ViT 重编码的分层特征记忆 `【已搁置｜2026-11-29】`
 
-> **实测立项结论（2026-11-29 主动止损）**：经完整 Tier 1 文献与查新审计（[归档日志](../../topics/coarse-to-fine-feature-expansion/LOG.md) · [文献版图](../../topics/coarse-to-fine-feature-expansion/LITERATURE.md) · [查新裁决](../../topics/coarse-to-fine-feature-expansion/IDEAS.md)），该方向在 **2026 年 10–11 月 arXiv 密集井喷**（*Foveated Compression*、*Glance-ETD*、*ViMoD*、*ShelfKV*、*InCue*、*Editable Video Context v2* 等），2 条方法候选均判 `L2` 淘汰，仅剩 2 条 `L3` 窄归因诊断（`V=3.65 / 3.00`）。综合 CV 顶会方法门槛与首篇立项杠杆，已决定**搁置淘汰**，完整证据链留作后续反例参考。
+> **实测立项结论（2026-11-29 主动止损）**：经完整 Tier 1 文献与查新审计（[归档日志](../../topics/archive/coarse-to-fine-feature-expansion/history/decisions.md) · [文献版图](../../topics/archive/coarse-to-fine-feature-expansion/literature/LITERATURE.md) · [查新裁决](../../topics/archive/coarse-to-fine-feature-expansion/IDEAS.md)），该方向在 **2026 年 10–11 月 arXiv 密集井喷**（*Foveated Compression*、*Glance-ETD*、*ViMoD*、*ShelfKV*、*InCue*、*Editable Video Context v2* 等），2 条方法候选均判 `L2` 淘汰，仅剩 2 条 `L3` 窄归因诊断（`V=3.65 / 3.00`）。综合 CV 顶会方法门槛与首篇立项杠杆，已决定**搁置淘汰**，完整证据链留作后续反例参考。
 
 - **交叉维度**：`01–06 特征级粗表示` × `07 按需高分回取（Coarse-to-Fine）` × `系统循环边界（避免重跑 ViT 与多轮工具解码）`
 - **为什么理论上高度成立（Plausibility）**：
@@ -348,7 +348,7 @@
 
 | 梯队与方向 | 交叉阶数 | 理论可信度（Plausibility） | 核心突破点（解决什么真矛盾） | 算力与工程门槛 | 建议第一步核查（Tier 1 → Tier 2） |
 | --- | :---: | :---: | --- | --- | --- |
-| ~~**T1 · 方向 1：特征级粗压缩 × 特征空间按需展开**~~<br>*(已搁置，2026-11-29)* | 3-way | **高**（但已成红海） | 打破单向压缩 OCR 天花板，同时省掉 07 桶像素 Zoom 的重编码系统循环 | **中**（特征金字塔缓存 + 轻量触发/LoRA） | **已实测淘汰**：2026-10/11 arXiv 密集撞车，方法项判 `L2` 淘汰、仅剩 `L3` 窄诊断，见 [方向 1 归档](../../topics/coarse-to-fine-feature-expansion/LOG.md) |
+| ~~**T1 · 方向 1：特征级粗压缩 × 特征空间按需展开**~~<br>*(已搁置，2026-11-29)* | 3-way | **高**（但已成红海） | 打破单向压缩 OCR 天花板，同时省掉 07 桶像素 Zoom 的重编码系统循环 | **中**（特征金字塔缓存 + 轻量触发/LoRA） | **已实测淘汰**：2026-10/11 arXiv 密集撞车，方法项判 `L2` 淘汰、仅剩 `L3` 窄诊断，见 [方向 1 归档](../../topics/archive/coarse-to-fine-feature-expansion/history/decisions.md) |
 | **T1 · 方向 2：Sparsity Forcing 塑形 × 物理 KV/块稀疏 × LoRA** | 3-way | **高** | 保留 *Sparsity Forcing* 已证的 24.7% token 保 OCRBench 能力，补齐其“全量 KV 未释放 + 883 GPU·h”两大明牌短板 | **中–高**（GRPO/LoRA 训练 + 稀疏算子） | 精读 *Sparsity Forcing* 代码/细节与 *Rescuing Your Pruning*；先用小规模 LoRA + 块稀疏/物理驱逐验证是否仍能训尖注意力 |
 | **T1 · 方向 3：混合线性/全注意力 & MLA 骨干 × 异构层压缩** | 3-way | **高** | 面向 Qwen3.5 / DeepSeek-VL2/V4.1 的真实代价函数：线性层防状态覆写 + 全注意力层省 KV | **中**（需熟悉 GDN/Mamba + 现代开源混合权重） | 精读 *InfiniteVL*、*DTP*、*TimeViper*、*HEED*；在开源混合模型上剖析线性层状态衰减与全注意力层 KV 占比 |
 | **T2 · 方向 4：多页/多图 RAG × Prefix-Cache 持久化主干 + 按问取回** | 3-way | **中–高**（限 $10^4$+ token） | 解决高上下文/高并发下全量 KV 爆显存与前置问题剪枝击穿 Prefix Caching 的两难 | **中**（系统缓存 + RoPE 重建 + PCIe 实账） | 精读 *InfoFlow KV* 与 *ReToken* 完整协议，按 `Q1/Q3` 先设计无历史泄露的多页/多图跨问评测切分 |

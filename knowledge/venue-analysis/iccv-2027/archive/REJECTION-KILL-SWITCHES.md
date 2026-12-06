@@ -6,7 +6,7 @@
 
 ## 样本和编码
 
-负池台账共 146 行，其中 40 篇入样。CVPR 2026 Findings 纳入候选 22 篇，按预设哈希抽 15 篇。ICLR 2025 的 9 篇拒稿、2 篇撤稿及 ICLR 2026 的 12 篇拒稿、2 篇撤稿按会年与结果分层抽取。逐案审读入样论文全部已取得的评审文本，分别为拒稿 84 条 official review、21 条 AC、21 条明确 Reject 决定，撤稿 15 条 official review、0 条 AC、0 条 Reject 决定。公开索引能见度决定该分母，未检出的私下讨论不作编码。15 份 Findings 使用 CVF 会议论文集正文，两份明示包含证明的补充材料另行核读。[取样与目录分母](STATS-REPORT.md) · [含原始评审字段和 note 时间戳的 146 行台账](data/negatives-pool.jsonl)
+负池台账共 146 行，其中 40 篇入样。CVPR 2026 Findings 纳入候选 22 篇，按预设哈希抽 15 篇。ICLR 2025 的 9 篇拒稿、2 篇撤稿及 ICLR 2026 的 12 篇拒稿、2 篇撤稿按会年与结果分层抽取。逐案审读入样论文全部已取得的评审文本，分别为拒稿 84 条 official review、21 条 AC、21 条明确 Reject 决定，撤稿 15 条 official review、0 条 AC、0 条 Reject 决定。公开索引能见度决定该分母，未检出的私下讨论不作编码。15 份 Findings 使用 CVF 会议论文集正文，两份明示包含证明的补充材料另行核读。[取样与目录分母](STATS-REPORT.md) · [含原始评审字段和 note 时间戳的 146 行台账](../data/negatives-pool.jsonl)
 
 正向会场统计的狭义集合按算子 01–06；负池的 strict_vtc 同时允许输入获取型方法，包括关键帧筛选。两种分母不能直接相除。机会集要求一项实质设计按分数或排序选择、去除**单个视觉 token 或其 KV**。eRAM-V、VAS、LLM-VTP、LVP、Entropy-Select、AdaptInfer、DTR、Dual-Priv、SPLIT-VLM、HAE 满足，每篇均核过投稿正文相应设计。StreamAgent 的 §2.2 在帧内先取均值得到帧表示，再召回对应 KV。EQUALS 的 §2.2 Eqs.3–4 做连续加权平均。这两例与基于整帧、空间块、轨迹或整图粒度的其他方案一并留在总体分母。[StreamAgent §2.2](https://openreview.net/pdf/d884af1c3f7f1ecbe3d87ad3db560a2e768a1bc5.pdf) · [EQUALS §2.2](https://openreview.net/pdf?id=D5sN85PDx7)
 

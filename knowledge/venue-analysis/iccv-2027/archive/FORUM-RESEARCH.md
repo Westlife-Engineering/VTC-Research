@@ -2,12 +2,12 @@
 
 > **工作层级**：Tier 1（Venue Research & Taste Calibration）｜**调研日期**：2026-11-29  
 > **目标会议**：**ICCV 2027**（香港 HKCEC，主会 2027-10-05 至 10-07，Workshops/Tutorials 10-03 至 10-04；截稿日官方尚未发布，按往届周期预计在 **2027 年 3 月初**，紧随 **CVPR 2027 放榜日 2027-02-25** 后约 1–2 周）  
-> **关联文档**：[2026-vtc-landscape.md](../../../landscapes/2026-vtc-landscape.md) · [framework.md](../../../framework.md) · [TASTE-FRAMEWORK.md](../TASTE-FRAMEWORK.md) · [GPT-HANDOFF.md](../GPT-HANDOFF.md)
+> **关联文档**：[2026-vtc-landscape.md](../../../landscapes/2026-vtc-landscape.md) · [framework.md](../../../framework.md) · [TASTE-FRAMEWORK.md](TASTE-FRAMEWORK.md) · [GPT-HANDOFF.md](GPT-HANDOFF.md)
 
 > **证据边界声明**：
 > 1. 本报告综合了公开论坛检索（Reddit、X/Twitter 与资深 CV 学者博客、中文学术社区知乎/小红书/科技媒体聚合、OpenReview 讨论）、CVF 官方公告与统计、以及本地只读 `MLLM` 2026 四会库（`N=473`）的交叉实证统计。
 > 2. 经 `site:linux.do` 检索，**Linux.do 公开索引中未发现直接讨论 ICCV/CVPR 审稿偏好的帖子**（受平台以开发运维/AI 工具为主的定位及登录墙限制），本报告明确标为 `not-found`，不作编造。
-> 3. 论坛检索返回的是**社区共识、审稿经验与假说来源**（标注 `community-discussion` / `secondary-relay`），**不等于经大样本验证的因果规律**；真正的定量实证交由 GPT 按 [GPT-HANDOFF.md](../GPT-HANDOFF.md) 对 ICCV 2025 / ECCV 2026 / CVPR 2026 原文与 OpenReview 样本核验。
+> 3. 论坛检索返回的是**社区共识、审稿经验与假说来源**（标注 `community-discussion` / `secondary-relay`），**不等于经大样本验证的因果规律**；真正的定量实证交由 GPT 按 [GPT-HANDOFF.md](GPT-HANDOFF.md) 对 ICCV 2025 / ECCV 2026 / CVPR 2026 原文与 OpenReview 样本核验。
 
 ---
 
@@ -107,7 +107,7 @@
 
 ## 四、对 `2026-vtc-landscape.md` 六大候选方向的“ICCV 2027 Taste 初步体检”（供 GPT 实证校准）
 
-> 以下为基于本轮论坛与初样调研的**先验判断（`workspace-inference`）**，最终结论须经 GPT 完成 [GPT-HANDOFF.md](../GPT-HANDOFF.md) 的 WP1–WP5 量化验证后修正。
+> 以下为基于本轮论坛与初样调研的**先验判断（`workspace-inference`）**，最终结论须经 GPT 完成 [GPT-HANDOFF.md](GPT-HANDOFF.md) 的 WP1–WP5 量化验证后修正。
 
 | `2026-vtc-landscape.md` 候选方向 | 初判 ICCV 2027 契合度 | 为什么贴合 / 不贴合 ICCV Taste | 若投 ICCV 2027 必须补强的“视觉叙事与实验防线” |
 | --- | :---: | --- | --- |
@@ -128,4 +128,4 @@
 3. **缺少负样本（OpenReview 拒稿 & Findings 分流稿）的系统统计**：只看中稿存在严重幸存者偏差，必须量化 VTC 论文究竟死在哪些具体审稿意见上。
 4. **缺少 2025→2026→2027 门槛漂移曲线与转投比例实测**：需要通过 arXiv `v1` 时间戳和底座/指标演进，算出 **ICCV 2027 的准入底线**。
 
-以上四项全部拆解为可执行的量化指标体系（见 [TASTE-FRAMEWORK.md](../TASTE-FRAMEWORK.md)）和分包执行单（见 [GPT-HANDOFF.md](../GPT-HANDOFF.md)）。
+以上四项全部拆解为可执行的量化指标体系（见 [TASTE-FRAMEWORK.md](TASTE-FRAMEWORK.md)）和分包执行单（见 [GPT-HANDOFF.md](GPT-HANDOFF.md)）。

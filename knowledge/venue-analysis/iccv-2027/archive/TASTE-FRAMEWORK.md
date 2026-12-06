@@ -1,6 +1,6 @@
 # ICCV Taste 指标评估框架（面向 VTC 选题与投稿校准）
 
-> **用途**：将模糊主观的“顶会 Taste / 喜欢理论还是工程”转化为**可观测、可对比、可证伪的量化与定性指标体系**，供 GPT 执行大样本核验（见 [GPT-HANDOFF.md](../GPT-HANDOFF.md)），并最终形成可嵌入 [vtc-literature-review-and-ideas/SKILL.md](../../../../.agents/skills/vtc-literature-review-and-ideas/SKILL.md) 阶段 5–7 的投稿契合度标尺。
+> **用途**：将模糊主观的“顶会 Taste / 喜欢理论还是工程”转化为**可观测、可对比、可证伪的量化与定性指标体系**，供 GPT 执行大样本核验（见 [GPT-HANDOFF.md](GPT-HANDOFF.md)），并最终形成可嵌入 [vtc-literature-review-and-ideas/SKILL.md](../../../../.agents/skills/vtc-literature-review-and-ideas/SKILL.md) 阶段 5–7 的投稿契合度标尺。
 
 ---
 

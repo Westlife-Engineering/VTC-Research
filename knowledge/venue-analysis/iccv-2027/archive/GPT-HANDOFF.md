@@ -143,7 +143,7 @@
 
 Batch 3 落盘、Batch 4 隔离审计验收通过的 `ICCV-2027-TASTE-RUBRIC.md` 必须包含以下 5 块，缺一不可：
 
-1. **H1–H6 假说裁决表**（对应 [TASTE-FRAMEWORK.md](../TASTE-FRAMEWORK.md) §三）：逐条裁定 `支持 / 部分支持 / 证伪 / 证据不足`，列精确样本量与统计指标；凡修正了 [FORUM-RESEARCH.md](../FORUM-RESEARCH.md) 初判的条目，保留简短纠错链。
+1. **H1–H6 假说裁决表**（对应 [TASTE-FRAMEWORK.md](TASTE-FRAMEWORK.md) §三）：逐条裁定 `支持 / 部分支持 / 证伪 / 证据不足`，列精确样本量与统计指标；凡修正了 [FORUM-RESEARCH.md](FORUM-RESEARCH.md) 初判的条目，保留简短纠错链。
 2. **一页纸“ICCV 2027 VTC 审美画像”**：用直白语言给出实证定位——在“纯数学定理 vs 原理型视觉洞察 vs 系统工程”、“纯图高负载 vs 图+视频双测 vs 纯视频”、“简洁单核 vs 多模块系统”等轴上，ICCV 的真实 Sweet Spot 与硬底线。
 3. **可嵌入 `SKILL.md` 阶段 5–7 的 `Venue Fit (ICCV-27)` 评分卡**：
    - **5 条硬红线（一票否决 / 强制改造触发器）**，逐条绑定 WP3/WP4 实证；

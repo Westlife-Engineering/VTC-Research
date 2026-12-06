@@ -5,7 +5,7 @@ description: 引导式工作流，用于基于已验证的 VTC Research 基线�
 
 # 探索验证与结果收敛
 
-迁移期间先查根目录的 `protocols/migration.md`，已切换对象使用新入口，其他对象沿用原权威文件。阶段交接先更新 STATUS 前言与当前裁决，重要历史决定按日期留在 history/。
+从 `topics/README.md` 进入当前课题，按本课题 README 查阅已有分册。历史命令的位置见 `protocols/migration.md`。阶段交接先更新 STATUS 前言与当前裁决，重要历史决定按日期留在 history/。
 
 ## 开始之前
 
@@ -13,7 +13,7 @@ description: 引导式工作流，用于基于已验证的 VTC Research 基线�
 
 运行任何实验前先确认：
 
-1. 基线验证状态（`PLAN.md` 中的 `Execution Milestone` 与 `Latest Run Outcome`）及可复现运行命令。
+1. 基线验证状态（实验验收与 REPORT 中的 `Execution Milestone` 和 `Latest Run Outcome`）及可复现运行命令。
 2. **用户明确的执行授权范围**（Tier 3 授权）：最大轮次、单次与总计时间/算力上限、目标硬件，以及优先或避开的方向。
 3. 若延续此前课题，明确恢复断点。
 

@@ -5,7 +5,7 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 
 # 基线与评测基准
 
-迁移期间先查根目录的 `protocols/migration.md`，已切换对象使用新入口，其他对象沿用原权威文件。阶段交接先更新 STATUS 前言与当前裁决，重要历史决定按日期留在 history/。
+从 `topics/README.md` 进入当前课题，按本课题 README 查阅已有分册。历史命令的位置见 `protocols/migration.md`。阶段交接先更新 STATUS 前言与当前裁决，重要历史决定按日期留在 history/。
 
 ## 开始之前
 

@@ -9,8 +9,8 @@
 | [ICCV 展示分层](iccv2025_tier_evidence.jsonl)、[同会邻近](iccv2025_wp2_adjacent.jsonl)、[CVPR 上层候选](cvpr-high-tiers.jsonl) | 关联官源的分层记录；CVPR 列表来自官方两个展示清单与四会库已收录 71 个狭义题名的交集。 | [ICCV 官表](https://iccv.thecvf.com/Conferences/2025/AcceptedPapers) · [CVPR Highlights](https://cvpr.thecvf.com/virtual/2026/events/Highlights2026) · [CVPR Orals](https://cvpr.thecvf.com/virtual/2026/events/Oral) |
 | [arXiv 匹配](arxiv-matches.jsonl)、[异名核验](iccv2025-arxiv-seeds.jsonl) | 通过题名及第一作者核对 v1 日期；改题者回查具体版本。 | 每条 arXiv 来源和匹配证据 |
 | [负样本池](negatives-pool.jsonl)、[纳排决定](negative-decisions.jsonl)、[各轨覆盖](negative-coverage.json) | 一项公开投稿或出版事件，`sampled` 指定阅读样本；公开评审保存了 note ID、角色与正文。 | 每条 forum、审稿 note、CVF 论文页 |
-| [WP2 抽样](wp2-selection.jsonl)、[C4 抽查](c4-spotchecks.jsonl) | 预先固定的论文 ID 和核读定位。 | [分层抽样脚本](../scripts/select_readings.py)、[跨届统计及正文链接](../STATS-REPORT.md) |
-| [WP2 正文](wp2-coding.jsonl)、[WP3 正文与公开意见](wp3-coding.jsonl) | 42 篇分层论文与 40 份负样本事件。WP2/Findings 记录核过的页、图、表；OpenReview 按角色保留 note ID、时间与发表状态。 | [高评价与海报](../HIGHLIGHT-VS-POSTER.md) · [负样本报告](../REJECTION-KILL-SWITCHES.md) |
+| [WP2 抽样](wp2-selection.jsonl)、[C4 抽查](c4-spotchecks.jsonl) | 预先固定的论文 ID 和核读定位。 | [分层抽样脚本](../scripts/select_readings.py)、[跨届统计及正文链接](../archive/STATS-REPORT.md) |
+| [WP2 正文](wp2-coding.jsonl)、[WP3 正文与公开意见](wp3-coding.jsonl) | 42 篇分层论文与 40 份负样本事件。WP2/Findings 记录核过的页、图、表；OpenReview 按角色保留 note ID、时间与发表状态。 | [高评价与海报](../archive/HIGHLIGHT-VS-POSTER.md) · [负样本报告](../archive/REJECTION-KILL-SWITCHES.md) |
 
 **官方分母。** ICCV 论文集、录用表与去重后虚拟会场各有 2,701 篇。64 个额外 Oral 展示和 Poster 重复。按规范题名及同首作相似标题作初步连接，仍有 SynCity、Purge-Gate、AlignGuard/SafetyDPO 三组题名差异。逐项核对作者后连接完整。早期机构报道使用的 2,698 的历史取数方法未知。ECCV 的 2,997 个展示事件中有 28 个 Oral、135 个 Spotlight 与 poster 共享论文身份，独立论文 2,834 篇。表中保存 `tier_official=Spotlight`，统一 `tier=Highlight` 仅用于筛选上层展示。 [ICCV 主席声明 p.2](https://media.eventhosts.cc/Conferences/ICCV2025/iccv25_main_program.pdf#page=2) · [ECCV 展示数据](https://eccv.ecva.net/static/virtual/data/eccv-2026-orals-posters.json) · [厦大同期报道](https://pami.xmu.edu.cn/info/1003/3163.htm)
 

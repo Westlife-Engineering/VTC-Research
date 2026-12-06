@@ -12,6 +12,10 @@
 
 ## 跟读一次 Fourier 定位实验
 
-从[课题当前裁决](topics/fourier-backbone-landscape/STATUS.md)进入[定位发现](topics/fourier-backbone-landscape/FINDING.md)，在[诊断报告](topics/fourier-backbone-landscape/experiments/other-algorithms-baselines/DIAGNOSTICS-REPORT-GPU39.md)对照全量原版结果与冻结子集实验，再查[结构化依据](topics/fourier-backbone-landscape/experiments/other-algorithms-baselines/diagnostics/records/original-methods.json)。标准 UNC val 和诊断子集各有自己的样本分母。
+从[课题当前裁决](topics/projects/fourier-backbone-landscape/history/decisions.md)进入[定位发现](topics/projects/fourier-backbone-landscape/history/verified-measurements-2026-12-06.md)，打开 [E004 的计划与报告](topics/projects/fourier-backbone-landscape/experiments/E004-refcoco-position-mapping/README.md)，在[诊断报告](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/DIAGNOSTICS-REPORT-GPU39.md)对照全量原版结果与冻结子集实验，再查[结构化依据](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json)。标准 UNC val 和诊断子集各有自己的样本分母。
 
 模型、数据、原始逐题预测和大日志保存在执行服务器。历史文献的本机链接约定本仓库与只读 `MLLM/` 并列。
+
+## 登记和检查
+
+维护命令与简例见[工具说明](tools/README.md)。更新 Topic 状态或实验运行后，执行 `python tools/build_index.py`，再执行 `python tools/validate_repository.py`。选题、增加计算预算和处置研究方向按项目授权执行。
