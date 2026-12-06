@@ -3,13 +3,14 @@ import argparse
 import json
 import re
 import unicodedata
+import os
 from pathlib import Path
 from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL = ROOT.parent.parent / 'MLLM/maintenance/research/visual-token-compression-research/data/papers.jsonl'
+LOCAL = Path(os.environ.get("MLLM_ROOT", ROOT.parents[3] / "MLLM")) / 'maintenance/research/visual-token-compression-research/data/papers.jsonl'
 PROGRAM = 'https://cvpr.thecvf.com/virtual/2026/events/'
 
 

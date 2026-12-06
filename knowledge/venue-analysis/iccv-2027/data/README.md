@@ -18,7 +18,7 @@
 
 ## 复算命令
 
-从 `iccv-2027-taste/` 运行。统计只需 Python 标准库，并以只读方式打开兄弟项目的 `papers.jsonl`。抓取脚本另使用本机已有的 requests、Beautiful Soup 与 lxml；整表重抓需要网络。下面各目录均为可清理的回放区，官源变动会触发题名、目录规模或筛选决定复查。
+从 `knowledge/venue-analysis/iccv-2027/` 运行。统计只需 Python 标准库，并以只读方式打开兄弟项目的 `papers.jsonl`。抓取脚本另使用本机已有的 requests、Beautiful Soup 与 lxml；整表重抓需要网络。下面各目录均为可清理的回放区，官源变动会触发题名、目录规模或筛选决定复查。
 
 ```powershell
 python scripts/analyze_taste.py --check

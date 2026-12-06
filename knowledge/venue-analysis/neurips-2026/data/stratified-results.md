@@ -29,4 +29,4 @@
 
 **H4。** OV-Encoder 以固定 patch 预算下的表征效用为主，读到的作者版提供任务质量和内容、位置干预，未找到其压缩路径的推理墙钟测量。这给“所有已录用核心 VTC 均须报推理速度”提供版本限定的反例。其余 12 篇给出的实测边界差异很大；例如 G²TR 的 Table 3 是 decode 的 ms/token 和 prefill FLOPs，而 SAPrune 的政策流水线明确排除了真实机械执行和低层伺服。对具体速度声明，应在相应边界计时。[G²TR，p.8 Table 3](https://arxiv.org/pdf/2605.12309v4#page=8) · [SAPrune，pp.9、19](https://arxiv.org/pdf/2610.05273v1#page=19)
 
-从工作区运行 `python -B neurips-2026-taste/scripts/stratified_readings.py` 可重放哈希抽样、检查正文行与抽中 ID 一一对应并复算上表。脚本另外检查当前目录是否新增核心高展示，并提示当前海报分层与初筛冻结帧之间的差异。
+从工作区运行 `python -B knowledge/venue-analysis/neurips-2026/scripts/stratified_readings.py` 可重放哈希抽样、检查正文行与抽中 ID 一一对应并复算上表。脚本另外检查当前目录是否新增核心高展示，并提示当前海报分层与初筛冻结帧之间的差异。

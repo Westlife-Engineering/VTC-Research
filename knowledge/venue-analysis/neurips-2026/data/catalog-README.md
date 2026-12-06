@@ -40,9 +40,9 @@
 纯离线校验已实跑。重新抓取时，记录源文件哈希。脚本的 CSV 导出经同一官方表单实测，服务器生成导出所需时间可能为数分钟。
 
 ```powershell
-python -B neurips-2026-taste/scripts/catalog_screen.py --check
-python -B neurips-2026-taste/scripts/catalog_fetch.py schedule SCHEDULE.json
-python -B neurips-2026-taste/scripts/catalog_fetch.py abstracts ABSTRACTS.csv
-python -B neurips-2026-taste/scripts/catalog_build.py SCHEDULE.json --abstracts ABSTRACTS.csv
-python -B neurips-2026-taste/scripts/catalog_screen.py
+python -B knowledge/venue-analysis/neurips-2026/scripts/catalog_screen.py --check
+python -B knowledge/venue-analysis/neurips-2026/scripts/catalog_fetch.py schedule SCHEDULE.json
+python -B knowledge/venue-analysis/neurips-2026/scripts/catalog_fetch.py abstracts ABSTRACTS.csv
+python -B knowledge/venue-analysis/neurips-2026/scripts/catalog_build.py SCHEDULE.json --abstracts ABSTRACTS.csv
+python -B knowledge/venue-analysis/neurips-2026/scripts/catalog_screen.py
 ```

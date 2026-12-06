@@ -1,6 +1,6 @@
 # ICCV Taste 指标评估框架（面向 VTC 选题与投稿校准）
 
-> **用途**：将模糊主观的“顶会 Taste / 喜欢理论还是工程”转化为**可观测、可对比、可证伪的量化与定性指标体系**，供 GPT 执行大样本核验（见 [GPT-HANDOFF.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/iccv-2027-taste/GPT-HANDOFF.md)），并最终形成可嵌入 [vtc-literature-review-and-ideas/SKILL.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/.agents/skills/vtc-literature-review-and-ideas/SKILL.md) 阶段 5–7 的投稿契合度标尺。
+> **用途**：将模糊主观的“顶会 Taste / 喜欢理论还是工程”转化为**可观测、可对比、可证伪的量化与定性指标体系**，供 GPT 执行大样本核验（见 [GPT-HANDOFF.md](../GPT-HANDOFF.md)），并最终形成可嵌入 [vtc-literature-review-and-ideas/SKILL.md](../../../../.agents/skills/vtc-literature-review-and-ideas/SKILL.md) 阶段 5–7 的投稿契合度标尺。
 
 ---
 
@@ -97,6 +97,6 @@
 
 ## 四、指标如何闭环反哺后续 `IDEAS.md` 筛选？
 
-GPT 完成实证核验后，本框架不会停留在报告里，而是直接转化为 **2 个可操作组件** 接入 [vtc-literature-review-and-ideas/SKILL.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/.agents/skills/vtc-literature-review-and-ideas/SKILL.md)：
+GPT 完成实证核验后，本框架不会停留在报告里，而是直接转化为 **2 个可操作组件** 接入 [vtc-literature-review-and-ideas/SKILL.md](../../../../.agents/skills/vtc-literature-review-and-ideas/SKILL.md)：
 1. **在阶段 5（生成候选想法）与阶段 6（新颖性审计）**：增加 **ICCV 2027 Kill-Switch 预检**（源自 M5.1 & M4.1/M4.3），提前枪毙或强制改造“注定被判增量/套壳/仅老底座/伪加速”的构想。
 2. **在阶段 7（评分排序）**：**不篡改原科学价值轴 `V` 和冲刺可行性轴 `T`**（保持科学严谨性），而是新增独立的 **第三列 `Venue Fit (ICCV-27)`（1.0–5.0 分 + 叙事包装建议）**，由 GPT 实证校准后的权重决定，确保我们最终选出的题目**既有高科学价值 `V`，又踩准 ICCV 2027 的审美上限与实证底线**。

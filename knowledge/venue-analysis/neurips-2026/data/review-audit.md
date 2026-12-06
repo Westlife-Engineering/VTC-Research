@@ -45,7 +45,7 @@ Stateful 与 QViD 的可见评分同为 5/5/5，第三方目录对前者标 Reje
 
 ## 有原始 note 定位的外会拒稿参照
 
-沿用上次研究曾直接核读的 ICLR 负样本，只作跨会风险参照。ICLR 2026 的 **Hierarchical Adaptive Eviction** 在 AC 终评中仍留下两个具体问题，双注意力计分与 MustDrop 重合，首层删除索引广播到后层会错配。对理论假设与开销的质疑另有作者回应。**DTR** 和 **AdaptInfer** 也保留元评审及正式决定的原链接。它们的评审证据来自各自投稿事件，禁止用于计算 NeurIPS 拒稿原因。[原研究逐项编码](../../iccv-2027-taste/data/wp3-coding.jsonl) · [Hierarchical Adaptive Eviction 终评](https://openreview.net/forum?id=ulOwQZdSbT&noteId=6VD37BAXIy) · [正式决定](https://openreview.net/forum?id=ulOwQZdSbT&noteId=3M9tSIw4rA)
+沿用上次研究曾直接核读的 ICLR 负样本，只作跨会风险参照。ICLR 2026 的 **Hierarchical Adaptive Eviction** 在 AC 终评中仍留下两个具体问题，双注意力计分与 MustDrop 重合，首层删除索引广播到后层会错配。对理论假设与开销的质疑另有作者回应。**DTR** 和 **AdaptInfer** 也保留元评审及正式决定的原链接。它们的评审证据来自各自投稿事件，禁止用于计算 NeurIPS 拒稿原因。[原研究逐项编码](../../iccv-2027/data/wp3-coding.jsonl) · [Hierarchical Adaptive Eviction 终评](https://openreview.net/forum?id=ulOwQZdSbT&noteId=6VD37BAXIy) · [正式决定](https://openreview.net/forum?id=ulOwQZdSbT&noteId=3M9tSIw4rA)
 
 ## 复算
 

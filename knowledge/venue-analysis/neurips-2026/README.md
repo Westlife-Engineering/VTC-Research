@@ -9,7 +9,7 @@
 | 当届核心怎样筛出来，两届可比到哪里？ | [统计、分母和首发日期](STATS-REPORT.md) · [全会筛选台账](data/catalog-screened.jsonl) |
 | 普通海报和 Spotlight 在机制、理论和实测上有什么区别？ | [同题论文的关键对照](HIGH-TIERS-VS-POSTERS.md) · [13 篇分层读数和抽样框](data/stratified-results.md) |
 | 什么疑问能靠补实验解决？拒稿理由能查到多少？ | [评审证据](REVIEW-EVIDENCE.md) · [逐篇评审与元评审](data/review-audit.md) |
-| 想复用 ICCV 那次的探索顺序 | [社区初查](FORUM-RESEARCH.md) · [本次 handoff 与六条可证伪问题](GPT-HANDOFF.md) · [ICCV 原始执行单](../iccv-2027-taste/archive/GPT-HANDOFF.md) |
+| 想复用 ICCV 那次的探索顺序 | [社区初查](FORUM-RESEARCH.md) · [本次 handoff 与六条可证伪问题](GPT-HANDOFF.md) · [ICCV 原始执行单](../iccv-2027/archive/GPT-HANDOFF.md) |
 | 想核对具体数字或版本 | [数据与复算](data/README.md) · [独立终审与修订](AUDIT.md) |
 
 本轮按原 handoff 完成建表、分层阅读、综合与独立审查四个单元。评分依据是目前能设计出的证据；项目没有因此启动模型实验。

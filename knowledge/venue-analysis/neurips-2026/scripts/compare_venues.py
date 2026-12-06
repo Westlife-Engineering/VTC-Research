@@ -3,10 +3,11 @@ from collections import Counter
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POOL = ROOT.parent.parent / "MLLM/maintenance/research/visual-token-compression-research/data/papers.jsonl"
+POOL = Path(os.environ.get("MLLM_ROOT", ROOT.parents[3] / "MLLM")) / "maintenance/research/visual-token-compression-research/data/papers.jsonl"
 OUT = ROOT / "data/cross-venue.json"
 VENUES = ("NEURIPS", "ICLR", "ICML", "CVPR")
 

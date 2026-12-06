@@ -5,8 +5,8 @@
 | 想了解什么 | 从哪里开始 |
 | --- | --- |
 | 哪些问题已进入实验、哪些仍值得探索 | [课题总览与研究关系](topics/README.md) |
-| 如何判断一个压缩设计或挑选历史对照 | [VTC 分析框架](framework.md) · [领域版图](2026-vtc-landscape.md) · [经典研究索引](classic-vtc/INDEX.md) |
-| 阅读已有选题与会议分析 | [ICCV 调研](iccv-2027-taste/ICCV-TASTE.md) · [NeurIPS 调研](neurips-2026-taste/README.md) |
+| 如何判断一个压缩设计或挑选历史对照 | [VTC 分析框架](knowledge/framework.md) · [领域版图](knowledge/landscapes/2026-vtc-landscape.md) · [经典研究索引](knowledge/classic-vtc/INDEX.md) |
+| 阅读已有选题与会议分析 | [ICCV 调研](knowledge/venue-analysis/iccv-2027/ICCV-TASTE.md) · [NeurIPS 调研](knowledge/venue-analysis/neurips-2026/README.md) |
 | 如何比较质量、测速、保存运行证据 | [评测](protocols/benchmark-evaluation.md) · [测速](protocols/latency-measurement.md) · [复现与证据保存](protocols/reproducibility.md) |
 | 如何协作与查找历史入口 | [仓库协作约定](AGENTS.md) · [迁移路径](protocols/migration.md) |
 

@@ -143,12 +143,12 @@
 
 Batch 3 落盘、Batch 4 隔离审计验收通过的 `ICCV-2027-TASTE-RUBRIC.md` 必须包含以下 5 块，缺一不可：
 
-1. **H1–H6 假说裁决表**（对应 [TASTE-FRAMEWORK.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/iccv-2027-taste/TASTE-FRAMEWORK.md) §三）：逐条裁定 `支持 / 部分支持 / 证伪 / 证据不足`，列精确样本量与统计指标；凡修正了 [FORUM-RESEARCH.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/iccv-2027-taste/FORUM-RESEARCH.md) 初判的条目，保留简短纠错链。
+1. **H1–H6 假说裁决表**（对应 [TASTE-FRAMEWORK.md](../TASTE-FRAMEWORK.md) §三）：逐条裁定 `支持 / 部分支持 / 证伪 / 证据不足`，列精确样本量与统计指标；凡修正了 [FORUM-RESEARCH.md](../FORUM-RESEARCH.md) 初判的条目，保留简短纠错链。
 2. **一页纸“ICCV 2027 VTC 审美画像”**：用直白语言给出实证定位——在“纯数学定理 vs 原理型视觉洞察 vs 系统工程”、“纯图高负载 vs 图+视频双测 vs 纯视频”、“简洁单核 vs 多模块系统”等轴上，ICCV 的真实 Sweet Spot 与硬底线。
 3. **可嵌入 `SKILL.md` 阶段 5–7 的 `Venue Fit (ICCV-27)` 评分卡**：
    - **5 条硬红线（一票否决 / 强制改造触发器）**，逐条绑定 WP3/WP4 实证；
    - **5 维加权契合度（1.0–5.0 分）**，含 `1 / 3 / 5` 分锚点及权重依据，说明如何作为独立第三列与原科学价值 `V`、冲刺可行性 `T` 并列（不稀释 `V`）。
-4. **对 [2026-vtc-landscape.md](file:///c:/Users/ZENGZX/Desktop/VTC%20Research/2026-vtc-landscape.md) 六大候选方向的实证复盘与排序**：
+4. **对 [2026-vtc-landscape.md](../../../landscapes/2026-vtc-landscape.md) 六大候选方向的实证复盘与排序**：
    - 逐一给 **方向 1–6**（及 2 条降级诊断问题）打出 `Venue Fit (ICCV-27)` 分并核检红线；
    - 为 Top-3 方向各给出具体可执行的 **“ICCV 2027 定制改造方案”**（Fig.1 视觉钩子画法、必测 2–3 个现代底座、必打的 2026 强基线、规避 Findings 分流的做法，以及针对 2027-03 截稿的 3 个月倒排可行性判断）。
 5. **Batch 4 隔离审计记录（`AGENTS.md §6`）**：简明列出独立 Astra 审计抽检范围、发现的实质/结构问题、返修处置与最终状态（`verified` / `open-disagreement`）。
@@ -160,4 +160,4 @@ Batch 3 落盘、Batch 4 隔离审计验收通过的 `ICCV-2027-TASTE-RUBRIC.md`
 1. **绝不凭摘要猜正文指标**：未实际翻开 PDF 的条目，`reading_status` 必须为 `screened`，深层指标必须填 `not-inspected`；统计 Lift 时只用 `reading_status ∈ {partial, read}` 且标明真实分母。
 2. **绝不凭二手列表标 Oral/Highlight**：所有顶层标签必须附官方链接（`tier_source_url`）；核实不到一律写 `unverified`。
 3. **如实报告“零差异”与“数据不可得”**：若实证表明 ICCV 2025 与 CVPR 2026 在 VTC 上无统计显著 Taste 分化，必须如实写明“两者无显著差异，按 CVF 通用高标准 + 2027 时代底线执行”，**严禁为迎合“每个会 Taste 不同”的前提硬造差异**。
-4. **严守 `MLLM` 只读与目录整洁**：只读访问 `MLLM/.../papers.jsonl`；所有新建脚本、数据与报告一律写在 `iccv-2027-taste/`；完工前清理 `tmp/` 临时分片，不把子代理聊天记录存档进正式文档。
+4. **严守 `MLLM` 只读与目录整洁**：只读访问 `MLLM/.../papers.jsonl`；所有新建脚本、数据与报告一律写在 `knowledge/venue-analysis/iccv-2027/`；完工前清理 `tmp/` 临时分片，不把子代理聊天记录存档进正式文档。

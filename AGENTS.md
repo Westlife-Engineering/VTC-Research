@@ -87,7 +87,7 @@ Passing static checks only earns `static-ready`. Experimental escalation follows
 
 ## 6. Lightweight Stage-Boundary Review Gates
 
-Before locking major deliverables (`IDEAS.md`, `BASELINES.md`, `FINDING.md`), run a lightweight **two-part review** (prefer a fresh-context/independent reviewer subagent when available; otherwise run an explicit self-audit and note that it was not independent):
+Before locking major deliverables (`IDEAS.md`, experiment `PLAN.md`, topic `FINDINGS.md`), run a lightweight **two-part review** (prefer a fresh-context/independent reviewer subagent when available; otherwise run an explicit self-audit and note that it was not independent):
 
 1. **Substantive check**: spot-check primary source locators, comparability conditions, confounders, counter-evidence, and claim-to-evidence bounds.
 2. **Structural check**: verify paths, pinned commits/revisions, split isolation, config/command completeness, and raw log traceability.

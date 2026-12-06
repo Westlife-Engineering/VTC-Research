@@ -3,10 +3,11 @@ from collections import Counter, defaultdict
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-LIB = DATA.parents[2] / "MLLM/maintenance/research/visual-token-compression-research"
+LIB = Path(os.environ.get("MLLM_ROOT", DATA.parents[4] / "MLLM")) / "maintenance/research/visual-token-compression-research"
 
 
 def read_rows(path):

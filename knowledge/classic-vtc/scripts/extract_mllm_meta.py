@@ -2,12 +2,13 @@
 import hashlib
 import json
 import sys
+import os
 from pathlib import Path
 
 import pymupdf
 
 CLASSIC = Path(__file__).resolve().parents[1]
-MLLM = CLASSIC.parents[1] / "MLLM"
+MLLM = Path(os.environ.get("MLLM_ROOT", CLASSIC.parents[2] / "MLLM"))
 LIBRARY = MLLM / "maintenance/research/visual-token-compression-research"
 IDS = set("S033 S036 S037 S038 S040 S041 S042 S043 S044 S045 S046 S049 S051 S052 S053 S054 S055".split())
 OVERLAP = dict(zip("S035 S039 S047 S048 S050".split(),

@@ -14,7 +14,7 @@
 
 [2026 首份主会目录](schedule-2026.jsonl.gz)为压缩 JSONL，每篇保留 forum 或官方替代键、代表展示 ID、全部原始展示行 ID、题名、决定与摘要匹配状态。它保留了候选集之外的论文，供离线复核全会分母和比较日程更新。使用与[来源哈希](catalog-funnel.json)一致的两份原始文件，可以用 `scripts/schedule_manifest.py <schedule.json> <abstracts.csv>` 重建清单。
 
-在 `neurips-2026-taste/` 下运行。默认从固定的跨项目相对路径只读访问 MLLM 冻结的四会库。
+在 `knowledge/venue-analysis/neurips-2026/` 下运行。默认从固定的跨项目相对路径只读访问 MLLM 冻结的四会库。
 
 ```powershell
 python -B scripts/catalog_screen.py --check

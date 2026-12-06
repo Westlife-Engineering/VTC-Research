@@ -7,12 +7,13 @@ from collections import Counter
 from datetime import date
 from itertools import combinations
 from statistics import mean, median
+import os
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-LOCAL = ROOT.parent.parent / "MLLM/maintenance/research/visual-token-compression-research/data/papers.jsonl"
+LOCAL = Path(os.environ.get("MLLM_ROOT", ROOT.parents[3] / "MLLM")) / "maintenance/research/visual-token-compression-research/data/papers.jsonl"
 UNKNOWN = {"unknown", "not-inspected", "unverified", "", "unclear"}
 BUCKETS = ["01-pruning-selection", "02-merging-clustering", "03-pooling-aggregation",
            "04-resampling-latent", "05-transform-coding", "06-hybrid", "07-input-acquisition", "08-analysis-benchmark"]

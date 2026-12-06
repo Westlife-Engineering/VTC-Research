@@ -1,6 +1,6 @@
 # NeurIPS 2026 VTC 选题评分卡
 
-如果现在要给导师挑一个最先验证的题目，我选方向 5。理由是它有一项已发表、可以在原宿主上重测的现象，且只需一次交叉对照就能检验两种相互竞争的解释。方向 6 适合做系统论文，前提是能量出视觉编码器仍占多少实际时间。方向 4 适合长文档或多图服务负载，前提是能找到多轮真正共享的数据。以下排序针对拟议方案的证据设计，属于 workspace-inference。六项均未在本研究运行实验。[原六方向](../2026-vtc-landscape.md) · [同届正文对照](HIGH-TIERS-VS-POSTERS.md)
+如果现在要给导师挑一个最先验证的题目，我选方向 5。理由是它有一项已发表、可以在原宿主上重测的现象，且只需一次交叉对照就能检验两种相互竞争的解释。方向 6 适合做系统论文，前提是能量出视觉编码器仍占多少实际时间。方向 4 适合长文档或多图服务负载，前提是能找到多轮真正共享的数据。以下排序针对拟议方案的证据设计，属于 workspace-inference。六项均未在本研究运行实验。[原六方向](../../landscapes/2026-vtc-landscape.md) · [同届正文对照](HIGH-TIERS-VS-POSTERS.md)
 
 ## 评分依据
 
@@ -29,7 +29,7 @@
 | 诊断 A | 中低倍率下，表示偏移与读出失配 | 3 / 5 / 4 / 3 / 4 | 3.80 | 固定同一算子与物理预算，交叉校准、projector 适配和冻结读出。 |
 | 诊断 B | 按 ViT 通道分配频率预算 | 3 / 4 / 3 / 3 / 2 | 3.15 | 在独立图像及第二宿主复核通道分化，同时测下游证据损失。 |
 
-方向 3 的分数下调有具体文献依据。Stateful Token Reduction 已在 Nemotron-Nano-V2 VL 上比较 attention-only、Mamba-only、两者混用，并在同预算下消融衰减项；另与 Qwen3-VL 对照、分解实际耗时。重新换一个混合宿主不足以区分贡献。方向 1 则至少有 Retrv-R1 的候选级追加、VGR 的区域特征回放和 Glance-ETD 的局部像素重编码，现有项目记录也已将通用方案搁置。这两项判断依赖已有工作做过什么，与其展示或投稿结果无关。[Stateful Token Reduction，arXiv:2603.00198v2，pp.5–8 Tables 1、3–5](https://arxiv.org/pdf/2603.00198v2#page=5) · [Retrv-R1，NeurIPS 2025，pp.4–5](https://proceedings.neurips.cc/paper_files/paper/2025/file/fac28e6ecee78ddcaa938d10bc90cf50-Paper-Conference.pdf#page=4) · [方向 1 项目记录](../topics/coarse-to-fine-feature-expansion/LOG.md)
+方向 3 的分数下调有具体文献依据。Stateful Token Reduction 已在 Nemotron-Nano-V2 VL 上比较 attention-only、Mamba-only、两者混用，并在同预算下消融衰减项；另与 Qwen3-VL 对照、分解实际耗时。重新换一个混合宿主不足以区分贡献。方向 1 则至少有 Retrv-R1 的候选级追加、VGR 的区域特征回放和 Glance-ETD 的局部像素重编码，现有项目记录也已将通用方案搁置。这两项判断依赖已有工作做过什么，与其展示或投稿结果无关。[Stateful Token Reduction，arXiv:2603.00198v2，pp.5–8 Tables 1、3–5](https://arxiv.org/pdf/2603.00198v2#page=5) · [Retrv-R1，NeurIPS 2025，pp.4–5](https://proceedings.neurips.cc/paper_files/paper/2025/file/fac28e6ecee78ddcaa938d10bc90cf50-Paper-Conference.pdf#page=4) · [方向 1 项目记录](../../../topics/coarse-to-fine-feature-expansion/LOG.md)
 
 ### 前三项各自的第一张图与停止条件
 
@@ -43,4 +43,4 @@
 
 ## 对当前频域–空间课题的含义
 
-Braco 已在固定预算下同时比较纯变换、纯空间和混合，并拆过基与坐标的作用。现有 I1 更有区分力的实验是把 DCT 与池化粗格、各自得到的补槽位置图做交叉互换。要计入每个物理槽和选址成本，再按同一批 OCR/定位问题看正确答案与回退。若两种粗格都从同一个位置图受益，支持一般的选址价值；若只有对应的一组显著受益，才支持“细槽补的是特定粗格丢掉的信息”。以上是待测预测。这个研究与原六方向评分独立。[当前 I1 的设计与红队结论](../topics/freq-spatial-hybrid-vtc/IDEAS.md) · [Braco，arXiv:2609.35232v2，p.9 Fig. 5](https://arxiv.org/pdf/2609.35232v2#page=9)
+Braco 已在固定预算下同时比较纯变换、纯空间和混合，并拆过基与坐标的作用。现有 I1 更有区分力的实验是把 DCT 与池化粗格、各自得到的补槽位置图做交叉互换。要计入每个物理槽和选址成本，再按同一批 OCR/定位问题看正确答案与回退。若两种粗格都从同一个位置图受益，支持一般的选址价值；若只有对应的一组显著受益，才支持“细槽补的是特定粗格丢掉的信息”。以上是待测预测。这个研究与原六方向评分独立。[当前 I1 的设计与红队结论](../../../topics/freq-spatial-hybrid-vtc/IDEAS.md) · [Braco，arXiv:2609.35232v2，p.9 Fig. 5](https://arxiv.org/pdf/2609.35232v2#page=9)

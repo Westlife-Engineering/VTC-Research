@@ -27,6 +27,6 @@
 
 **先看方向 5 的预算反转。** 同一篇 RESTORE 论文、同一个 LLaVA-1.5-7B 宿主，给 VisPruner 加同一套修正，64 token 时 OCRBench 从 287 降到 273，128 token 时从 290 升到 294。这个反转比“再提高几个点”提供了更窄的起点。先复现，再交叉内容回填与位置处理，逐题记录修好了哪些、又弄错了哪些。[原文 Table 11，p.13](https://raw.githubusercontent.com/mlresearch/v306/main/assets/cho26b/cho26b.pdf#page=13)
 
-**正在做的频域–空间课题，直接把 Braco 放在第一行。** 它已经做过固定预算的频域与空间混合。可以区分的新问题是：换一种粗格后，哪些位置值得补细槽会不会随之改变？交换两种粗格选出的补槽位置，能检验收益究竟来自普遍较好的选点，还是特定粗格与局部证据的互补。[I1 当前定义](../topics/freq-spatial-hybrid-vtc/IDEAS.md) · [六方向评分及前三项的具体对照](NEURIPS-2026-TASTE-RUBRIC.md)
+**正在做的频域–空间课题，直接把 Braco 放在第一行。** 它已经做过固定预算的频域与空间混合。可以区分的新问题是：换一种粗格后，哪些位置值得补细槽会不会随之改变？交换两种粗格选出的补槽位置，能检验收益究竟来自普遍较好的选点，还是特定粗格与局部证据的互补。[I1 当前定义](../../../topics/freq-spatial-hybrid-vtc/IDEAS.md) · [六方向评分及前三项的具体对照](NEURIPS-2026-TASTE-RUBRIC.md)
 
 **读者路径。** 想判断结论可靠程度，先看[统计分母](STATS-REPORT.md)、[高展示与普通海报原文](HIGH-TIERS-VS-POSTERS.md)和[评审证据](REVIEW-EVIDENCE.md)。想复用流程，见[执行单](GPT-HANDOFF.md)、[数据与复算](data/README.md)及[独立审查记录](AUDIT.md)。

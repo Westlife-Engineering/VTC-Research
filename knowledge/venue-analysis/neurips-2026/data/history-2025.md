@@ -40,7 +40,7 @@
 
 ## 复算
 
-在 `neurips-2026-taste/` 目录使用 Python 3.9 或更新版本执行。当前官表 SHA-256 为 `73bbfc7fb9fbf4f52eae00cebe9cbc085f27493ee2294f2e29f326ef403986f8`。重新下载后若有目录变化，应核对候选变化与原有筛选决定。正文样本的出处和页码在上表。
+在 `knowledge/venue-analysis/neurips-2026/` 目录使用 Python 3.9 或更新版本执行。当前官表 SHA-256 为 `73bbfc7fb9fbf4f52eae00cebe9cbc085f27493ee2294f2e29f326ef403986f8`。重新下载后若有目录变化，应核对候选变化与原有筛选决定。正文样本的出处和页码在上表。
 
 ```powershell
 python -B scripts/history_catalog.py --fetch --snapshot "$env:TEMP/neurips-2025-orals-posters.json" --out data/history-candidates.jsonl --decisions data/history-screen-decisions.tsv

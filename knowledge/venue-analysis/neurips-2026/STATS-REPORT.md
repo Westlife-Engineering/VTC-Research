@@ -40,7 +40,7 @@
 | ICML | 33 | 11/33，33.3% | 9/33，27.3% | 15/33，45.5% | 34/98，34.7% |
 | CVPR | 71 | 6/71，8.5% | 23/71，32.4% | 23/71，32.4% | 24/156，15.4% |
 
-以 CVPR 对照，NeurIPS 狭义 mixed 比例高 23.6 个百分点。换成 ICLR 或 ICML，NeurIPS 分别低 3.8、1.3 个百分点。宽口径下三场 ML 会议内部的排序又改变。这个结果支持在这套已录用切片中区分 CVPR 与三个 ML 会，不能用来给 NeurIPS 单独设“必须有机制诊断”的标准。甚至在狭义 NeurIPS 池，旧库仍把 25/53 标为 extended，是否符合本轮核心问题需要重新纳排。[四会逐轴复算](data/cross-venue.json) · [原六会含 ICCV、ECCV，以及模态缺失的逐列说明](../iccv-2027-taste/archive/STATS-REPORT.md)
+以 CVPR 对照，NeurIPS 狭义 mixed 比例高 23.6 个百分点。换成 ICLR 或 ICML，NeurIPS 分别低 3.8、1.3 个百分点。宽口径下三场 ML 会议内部的排序又改变。这个结果支持在这套已录用切片中区分 CVPR 与三个 ML 会，不能用来给 NeurIPS 单独设“必须有机制诊断”的标准。甚至在狭义 NeurIPS 池，旧库仍把 25/53 标为 extended，是否符合本轮核心问题需要重新纳排。[四会逐轴复算](data/cross-venue.json) · [原六会含 ICCV、ECCV，以及模态缺失的逐列说明](../iccv-2027/archive/STATS-REPORT.md)
 
 ## 核心 Spotlight 用了哪些多模态底座？
 
