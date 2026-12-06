@@ -48,11 +48,6 @@ topics/**/experiments/**/*trace*.jsonl
 *.key
 *.dpapi
 
-# Rendered slide previews and visual inspection sheets
-/topics/fourier-backbone-landscape/PPT_report/assets/preview*/
-/topics/fourier-backbone-landscape/PPT_report/assets/*_inspection.png
-/topics/fourier-backbone-landscape/PPT_report/assets/early_qa.jpg
-
 # Server execution assets. Keep curated JSONL elsewhere in the research repository visible.
 /models/
 /data/
@@ -81,10 +76,16 @@ huggingface/token
 # Unclassified per-record exports. These directories contain curated research catalogues.
 *.jsonl
 *.jsonl.gz
-!/classic-vtc/papers.jsonl
-!/iccv-2027-taste/data/*.jsonl
-!/neurips-2026-taste/data/*.jsonl
+!/knowledge/classic-vtc/papers.jsonl
+!/knowledge/venue-analysis/iccv-2027/data/*.jsonl
+!/knowledge/venue-analysis/neurips-2026/data/*.jsonl
 .aws/credentials
 credentials.json
 service-account*.json
-!/neurips-2026-taste/data/schedule-2026.jsonl.gz
+!/knowledge/venue-analysis/neurips-2026/data/schedule-2026.jsonl.gz
+
+# Active portfolio: curated compact run index; raw server products stay ignored.
+!/topics/projects/*/experiments/*/results/runs.jsonl
+/topics/projects/*/reports/presentations/assets/preview*/
+/topics/projects/*/reports/presentations/assets/*_inspection.png
+/topics/projects/*/reports/presentations/assets/early_qa.jpg

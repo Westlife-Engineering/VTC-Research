@@ -1,0 +1,309 @@
+{
+  "experiment_id": "E005",
+  "run_id": "legacy-gpu39-scienceqa-crop-protocol-analysis",
+  "kind": "analysis",
+  "status": "passed",
+  "parent_run_ids": [
+    "legacy-gpu39-diag-scienceqa-vanilla-crop",
+    "legacy-gpu39-diag-scienceqa-vanilla-pad",
+    "legacy-gpu39-diag-scienceqa-vanilla-pad-eager",
+    "legacy-gpu39-diag-scienceqa-vanilla-crop-eager",
+    "legacy-gpu39-diag-scienceqa-vanilla-crop-recheck",
+    "legacy-gpu39-diag-scienceqa-official",
+    "legacy-gpu39-diag-scienceqa-official-eager",
+    "legacy-gpu39-diag-scienceqa-square-eager",
+    "legacy-gpu39-baselines-scienceqa-vanilla"
+  ],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/diag-inputs/scienceqa",
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-prep.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-square-prep.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-official-prep.json"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "05ab3f9ecf34d6617f81d892d11c0f9f32403082b43125fd00709bf2c2d63428",
+      "size_bytes": 47982658,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 1378,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence-files.json",
+      "member_index_sha256": "58cb8cdea7d68b36fe8fcab79c5c92a8163698396e302dfc41d2019dbf33bd6c"
+    },
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "5b72bdeef1918556b80b9f05063657d671ff05045ad910da63658ec01973863e",
+      "size_bytes": 10663812,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E005-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 368,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E005-evidence-files.json",
+      "member_index_sha256": "9e9d08265151fda7fb292dc6250d0f1bbbd49b49969839814849db3dba273062"
+    }
+  ],
+  "acceptance": {
+    "scope": "paired full split. The official-text variants change only the affected 32 questions.",
+    "n": 2017
+  },
+  "metrics": [
+    {
+      "name": "exact_match",
+      "value": 69.45959345562717,
+      "task": "scienceqa_img",
+      "arm": "padding · SDPA",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1401,
+      "task": "scienceqa_img",
+      "arm": "padding · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 0,
+      "task": "scienceqa_img",
+      "arm": "padding · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 0,
+      "task": "scienceqa_img",
+      "arm": "padding · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 67.92265741199802,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1370,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 71,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 102,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 67.92265741199802,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · recheck",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1370,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · recheck",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 71,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · recheck",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 102,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · recheck",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 67.92265741199802,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · official text",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1370,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 71,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 102,
+      "task": "scienceqa_img",
+      "arm": "crop · SDPA · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 69.50917203767972,
+      "task": "scienceqa_img",
+      "arm": "padding · eager",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1402,
+      "task": "scienceqa_img",
+      "arm": "padding · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 1,
+      "task": "scienceqa_img",
+      "arm": "padding · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 0,
+      "task": "scienceqa_img",
+      "arm": "padding · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 67.97223599405056,
+      "task": "scienceqa_img",
+      "arm": "crop · eager",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1371,
+      "task": "scienceqa_img",
+      "arm": "crop · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 72,
+      "task": "scienceqa_img",
+      "arm": "crop · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 102,
+      "task": "scienceqa_img",
+      "arm": "crop · eager",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "exact_match",
+      "value": 67.97223599405056,
+      "task": "scienceqa_img",
+      "arm": "crop · eager · official text",
+      "split": "test",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "correct",
+      "value": 1371,
+      "task": "scienceqa_img",
+      "arm": "crop · eager · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 72,
+      "task": "scienceqa_img",
+      "arm": "crop · eager · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 102,
+      "task": "scienceqa_img",
+      "arm": "crop · eager · official text",
+      "split": "test",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "E002",
+  "run_id": "legacy-gpu39-five-arm-ocrbench-f256",
+  "kind": "historical",
+  "status": "passed",
+  "parent_run_ids": [],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava/five-arm-turing-pair-v2/extend-f256-ocrbench-1000",
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/ocrbench-summary.json"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "2d8c6075e5ab2f664c1fb12ee943e58dbe6bdcfaeb027a5e9413f642941d2707",
+      "size_bytes": 50675157,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 2755,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence-files.json",
+      "member_index_sha256": "426542dd339f0e09bb7df26304793161a9ada8306468c2c36296f322af800a0e"
+    }
+  ],
+  "acceptance": {
+    "scope": "one completed native task arm; paired summary and exact samples traceable to original unit"
+  },
+  "metrics": [
+    {
+      "name": "ocrbench_accuracy",
+      "value": 0.308,
+      "task": "ocrbench",
+      "arm": "f256",
+      "split": "native-full",
+      "unit": "fraction",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/ocrbench-summary.json"
+    },
+    {
+      "name": "questions",
+      "value": 1000,
+      "task": "ocrbench",
+      "arm": "f256",
+      "split": "native-full",
+      "unit": "count"
+    }
+  ],
+  "hardware": {
+    "host": "gpu39",
+    "gpu": "RTX 2080 Ti",
+    "precision": "fp16"
+  },
+  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428"
+}

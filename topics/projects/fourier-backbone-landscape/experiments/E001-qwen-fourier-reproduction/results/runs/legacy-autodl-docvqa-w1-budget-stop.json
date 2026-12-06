@@ -1,0 +1,47 @@
+{
+  "experiment_id": "E001",
+  "run_id": "legacy-autodl-docvqa-w1-budget-stop",
+  "kind": "historical",
+  "status": "incomplete",
+  "parent_run_ids": [
+    "legacy-autodl-s2a-full-docvqa-val-w0"
+  ],
+  "artifact_uri": "ssh://autodl/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-docvqa_val-W1",
+  "historical_gap": "历史追溯登记。执行代码以已登记源码版本和历史记录追溯；执行工作树哈希及逐运行独立 Git 提交未登记。AutoDL 当前不可连接。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-docvqa-partial/summary.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-budget-stop.json"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://autodl/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-docvqa_val-W1",
+      "retention": "key",
+      "state": "pending"
+    }
+  ],
+  "acceptance": {
+    "scope": "interim prefix at budget stop; the later full W1 result has a separate record",
+    "paired_count": 2614,
+    "trace_rows": 2615
+  },
+  "metrics": [
+    {
+      "name": "anls",
+      "value": 0.9309171920783962,
+      "task": "docvqa_val",
+      "arm": "W0",
+      "split": "2614-paired-prefix",
+      "unit": "fraction",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-docvqa-partial/summary.json"
+    },
+    {
+      "name": "anls",
+      "value": 0.8472001846176497,
+      "task": "docvqa_val",
+      "arm": "W1",
+      "split": "2614-paired-prefix",
+      "unit": "fraction",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-docvqa-partial/summary.json"
+    }
+  ]
+}
