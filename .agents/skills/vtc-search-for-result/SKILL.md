@@ -9,7 +9,7 @@ description: 引导式工作流，用于基于已验证的 VTC Research 基线�
 
 ## 开始之前
 
-阅读 `VTC Research` 中的 `AGENTS.md`，以及当前课题目录（`topics/<category>/<topic_id>/`）下的 `STATUS.md`、`IDEAS.md`，以及选定实验的 `PLAN.md`、`results/` 和已有的 `REPORT.md`。
+阅读 `VTC Research` 中的 `AGENTS.md`，以及当前课题目录（`topics/<category>/<topic_id>/`）下的 `STATUS.md` 和课题 README 所链接的想法裁决，再读选定实验的 `PLAN.md`、`results/` 和已有的 `REPORT.md`。
 
 运行任何实验前先确认：
 

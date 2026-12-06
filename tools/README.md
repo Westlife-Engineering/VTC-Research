@@ -14,7 +14,7 @@
 ## 权威记录
 
 - Topic 的 STATUS.md 使用 YAML Frontmatter。需要 topic_id、category、status、execution_milestone 和 updated。可用 title、started 和 next_step 补充索引信息。
-- 实验 README.md 的 Frontmatter 使用 experiment_id、topic_id 和 title，PLAN.md 记录获准的科研问题和对照。
+- 实验 README.md 的 Frontmatter 使用 experiment_id、topic_id 和 title，stage、finding、next_step 各用一句话概括状态、核心结论和下一步。索引从这些字段生成，详细依据留在 REPORT.md。PLAN.md 记录获准的科研问题和对照。
 - topics/README.md 和各课题的 experiments/README.md 用 BEGIN GENERATED INDEX 与 END GENERATED INDEX HTML 注释围起生成区。人工正文、关系图和依据留在区域外。
 - 如需报告自动核对的数值表，用 BEGIN GENERATED METRICS 与 END GENERATED METRICS HTML 注释围住生成区。现有 GPU39 诊断报告使用自身的记录和校验脚本。
 

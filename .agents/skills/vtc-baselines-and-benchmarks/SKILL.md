@@ -9,7 +9,7 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 
 ## 开始之前
 
-阅读 `VTC Research` 中的 `AGENTS.md`（制定预算与公平性口径时可选参考`knowledge/framework.md` 第四、五层的成本分解、跨轮复用摊销及等 token / 等 FLOPs / 等延迟对比视角），以及当前课题目录（`topics/<category>/<topic_id>/`）下的 `STATUS.md`、`literature/LITERATURE.md` 和 `IDEAS.md`。确认选定想法、可用硬件、期望单次墙钟时间上限（优先**分钟级快速冲刺**以便快速迭代）与峰值显存包络。
+阅读 `VTC Research` 中的 `AGENTS.md`（制定预算与公平性口径时可选参考`knowledge/framework.md` 第四、五层的成本分解、跨轮复用摊销及等 token / 等 FLOPs / 等延迟对比视角），以及当前课题目录（`topics/<category>/<topic_id>/`）下的 `STATUS.md` 及课题 README 所链接的文献分册和想法裁决。确认选定想法、可用硬件、期望单次墙钟时间上限（优先**分钟级快速冲刺**以便快速迭代）与峰值显存包络。
 
 本阶段按 `AGENTS.md` §1 与 §4 拆分为两个独立检查点：
 
@@ -24,7 +24,7 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 
 ### 1. 选择基线
 
-从 `literature/LITERATURE.md`（及只读 `MLLM` 参考）出发，**同时补查往年经典强基线（2023–2025）与最新工作**（`visual-token-compression-research/` 当前仅为 2026 四会切片，切忌只从库内选基线）。选择最多 3–5 个契合研究问题的强基线（聚焦诊断型研究可更少）。每条基线记录：
+从上述文献分册（及只读 `MLLM` 参考）出发，**同时补查往年经典强基线（2023–2025）与最新工作**（`visual-token-compression-research/` 当前仅为 2026 四会切片，切忌只从库内选基线）。选择最多 3–5 个契合研究问题的强基线（聚焦诊断型研究可更少）。每条基线记录：
 
 - 论文、确切版本、发表状态及一句话简介。
 - 在选定假设下该对比为何公平。

@@ -2,6 +2,9 @@
 experiment_id: "E004"
 topic_id: "fourier-backbone-landscape"
 title: "RefCOCO 位置映射诊断"
+stage: "冻结子集诊断已验收"
+finding: "恢复原位置提高了 CDPruner 和 VisionZip 在冻结子集上的定位准确率。"
+next_step: "待决定是否扩大样本并检验选点差异。"
 ---
 
 # E004 · RefCOCO 位置映射诊断

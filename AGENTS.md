@@ -45,6 +45,8 @@ Keep lightweight versioned research records separate from heavy execution artifa
 
 - Locate topics in the [portfolio](topics/README.md). For historical commands use the [path map](protocols/migration.md). For every topic, `topics/<category>/<topic_id>/README.md` is the stable reading entry and `STATUS.md` is the only current decision. Its YAML frontmatter supplies topic_id, category, status, execution_milestone and updated to the generated portfolio. Keep human rationale, blockers, scope and next decisions in the body. Record dated superseded decisions in history; preserve frozen versions and negative evidence.
 - New literature directions start in candidates. Promote to projects on explicit research approval, retain completed thematic work in surveys, and archive a direction with the researcher's decision, evidence, rejected scope and reopening conditions. Search archived ideas during novelty checks. Each topic has one physical home; temporary status changes only update STATUS.
+- For existing topics, follow the README to the literature and idea records, including multi-part reviews. Consult the [cross-topic reading and decision index](knowledge/research-reuse.md) before a novelty review.
+- Candidates may use `probes/P001-<question>/` for a bounded pre-promotion check. Link it from the topic README. In one note record the question, stop condition, command/config, sample, outcome and evidence locator. Apply §1 execution authorization, including for GPU probes. On promotion, reference the original probe in the experiment plan.
 - Keep topic hypotheses in IDEAS.md, verified conclusions with boundaries in FINDINGS.md, studies in literature/, designs in designs/, and cross-experiment interpretation in reports/. Create files only when needed. Maintain one categorized [portfolio](topics/README.md) and its documented branch/reuse edges; regenerate shared index sections instead of editing their rows.
 - Use Workspace → Topic → Experiment → Run. A scientific question with a distinct comparison protocol gets a stable topic-scoped experiment ID. Changing hosts, seeds, process count or retrying uses run/attempt records. Register new IDs on the shared baseline before dispatch. Each experiment owns its plan, resolved configs, implementation, tests, compact results and report. Reuse verified implementations when the scientific protocols align and there are actual callers.
 - Read the [evaluation](protocols/benchmark-evaluation.md), [latency](protocols/latency-measurement.md) and [reproducibility](protocols/reproducibility.md) protocols. Source records drive report tables, indexes and run summaries. Record accepted, failed, incomplete and score-only runs; retain parentage and evidence hashes. Isolate independent run files across servers and resolve conflicting records against evidence before merging. A topic integrator verifies material decisions and authorization. Observe soft/hard resource budgets and the scientific scope.
@@ -116,7 +118,9 @@ Use this Tier 2/Tier 3 reference when designing a baseline, running an ablation,
 | **7. Claiming wall-clock speedup** | Prefill, throughput, and end-to-end latency can move in opposite directions; shorter generated answers can lower total time even while decoding slows down. | Time the exact claimed boundary on matched hardware, inputs, backend, precision, batch size, and warm-up. Record generated output lengths and pair timing with quality from the same config. | `wiki/efficiency/Resource-Ledger.md` ("近期视觉压缩"): in DSTP's Qwen setting, shorter outputs lowered total time while tokens/sec slightly dropped. |
 | **8. Claiming detail recovery or quality retention** | Cherry-picked fixes show recovery while hiding regressions; overall accuracy and retention-on-originally-correct items use different denominators. | On identical examples, count both wrong-to-right and right-to-wrong transitions. Name the reference and denominator for any recovery/retention rate, using qualitative cases to explain counted outcomes. | `maintenance/research/visual-token-compression-research/synthesis/directions/Q9.md` (Q9): VisionTrim fixed a wine-age item (18 -> 12) while both variants missed a brand item, without an overall recovery denominator. |
 
-## 8. CVLAB Shared GPU Servers
+## 8. 默认实验服务器 gpu39 与 gpu41
+
+后续实验优先在这两台共享服务器中选择。按单卡显存、可用卡数、已验证环境和任务预算选择目标机，启动前检查实时占用。
 
 | Host | SSH | GPUs |
 | --- | --- | --- |
@@ -127,8 +131,6 @@ Use this Tier 2/Tier 3 reference when designing a baseline, running an ablation,
 - If SSH times out, check whether the current network is the lab's wired LAN and whether `cvlab` is connected. If off-site, connect it and recheck TCP port 22 before retrying SSH. Use the credentials provided for the relevant login.
 - Both hosts are shared. Check live GPU and disk availability before authorized jobs. Keep your writes in your own workspace and leave other users' files and processes alone.
 
-## 9. AutoDL 实验服务器
+### 历史临时实例
 
-2026-12-03 起，Fourier 细粒度补测使用 AutoDL 北京 B 区单卡 RTX 4090。SSH 命令为 `ssh -p 40048 root@connect.bjb1.seetacloud.com`。首次连接观测到的 SSH 主机密钥指纹为 `SHA256:EPstg8jNN+u3Bs1JyQOqlBeq3w+a4VynoJAe48YnIV0`。
-
-当前 Windows 用户的 SSH 密码保存在工作区 Git 忽略的 `.tmp/autodl-40048.dpapi`。自动登录时在内存中使用 `win32crypt.CryptUnprotectData(path.read_bytes(), None, None, None, 1)[1].decode("utf-16-le")` 取得密码并传给 SSH 客户端。数据盘挂载在 `/root/autodl-tmp`，推荐将本 GitHub 仓库（`Westlife-Engineering/VTC-Research`）直接克隆至 `/root/autodl-tmp/VTC-Research/` 在服务器内有序维护脚本、配置与 Markdown 记录；虚拟环境位于系统盘 `/root/vtc-lmms-clean/env`，大体积权重/数据集/原始日志资产保留在数据盘 `/root/autodl-tmp/vtc-lmms-clean/`（由 `.gitignore` 隔离或存于仓外）。基础镜像为 Python 3.12.3、PyTorch 2.5.1+cu124。运行阶段和协议见[V2 实验计划](topics/projects/fourier-backbone-landscape/history/plans/GPT-EXP-PLAN-V2.md)。后续通过 GitHub 仓库做有选择的版本同步，不再零散 `scp` 同步回本地。
+2026-12 的 Fourier–Qwen 补测曾使用 AutoDL 单卡 RTX 4090。旧实例与数据盘路径仅用于追溯 E001。已保存的副本与待补档材料见 [E001 证据记录](topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/results/README.md)。

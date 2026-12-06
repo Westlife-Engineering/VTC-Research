@@ -2,6 +2,9 @@
 experiment_id: "E003"
 topic_id: "fourier-backbone-landscape"
 title: "LLaVA 同预算多方法基线"
+stage: "六臂评测与重评分已验收"
+finding: "RefCOCO 主表采用标准 UNC val 与原图坐标，DocVQA 使用多参考 ANLS。"
+next_step: "跨方法比较沿用已审计的评分口径。"
 ---
 
 # E003 · LLaVA 同预算多方法基线
