@@ -7,7 +7,7 @@
 ## 0. 核心原则与工作边界
 
 1. **硬件与目录隔离**：
-   - 执行机：**AutoDL 单卡 RTX 4090（24 GiB，原生支持 `bfloat16`）**，SSH 见 [AGENTS.md §9](../../../../../AGENTS.md#9-autodl-实验服务器)。
+   - 执行机：**AutoDL 单卡 RTX 4090（24 GiB，原生支持 `bfloat16`）**，历史 SSH 配置见[当时的 AGENTS.md §9](https://github.com/Westlife-Engineering/VTC-Research/blob/a019d3003c98b55e3fe72822db7c3c88ec107839/AGENTS.md#9-autodl-实验服务器)。
    - **新建干净环境（不碰旧 venv）**：在系统盘新建独立虚拟环境 `/root/vtc-lmms-clean/env`（Python 3.12 + PyTorch 2.5.1+cu124 + `transformers==4.51.3` + 完整 `lmms-eval@9a895c44` 依赖 + `Fourier-Compressor@3e30ffa8`），避免被旧环境残留包污染。
    - **仅复用已校验的大权重文件（省去重复下载 15 GB）**：数据盘 `/root/autodl-tmp/vtc-lmms-clean/models/` 下已通过 SHA 校验的两套权重直接只读复用：
      - **W0（Vanilla）**：`Qwen/Qwen2.5-VL-3B-Instruct`（`66285546d2b821cf421d4f5eb2576359d3770cd3`）

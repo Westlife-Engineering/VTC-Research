@@ -118,7 +118,9 @@ Use this Tier 2/Tier 3 reference when designing a baseline, running an ablation,
 | **7. Claiming wall-clock speedup** | Prefill, throughput, and end-to-end latency can move in opposite directions; shorter generated answers can lower total time even while decoding slows down. | Time the exact claimed boundary on matched hardware, inputs, backend, precision, batch size, and warm-up. Record generated output lengths and pair timing with quality from the same config. | `wiki/efficiency/Resource-Ledger.md` ("近期视觉压缩"): in DSTP's Qwen setting, shorter outputs lowered total time while tokens/sec slightly dropped. |
 | **8. Claiming detail recovery or quality retention** | Cherry-picked fixes show recovery while hiding regressions; overall accuracy and retention-on-originally-correct items use different denominators. | On identical examples, count both wrong-to-right and right-to-wrong transitions. Name the reference and denominator for any recovery/retention rate, using qualitative cases to explain counted outcomes. | `maintenance/research/visual-token-compression-research/synthesis/directions/Q9.md` (Q9): VisionTrim fixed a wine-age item (18 -> 12) while both variants missed a brand item, without an overall recovery denominator. |
 
-## 8. CVLAB Shared GPU Servers
+## 8. 默认实验服务器 gpu39 与 gpu41
+
+后续实验优先在这两台共享服务器中选择。按单卡显存、可用卡数、已验证环境和任务预算选择目标机，启动前检查实时占用。
 
 | Host | SSH | GPUs |
 | --- | --- | --- |
@@ -129,8 +131,6 @@ Use this Tier 2/Tier 3 reference when designing a baseline, running an ablation,
 - If SSH times out, check whether the current network is the lab's wired LAN and whether `cvlab` is connected. If off-site, connect it and recheck TCP port 22 before retrying SSH. Use the credentials provided for the relevant login.
 - Both hosts are shared. Check live GPU and disk availability before authorized jobs. Keep your writes in your own workspace and leave other users' files and processes alone.
 
-## 9. AutoDL 实验服务器
+### 历史临时实例
 
-2026-12-03 起，Fourier 细粒度补测使用 AutoDL 北京 B 区单卡 RTX 4090。SSH 命令为 `ssh -p 40048 root@connect.bjb1.seetacloud.com`。首次连接观测到的 SSH 主机密钥指纹为 `SHA256:EPstg8jNN+u3Bs1JyQOqlBeq3w+a4VynoJAe48YnIV0`。
-
-当前 Windows 用户的 SSH 密码保存在工作区 Git 忽略的 `.tmp/autodl-40048.dpapi`。自动登录时在内存中使用 `win32crypt.CryptUnprotectData(path.read_bytes(), None, None, None, 1)[1].decode("utf-16-le")` 取得密码并传给 SSH 客户端。数据盘挂载在 `/root/autodl-tmp`，推荐将本 GitHub 仓库（`Westlife-Engineering/VTC-Research`）直接克隆至 `/root/autodl-tmp/VTC-Research/` 在服务器内有序维护脚本、配置与 Markdown 记录；虚拟环境位于系统盘 `/root/vtc-lmms-clean/env`，大体积权重/数据集/原始日志资产保留在数据盘 `/root/autodl-tmp/vtc-lmms-clean/`（由 `.gitignore` 隔离或存于仓外）。基础镜像为 Python 3.12.3、PyTorch 2.5.1+cu124。运行阶段和协议见[V2 实验计划](topics/projects/fourier-backbone-landscape/history/plans/GPT-EXP-PLAN-V2.md)。后续通过 GitHub 仓库做有选择的版本同步，不再零散 `scp` 同步回本地。
+2026-12 的 Fourier–Qwen 补测曾使用 AutoDL 单卡 RTX 4090。旧实例与数据盘路径仅用于追溯 E001。已保存的副本与待补档材料见 [E001 证据记录](topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/results/README.md)。
