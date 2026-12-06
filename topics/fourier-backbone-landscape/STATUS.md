@@ -1,5 +1,100 @@
 # Fourier-Backbone VTC 调研进度
 
+## 2026-12-06 05:13 · gpu39 四基线五库全量评测与固定卡对测速交付
+
+**待拍板**（四基线五库全量评测与固定卡对测速已交付）。用户 2026-12-05 17:40 授权的 MQT-LLaVA、TokenPacker、VisionZip、CDPruner 四基线五库全量评测、与 Vanilla/F144 的同协议对比，以及固定卡对六臂正式测速，于 2026-12-06 05:13 全部完成并通过严格验收。执行进度 `small-scale-eval-done`（四基线五库全量），资源 `ready`（gpu39），最近运行 `passed`。算法、模型快照、精度、注意力实现、分辨率、token 预算与解码未改，未用降精度处理显存。工作区改动未提交 Git。
+
+质量为百分数（OCRBench 为得分点数，满分 1000）；时间为毫秒，GPU 8/9 固定卡对上 20 次预热加 100 次记录的均值。数字为 `local-measurement`。
+
+| 臂 | 进入语言模型的 token | GQA | ScienceQA-IMG | OCRBench | DocVQA val | RefCOCO IoU / ACC@0.5 | 连续 prefill | 64-token 端到端 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vanilla | 576 | 61.93 | 69.46 | 314 | 21.45 | 48.86 / 56.20 | 230.1 | 2400.0 |
+| Fourier F144 | 144 | 61.69 | 68.91 | 293 | 17.40 | 51.88 / 64.45 | 100.5 | 2318.7 |
+| MQT-LLaVA | 144 | 61.33 | 67.13 | 276 | 14.88 | 49.13 / 56.74 | 102.1 | 2278.9 |
+| TokenPacker | 144 | 62.09 | 70.55 | 304 | 18.32 | 49.94 / 59.48 | 100.8 | 2267.5 |
+| VisionZip | 144（120 + 24） | 58.02 | 69.01 | 304 | 18.85 | 19.37 / 4.80 | 100.8 | 2318.6 |
+| CDPruner | 144（投影后 576 剪到 144） | 60.12 | 68.77 | 290 | 19.45 | 20.92 / 4.78 | 139.7 | 2298.0 |
+
+Vanilla 与 F144 的 RefCOCO 为上一轮独占运行的锚点，其余为 2026-12-05 至 12-06 的本轮结果。逐库明细、新旧锚点对账（41,888 条回答零差异）、测速条件、资源与变更记录、异常清单见[运行记录](experiments/other-algorithms-baselines/RUN-REPORT-GPU39.md)。产物在 `~/vtc-runs/other-algorithms-baselines/`，汇总 `paired-summary.json`，验收脚本在 `experiments/other-algorithms-baselines/audit/`。
+
+待研究者决定的事项（均未授权、未执行）：是否据本轮结果更新课题判断（SYNTHESIS、IDEAS、FINDING）；是否对四篇论文的特有提示与预算做校准（论文 Vanilla 行只在 GQA 与 ScienceQA-IMG 上对齐，OCRBench、DocVQA val、RefCOCO val 未与论文对账）；是否对 VisionZip 与 CDPruner 在 RefCOCO 上的失效做单因素诊断；是否提交 Git。
+
+**2026-12-06 05:13 RefCOCO val 四新臂验收通过，本轮全部完成**。四个新臂各 36 个分块、25,080 条表达式，原生 scorer 逐块重算与记录值一致，同块六臂输入指纹相同，无空回答。Vanilla IoU 48.8605、ACC@0.5 56.2002，F144 51.8824、64.4537（沿用锚点）；MQT 49.1274、56.7424；TokenPacker 49.9430、59.4777；VisionZip 19.3655、4.8046；CDPruner 20.9211、4.7807。证据 `acceptance/refcoco/refcoco.json`。
+
+- VisionZip 与 CDPruner 的指代定位接近失效：ACC@0.5 约为 Vanilla 的十二分之一，Vanilla 答对的 14,095 条里各有约 13,200 条变错。两臂按固定版本的官方机制执行并已复核，其余四库分数与论文量级一致。预测框系统性偏宽偏矮（约 0.44–0.50 × 0.33，真值约 0.36 × 0.55），纵向中心误差 0.20–0.21，其余四臂为 0.04–0.05。一个与现象相符但未经消融验证的解释：两者不训练，直接从 576 个网格 token 里选约四分之一，规则网格被打散；MQT、TokenPacker、F144 是训练过的 144 token 重采样器。两篇论文的 arXiv 全文没有 RefCOCO 或 grounding 类评测（VisionZip arXiv:2412.04467v2；CDPruner 即《Beyond Attention or Similarity…》arXiv:2506.10967v2，2026-12-06 读取 HTML 版），没有可对比的公开数字。
+- 调度收尾：主队列每臂单流，按实测每块约 13 分钟，VisionZip 单流要到 06:25 前后。00:14 起在 GPU 0/1 另开一个 dispatcher 接走 CDPruner 的 018–035 块；03:14 放占位进程让主队列不再派发，在跑单元跑完后 03:25:22 以 SIGINT 停止主 dispatcher（退出码 130），随后按剩余分块起了 7 个尾段 dispatcher。03:26 一次启动失误把已验收的 MQT/024 重跑，约 1 分钟后停止并改为两个单臂 dispatcher，没有产生重复验收。全部 dispatcher 在 04:04–05:13 间正常退出（退出码 0）。
+
+**2026-12-05 18:05 用户补充测速规则**（已写入[实验计划](experiments/other-algorithms-baselines/EXPERIMENT-PLAN.md)）。质量评测可与其他用户共用 GPU；正式测速必须独占卡对。最近有人在用 GPU 就先搁置测速、做其余任务；其余任务全部完成后仍无干净窗口则停下等待，不改测速口径。
+
+**2026-12-05 18:10 用户决定**：运行期磁盘下限由 30 GiB 降为 5 GiB，调度器已改为 `DISK_FLOOR`，续跑签名不再包含调度器自身。正在运行的 GQA 调度实例仍是旧代码，下次启动生效。同时按「质量评测可共卡」的决定，调度器允许质量评测以空闲卡为主卡、他人单作业卡为副卡组对（副卡留 2 GiB 余量），测速仍只用完全空闲的卡；ScienceQA-IMG 调度器已在 tmux `oab-scienceqa` 待命。
+
+**2026-12-05 19:30 GQA 双锚点对账通过**。同入口新跑 Vanilla 7,790/12,578（61.9335%，GPU 5/6）、F144 7,759/12,578（61.6871%，GPU 8/9），与旧轮本机逐题一致：目标、题面、过滤后回答 12,578/12,578 相同，逐题得分零变化，提示/掩码/像素/RGB/prefill 指纹零差异，原生 scorer 重评分零不符。论文 Vanilla 参照为 MQT/TokenPacker 62.0%、VisionZip/CDPruner 61.9%。证据 `~/vtc-runs/other-algorithms-baselines/acceptance/gqa-anchors.json`。GQA 其余四臂与 ScienceQA 运行中，CDPruner GQA 开跑后启动 OCRBench、DocVQA val 与 RefCOCO。
+
+**2026-12-05 20:07 ScienceQA-IMG 双锚点对账通过**。同入口新跑 Vanilla 1,401/2,017（69.4596%，GPU 4/1 共用卡对）、F144 1,390/2,017（68.9142%，GPU 6/5），与旧轮逐题一致，原生重评分零不符。论文 Vanilla 参照：VisionZip/CDPruner 69.5%（本机 −0.0404 pp，对齐），MQT 66.8%（本机 +2.6596 pp，沿用上轮提示格式诊断并单列），TokenPacker 缺该项。19:51 起 OCRBench、DocVQA val、RefCOCO 调度器已在各自 tmux 会话运行。证据 `acceptance/scienceqa-anchors.json`。
+
+**2026-12-05 20:50 GQA 与 ScienceQA-IMG 六臂全量验收通过**。两库六臂输入指纹逐题配对，覆盖完整，原生 scorer 逐题重评分零不符，空答案为零。
+
+| 臂 | GQA 正确数 /12,578 | 对 Vanilla | ScienceQA-IMG 正确数 /2,017 | 对 Vanilla |
+| --- | ---: | ---: | ---: | ---: |
+| Vanilla（576 token） | 7,790（61.9335%） | — | 1,401（69.4596%） | — |
+| Fourier F144 | 7,759（61.6871%） | −0.2465 pp | 1,390（68.9142%） | −0.5454 pp |
+| MQT-LLaVA | 7,714（61.3293%） | −0.6042 pp | 1,354（67.1294%） | −2.3302 pp |
+| TokenPacker | 7,810（62.0925%） | +0.1590 pp | 1,423（70.5503%） | +1.0907 pp |
+| VisionZip | 7,298（58.0219%） | −3.9116 pp | 1,392（69.0134%） | −0.4462 pp |
+| CDPruner | 7,562（60.1208%） | −1.8127 pp | 1,387（68.7655%） | −0.6941 pp |
+
+数字均为 `local-measurement`，命令、卡号与路径在各单元 `done.json`，证据 `acceptance/gqa.json` 与 `acceptance/scienceqa.json`。VisionZip 在 GQA 上的大幅下降与论文自身一致：arXiv:2412.04467v2 Table 1 在 LLaVA-1.5-7B 上报告保留 128 token 时 GQA 57.6、192 token 时 59.3（Vanilla 61.9），论文无 144 token 的行，Table 8 的配比为 108+20 与 162+30；本地 120+24 是接入时自定的拆分（`baseline_entry.py:53`）。记录在 `acceptance/visionzip-paper-context.md`。
+
+**2026-12-05 21:20 共卡运行与正确性保障**。对方用户随后在每张卡常驻一个约 1 GiB 作业，18:10 的配对规则排不出卡对；20:50 起质量单元的两个角色都可落在带一个外来作业的卡上（空闲 ≥ 9,050 MiB），CDPruner 首卡要求 ≥ 9,900 MiB，加载自检失败自动重排队。RefCOCO 调度器于 20:50:41 由执行代理重启以加载新规则，在跑的 mqt 第 001 块从头重跑。用户 21:06 确认：重新排队无所谓，须保证在跑单元的跑分正确。保障依据：
+- 共卡不改变结果的实证：OCRBench 共卡运行的 Vanilla 314/1000、F144 293/1000 与上一轮独占卡的结果逐题回答相同，连同 GQA 与 ScienceQA-IMG，两臂共 31,190 题零差异（`acceptance/ocrbench-anchors.json`）。
+- 固定版本的 lmms-eval 在生成异常时直接抛出（`models/simple/llava.py` 的 `except` 首句为 `raise e`），入口脚本对每条样本断言视觉长度与 prefill，失败或残缺的单元不被验收。
+- 在跑单元用 `audit/inflight.py` 逐题比对输入指纹，21:15 时 8 个在跑单元全部一致。
+- 截至 21:15 启动期显存自检失败 4 次（RefCOCO visionzip/000 与 001、OCRBench tokenpacker、DocVQA f144），均未加载模型、不计入结果；调度器已把它们排到各自队列末尾重跑（每单元至多 3 次）。
+
+**2026-12-05 21:35 固定卡对正式测速启动**。遥测显示 21:10:36 之后整机没有外来 GPU 进程。用户 21:30 决定抓住空窗：最先空出的卡对立即用于六臂串行测速，外来进程回到固定卡对就中止。OCRBench、DocVQA val、RefCOCO val 已完成的锚点与新臂结果：OCRBench Vanilla 314/1000、F144 293/1000，与上一轮逐题一致。RefCOCO mqt 的 000–002 块与 TokenPacker 的 000–001 块已验收。21:35:07 测速调度器在 GPU 8/9 启动 Vanilla，交接时基准调度器暂停 0.8 秒、无在跑单元受损；每秒一查的污染守卫与五秒遥测同时留档。测速期间其余四对继续跑基准单元。其余四库的验收、RefCOCO 全量与最终汇总未完成。规则与命令见[实验计划](experiments/other-algorithms-baselines/EXPERIMENT-PLAN.md)的「抓住空窗」一节。
+
+**2026-12-05 22:00 OCRBench 六臂全量验收通过；测速在 GPU 8/9 续跑**。六臂输入逐题配对，零空答案，原生 scorer 逐题重评分零不符。Vanilla 314/1000、F144 293（−2.1）、MQT 276（−3.8）、TokenPacker 304（−1.0）、VisionZip 304（−1.0）、CDPruner 290（−2.4），差值为 OCRBench 得分点数；两个锚点与上一轮独占结果逐题相同。证据 `acceptance/ocrbench.json`。
+
+- Vanilla 测速臂 21:35:07–21:42:57 完成，遥测 90 个采样内固定卡对上只有本用户的一个进程、整机无外来进程。
+- 对方的 8 个约 1.26 GiB 进程于 21:45:08 回到 GPU 0–7，未进入固定卡对。
+- 发现调度缺口：单元结束后先放卡锁再校验结果，约 2 秒内别的调度器可以接手该卡对。Vanilla 测速通过后 RefCOCO 调度器据此接手了 GPU 8/9。已修改调度器：单元结束后先在仍持锁的同一卡对上启动下一个单元，再放锁。仓外 `launch/test_handoff.py` 回归四项通过（连续三臂持锁无缺口、交接口遇外来进程时让出后续跑、续跑不重测、并行与失败重排队不共用卡）。子脚本未改动，已验收单元的签名不受影响。
+- 21:56:21 新测速调度器在 GPU 8/9 接手，Vanilla 按已验收结果跳过，从 F144 臂起串行；旧调度器停止时无在跑单元，无损失。污染守卫重新挂上。
+
+**2026-12-05 22:20 DocVQA 双锚点通过；正式测速改为受控条件并重测六臂**。DocVQA val 共卡运行的 Vanilla ANLS 21.4467%（5,349 题）与上一轮独占结果逐题相同，MQT 14.8804%（−6.5664 pp）。至此已对账的锚点回答共 36,539 条（GQA、ScienceQA-IMG、OCRBench 各两臂，DocVQA val 的 Vanilla），新旧两轮之间零差异；DocVQA 的 F144 待其单元跑完后对账。DocVQA 的绝对值比一些公开报告低约 6 pp，与上一轮一致。当晚核对确认本机口径正确：lmms-eval 旧版对多参考答案的 anls 逐个参考计分并二值化（issue #363，2024-11-01 维护者确认 docvqa、infovqa 被高估），固定版本 `9a895c44…` 把完整参考列表传给 `anls`，逐题分含 988 条中间值；同一批预测按旧逻辑计分，Vanilla 为 27.99%，比正确值 21.45% 高 6.54 pp。证据与脚本 `audit/anls_check.py` 见[运行记录](experiments/other-algorithms-baselines/RUN-REPORT-GPU39.md)。
+
+- 首个测速会话（21:35–22:20，`formal-profile-unpinned/`）固定卡对上无他人进程，但解码段在约 34–36 与 44–46 ms/token 两个档位间切换，各臂落档不同，不作正式结果；Vanilla 连续 prefill 229.4 ms、TokenPacker 64-token 端到端 2,376 ms 与上一轮同页数字一致。成因未证实。
+- 22:20 起六臂在 GPU 8/9 全部重测：计时进程钉在 GPU 所在的 NUMA 节点 0，本轮其余进程在节点 1，基准单元原地暂停（不丢进度），每 0.5 秒采样计时线程位置与两张卡的频率、功耗、降频原因，守卫每秒检查外来进程。
+
+**2026-12-05 23:02 固定卡对六臂正式测速完成并通过验收**。有序卡对 GPU 8/9（`GPU-941193d1-…`、`GPU-5884d538-…`），每臂 20 次预热加 100 次记录，六臂串行，22:20–23:02。每臂窗口内固定卡对上只有本用户的一个计时进程，无外来进程；计时主线程全程在节点 0，同一物理核无忙线程。DocVQA 第 56438 页，Vanilla prefill 长度 637，其余 205。数值为 `local-measurement`，均值 ± 标准差，单位 ms。
+
+| 臂 | 连续 prefill | 1-token 端到端 | 16-token 端到端 | 64-token 端到端 | 相对 Vanilla 的加速（prefill / 1 / 16 / 64） | 双卡峰值 allocated（MiB） |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Vanilla（576） | 230.1 ± 0.9 | 268.8 ± 1.5 | 778.4 ± 6.8 | 2400.0 ± 21.7 | 1.00 / 1.00 / 1.00 / 1.00 | 7739 / 6566 |
+| Fourier F144 | 100.5 ± 2.8 | 136.6 ± 2.9 | 657.3 ± 6.0 | 2318.7 ± 25.0 | 2.29 / 1.97 / 1.18 / 1.04 | 7473 / 6352 |
+| MQT-LLaVA | 102.1 ± 1.7 | 138.3 ± 2.0 | 646.8 ± 6.9 | 2278.9 ± 25.2 | 2.25 / 1.94 / 1.20 / 1.05 | 7450 / 6352 |
+| TokenPacker | 100.8 ± 3.1 | 136.5 ± 2.9 | 643.0 ± 12.0 | 2267.5 ± 37.2 | 2.28 / 1.97 / 1.21 / 1.06 | 7505 / 6352 |
+| VisionZip | 100.8 ± 2.3 | 137.4 ± 1.9 | 655.4 ± 2.8 | 2318.6 ± 8.2 | 2.28 / 1.96 / 1.19 / 1.04 | 7641 / 6352 |
+| CDPruner | 139.7 ± 0.8 | 176.5 ± 1.3 | 674.9 ± 3.5 | 2298.0 ± 10.8 | 1.65 / 1.52 / 1.15 / 1.04 | 7953 / 6352 |
+
+连续 prefill 从视觉塔到首 logits；端到端为无插桩的整段请求。各臂 64-token 段的每 token 时间为 33.7–34.6 ms，压缩臂的端到端收益主要来自 prefill。CDPruner 的 prefill 比其余 144-token 臂多约 39 ms，来自请求路径上的 CLIP 文本塔与 DPP 选择。与上一轮同页结果相比，Vanilla 与 F144 的连续 prefill 分别为 228.5 与 102.1 ms，本轮 230.1 与 100.5 ms。证据 `acceptance/formal-profile/profile.json`、`placement.json`、`telemetry.jsonl`、`timing-sampler.jsonl`；首个未受控会话的记录在 `formal-profile-unpinned/`。基准单元于 23:02:40 恢复。
+
+**2026-12-06 00:20 DocVQA val 六臂全量验收通过；RefCOCO 加开第二个 dispatcher**。DocVQA val（5,349 题，ANLS）六臂输入逐题配对，无空答案，原生重评分零不符；F144 与上一轮独占结果逐题相同。至此新旧两轮已对账的锚点回答共 41,888 条，零差异。
+
+| 臂 | DocVQA val ANLS | 对 Vanilla |
+| --- | ---: | ---: |
+| Vanilla | 21.4467% | — |
+| Fourier F144 | 17.3950% | −4.0518 pp |
+| MQT-LLaVA | 14.8804% | −6.5664 pp |
+| TokenPacker | 18.3177% | −3.1290 pp |
+| VisionZip | 18.8465% | −2.6002 pp |
+| CDPruner | 19.4486% | −1.9982 pp |
+
+数值为 `local-measurement`，证据 `acceptance/docvqa.json`；绝对水平偏低的原因是 lmms-eval 旧版计分 bug（见 22:20 一条）。DocVQA 调度器于 2026-12-05 23:57:46 正常退出。RefCOCO 每臂同一时间只跑一个分块，CDPruner 每块约 13 分钟，单流要到 07:15 前后；GPU 0/1 自 DocVQA 结束后空闲，00:14:18 起另开一个只使用 GPU 0/1 的 dispatcher 接走 CDPruner 的 018–035 块（输出 `full-refcoco-b/`），主 dispatcher 继续其余分块。单元协议、代码与续跑签名不变，`audit_refcoco.py` 改为可列多个目录，同一分块在两个目录都被验收会报错。
+
+## 2026-12-05 16:29 · gpu39 四基线接入与双卡短跑完成
+
+**待拍板**（四基线全量执行）。本阶段 Tier 3 短跑 `small-scale-eval-done`，本轮短跑资源 `ready`，最近运行 `passed`。MQT-LLaVA、TokenPacker、VisionZip、CDPruner 与 Vanilla、F144 在双 RTX 2080 Ti 上通过五库短跑与同页计时，共 12/12 单元，150 条原生结果，输入全部配对。两个锚点 50/50 条输出与已验收全量预测相同。上一轮已提交为 `e1c353d`。新脚本、静态计划和短跑报告在 gpu39 工作树交接。下一阶段先锁定 GQA 全量锚点，再续四库和固定卡对正式计时。[四基线短跑报告](experiments/other-algorithms-baselines/SMOKE-REPORT-GPU39.md) · [CI 入口](experiments/other-algorithms-baselines/README.md)
+
 ## 2026-12-05 11:14 · gpu39 Fourier-LLaVA 原计划与 RefCOCO 验收完成
 
 **已完成**（gpu39 Tier 3 本轮）。执行进度 `bounded-repro-verified`，资源 `ready`，最近运行 `passed`。原计划 85/85 单元，20 格全量质量与 3,600 条测速记录验收。Vanilla ScienceQA-IMG +2.66 pp 单列未对齐，保留正式和 CQM-A 对照。RefCOCO validation 180/180 分块，每臂 25,080 条，逐题对齐与七项原生分数重聚合通过。本轮 GPU 进程释放。 [运行与验收报告](experiments/fourier-llava/RUN-REPORT-GPU39.md) · [实验计划](experiments/fourier-llava/EXPERIMENT-PLAN.md)
