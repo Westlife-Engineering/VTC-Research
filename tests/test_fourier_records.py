@@ -26,7 +26,8 @@ class FourierRecordsTest(unittest.TestCase):
     def test_archived_report_tables(self):
         report = (BASELINES / "DIAGNOSTICS-REPORT-GPU39.md").read_text(encoding="utf-8")
         lines = report.split("\n")
-        tables = diag_report_tables.all_tables(diag_report_tables.load())
+        facts = json.loads(diag_report_tables.FACTS.read_bytes())
+        tables = diag_report_tables.all_tables(facts)
         blocks = list(diag_report_tables.blocks(report))
         self.assertCountEqual([name for name, _, _ in blocks], tables.keys())
         for name, start, end in blocks:
