@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--topic", required=True)
     parser.add_argument("--title", required=True)
     parser.add_argument("--category", choices=CATEGORIES, default="candidate")
-    parser.add_argument("--status", choices=STATUSES, default="active")
+    parser.add_argument("--status", choices=STATUSES)
     args = parser.parse_args()
     root = args.root.resolve()
     try:
@@ -27,10 +27,13 @@ def main():
             folder = root / "topics" / CATEGORIES[args.category][0] / args.topic
             template = ROOT / "templates" / "topic"
             readme = (template / "README.md").read_text(encoding="utf-8")
+            readme += "\n" + (template / f"{args.category}.md").read_text(encoding="utf-8")
             status_body = (template / "STATUS.md").read_text(encoding="utf-8")
             today = date.today().isoformat()
             metadata = {"topic_id": args.topic, "title": args.title,
-                        "category": args.category, "status": args.status,
+                        "category": args.category, "status": args.status or {
+                            "survey": "completed", "archive": "archived"
+                        }.get(args.category, "active"),
                         "execution_milestone": "not-run", "started": today, "updated": today}
             folder.mkdir(parents=True)
             write_new(folder / "README.md", readme.replace("{title}", args.title))

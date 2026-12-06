@@ -37,4 +37,3 @@ class FourierRecordsTest(unittest.TestCase):
                 self.assertEqual(lines[start:end], tables[name])
                 if name in diag_report_tables.TABLE_HEADS:
                     self.assertEqual(lines[start - 2:start], diag_report_tables.TABLE_HEADS[name])
-
