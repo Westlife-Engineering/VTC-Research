@@ -1,0 +1,62 @@
+{
+  "experiment_id": "E001",
+  "run_id": "legacy-autodl-s2a-full-ocrbench-w0",
+  "kind": "inference",
+  "status": "passed",
+  "parent_run_ids": [],
+  "artifact_uri": "ssh://autodl/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-ocrbench-W0",
+  "historical_gap": "历史追溯登记。执行代码以已登记源码版本和历史记录追溯；执行工作树哈希及逐运行独立 Git 提交未登记。AutoDL 当前不可连接。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-diagnostics/summary.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/config.json"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://autodl/root/autodl-tmp/vtc-lmms-clean/logs/s2a-ocr-complete",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "0a91e123113fcea3f8f0c70e260329772a854e03973eec02bb5a6806f4772483",
+      "size_bytes": 400720,
+      "persistent_uri": "file:///C:/Users/ZENGZX/Desktop/VTC%20Research/data/vtc-evidence/fourier-backbone-landscape/s2a-ocr-complete.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 20
+    }
+  ],
+  "metrics": [
+    {
+      "name": "ocrbench_accuracy",
+      "value": 0.783,
+      "task": "ocrbench",
+      "arm": "W0",
+      "split": "test",
+      "unit": "fraction",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E001-qwen-fourier-reproduction/s2a-diagnostics/summary.json"
+    },
+    {
+      "name": "questions",
+      "value": 1000,
+      "task": "ocrbench",
+      "arm": "W0",
+      "split": "test",
+      "unit": "count"
+    }
+  ],
+  "command": "python -m lmms_eval --model qwen2_5_vl --model_args pretrained=/root/autodl-tmp/vtc-lmms-clean/models/Qwen2.5-VL-3B-Instruct/66285546d2b821cf421d4f5eb2576359d3770cd3\\,min_pixels=200704\\,max_pixels=1806336\\,dtype=bfloat16\\,attn_implementation=sdpa --tasks ocrbench --batch_size 1 --log_samples --output_path /root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-ocrbench-W0/results ",
+  "hardware": {
+    "host": "autodl",
+    "gpu": "RTX 4090",
+    "gpu_count": 1,
+    "precision": "bfloat16"
+  },
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+  "dataset_revision": "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+  "split": "test",
+  "artifacts": {
+    "cli_seconds": 907,
+    "peak_allocated_bytes": 8409170432,
+    "raw_results": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-ocrbench-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064242_results.json",
+    "raw_samples": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-ocrbench-W0/results/Qwen2.5-VL-3B-Instruct__66285546d2b821cf421d4f5eb2576359d3770cd3/20261203_064242_samples_ocrbench.jsonl",
+    "trace": "/root/autodl-tmp/vtc-lmms-clean/logs/s2a-full-ocrbench-W0/trace.jsonl"
+  }
+}

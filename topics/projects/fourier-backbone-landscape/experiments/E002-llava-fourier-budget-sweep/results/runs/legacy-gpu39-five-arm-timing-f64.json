@@ -1,0 +1,91 @@
+{
+  "experiment_id": "E002",
+  "run_id": "legacy-gpu39-five-arm-timing-f64",
+  "kind": "historical",
+  "status": "passed",
+  "parent_run_ids": [],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava/five-arm-turing-pair-v2",
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "2d8c6075e5ab2f664c1fb12ee943e58dbe6bdcfaeb027a5e9413f642941d2707",
+      "size_bytes": 50675157,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 2755,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence-files.json",
+      "member_index_sha256": "426542dd339f0e09bb7df26304793161a9ada8306468c2c36296f322af800a0e"
+    }
+  ],
+  "acceptance": {
+    "scope": "timing-arm aggregate; individual attempts and all statistical values in timing-stats.csv"
+  },
+  "metrics": [
+    {
+      "name": "clean",
+      "value": 2374.8577236756682,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    },
+    {
+      "name": "ttft",
+      "value": 107.94455606490374,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    },
+    {
+      "name": "prefill",
+      "value": 43.792649307250976,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    },
+    {
+      "name": "compressor",
+      "value": 0.3221353596448898,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    },
+    {
+      "name": "tpot",
+      "value": 35.6285451156374,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    },
+    {
+      "name": "continuous",
+      "value": 68.49599288940429,
+      "task": "single-page-latency",
+      "arm": "f64",
+      "split": "64-generated-tokens",
+      "unit": "ms",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E002-llava-fourier-budget-sweep/summaries/847ef2fd3bce1b38/efficiency.csv"
+    }
+  ],
+  "hardware": {
+    "host": "gpu39",
+    "gpu": "RTX 2080 Ti",
+    "precision": "fp16"
+  },
+  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428"
+}

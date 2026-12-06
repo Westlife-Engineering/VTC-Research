@@ -1,0 +1,923 @@
+{
+  "experiment_id": "E004",
+  "run_id": "legacy-gpu39-refcoco-position-analysis",
+  "kind": "analysis",
+  "status": "passed",
+  "parent_run_ids": [
+    "legacy-gpu39-diag-refcoco-cdpruner",
+    "legacy-gpu39-diag-refcoco-visionzip",
+    "legacy-gpu39-diag-refcoco-cdpruner-control",
+    "legacy-gpu39-diag-refcoco-visionzip-control",
+    "legacy-gpu39-diag-refcoco-cdpruner-rpme",
+    "legacy-gpu39-diag-refcoco-visionzip-clip",
+    "legacy-gpu39-diag-refcoco-cdpruner-sparse-recheck",
+    "legacy-gpu39-diag-refcoco-visionzip-rpme-recheck",
+    "legacy-gpu39-diag-refcoco-cdpruner-gap",
+    "legacy-gpu39-diag-refcoco-cdpruner-tail",
+    "legacy-gpu39-diag-refcoco-visionzip-gap",
+    "legacy-gpu39-diag-refcoco-visionzip-tail",
+    "legacy-gpu39-diag-refcoco-cdpruner-shuffle",
+    "legacy-gpu39-diag-refcoco-visionzip-shuffle",
+    "legacy-gpu39-diag-refcoco-cdpruner-spread",
+    "legacy-gpu39-diag-refcoco-visionzip-spread",
+    "legacy-gpu39-diag-refcoco-cdpruner-uniform",
+    "legacy-gpu39-diag-refcoco-visionzip-uniform",
+    "legacy-gpu39-diag-refcoco-visionzip-anchors",
+    "legacy-gpu39-five-arm-refcoco-vanilla",
+    "legacy-gpu39-five-arm-refcoco-f144",
+    "legacy-gpu39-baselines-refcoco-mqt",
+    "legacy-gpu39-baselines-refcoco-tokenpacker",
+    "legacy-gpu39-baselines-refcoco-visionzip",
+    "legacy-gpu39-baselines-refcoco-cdpruner"
+  ],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/diag-inputs/refcoco",
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-sample.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "2d8c6075e5ab2f664c1fb12ee943e58dbe6bdcfaeb027a5e9413f642941d2707",
+      "size_bytes": 50675157,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 2755,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence-files.json",
+      "member_index_sha256": "426542dd339f0e09bb7df26304793161a9ada8306468c2c36296f322af800a0e"
+    },
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "05ab3f9ecf34d6617f81d892d11c0f9f32403082b43125fd00709bf2c2d63428",
+      "size_bytes": 47982658,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 1378,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence-files.json",
+      "member_index_sha256": "58cb8cdea7d68b36fe8fcab79c5c92a8163698396e302dfc41d2019dbf33bd6c"
+    },
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "1798fc8411c324a0b23449d82cc08ae9710c5394eff6ae16f344dab52df8a80f",
+      "size_bytes": 42101395,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E004-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 1181,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E004-evidence-files.json",
+      "member_index_sha256": "a840a4f4f325924b35a26d69e9a5649b3d56d877e6b4a802bc7b4f55c19fbb97"
+    }
+  ],
+  "acceptance": {
+    "scope": "frozen paired subset, controls and interventions, coordinate restoration",
+    "images": 128,
+    "expressions": 955
+  },
+  "metrics": [
+    {
+      "name": "ACC@0.5",
+      "value": 3.4554973821989527,
+      "task": "refcoco",
+      "arm": "cdpruner · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 18.86219495238583,
+      "task": "refcoco",
+      "arm": "cdpruner · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 33,
+      "task": "refcoco",
+      "arm": "cdpruner · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 0,
+      "task": "refcoco",
+      "arm": "cdpruner · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 0,
+      "task": "refcoco",
+      "arm": "cdpruner · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 1.0471204188481675,
+      "task": "refcoco",
+      "arm": "cdpruner · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 8.859420249416658,
+      "task": "refcoco",
+      "arm": "cdpruner · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 10,
+      "task": "refcoco",
+      "arm": "cdpruner · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 5,
+      "task": "refcoco",
+      "arm": "cdpruner · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 28,
+      "task": "refcoco",
+      "arm": "cdpruner · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 54.13612565445026,
+      "task": "refcoco",
+      "arm": "cdpruner · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 49.9040276688766,
+      "task": "refcoco",
+      "arm": "cdpruner · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 517,
+      "task": "refcoco",
+      "arm": "cdpruner · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 488,
+      "task": "refcoco",
+      "arm": "cdpruner · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 4,
+      "task": "refcoco",
+      "arm": "cdpruner · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 17.69633507853403,
+      "task": "refcoco",
+      "arm": "cdpruner · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 25.7373877947385,
+      "task": "refcoco",
+      "arm": "cdpruner · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 169,
+      "task": "refcoco",
+      "arm": "cdpruner · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 150,
+      "task": "refcoco",
+      "arm": "cdpruner · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 14,
+      "task": "refcoco",
+      "arm": "cdpruner · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 26.17801047120419,
+      "task": "refcoco",
+      "arm": "cdpruner · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 35.505598870529916,
+      "task": "refcoco",
+      "arm": "cdpruner · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 250,
+      "task": "refcoco",
+      "arm": "cdpruner · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 227,
+      "task": "refcoco",
+      "arm": "cdpruner · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 10,
+      "task": "refcoco",
+      "arm": "cdpruner · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 11.518324607329843,
+      "task": "refcoco",
+      "arm": "cdpruner · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 24.54555472781359,
+      "task": "refcoco",
+      "arm": "cdpruner · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 110,
+      "task": "refcoco",
+      "arm": "cdpruner · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 105,
+      "task": "refcoco",
+      "arm": "cdpruner · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 28,
+      "task": "refcoco",
+      "arm": "cdpruner · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 54.345549738219894,
+      "task": "refcoco",
+      "arm": "cdpruner · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 50.072073267616,
+      "task": "refcoco",
+      "arm": "cdpruner · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 519,
+      "task": "refcoco",
+      "arm": "cdpruner · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 489,
+      "task": "refcoco",
+      "arm": "cdpruner · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 3,
+      "task": "refcoco",
+      "arm": "cdpruner · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 26.073298429319372,
+      "task": "refcoco",
+      "arm": "cdpruner · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 35.8896467150788,
+      "task": "refcoco",
+      "arm": "cdpruner · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 249,
+      "task": "refcoco",
+      "arm": "cdpruner · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 225,
+      "task": "refcoco",
+      "arm": "cdpruner · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 9,
+      "task": "refcoco",
+      "arm": "cdpruner · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 38.84816753926702,
+      "task": "refcoco",
+      "arm": "visionzip · anchors",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 40.591082286461074,
+      "task": "refcoco",
+      "arm": "visionzip · anchors",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 371,
+      "task": "refcoco",
+      "arm": "visionzip · anchors",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 340,
+      "task": "refcoco",
+      "arm": "visionzip · anchors",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 1,
+      "task": "refcoco",
+      "arm": "visionzip · anchors",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 3.350785340314136,
+      "task": "refcoco",
+      "arm": "visionzip · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 16.908961047933307,
+      "task": "refcoco",
+      "arm": "visionzip · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 32,
+      "task": "refcoco",
+      "arm": "visionzip · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 0,
+      "task": "refcoco",
+      "arm": "visionzip · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 0,
+      "task": "refcoco",
+      "arm": "visionzip · contiguous",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 1.1518324607329844,
+      "task": "refcoco",
+      "arm": "visionzip · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 8.61224830996486,
+      "task": "refcoco",
+      "arm": "visionzip · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 11,
+      "task": "refcoco",
+      "arm": "visionzip · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 7,
+      "task": "refcoco",
+      "arm": "visionzip · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 28,
+      "task": "refcoco",
+      "arm": "visionzip · gap",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 39.47643979057592,
+      "task": "refcoco",
+      "arm": "visionzip · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 40.24386428044079,
+      "task": "refcoco",
+      "arm": "visionzip · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 377,
+      "task": "refcoco",
+      "arm": "visionzip · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 350,
+      "task": "refcoco",
+      "arm": "visionzip · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 5,
+      "task": "refcoco",
+      "arm": "visionzip · rpme",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 14.24083769633508,
+      "task": "refcoco",
+      "arm": "visionzip · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 24.452985335835695,
+      "task": "refcoco",
+      "arm": "visionzip · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 136,
+      "task": "refcoco",
+      "arm": "visionzip · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 112,
+      "task": "refcoco",
+      "arm": "visionzip · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 8,
+      "task": "refcoco",
+      "arm": "visionzip · shuffle",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 18.638743455497384,
+      "task": "refcoco",
+      "arm": "visionzip · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 29.32080056876028,
+      "task": "refcoco",
+      "arm": "visionzip · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 178,
+      "task": "refcoco",
+      "arm": "visionzip · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 153,
+      "task": "refcoco",
+      "arm": "visionzip · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 7,
+      "task": "refcoco",
+      "arm": "visionzip · spread",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 8.900523560209423,
+      "task": "refcoco",
+      "arm": "visionzip · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 22.379529113622645,
+      "task": "refcoco",
+      "arm": "visionzip · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 85,
+      "task": "refcoco",
+      "arm": "visionzip · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 74,
+      "task": "refcoco",
+      "arm": "visionzip · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 21,
+      "task": "refcoco",
+      "arm": "visionzip · tail",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 38.010471204188484,
+      "task": "refcoco",
+      "arm": "visionzip · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 39.647069054941205,
+      "task": "refcoco",
+      "arm": "visionzip · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 363,
+      "task": "refcoco",
+      "arm": "visionzip · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 335,
+      "task": "refcoco",
+      "arm": "visionzip · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 4,
+      "task": "refcoco",
+      "arm": "visionzip · true",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 19.581151832460733,
+      "task": "refcoco",
+      "arm": "visionzip · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "IoU",
+      "value": 30.306320231889682,
+      "task": "refcoco",
+      "arm": "visionzip · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "correct",
+      "value": 187,
+      "task": "refcoco",
+      "arm": "visionzip · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "wrong_to_right",
+      "value": 160,
+      "task": "refcoco",
+      "arm": "visionzip · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "right_to_wrong",
+      "value": 5,
+      "task": "refcoco",
+      "arm": "visionzip · uniform",
+      "split": "unc-frozen-128-images-955",
+      "unit": "count",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/refcoco-position-matrix.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 75.18324607329843,
+      "task": "refcoco",
+      "arm": "vanilla · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 80.83769633507853,
+      "task": "refcoco",
+      "arm": "f144 · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 77.27748691099477,
+      "task": "refcoco",
+      "arm": "tokenpacker · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 73.717277486911,
+      "task": "refcoco",
+      "arm": "mqt · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 3.350785340314136,
+      "task": "refcoco",
+      "arm": "visionzip · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 3.4554973821989527,
+      "task": "refcoco",
+      "arm": "cdpruner · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 54.345549738219894,
+      "task": "refcoco",
+      "arm": "cdpruner_sparse · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 39.47643979057592,
+      "task": "refcoco",
+      "arm": "visionzip_rpme · archived",
+      "split": "unc-frozen-128-images-955",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/diagnostics-analysis.json"
+    }
+  ],
+  "dataset_revision": "a5dff0b3194715fda69b2d6a0d2aaafb41eaa407"
+}

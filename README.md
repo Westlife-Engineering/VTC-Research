@@ -12,9 +12,11 @@
 
 ## 跟读一次 Fourier 定位实验
 
-从[课题当前裁决](topics/projects/fourier-backbone-landscape/history/decisions.md)进入[定位发现](topics/projects/fourier-backbone-landscape/history/verified-measurements-2026-12-06.md)，打开 [E004 的计划与报告](topics/projects/fourier-backbone-landscape/experiments/E004-refcoco-position-mapping/README.md)，在[诊断报告](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/DIAGNOSTICS-REPORT-GPU39.md)对照全量原版结果与冻结子集实验，再查[结构化依据](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json)。标准 UNC val 和诊断子集各有自己的样本分母。
+1. 从[课题当前裁决](topics/projects/fourier-backbone-landscape/STATUS.md)进入[经验证的发现](topics/projects/fourier-backbone-landscape/FINDINGS.md)。
+2. 阅读 [E004 位置映射实验](topics/projects/fourier-backbone-landscape/experiments/E004-refcoco-position-mapping/README.md)与[诊断对照表](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/DIAGNOSTICS-REPORT-GPU39.md)，区分标准 UNC val 和 955 条表达式的冻结子集。
+3. 查阅[位置矩阵分析 Run](topics/projects/fourier-backbone-landscape/experiments/E004-refcoco-position-mapping/results/runs/legacy-gpu39-refcoco-position-analysis.json)、[单臂 RPME 推理 Run](topics/projects/fourier-backbone-landscape/experiments/E004-refcoco-position-mapping/results/runs/legacy-gpu39-diag-refcoco-cdpruner-rpme.json)与[持久化证据回读方法](topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/results/README.md)。
 
-模型、数据、原始逐题预测和大日志保存在执行服务器。历史文献的本机链接约定本仓库与只读 `MLLM/` 并列。
+模型、原始预测与详细日志在各 Run 标明的外部位置。文献页中指向兄弟 `MLLM/` 的相对链接供配套本机知识库使用；浏览 GitHub 时可循同页的一手论文、代码或来源标识查阅。只读知识库的本机校验器支持通过 `MLLM_ROOT` 指定其位置。
 
 ## 登记和检查
 

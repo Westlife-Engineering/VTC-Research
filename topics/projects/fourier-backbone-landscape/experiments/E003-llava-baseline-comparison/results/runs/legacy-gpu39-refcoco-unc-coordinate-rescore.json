@@ -1,0 +1,1190 @@
+{
+  "experiment_id": "E003",
+  "run_id": "legacy-gpu39-refcoco-unc-coordinate-rescore",
+  "kind": "score-only",
+  "status": "passed",
+  "parent_run_ids": [
+    "legacy-gpu39-five-arm-refcoco-vanilla",
+    "legacy-gpu39-five-arm-refcoco-f144",
+    "legacy-gpu39-baselines-refcoco-mqt",
+    "legacy-gpu39-baselines-refcoco-tokenpacker",
+    "legacy-gpu39-baselines-refcoco-visionzip",
+    "legacy-gpu39-baselines-refcoco-cdpruner"
+  ],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/acceptance/refcoco/refcoco.json",
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/replay_refcoco_audit.py",
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/BENCHMARK-AUDIT-GPU39.md"
+  ],
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/fourier-llava",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "2d8c6075e5ab2f664c1fb12ee943e58dbe6bdcfaeb027a5e9413f642941d2707",
+      "size_bytes": 50675157,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 2755,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E002-evidence-files.json",
+      "member_index_sha256": "426542dd339f0e09bb7df26304793161a9ada8306468c2c36296f322af800a0e"
+    },
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "retention": "key",
+      "state": "persisted",
+      "sha256": "05ab3f9ecf34d6617f81d892d11c0f9f32403082b43125fd00709bf2c2d63428",
+      "size_bytes": 47982658,
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence.tar.gz",
+      "verified_at": "2026-12-07",
+      "archive_members": 1378,
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence-files.json",
+      "member_index_sha256": "58cb8cdea7d68b36fe8fcab79c5c92a8163698396e302dfc41d2019dbf33bd6c"
+    }
+  ],
+  "acceptance": {
+    "scope": "offline CPU replay, frozen native/UNC membership and coordinate transforms",
+    "unc_members_sha256": "03e4249cbdc63ecff7961bfed4a6789963322bea6649eb9c10fbf696d8280508",
+    "n_unc": 10834
+  },
+  "metrics": [
+    {
+      "name": "IoU",
+      "value": 48.8605,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.7121,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 83.441,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 56.2002,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 10.3907,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.327,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 88.5845,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 48.6168,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.5019,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 83.1733,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 55.7689,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 10.0609,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.3046,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 88.7299,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 61.3261,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 94.545,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 88.4438,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 74.6446,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 43.7235,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 4.4674,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 90.1421,
+      "task": "refcoco",
+      "arm": "vanilla",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 51.8824,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.9952,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 85.307,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 64.4537,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 14.5654,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.5702,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 90.0718,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 51.3569,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.6312,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 84.4656,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 63.513,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 14.1037,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.5723,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 89.6253,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 66.7103,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 94.6188,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 89.1361,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 80.0905,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 59.0548,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 10.5409,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 90.8898,
+      "task": "refcoco",
+      "arm": "f144",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 49.1274,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.6005,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 83.2895,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 56.7424,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 11.2081,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.1794,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 88.429,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 48.3413,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.4558,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 82.6288,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 54.6613,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 10.4209,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.1754,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 87.8438,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 60.4573,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 94.4342,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 87.5023,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 73.3801,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 42.0159,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 4.6797,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 89.1822,
+      "task": "refcoco",
+      "arm": "mqt",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 49.943,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.9713,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 84.1866,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 59.4777,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 11.6427,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.3429,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 89.2624,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 49.6213,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 93.6589,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 83.7641,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 58.6395,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 11.3439,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.3692,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 88.813,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 63.1861,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 94.5911,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 88.7115,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 77.1183,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 49.3908,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 5.3535,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 90.4006,
+      "task": "refcoco",
+      "arm": "tokenpacker",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 19.3655,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 62.1411,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 27.4123,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 4.8046,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.7695,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0997,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 49.3022,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 19.0772,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 61.2978,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 26.9706,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 4.5689,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.7753,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0738,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 48.717,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 17.3776,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 58.5287,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 22.0879,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 3.8859,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.4984,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0554,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 40.8067,
+      "task": "refcoco",
+      "arm": "visionzip",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 20.9211,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 66.7943,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 31.2121,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 4.7807,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.4904,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0758,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 50.6539,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "all_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 20.7265,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 66.6605,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 30.9304,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 4.3936,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.4892,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0738,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 50.5261,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_native",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "IoU",
+      "value": 19.3166,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.1",
+      "value": 64.7037,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.3",
+      "value": 25.6138,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.5",
+      "value": 4.3751,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.7",
+      "value": 0.5446,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "ACC@0.9",
+      "value": 0.0646,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    },
+    {
+      "name": "Center_ACC",
+      "value": 43.6312,
+      "task": "refcoco",
+      "arm": "cdpruner",
+      "split": "unc_unpadded",
+      "unit": "percent",
+      "source": "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/diagnostics/records/original-methods.json"
+    }
+  ],
+  "command": "python3 -B replay_refcoco_audit.py /home/zengzx/vtc-runs/other-algorithms-baselines/acceptance/refcoco/refcoco.json",
+  "evaluator_revision": "da5cd8f8fab81ec6b6e01a90405e2441bf9ad4f04818dbdd5128d1c364528444"
+}

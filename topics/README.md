@@ -3,6 +3,42 @@
 正式项目、候选方向、专题调研和归档方向按科研用途组织。每个课题在自己的 STATUS.md 记录当前处置、执行里程碑和待决事项。历史摘要见[迁移前的课题总览](PORTFOLIO-HISTORY-2026-12-06.md)。
 
 <!-- BEGIN GENERATED INDEX -->
+
+## 正式项目（1）
+
+| 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-06 | bounded-repro-verified | 待决定论文提示校准，以及何时恢复暂缓的诊断。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
+
+## 候选方向（5）
+
+| 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [后 Fourier 路 1 · 地址 vs 内容解耦早压](candidates/address-content-decoupled-vtc/README.md) | 待拍板 | 2026-12-01 | 2026-12-02 | not-run | 等待 Tier 3 授权，按先导协议检验自然双向反转。 | [STATUS](candidates/address-content-decoupled-vtc/STATUS.md) |
+| [路线 1 · 可变预算与原生分辨率](candidates/fourier-any-budget-native-res/README.md) | 暂缓 | 2026-12-01 | 2026-12-01 | not-run | 保留多页先导及止损条件，主训练暂缓。 | [STATUS](candidates/fourier-any-budget-native-res/STATUS.md) |
+| [路线 3 · 通道与空间非对称压缩](candidates/fourier-channel-space-asymmetric/README.md) | 待拍板 | 2026-12-01 | 2026-12-01 | not-run | 等待研究者决定是否开展 Tier-P。 | [STATUS](candidates/fourier-channel-space-asymmetric/STATUS.md) |
+| [路线 4 · 统一理解与生成](candidates/fourier-unified-gen-understanding/README.md) | 暂缓 | 2026-12-01 | 2026-12-01 | not-run | 保留单卡保真探针，等待达到恢复主实验的条件。 | [STATUS](candidates/fourier-unified-gen-understanding/STATUS.md) |
+| [后 Fourier 路 2 · 边际纠错双速长视频](candidates/marginal-error-routed-video-dit/README.md) | 暂缓 | 2026-12-01 | 2026-12-02 | not-run | 先验证真实草稿计时、锚收益与逐层 K，再复议主轮。 | [STATUS](candidates/marginal-error-routed-video-dit/STATUS.md) |
+
+## 专题调研（4）
+
+| 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [并行方向 2 · 分块局部频空混合压缩](surveys/block-local-freq-spatial-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存同选区、同槽数与等训练的对照方案。 | [STATUS](surveys/block-local-freq-spatial-vtc/STATUS.md) |
+| [并行方向 1 · 弹性频空配比与异构接口](surveys/elastic-freq-spatial-interface/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存弹性配比与异构接口资料供后续设计复用。 | [STATUS](surveys/elastic-freq-spatial-interface/STATUS.md) |
+| [并行方向 3 · DCT+残差 vs 特征金字塔](surveys/freq-vs-feature-pyramid-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存频域与金字塔机制对照及单卡探针设计。 | [STATUS](surveys/freq-vs-feature-pyramid-vtc/STATUS.md) |
+| [并行方向 4 · 超越 Haar 的小波与几何变换压缩](surveys/wavelet-geometric-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存小波与几何变换的分册、证据卡和复用入口。 | [STATUS](surveys/wavelet-geometric-vtc/STATUS.md) |
+
+## 历史归档（5）
+
+| 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [特征级粗压缩与按需局部展开](archive/coarse-to-fine-feature-expansion/README.md) | 已归档 | 2026-11-29 | 2026-11-29 | not-run | 当前课题已收口，新增机制差异时可复议。 | [STATUS](archive/coarse-to-fine-feature-expansion/STATUS.md) |
+| [路线 2 · 频域记忆与混合线性骨干](archive/fourier-hybrid-linear-backbone/README.md) | 已终止 | 2026-12-01 | 2026-12-01 | not-run | 当前 V2 方法终止。长视觉上下文仍可复用缓存账本。 | [STATUS](archive/fourier-hybrid-linear-backbone/STATUS.md) |
+| [频域–空间混合压缩](archive/freq-spatial-hybrid-vtc/README.md) | 已归档 | 2026-11-29 | 2026-11-30 | not-run | 原独立课题收口，I1 保留为未来可复用消融。 | [STATUS](archive/freq-spatial-hybrid-vtc/STATUS.md) |
+| [后 Fourier 路 4 · 物理块稀疏反向塑形](archive/hardware-sparse-forcing-vtc/README.md) | 已终止 | 2026-12-01 | 2026-12-02 | not-run | 出现可区分预写副本的新写入规则时可复议。 | [STATUS](archive/hardware-sparse-forcing-vtc/STATUS.md) |
+| [后 Fourier 路 3 · 分层持久化视觉 KV](archive/prefix-compatible-tiered-visual-kv/README.md) | 已终止 | 2026-12-01 | 2026-12-02 | not-run | 简单对照无法修正自然错绑复读时可复议。 | [STATUS](archive/prefix-compatible-tiered-visual-kv/STATUS.md) |
+
 <!-- END GENERATED INDEX -->
 
 ## 课题关系与材料承接

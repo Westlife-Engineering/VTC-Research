@@ -5,3 +5,5 @@
 综合报告 §4 保存配对效果、变体样本数和协议差异。
 
 [共同诊断报告](../E003-llava-baseline-comparison/DIAGNOSTICS-REPORT-GPU39.md) · [结构化指标](../E003-llava-baseline-comparison/diagnostics/records/scienceqa-protocol-variants.json) · [验收与尝试记录](../E003-llava-baseline-comparison/diagnostics/records/report-facts.json)
+
+[逐次运行记录](results/runs/) · [指标表](results/metrics.csv) · [验收](results/acceptance.json) · [证据位置与回读](results/README.md)
