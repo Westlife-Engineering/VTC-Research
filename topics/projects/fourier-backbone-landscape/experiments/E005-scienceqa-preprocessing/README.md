@@ -2,6 +2,9 @@
 experiment_id: "E005"
 topic_id: "fourier-backbone-landscape"
 title: "ScienceQA-IMG 图像预处理诊断"
+stage: "预处理诊断已验收"
+finding: "中心裁剪降低本机 Vanilla 准确率，官方题面与解析器仍未消除论文余差。"
+next_step: "取得历史环境后再复核余差。"
 ---
 
 # E005 · ScienceQA-IMG 图像预处理诊断

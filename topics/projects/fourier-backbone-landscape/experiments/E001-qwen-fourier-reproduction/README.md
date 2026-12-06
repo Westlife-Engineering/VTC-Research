@@ -2,6 +2,9 @@
 experiment_id: "E001"
 topic_id: "fourier-backbone-landscape"
 title: "Fourier–Qwen 复现与质量、效率补测"
+stage: "已完成质量与单页测速"
+finding: "Fourier-0.67 在配对 OCRBench 与 DocVQA 上均低于 Vanilla。"
+next_step: "补存其余 AutoDL 原始证据。"
 ---
 
 # E001 · Fourier–Qwen 复现与质量、效率补测

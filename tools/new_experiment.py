@@ -41,7 +41,8 @@ def main():
             if not index.exists():
                 write_new(index, f"# 实验索引\n\n{INDEX_START}\n{INDEX_END}\n")
             write_new(folder / "README.md", markdown({"experiment_id": identifier, "topic_id": args.topic,
-                                                   "title": title}, readme))
+                                                   "title": title, "stage": "已立项", "finding": "",
+                                                   "next_step": "锁定对照协议"}, readme))
             write_new(folder / "PLAN.md", plan)
             build(root)
     except (OSError, ValueError) as error:

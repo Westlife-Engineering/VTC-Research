@@ -108,9 +108,11 @@ def generated_files(root):
         index = topic / "experiments" / "README.md"
         if not index.is_file():
             continue
-        rows = [[identifier, linked(info["title"], experiment.name + "/README.md")]
+        rows = [[identifier, linked(info["title"], experiment.name + "/README.md"),
+                 cell(info.get("stage") or "待填写"), cell(info.get("finding") or "—"),
+                 cell(info.get("next_step") or "—")]
                 for identifier, (experiment, info) in group.items()]
-        listing = table(["ID", "实验"], rows) if rows else "暂无实验。"
+        listing = table(["ID", "实验", "状态", "核心结论", "下一步"], rows) if rows else "暂无实验。"
         outputs[index] = update_block(index, INDEX_START, INDEX_END, listing)
         for identifier, (experiment, _) in group.items():
             outputs.update(summaries(root, experiment, identifier, run_paths))

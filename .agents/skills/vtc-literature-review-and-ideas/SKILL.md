@@ -11,7 +11,7 @@ description: 引导式工作流，用于为 VTC Research 界定或细化视觉 t
 
 先阅读 `VTC Research` 中的 `AGENTS.md`，并在阶段 2–6 将`knowledge/framework.md` 作为多维 VTC 设计空间的正交拆解工具（全新探索模式下允许新增自定义维度，不强套预设桶）。本阶段在 **Tier 1（文献与想法）** 下以**引导式、设检查点的工作流**运行：向用户呈现发现、未解问题与备选方案，不擅自推进下游决策。
 
-在当前课题目录（`topics/<category>/<topic_id>/`）中工作，使用用户提供的课题、论文、代码、笔记、排除项及硬件偏好。先读已有的 `STATUS.md`、`literature/LITERATURE.md` 和 `IDEAS.md`。仅在开启独立新课题时新建目录，后续阶段复用同一目录。
+在当前课题目录（`topics/<category>/<topic_id>/`）中工作，使用用户提供的课题、论文、代码、笔记、排除项及硬件偏好。先读 `README.md` 与 `STATUS.md`，从导航找到已有文献分册和想法裁决。下文各阶段及交接使用的 `literature/LITERATURE.md` 和 `IDEAS.md` 是新课题默认文件名；已有课题沿用导航中的对应文件并原地更新。查新先查[跨课题调研索引](../../../knowledge/research-reuse.md)，复用已核验的部分，再查本题的新差异。仅在开启独立新课题时新建目录，后续阶段复用同一目录。
 
 ### 先确定研究轨道、运行模式与入口顺序
 
