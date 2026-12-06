@@ -1,13 +1,15 @@
 ---
 name: vtc-baselines-and-benchmarks
-description: 引导式工作流，用于为选定的 VTC 研究问题挑选基线与评测基准、锁定公平协议并完成静态资产核查（Phase A），并在获得授权后验证并运行快速冲刺基线（Phase B）。产出 BASELINES.md。
+description: 引导式工作流，用于为选定的 VTC 研究问题挑选基线与评测基准、锁定公平协议并完成静态资产核查（Phase A），并在获得授权后验证并运行快速冲刺基线（Phase B）。产出基线协议与实验计划。
 ---
 
 # 基线与评测基准
 
+迁移期间先查根目录的 `protocols/migration.md`，已切换对象使用新入口，其他对象沿用原权威文件。阶段交接先更新 STATUS 前言与当前裁决，重要历史决定按日期留在 history/。
+
 ## 开始之前
 
-阅读 `VTC Research` 中的 `AGENTS.md`（制定预算与公平性口径时可选参考根目录 `framework.md` 第四、五层的成本分解、跨轮复用摊销及等 token / 等 FLOPs / 等延迟对比视角），以及当前课题目录（`topics/<topic-slug>/`）下的 `LOG.md`、`LITERATURE.md` 和 `IDEAS.md`。确认选定想法、可用硬件、期望单次墙钟时间上限（优先**分钟级快速冲刺**以便快速迭代）与峰值显存包络。
+阅读 `VTC Research` 中的 `AGENTS.md`（制定预算与公平性口径时可选参考根目录 `framework.md` 第四、五层的成本分解、跨轮复用摊销及等 token / 等 FLOPs / 等延迟对比视角），以及当前课题目录（`topics/<category>/<topic_id>/`）下的 `STATUS.md`、`literature/LITERATURE.md` 和 `IDEAS.md`。确认选定想法、可用硬件、期望单次墙钟时间上限（优先**分钟级快速冲刺**以便快速迭代）与峰值显存包络。
 
 本阶段按 `AGENTS.md` §1 与 §4 拆分为两个独立检查点：
 
@@ -22,7 +24,7 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 
 ### 1. 选择基线
 
-从 `LITERATURE.md`（及只读 `MLLM` 参考）出发，**同时补查往年经典强基线（2023–2025）与最新工作**（`visual-token-compression-research/` 当前仅为 2026 四会切片，切忌只从库内选基线）。选择最多 3–5 个契合研究问题的强基线（聚焦诊断型研究可更少）。每条基线记录：
+从 `literature/LITERATURE.md`（及只读 `MLLM` 参考）出发，**同时补查往年经典强基线（2023–2025）与最新工作**（`visual-token-compression-research/` 当前仅为 2026 四会切片，切忌只从库内选基线）。选择最多 3–5 个契合研究问题的强基线（聚焦诊断型研究可更少）。每条基线记录：
 
 - 论文、确切版本、发表状态及一句话简介。
 - 在选定假设下该对比为何公平。
@@ -98,11 +100,11 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 
 ---
 
-## 审查关卡、`BASELINES.md` 与交接
+## 审查关卡、`PLAN.md` 与交接
 
 执行轻量级阶段边界审查（`AGENTS.md` §6）：核验锁定的 commit/修订版、检查可比性与混淆边界、确认实测/论文/估算数字标注清晰，并核验原始输出可追溯性。
 
-在 `BASELINES.md` 中记录：
+在实验 `PLAN.md` 中记录（尚未正式立项时在 Topic 的 `designs/` 中起草）；将实测指标、验收与解释另存到实验 results/ 与 REPORT.md。计划应包含：
 
 - 基线与基准选择，并列展示论文设置与本项目设置。
 - 覆盖的泛化维度及外推边界。
@@ -110,4 +112,4 @@ description: 引导式工作流，用于为选定的 VTC 研究问题挑选基�
 - 试跑检查结果、修复措施及未解阻塞项。
 - 基线矩阵结果，附实测墙钟时间、峰值显存、硬件信息与原始输出路径（清晰标注 `primary-paper`、`estimate`、`local-measurement`）。
 
-向 `LOG.md` 追加 1–3 行带日期的摘要，记录关键决策与阻塞项。在交接至 `vtc-search-for-result` 前，**与用户核对已验证的基线覆盖范围与可复现命令**。
+在 `STATUS.md` 当前裁决中更新 1–3 行带日期的摘要，记录关键决策与阻塞项。在交接至 `vtc-search-for-result` 前，**与用户核对已验证的基线覆盖范围与可复现命令**。
