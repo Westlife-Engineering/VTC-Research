@@ -1,0 +1,78 @@
+{
+ "created": "2026-12-06T21:42:35+0800",
+ "torch": "2.5.1+cu118",
+ "acceptance_script": {
+  "file": "diag_accept_refcoco.py",
+  "sha256": "6b8172355d61d7d01eec50169c8af4c34d0c842fa23d35311dcd7a46674d3bb6"
+ },
+ "entry": {
+  "file": "diag_entry.py",
+  "sha256": "c34c28c6a77b87661adcfb4cf3dc534c38d690ce4946e6c448771ccaa8bd8d72"
+ },
+ "synthetic": {
+  "cases": 24,
+  "replay_equal_to_transcription": 24,
+  "dominant_unchanged": 24,
+  "contextual_equal_to_anchors": 24,
+  "changed_count_agrees": 24,
+  "anchors_without_a_patch": {
+   "cases": 1,
+   "changed": 1,
+   "unchanged": 23
+  }
+ },
+ "recorded_method": {
+  "cases": 6,
+  "tensor_and_statistics_equal": 6,
+  "recovery_equals_token_by_token": 6
+ },
+ "units": {
+  "diag-refcoco-visionzip-anchors": {
+   "rows": 955,
+   "mutations": {
+    "23 contextual tokens": 955,
+    "a changed count that disagrees with the visual digest": 955,
+    "a dominant embedding changed": 955,
+    "a dominant token moved": 955,
+    "a selected index changed": 955,
+    "another image": 955,
+    "another order of the contextual tokens": 955,
+    "no anchor record": 955,
+    "original features differ from the true-position run": 955,
+    "positions numbered contiguously": 955,
+    "the LLM was not fed the projected anchor-only features": 955,
+    "the cosine is out of range": 955,
+    "the dominant part of the original changed": 955,
+    "the hook returned the original features (nothing changed)": 955,
+    "the size of the removed term is negative": 955
+   },
+   "claims": {
+    "record": 955,
+    "positions": 955,
+    "selection_and_order": 955,
+    "inputs": 955,
+    "original_features": 955,
+    "dominant_tokens": 955,
+    "features_fed_to_the_llm": 955,
+    "intervention_reached_the_features": 955,
+    "changed_count": 955
+   },
+   "entry_versions": [
+    "c34c28c6a77b87661adcfb4cf3dc534c38d690ce4946e6c448771ccaa8bd8d72"
+   ]
+  }
+ },
+ "problems": [],
+ "reference": {
+  "unit": "diag-refcoco-visionzip-clip",
+  "path": "/home/zengzx/vtc-runs/other-algorithms-baselines/diag-refcoco-visionzip-clip/formal-1796547241107453279",
+  "mode": "clip",
+  "expressions": 955,
+  "acceptance_sha256": "90c28787aba52ebc9d58994cdd8a425a1593bac2530083fc904a46255027f4cb",
+  "entry_sha256": [
+   "b48f20b2044ccf6d2de609d0887ea14dffc4580cd121e39da4f6bba85164a027"
+  ],
+  "correct": 363,
+  "acc": 38.010471204188484
+ }
+}
