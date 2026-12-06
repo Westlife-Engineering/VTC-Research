@@ -142,6 +142,8 @@ while True: print('still noisy',flush=True); time.sleep(.01)"""
             root = Path(tmp)
             for source in pipeline.HERE.glob("*.py"):
                 shutil.copyfile(source, root / source.name)
+            for name in ("weights.lock.json", "datasets.lock.json"):
+                shutil.copyfile(pipeline.HERE / name, root / name)
             with patch.object(pipeline, "HERE", root):
                 units = [
                     ("calibrate", "vanilla", "gqa", 12578),

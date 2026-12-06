@@ -32,3 +32,15 @@
 
 **24 GB 候选**先做 7B 三臂单图。显式加载 Fourier 144 权重并传 `reserve=12`，VisionZip 固定 dominant/contextual 构成后核首层实出 144。三臂同图、同问、同模板、同解码上限，记录各自实际生成的 token 数，使用独立进程。先看 POPE popular 的物体存在性与 TextVQA 的小字，再补 GQA 空间关系；单列原本正确却变错的题。**40–80 GB 候选**再做等数据、等步数、等更新模块的适配对照。**多卡候选**才进入 Braco 两阶段重训，并与 QueCC、TokenPacker 在相同槽位对打。这里给出的是 `workspace-inference` 与容量 `estimate`，所有命令 `unverified`，本轮执行 `not-run`。[第一日配置、六项评分器与开源资产](04-REPRO-PLAYBOOK.md) · [独立审核与保留分歧](STATUS.md)
 
+## 第一组复现之后的实测观察（2026-12-06，LLaVA-1.5-7B，gpu39）
+
+以下都是同一宿主、同一 144 token 预算下的配对实测，数字与口径在 [FINDING](FINDING.md)，证据链在[诊断报告](experiments/other-algorithms-baselines/DIAGNOSTICS-REPORT-GPU39.md)与[运行报告](experiments/other-algorithms-baselines/RUN-REPORT-GPU39.md)。RefCOCO 的诊断结论只来自标准 UNC val 里抽出的 128 张图、955 条表达式；原版方法在完整标准 UNC val（10,834 条）上的分数记在 FINDING。分数都是把预测框逆补边还原到原图后的 ACC@0.5，不能与论文的绝对值互比。
+
+- **视觉 token 的位置编号是免训练选择类方法在指代定位上的首要因素。** CDPruner 与 VisionZip 原方法在这个子集上只有 3.46% 与 3.35%，Vanilla 是 75.18%；在完整的标准 UNC val（10,834 条，同样的还原评分）上是 4.38% 与 3.89%，Vanilla 是 74.64%。只把 RoPE 位置换成各 token 在未压缩图像里的位置，CDPruner 升到 54.35%，VisionZip 升到 38%–39%；选点、特征、顺序、解码都没有动。LayerPos（arXiv:2609.23715v1，预印本）与 Nüwa（ICLR 2026）在各自协议下报告的方向相同，量值不可互比。
+- **位置要由各 token 自己的原索引算出，布局铺在原范围上并不够。** 不要求 token 回到自己位置的四种布局（尾部、打乱、散布、等距）只拿回原位置增益的 16%–47%，拿回的部分集中在目标框较大的表达式上。保持先后顺序的比例缩放（RPME，本机按论文公式重建）与原位置没有可分辨的差别。`workspace-inference`：模型依赖的是各 token 位置之间的相对几何，不只是“视觉段大致落在图像范围内”；机制没有分离。
+- **位置对应时 CDPruner 比 VisionZip 高 15–16 pp，上下文 token 的聚合项至多占其中一小部分。** 位置对应时 CDPruner（144 个按 DPP 选出的 patch）比 VisionZip（120 个按 CLS 注意力选出的主导 token 加 24 个合并的上下文 token）高 15–16 pp。把 24 个上下文 token 换成各自锚点的原特征后是 38.85%，对原位置的 38.01% 差 +0.84 pp（区间 −1.06 到 +2.80）：去掉聚合项没有带来可分辨的变化，一次运行的区间只给出上界（至多约 2.8 pp）。其余差距来自哪里没有分离，选点策略本身与 CLS 占用一个名额是尚未检验的候选。
+- **VisionZip 的上下文 token 接近其锚点原特征的加长版。** 实测（投影之前的隐状态上，对全部 24 个上下文 token 计算）原上下文 token 与锚点原特征的余弦平均 0.973，被去掉的均值项的模是原 token 的 37%；只看发生变化的 token，余弦平均 0.968，去掉的均值项的模约为原 token 的 45%（`estimate`）。`workspace-inference`：各个 patch 的隐状态有很大的公共成分，均值项主要来自它，所以“上下文”里混进来的别处信息并不多；这与上一条相容，没有单独验证。
+- **跨方法的分数差同时包含训练与表示变换。** 换回原位置后 CDPruner 仍比同一子集上的 Fourier F144、TokenPacker、MQT 低 19–26 pp；后三者各自适配过权重，两个剪枝方法复用 Vanilla。这一差距不作为复现故障来追（研究者 2026-12-06 的决定）。
+- **历史 ScienceQA-IMG 数字要先对齐图像预处理口径。** LLaVA-1.5 发布时的脚本走短边缩放加中心裁剪，本机基线走补边；裁剪使 Vanilla 低 1.54 pp。本机补边比历史 66.8 高 2.66 pp，裁剪高 1.12 pp；注意力实现、题面空格、解析器与生成长度都已排除，剩余 1.12 pp 没有定位。六个臂的 ScienceQA 结果都是补边口径下相对同一个补边 Vanilla 得到的。
+
+对本课题的含义（`workspace-inference`；IDEAS 没有据此改动）：在 LLaVA-1.5 这类宿主上，任何改变视觉序列长度的压缩都要先决定保留 token 的位置编号。保留原 patch 的方法可以零成本地取回原位置；合并或池化出来的 token 没有原位置可取，粗网格一类的输出需要另外的约定。比较不同压缩方法时应把位置处理列为显式因素，否则训练方式与位置处理的效应会混在一起。

@@ -1,18 +1,39 @@
 """CPU-side dispatch and supervision for the five-arm runner."""
 
+import json
 import os
 import signal
 import subprocess
 import time
+from contextlib import ExitStack
+from pathlib import Path
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
 
+def reserve_card(directory, uuid):
+    import fcntl
+    directory.mkdir(parents=True, exist_ok=True)
+    handle = (directory / (uuid + ".lock")).open("a")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        return None
+    return handle
+
+
 def dispatch(
-    units, cards, idle, run, check, stop, *, serial=False, pinned=None, poll=3
+    units, cards, idle, run, check, stop, *, serial=False, pinned=None, poll=3, width=1, reserve=None
 ):
+    def leased_run(unit, group, leases):
+        with leases:
+            run(unit, group)
+
     pending = deque(units)
     running = {}
+    if width < 1 or len(cards) < width:
+        raise ValueError("Insufficient authorized cards for one worker")
     with ThreadPoolExecutor(max_workers=len(cards)) as pool:
         try:
             while pending or running:
@@ -21,18 +42,34 @@ def dispatch(
                     if job.done():
                         job.result()
                         del running[job]
-                for card in cards:
-                    if not pending or (serial and running):
-                        break
-                    if card in running.values() or (
-                        pinned is not None and card != pinned
-                    ):
-                        continue
-                    if not idle(card):
-                        continue
-                    if serial:
-                        pinned = card
-                    running[pool.submit(run, pending.popleft(), card)] = card
+                occupied = {c for group in running.values() for c in group.split(",")}
+                available = []
+                with ExitStack() as leases:
+                    for card in (pinned.split(",") if pinned else cards):
+                        if not pending or (serial and running):
+                            break
+                        if card in occupied:
+                            continue
+                        handle = reserve(card) if reserve else None
+                        if reserve and handle is None:
+                            continue
+                        if not idle(card):
+                            if handle:
+                                handle.close()
+                            continue
+                        if handle:
+                            leases.enter_context(handle)
+                        available.append(card)
+                        if len(available) < width:
+                            continue
+                        group = ",".join(available)
+                        available.clear()
+                        if reserve and not all(idle(c) for c in group.split(",")):
+                            leases.close()
+                            continue
+                        if serial:
+                            pinned = group
+                        running[pool.submit(leased_run, pending.popleft(), group, leases.pop_all())] = group
                 if running:
                     wait(running, timeout=poll, return_when=FIRST_COMPLETED)
                 elif pending:
@@ -97,7 +134,8 @@ def supervise(child, path, check, save, idle_seconds, *, poll=3, grace=8):
         finally:
             save(
                 path / "exit.json",
-                dict(code=child.poll(), ended=time.time(), error=str(exc)),
+                dict(code=child.poll(), ended=time.time(), error=str(exc),
+                     phase=json.loads((path / "phase.json").read_text()) if (path / "phase.json").exists() else None),
             )
         raise
     save(path / "exit.json", dict(code=child.returncode, ended=time.time()))

@@ -3,6 +3,7 @@
 import os
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
+os.environ["FOURIER_PLACEMENT"] = "single"
 import argparse
 import json
 import sys

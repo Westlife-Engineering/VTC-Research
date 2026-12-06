@@ -33,7 +33,10 @@ def offline():
         ("HF_HUB_CACHE", "hf-hub"),
         ("HF_DATASETS_CACHE", "hf-datasets"),
     ]:
-        os.environ.setdefault(key, str(ASSETS / "cache" / folder))
+        if key == "HF_DATASETS_CACHE":
+            os.environ[key] = str(ASSETS / "cache/fourier-llava-arrow-v2")
+        else:
+            os.environ.setdefault(key, str(ASSETS / "cache" / folder))
 
 
 def checkpoint(arm):
