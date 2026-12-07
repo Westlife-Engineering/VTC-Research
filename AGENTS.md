@@ -16,6 +16,8 @@ Declare the active **work tier** for each session:
 
 Always treat paper counts, candidate idea counts, and experiment round counts as **upper bounds, not mandatory quotas** (fewer candidates—or zero new ideas when prior work covers the gap—is valid).
 
+**Operational autonomy inside authorized Tier 3 execution**: Lock scientific invariants (model/dataset revisions & splits, core algorithm, prompt/preprocessing, scorer, and raw evidence provenance), but leave operational mechanics to the execution agent—switching mirrors/downloaders/retries on timeout or HTTP 429 (verified by lock hashes/commit SHAs), resolving build/dependency glitches, selecting idle GPUs dynamically, running quality evals with multi-GPU data parallelism or multi-GPU model sharding to avoid OOM, and applying minimal local patches/wrappers (saving full `git diff` and `pip freeze`) without blocking on routine operational hiccups. OOM handling for latency measurements follows each experiment's `PLAN.md`.
+
 ## 2. Sibling MLLM Knowledge Base Boundary
 
 The sibling workspace `c:\Users\ZENGZX\Desktop\MLLM` is **strictly read-only**:
