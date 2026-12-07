@@ -4,9 +4,9 @@ category: "survey"
 status: "completed"
 execution_milestone: "not-run"
 started: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-08"
 title: "并行方向 2 · 分块局部频空混合压缩"
-next_step: "留存同选区、同槽数与等训练的对照方案。"
+next_step: "按 gpu41 单卡官方协议，先复现 Bifocal，再复现 S²Prune。"
 ---
 
 # 并行方向 2 · 分块局部频空混合压缩 · 当前状态
@@ -14,6 +14,8 @@ next_step: "留存同选区、同槽数与等训练的对照方案。"
 **当前处置** **已完成**（宽调研及核心消融深读通过终审）
 
 **执行与资源** `not-run` · 资源 `requirements-listed`
+
+2026-12-08 按研究者决定将首轮改为 gpu41 单张 RTX 3090 的[官方基线复现](experiments/PLAN.md)，先 Bifocal，后 S²Prune。此前固定选区的工业四臂方案留在研究设计。已登录 gpu41 查明卡况、磁盘和缓存，校验已有权重与 OCRBench，核实新文件的镜像入口；本次为只读核查。[资产清单](experiments/ASSETS.md) · [运行命令](experiments/RUNBOOK.md)
 
 59 篇广度矩阵，25 个编号共 28 篇逐篇核读消融和附录。锁定同选区、同槽数和等训练的空间对照，工业质量与 TTFT 待实测。首轮 MLLM 本路入库 12 篇、复用 2 篇、S068 缺原件；本轮补读只列 7 页增强建议。[消融深读与横表](literature/01B-DEEP-ABLATION-DOSSIER.md) · [中文导读](literature/READABLE-GUIDE.md) · [四项实验设计](designs/04-RESEARCH-OPPORTUNITIES.md)
 
