@@ -11,6 +11,8 @@
 
 [实验配置、论文目标与验收](PLAN.md) · [权重、数据和下载清单](ASSETS.md) · [分步命令](RUNBOOK.md)
 
+2026-12-09 单卡延迟补测已验收，覆盖 Bifocal 四档和 S²Prune 五档。[延迟、显存与论文对账](REPORT-GPU41-LATENCY.md) · [汇总及证据哈希](RESULTS-GPU41-LATENCY.json)
+
 首轮以 Tier 3 授权运行，已核对全部正式质量臂。专题原有的局部 DCT、空间池化和工业读数设计保存在[研究机会](../designs/04-RESEARCH-OPPORTUNITIES.md)，留待后续研究决策。
 
 ## 正式登记

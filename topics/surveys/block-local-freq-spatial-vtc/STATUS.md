@@ -4,7 +4,7 @@ category: "survey"
 status: "completed"
 execution_milestone: "bounded-repro-verified"
 started: "2026-12-02"
-updated: "2026-12-08"
+updated: "2026-12-09"
 title: "并行方向 2 · 分块局部频空混合压缩"
 next_step: "首轮发布路径全量验收完成。Bifocal OCRBench 128 档与论文的 38 分差距待原评测记录对账。"
 ---
@@ -14,6 +14,8 @@ next_step: "首轮发布路径全量验收完成。Bifocal OCRBench 128 档与�
 **当前处置** **已完成**（宽调研及核心消融深读通过终审）
 
 **执行与资源** `bounded-repro-verified` · 资源 `ready`
+
+2026-12-09 单卡延迟补测验收 81 项。Bifocal 128 档在 TextVQA 的 prefill/TTFT 为 2.52×/1.79×，S²Prune 64 档在 POPE 的对应结果为 3.31×/1.32×。各自在 gpu41 同卡配对 576 dense，论文计时边界、GPU 和样本差异见报告。[单卡延迟报告](experiments/REPORT-GPU41-LATENCY.md)
 
 2026-12-08 获得 Tier 3 授权后，两套官方发布入口在 gpu41 完成首轮全量评测。Bifocal 在 OCRBench 得到 314 / 224，在 RefCOCO testA 得到 64.416% / 65.706%（576 / 128）。S²Prune 在 MMBench EN dev 得到 84.546% / 87.387%（64 / 本机 dense）。每档逐题样本、预算与聚合分数均通过回读核对。OCRBench 128 档比论文表值低 38 分，配对诊断发现该档对短答提示敏感，论文实际提示仍待原记录确认。[gpu41 对账及证据](experiments/REPORT-GPU41.md)
 

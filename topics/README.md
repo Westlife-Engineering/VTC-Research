@@ -24,7 +24,7 @@
 
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [并行方向 2 · 分块局部频空混合压缩](surveys/block-local-freq-spatial-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-08 | bounded-repro-verified | 首轮发布路径全量验收完成。Bifocal OCRBench 128 档与论文的 38 分差距待原评测记录对账。 | [STATUS](surveys/block-local-freq-spatial-vtc/STATUS.md) |
+| [并行方向 2 · 分块局部频空混合压缩](surveys/block-local-freq-spatial-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-09 | bounded-repro-verified | 首轮发布路径全量验收完成。Bifocal OCRBench 128 档与论文的 38 分差距待原评测记录对账。 | [STATUS](surveys/block-local-freq-spatial-vtc/STATUS.md) |
 | [并行方向 1 · 弹性频空配比与异构接口](surveys/elastic-freq-spatial-interface/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存弹性配比与异构接口资料供后续设计复用。 | [STATUS](surveys/elastic-freq-spatial-interface/STATUS.md) |
 | [并行方向 3 · DCT+残差 vs 特征金字塔](surveys/freq-vs-feature-pyramid-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存频域与金字塔机制对照及单卡探针设计。 | [STATUS](surveys/freq-vs-feature-pyramid-vtc/STATUS.md) |
 | [并行方向 4 · 超越 Haar 的小波与几何变换压缩](surveys/wavelet-geometric-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存小波与几何变换的分册、证据卡和复用入口。 | [STATUS](surveys/wavelet-geometric-vtc/STATUS.md) |
