@@ -76,7 +76,7 @@ gpu41 可按[后台调度与 CLI agent 交接](../../../../protocols/reproducibi
 | [Bifocal 表 10](https://arxiv.org/pdf/2610.18399v2#page=28) · LLaVA-1.5-7B，FP16，LLM SDPA，TextVQA | 576 → 层均 128（前后各 16 层，224→32），另测 192（336→48）、64（112→16） | Prefill 50.36→28.61 ms（1.76×），TTFT 89.32→70.61 ms（1.27×），峰值 13.5→13.4 GiB，FLOPs 8.450→2.458 T |
 | [S²Prune 表 3](https://arxiv.org/pdf/2609.01224v1#page=8) · Qwen2.5-VL-7B-Instruct，672²，BF16，eager，POPE | 576 → 64（5×5），另测 192（9×9）、128（8×8）、32（4×4）。第 0 层处理 576 个视觉 token，随后剪枝 | Prefill 56.97→28.66 ms（1.99×），KV 31.50→4.50 MB，FLOPs 8.181→1.596 T。论文用 RTX 5090 |
 
-**多题对照。** 本地选 TextVQA validation 和 POPE adversarial，各以前 10 题预热，随后取固定连续子集（如 100 题），各档共用题号和顺序，报均值、中位数、P90。两篇效率表未给出逐题清单，重点比较同机加速比。
+**多题对照。** TextVQA validation 和 POPE adversarial 各用前 10 题预热，再取固定连续子集（如 100 题），各档共用题号和顺序。每题只生成 1 个 token，Bifocal 对照表 10 的 prefill 和 TTFT，S²Prune 对照表 3 的 prefill。报均值、中位数、P90 和同机加速比。16 / 64 token 长生成留给固定单样本。
 
 **固定输入拆解。** 各从上述子集选 1 题，沿用 [Fourier 单卡方案](../../../projects/fourier-backbone-landscape/experiments/GPU41-SINGLE-GPU-LATENCY-PLAN.md)与[延迟协议](../../../../protocols/latency-measurement.md)。`probe` 核对设备、实际序列长度、有限 logits、KV 和注意力后端。计时项各预热 20 次、正式 100 次。
 
@@ -100,7 +100,7 @@ gpu41 可按[后台调度与 CLI agent 交接](../../../../protocols/reproducibi
 
 - POPE 可取 `lmms-lab-encoder/POPE@4db1276663dfa5eb8ad16a52d24c31a09e470896` 的 `Full/adversarial-*`（单片约 85 MB）。将内嵌图片原字节落盘，按 `id/image_path/question/answer` 组织 manifest。若用默认 test，先筛 `category=adversarial`，`--manifest` 路径会跳过 split 筛选。原生入口也可用 `coco/coco_pope_adversarial.json` 配 `val2014/`，缺图或缺答案会跳题。
 - `S2Prune/` 已保留首轮 dense、双卡与显存补丁。单卡用 `cuda:0`，去掉首轮的 `--two-gpu`。先测五档固定 64 token 的单卡峰值，OOM 时记录报错与峰值，跳过受阻项。现有 `smoke_test.py` 只遍历四个剪枝档，生成上限也不保证实际长度。
-- 沿用 `evaluate.py` 的同步墙钟，prefill 只计 `s2prune_prefill`，含第 0 层、ERC、CPU Laplacian 配额与选点、序列和 KV 压缩、层 1–27。前置 `prepare_input` 含视觉塔，后置 `greedy_decode` 才做末层归一化和首 logits 投影，两者纳入 TTFT。可选同卡补 576/64 的 SDPA 诊断，主结果用 eager。
+- S²Prune 并列报告两项耗时。`continuous` 从 `prepare_input` 内的视觉塔入口计至 `greedy_decode` 算出首 logits。`prefill` 沿用 `evaluate.py` 的同步墙钟，只计 `s2prune_prefill`（层 0–27，剪枝档含 ERC、CPU Laplacian 配额、选点及序列和 KV 压缩），用这一项对照表 3 的 1.99×。可选同卡补 576/64 的 SDPA 诊断，主结果用 eager。
 - 固定长度时绕过 EOS、识别到 yes/no 和重复后缀三处早停。取到第 N 个 token 即返回，避免原循环再做一次前向。逐次计时可绕开已有 CSV 的跳题逻辑。
 - 在 decode 前统计含文本的逐层 KV。发布实现也会压缩第 0 层 KV，按 BF16、28 层、4 个 KV 头、头维 128 推算，仅视觉部分为 31.5→3.5 MiB（`estimate`）。论文 7× 单列参照，实测按缓存张量报告。
 
