@@ -60,3 +60,48 @@ gpu41 可按[后台调度与 CLI agent 交接](../../../../protocols/reproducibi
 每次执行保存模型、数据、方法、评测器的 revision、全部本地 `git diff`、`pip freeze`、CUDA/驱动、实际使用的卡数与 UUID、有效配置、真实命令、stdout/stderr、逐题预测和聚合输出。每个方法、预算、分片及独立尝试使用独立输出目录（S²Prune 会按已存在 CSV 的样本 ID 跳过题目）。合并或验收前按输入清单检查样本唯一性、数量与指标分母；原始结果留在 gpu41，轻量摘要与证据哈希按仓库规范登记。[评测规范](../../../../protocols/benchmark-evaluation.md) · [复现规范](../../../../protocols/reproducibility.md)
 
 **本轮决策（2026-12-08）。** 首轮复现两个官方基线系统，替代此前拟在 gpu39 做 TRODO 四臂的顺序。资源策略调整为：**Bifocal 质量评测按空卡数多卡并行，S²Prune 质量评测双卡跑防 OOM 并补本机 dense 对照，单卡延迟测量保留单卡且遇 OOM 直接跳过**；放开非核心执行限制由执行 agent 现场统筹。当前仍待获得执行授权并等 gpu41 释放空闲 3090。
+
+---
+
+## 增量计划（2026-12-09）· gpu41 单卡 RTX 3090 延迟补测
+
+[首轮质量评测](REPORT-GPU41.md)已完成。本轮单独测延迟，Tier 2 已做静态核查，待授权执行，计划不另设 GPU 卡时上限。**以下路径、脚本与改法供参考。** 执行 agent 按实际入口复查，在授权内自行选卡、换源、适配代码、排障和重试。
+
+### 测什么
+
+两组都用原论文数据集、首轮权重与发布预处理，batch 1。每臂独立进程，同组各档在同一张独占 3090 上串行测，相对本组 dense 576 算加速比。两组可随空卡并行，优先分置 NUMA 0（卡 0–3）与 NUMA 1（卡 4–7）。绑核和线程数按现场调整。
+
+| 方法与发布配置 | 主对照与扩展预算 | 论文效率表（dense → 主对照，`primary-paper`） |
+| --- | --- | --- |
+| [Bifocal 表 10](https://arxiv.org/pdf/2610.18399v2#page=28) · LLaVA-1.5-7B，FP16，LLM SDPA，TextVQA | 576 → 层均 128（前后各 16 层，224→32），另测 192（336→48）、64（112→16） | Prefill 50.36→28.61 ms（1.76×），TTFT 89.32→70.61 ms（1.27×），峰值 13.5→13.4 GiB，FLOPs 8.450→2.458 T |
+| [S²Prune 表 3](https://arxiv.org/pdf/2609.01224v1#page=8) · Qwen2.5-VL-7B-Instruct，672²，BF16，eager，POPE | 576 → 64（5×5），另测 192（9×9）、128（8×8）、32（4×4）。第 0 层处理 576 个视觉 token，随后剪枝 | Prefill 56.97→28.66 ms（1.99×），KV 31.50→4.50 MB，FLOPs 8.181→1.596 T。论文用 RTX 5090 |
+
+**多题对照。** 本地选 TextVQA validation 和 POPE adversarial，各以前 10 题预热，随后取固定连续子集（如 100 题），各档共用题号和顺序，报均值、中位数、P90。两篇效率表未给出逐题清单，重点比较同机加速比。
+
+**固定输入拆解。** 各从上述子集选 1 题，沿用 [Fourier 单卡方案](../../../projects/fourier-backbone-landscape/experiments/GPU41-SINGLE-GPU-LATENCY-PLAN.md)与[延迟协议](../../../../protocols/latency-measurement.md)。`probe` 核对设备、实际序列长度、有限 logits、KV 和注意力后端。计时项各预热 20 次、正式 100 次。
+
+- `continuous` 从视觉塔入口到首 logits。`clean` 关闭插桩，从内存 RGB 图与问题到生成返回并同步，固定贪心生成 1 / 16 / 64 token，单 token 耗时近似 TTFT。
+- `segments` 拆解首 token 路径（预处理、视觉塔、压缩、投影、LLM prefill），16 / 64 token 再测 decode，TPOT 按后续 N−1 步计。核对各段之和与插桩墙钟、插桩墙钟与同长度 clean 的差值。
+- 留存样本、资产 revision 与哈希、命令、diff、环境、卡号/UUID、逐次记录与每秒遥测。按 4×25 次查看中位数漂移。分列 PyTorch 峰值分配和 NVML 整卡采样峰值。FLOPs 按实际模型与逐层图文长度估算，注明计入范围。
+
+**断点续跑。** 按方法、预算、测量模式和生成长度分项保存结果与完成状态，多题对照单独记进度。重启沿用原 Run 目录和各组原卡 UUID，跳过配置一致且已验收的项，继续未跑项。只有中断或受干扰的项重新预热、整项重测，保留原尝试记录。原卡被占时可先跑另一组。实现可参考下文 `launch/case_latency.py`。
+
+### gpu41 现状与执行提示
+
+两套环境和三份权重均在，分段计时与固定长度生成还需适配。首轮启动参数见 `~/vtc-runs/block-local-freq-spatial-vtc/prep/run-quality.sh`，其中启用了离线模式，下载新数据时可另开环境。源码在 `~/vtc-assets/baseline-sources/gpu41-official/`，虚拟环境在 `~/vtc-envs/block-local-official/`。常用缓存未见以下两套数据，镜像可查到对应快照，按需取分片并补记哈希。
+
+**Bifocal · `Bifocal/` + `bifocal` 环境**
+
+- TextVQA 可取 `lmms-lab-encoder/textvqa@9c0699cd19768ac5ab97568f6b3cbac4c0062884` 的 `data/validation-*`（3 片共约 920 MB）。沿用 `textvqa_val` 的问题大小写处理、短答后缀、关闭 OCR 提示及 `vicuna_v1`。首轮 CLIP 专用缓存为 `~/vtc-assets/block-local-official/bifocal-hub`，配合 `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python`。
+- 环境内 Llama 补丁与作者文件哈希一致。可沿用 `LlavaBifocal` 初始化（已调用 `apply`），逐题设置和清除 query，把词嵌入计入端到端。插件会按长度重排，首轮还加了首题跟踪钩子，固定顺序和 clean 计时可绕开外层循环。
+- 压缩档直接调用 `vision_tower.forward`，普通模块钩子可能漏记。可分别计内层 CLIP（压缩档改用 `bmm` 和 softmax 取注意力）、一级选点（有 query 时含全量投影、贪心选择与残差池化）、入选后投影。LLM prefill 可拆为层 0–14、层 15 额外注意力捕获、二次剪枝、层 16–31。前后层 KV 长度不同，按层求和。
+
+**S²Prune · `S2Prune/` + `s2prune` 环境**
+
+- POPE 可取 `lmms-lab-encoder/POPE@4db1276663dfa5eb8ad16a52d24c31a09e470896` 的 `Full/adversarial-*`（单片约 85 MB）。将内嵌图片原字节落盘，按 `id/image_path/question/answer` 组织 manifest。若用默认 test，先筛 `category=adversarial`，`--manifest` 路径会跳过 split 筛选。原生入口也可用 `coco/coco_pope_adversarial.json` 配 `val2014/`，缺图或缺答案会跳题。
+- `S2Prune/` 已保留首轮 dense、双卡与显存补丁。单卡用 `cuda:0`，去掉首轮的 `--two-gpu`。先测五档固定 64 token 的单卡峰值，OOM 时记录报错与峰值，跳过受阻项。现有 `smoke_test.py` 只遍历四个剪枝档，生成上限也不保证实际长度。
+- 沿用 `evaluate.py` 的同步墙钟，prefill 只计 `s2prune_prefill`，含第 0 层、ERC、CPU Laplacian 配额与选点、序列和 KV 压缩、层 1–27。前置 `prepare_input` 含视觉塔，后置 `greedy_decode` 才做末层归一化和首 logits 投影，两者纳入 TTFT。可选同卡补 576/64 的 SDPA 诊断，主结果用 eager。
+- 固定长度时绕过 EOS、识别到 yes/no 和重复后缀三处早停。取到第 N 个 token 即返回，避免原循环再做一次前向。逐次计时可绕开已有 CSV 的跳题逻辑。
+- 在 decode 前统计含文本的逐层 KV。发布实现也会压缩第 0 层 KV，按 BF16、28 层、4 个 KV 头、头维 128 推算，仅视觉部分为 31.5→3.5 MiB（`estimate`）。论文 7× 单列参照，实测按缓存张量报告。
+
+**遥测与汇总。** `~/vtc-runs/fourier-llava/single-3090-latency-prep/launch/` 下的 `nvml_status.py sample <UUID>` 每次只采一帧，可由外层循环调用。`review_blocks.py` 依赖 Fourier 的 `E00*/` 目录、attempt/profile/telemetry 字段及 100 次正式记录，可按本轮输出适配。E002 的 `measure.py`、`page_probe.py` 可参考计时逻辑。

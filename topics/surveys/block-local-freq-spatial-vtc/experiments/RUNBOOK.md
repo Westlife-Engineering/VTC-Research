@@ -4,6 +4,8 @@
 
 ## 公共路径与下载
 
+gpu41 已有 `$SRC/{Bifocal,LLaVA,lmms-eval,S2Prune}` 和两套环境。复用时跳过下文的克隆、建环境和安装步骤。`S2Prune/` 已含首轮 dense、双卡与显存补丁，环境以 editable 方式指向该目录。换源时沿用[同一正式目录](../../../../protocols/reproducibility.md#工程执行与现场自愈)。
+
 ```bash
 set -euo pipefail
 export SRC="$HOME/vtc-assets/baseline-sources/gpu41-official"
