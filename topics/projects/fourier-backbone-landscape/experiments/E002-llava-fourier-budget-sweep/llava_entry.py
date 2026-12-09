@@ -33,33 +33,23 @@ class FiveArmLlava(Llava):
         if arm != "vanilla":
             apply_to_llava(reserve=math.isqrt(ARMS[arm]))
         self.placement = os.environ.get("FOURIER_PLACEMENT", "single")
-        if self.placement == "turing-pair":
-            from placement import paired_loader, verify_placement, phase, snapshot, visible_uuids
+        if self.placement in ("turing-pair", "single-3090"):
+            from placement import before_load, fixed_loader, ordinals, phase, snapshot, verify_placement
 
             kwargs.update(device="cuda:0", device_map="auto")
-            with paired_loader():
-                self.free_before_load = [torch.cuda.mem_get_info(i)[0] for i in (0, 1)]
-                floor = int(os.environ.get("FOURIER_MIN_FREE_MIB", "9000")) << 20
-                self.visible_uuids = visible_uuids()
-                requested = os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",")
-                if requested[0].startswith("GPU-") and self.visible_uuids != requested:
-                    raise RuntimeError(f"CUDA UUID order {self.visible_uuids} differs from {requested}")
-                phase("load", arm=arm, free=self.free_before_load, devices=self.visible_uuids)
-                if min(self.free_before_load) < floor:
-                    raise RuntimeError(f"Need {floor} free bytes per card, got {self.free_before_load}")
-                for i in (0, 1):
-                    torch.cuda.reset_peak_memory_stats(i)
+            with fixed_loader(self.placement):
+                self.visible_uuids, self.free_before_load = before_load(self.placement, arm)
                 try:
                     super().__init__(pretrained=str(checkpoint(arm)), **kwargs)
                 except Exception:
-                    phase("load-failed", arm=arm, memory=snapshot())
+                    phase("load-failed", arm=arm, memory=snapshot(self.placement))
                     raise
             if self.accelerator.num_processes != 1:
                 raise RuntimeError("Unexpected multiprocess accelerator")
-            verify_placement(self.model)
-            self.loaded_memory = snapshot()
+            verify_placement(self.model, self.placement)
+            self.loaded_memory = snapshot(self.placement)
+            self.load_peak_allocated = [torch.cuda.max_memory_allocated(i) for i in ordinals(self.placement)]
             phase("loaded", arm=arm, memory=self.loaded_memory)
-            self.load_peak_allocated = [torch.cuda.max_memory_allocated(i) for i in (0, 1)]
         elif self.placement == "single":
             super().__init__(pretrained=str(checkpoint(arm)), **kwargs)
         else:
@@ -107,9 +97,9 @@ class FiveArmLlava(Llava):
             try:
                 output = generate(ids, **kw)
             except Exception:
-                if self.placement == "turing-pair":
+                if self.placement in ("turing-pair", "ampere-pair"):
                     from placement import phase, snapshot
-                    phase("generate-failed", arm=self.arm, doc_id=current.get("doc_id"), memory=snapshot())
+                    phase("generate-failed", arm=self.arm, doc_id=current.get("doc_id"), memory=snapshot(self.placement))
                 raise
             for key, expected in (("vit", 576), ("projected", ARMS[self.arm]),
                                   ("prefill", ids.shape[-1] - 1 + ARMS[self.arm])):
@@ -135,12 +125,16 @@ class FiveArmLlava(Llava):
                 model.get_model().mm_projector.register_forward_hook(projector),
                 model.get_model().register_forward_pre_hook(language, with_kwargs=True),
             ]
-            if self.placement == "turing-pair" and os.environ.get("FOURIER_NATIVE_SMOKE") == "1":
+            if self.placement in ("turing-pair", "ampere-pair") and os.environ.get("FOURIER_NATIVE_SMOKE") == "1":
                 from placement import verify_kv
                 def native_step(module, args, out):
                     step = current.get("verified_steps", 0)
                     if step < 2:
-                        verify_kv(out.past_key_values, current["prefill"] + step, f"native step {step}")
+                        current["kv_bytes"] = verify_kv(
+                            out.past_key_values, current["prefill"] + step, f"native step {step}", self.placement,
+                            layers=self.config.num_hidden_layers, heads=self.config.num_key_value_heads,
+                            head_dim=self.config.hidden_size // self.config.num_attention_heads,
+                        )
                         if not torch.isfinite(out.logits[:, -1]).all():
                             raise ValueError(f"Nonfinite logits for doc {current.get('doc_id')}")
                         current["verified_steps"] = step + 1

@@ -11,5 +11,6 @@
 | E003 | [LLaVA 同预算多方法基线](E003-llava-baseline-comparison/README.md) | 六臂评测与重评分已验收 | RefCOCO 主表采用标准 UNC val 与原图坐标，DocVQA 使用多参考 ANLS。 | 跨方法比较沿用已审计的评分口径。 |
 | E004 | [RefCOCO 位置映射诊断](E004-refcoco-position-mapping/README.md) | 冻结子集诊断已验收 | 恢复原位置提高了 CDPruner 和 VisionZip 在冻结子集上的定位准确率。 | 待决定是否扩大样本并检验选点差异。 |
 | E005 | [ScienceQA-IMG 图像预处理诊断](E005-scienceqa-preprocessing/README.md) | 预处理诊断已验收 | 中心裁剪降低本机 Vanilla 准确率，官方题面与解析器仍未消除论文余差。 | 取得历史环境后再复核余差。 |
+| E006 | [LLaVA-1.5-13B GQA 复现与 OCRBench 规模对照](E006-llava-13b-ocrbench/README.md) | GQA 与 OCRBench 1,000 题已验收 | 13B OCRBench 全量从 337 降至 310，六类纯文字识别合计持平。 | 本轮已完成，详见结果与逐题证据。 |
 
 <!-- END GENERATED INDEX -->

@@ -67,6 +67,8 @@
 
 *数据来源*：[calibration.csv](summaries/847ef2fd3bce1b38/calibration.csv)；论文参照为 Fourier v3 Table 3（`primary-paper`；其中 Vanilla 行转引自 LLaVA v2 Table 3，`secondary-relay`）。
 
+gpu41 的 13B 补测中，Vanilla 7,959/12,578（63.28%，论文 63.3%），F144 7,884/12,578（62.68%，论文 62.7%），与各自锚点均相差约 −0.02 pp。相对同规模原版，F144 在 7B 下降 0.25 pp，在 13B 下降 0.60 pp。[7B / 13B 对账表](REPORT.md#7b--13b-质量对照) · [13B 逐题对账](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/gqa-gqa-paired.jsonl)
+
 ### 4.2 ScienceQA-IMG 的 +2.66 pp 差异说明
 
 1. **口径效应翻转了相对增减结论**：在论文 Table 3 中，四个压缩臂相对转引的 Vanilla（66.8%）看起来全部暴涨 +2.2 至 +3.1 pp；但在本机同协议配对下，Vanilla 为 **69.46%**（与 VisionZip/CDPruner 论文实测的 69.5% 对齐），此时 F256 仅高 +0.50 pp，而 F144/F64/F36 均略低于本机 Vanilla（−0.25 至 −0.55 pp）。
@@ -105,6 +107,22 @@
 | Digit String Recognition | 50 | 4 | 2 (−2) | 1 (−3) | 2 (−2) | 2 (−2) | 底座低，一压缩即腰斩 |
 | Non-Semantic Text Recognition | 50 | 4 | 2 (−2) | 2 (−2) | 3 (−1) | 1 (−3) | 无语境字符对高频空间细节敏感 |
 | Handwritten Math Expression | 100 | 0 | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 全零地板（无区分度） |
+
+**OCRBench v1 全量补测。** 13B 的原版与 F144 为 **337→310 / 1,000**（−2.7 pp，49 道对→错、22 道错→对），7B 为 314→293 / 1,000（−2.1 pp）。13B 场景问答、文档问答和关键信息抽取分别净少答对 16、6、5 题，六个纯文字识别子类合计持平。13B 的全量统计由首轮 250 题与新增 750 题合并复算。[十类全量汇总](../E006-llava-13b-ocrbench/REPORT.md#ocrbench-v1-全量汇总) · [全量验收](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T185937Z-gpu41-ce1b099188ea4c19bf64124c059529e8/ocrbench-full-acceptance.json)
+
+#### gpu41 补测 · 7B / 13B 的两类文字题对照
+
+| OCRBench 子类 | 题数 | 规模 | Vanilla | F144 | F144 − Vanilla（pp） | 对→错 | 错→对 |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Irregular Text Recognition | 50 | 7B · gpu39 | 38/50（76%） | 40/50（80%） | +4.0 | 2 | 4 |
+| Irregular Text Recognition | 50 | 13B · gpu41 | 42/50（84%） | 42/50（84%） | 0.0 | 1 | 1 |
+| Scene Text-centric VQA | 200 | 7B · gpu39 | 133/200（66.5%） | 117/200（58.5%） | −8.0 | 24 | 8 |
+| Scene Text-centric VQA | 200 | 13B · gpu41 | 135/200（67.5%） | 119/200（59.5%） | −8.0 | 20 | 4 |
+
+13B 原版分别比 7B 原版多答对 4 道异形文字题和 2 道场景问答题。异形文字的压缩差值从 +4.0 pp 收到 0.0 pp，13B 原版 84% 仍有 8 题提升空间。7B 的 4 道改对题在 13B 有 3 道变为双臂都对，另 1 道变为对→错。这个子类单题即 2 pp。场景问答保留 −8.0 pp 净降，但只有 9 道题在两规模下都由对变错。[两规模逐题转移](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/paired-review.json)
+
+- **异形文字错→对和对→错。** `doc_id=78` 的斜排 **DAVIDSON**，原版答 *Davison*，F144 补回中间的 `d` 并命中。`doc_id=86` 的 **CORNERS**，F144 把原版的 *Corners* 写成 *Cornerers*，多出的 `er` 令原生匹配失败。[78 原图](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/case-images/doc-78.png) · [86 原图](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/case-images/doc-86.png)
+- **场景问答错→对和对→错。** `doc_id=333` 的飞机机身写 **American**，F144 补回原版 *America* 缺的 `n`。`doc_id=340` 问下面那块牌，F144 把下方 **ONE WAY** 答成同杆上方的 *STOP*。`doc_id=481` 的 F144 回答省略作者中间名首字母 `N.`，失去原生整串匹配。[333 原图](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/case-images/doc-333.png) · [340 原图](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/case-images/doc-340.png) · [481 原图](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/E006/20261209T172810Z-gpu41-7cfe70ab49c64eb9816a60775b1d9583/analysis/case-images/doc-481.png) · [六例真值和原始回答](../E006-llava-13b-ocrbench/REPORT.md#代表例)
 
 #### 按源图像素分桶（`source_pixels`）
 
@@ -250,7 +268,7 @@
 ## 8. 读完最值得追问的 6 个现象（供图表策划聚焦）
 
 1. **任务分化：为什么 F256 在 GQA、ScienceQA 和 RefCOCO 原口径中高于 Vanilla，却在 OCRBench / DocVQA 立即掉分？**（专属重训红利 vs 高频空间/文字细节截断的界线在哪里？）
-2. **OCR 内部撕裂：为什么 `Scene Text-centric VQA` 承担了几乎全部净退步，而 `Irregular Text Recognition` 却随压缩一路涨到 +6（0 退步）？**（单字居中大图 vs 自然场景小字定位，且 `pairs.jsonl` 可进一步按原图尺寸/长宽比/回答长度深挖。）
+2. **OCR 内部撕裂：为什么 `Scene Text-centric VQA` 承担了几乎全部净退步，而 `Irregular Text Recognition` 却随压缩一路涨到 +6（0 退步）？**（单字居中大图 vs 自然场景小字定位，且 `pairs.jsonl` 可进一步按原图尺寸/长宽比/回答长度深挖。） gpu41 的 13B 补测在 144 档仍见场景问答 −8.0 pp，异形文字由 7B 的 +4.0 pp 收到 0.0 pp。一道读字修正和一道读字退步相抵。[规模对照](#gpu41-补测--7b--13b-的两类文字题对照)
 3. **RefCOCO 压缩反涨之谜：为什么原混合口径下 F256、F144、F64 的 ACC@0.5 高于 Vanilla，而按标准 UNC 还原坐标后，已复算的 F144 仍高 5.45 pp？**（待补跑其余三臂 UNC 还原坐标，并结合目标 bbox 面积、位置和长宽比拆解。）
 4. **F64 → F36 的延迟平台期：压缩掉最后 28 个视觉 token 几乎零延迟收益（68.5 → 68.3 ms），却付出高昂质量代价。**（固定前端 `preprocess + ViT` 构成 Amdahl 墙。）
 5. **Prefill 3.35× vs 64-tok E2E ~1.06×（及双态跳变污染）：如何诚实呈现“理论/首字加速”与“长生成体感加速”的巨大鸿沟？**

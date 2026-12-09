@@ -29,14 +29,10 @@ def offline():
     os.environ.update(
         HF_HUB_OFFLINE="1", HF_DATASETS_OFFLINE="1", HF_EVALUATE_OFFLINE="1"
     )
-    for key, folder in [
-        ("HF_HUB_CACHE", "hf-hub"),
-        ("HF_DATASETS_CACHE", "hf-datasets"),
-    ]:
-        if key == "HF_DATASETS_CACHE":
-            os.environ[key] = str(ASSETS / "cache/fourier-llava-arrow-v2")
-        else:
-            os.environ.setdefault(key, str(ASSETS / "cache" / folder))
+    cache = ASSETS / "cache"
+    legacy = cache / "fourier-llava-arrow-v2"
+    os.environ.setdefault("HF_HUB_CACHE", str(cache / "hf-hub"))
+    os.environ.setdefault("HF_DATASETS_CACHE", str(legacy if legacy.is_dir() else cache / "hf-datasets"))
 
 
 def checkpoint(arm):
