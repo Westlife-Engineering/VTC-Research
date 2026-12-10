@@ -1,6 +1,8 @@
 # gpu41 单卡 RTX 3090 延迟重测计划（覆写 E002 & E003）
 
-**状态**：2026-12-08 · Tier 2（待授权进入 Tier 3）。不新开 `E006`；验收后直接用单卡 RTX 3090 数据覆盖 `E002`、`E003` 报告的效率主表（旧 `legacy-gpu39-*` 原始 Run JSON 保留并标为 `superseded`）。本轮不含 `Bifocal-128`。
+**已验收并归档 · 2026-12-09。** E002、E003 共 66 个测速组合通过验收。[结果解读](../../reports/gpu41-single-gpu-latency.md)
+
+**原计划（2026-12-08，Tier 2）。** 不新开 `E006`；验收后直接用单卡 RTX 3090 数据覆盖 `E002`、`E003` 报告的效率主表（旧 `legacy-gpu39-*` 原始 Run JSON 保留并标为 `superseded`）。本轮不含 `Bifocal-128`。
 
 ## 1. 并行卡分配与实验范围
 
@@ -47,3 +49,9 @@
 2. **Stage 1（单卡 Smoke，预计 5 分钟）**：各臂先跑 `probe`，再用 1 预热 + 3 正式短跑走通 `continuous / clean / segments`，核对实际输入、输出长度及分段记录。
 3. **Stage 2（双卡跨 NUMA 并行正式测速，25–35 分钟 / 合计 ≤ 1.2 GPU·h）**：E002、E003 各占 1 张干净 3090（硬上限 2.0 GPU·h）；显式传入正式重复数 100，汇总时逐臂、逐模式、逐输出长度核对计数。
 4. **Stage 3（回写覆盖）**：原始记录存 `gpu41:~/vtc-runs/fourier-llava/single-3090-latency-<utc>/`，轻量汇总同步回仓库并**直接覆盖 E002 / E003 效率主表与结论**。
+
+## 2026-12-09 执行收尾
+
+Stage 1 在单张 3090 上通过。Stage 2 的 E002 固定 GPU 0，E003 固定 GPU 4。两组跨 NUMA 调度，按臂、模式、输出长度保存完整组合。占卡只停受影响的组，已验收组合续跑时跳过。研究者解除时长上限，保持每组合 20 次预热与 100 次记录。
+
+同卡对照中，前置 CUDA profiler 使 16-token 与 64-token 延迟分别增加约 21–24% 与 25–26%。相关组合使用同卡独立探针后重测。最终 66 个组合通过输入、计数、贪心前缀及占卡校验，两类残差与四段中位数经人工复核。[E002 单卡主表](../../experiments/E002-llava-fourier-budget-sweep/REPORT.md) · [E003 单卡主表](../../experiments/E003-llava-baseline-comparison/REPORT.md)

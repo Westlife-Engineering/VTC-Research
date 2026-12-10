@@ -1,5 +1,23 @@
 # E002 结果与验收
 
+## gpu41 单卡 RTX 3090 正式延迟
+
+`local-measurement` · GPU 0 · 5 臂，每组合 20 次预热和 100 次记录。固定 DocVQA val 56438、336×336 pad、vicuna_v1、batch 1、FP16 LLaVA 与 KV、SDPA，用本组同卡 Vanilla 计算比值。延迟列为均值，TPOT 为分段 64-token 中位数，显存为对应 clean 64 的峰值 allocated。
+
+| 臂 | 视觉 token | 视觉入口至首 logits ms | TTFT 近似 ms | E2E 16 ms | E2E 64 ms | TPOT 64 ms/token | 64-token 峰值 GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vanilla | 576 | 162.54 | 197.81 | 631.41 | 2034.00 | 28.93 | 13.93 |
+| F256 | 256 | 127.91 | 161.24 | 594.50 | 1976.28 | 29.17 | 13.60 |
+| F144 | 144 | 83.30 | 117.04 | 560.46 | 1955.87 | 29.06 | 13.49 |
+| F64 | 64 | 57.95 | 92.77 | 526.04 | 1920.27 | 28.91 | 13.42 |
+| F36 | 36 | 58.47 | 89.12 | 523.22 | 1919.48 | 29.47 | 13.39 |
+
+F36 的 TTFT 近似为 89.1 ms，较同卡 Vanilla 加速 2.22×。64-token E2E 最多加速约 1.06×，F64 与 F36 的时长接近。E002 各计时组合的四段中位数极差约在 1.1% 以内。分段之和与本次墙钟的残差，以及与独立 clean 批次的中位数差，均保存在复核记录中。
+
+[本轮 Run](results/runs/20261208T164017Z-gpu41-877e5fcecb2a5738a2e2c7ec8ae6cb1e.json) · [原始汇总](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/summary.json) · [遥测分段复核](ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/review-blocks.csv)
+
+[单卡延迟解读：预算取舍、方法差异与论文对照](../../reports/gpu41-single-gpu-latency.md)
+
 ## 7B / 13B 质量对照
 
 `local-measurement` · GQA balanced testdev 每臂 12,578 题，使用原生 exact match。13B 双臂的绝对偏差均小于 2 pp，逐题对齐和原生重评分通过后，自动接续 OCRBench。F144 相对同规模原版的 GQA 变化由 7B 的 −0.25 pp 变为 13B 的 −0.60 pp。

@@ -2,7 +2,6 @@
 
 import argparse
 import os
-from pathlib import Path
 from types import SimpleNamespace
 
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -12,7 +11,7 @@ import torch
 from torch import nn
 from transformers import CLIPVisionConfig, CLIPVisionModel
 
-from assets import REFCOCO, ready
+from assets import ready
 from operators import dpp_indices, install_visionzip, source_module
 
 ARMS = ("mqt", "tokenpacker", "visionzip", "cdpruner")
@@ -47,8 +46,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
     opts = parser.parse_args()
-    if not (REFCOCO / "inputs/000/task.yaml").is_file():
-        raise FileNotFoundError("RefCOCO cached first shard is unavailable")
     torch.manual_seed(7)
     for arm in opts.arms:
         ready(arm)

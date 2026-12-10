@@ -15,7 +15,7 @@ from threading import Barrier, Event, Lock
 from unittest.mock import patch
 
 from dispatch import dispatch
-from placement import layer_map, paired_loader
+from placement import fixed_loader, layer_map, paired_loader, verify_kv
 
 
 class TuringPlacementTests(unittest.TestCase):
@@ -38,6 +38,55 @@ class TuringPlacementTests(unittest.TestCase):
                              dict(device_map={"": 0}, torch_dtype="fp16"))
         self.assertEqual(Llm.from_pretrained("llm"), {})
         self.assertEqual(Clip.from_pretrained("clip"), {})
+
+    def test_single_3090_loader_and_projector(self):
+        class Model:
+            @classmethod
+            def from_pretrained(cls, name, **opts):
+                return opts
+
+        class Clip(Model):
+            pass
+
+        cuda = SimpleNamespace(device_count=lambda: 1, get_device_capability=lambda _: (8, 6),
+                               get_device_name=lambda _: "NVIDIA GeForce RTX 3090")
+        modules = {"torch": SimpleNamespace(cuda=cuda, float16="fp16"),
+                   "transformers": SimpleNamespace(CLIPVisionModel=Clip),
+                   "llava.model.language_model.llava_llama": SimpleNamespace(LlavaLlamaForCausalLM=Model)}
+        with patch.dict("sys.modules", modules), fixed_loader("single-3090", "query_abstractor"):
+            mapping = Model.from_pretrained("llm", device_map="auto")["device_map"]
+            self.assertEqual(set(mapping.values()), {0})
+            self.assertIn("model.query_abstractor", mapping)
+            self.assertNotIn("model.mm_projector", mapping)
+            self.assertEqual(Clip.from_pretrained("clip", device_map="auto")["device_map"], {"": 0})
+        self.assertEqual(Model.from_pretrained("llm"), {})
+
+    def test_fp16_kv_shapes_and_bytes(self):
+        class Cache:
+            dtype = "fp16"
+            shape = (1, 32, 7, 128)
+
+            def __init__(self, ordinal):
+                self.device = ("cuda", ordinal)
+
+            def element_size(self):
+                return 2
+
+            def numel(self):
+                return 32 * 7 * 128
+
+        fake_torch = SimpleNamespace(device=lambda *parts: parts, float16="fp16")
+        for layout in ("single-3090", "turing-pair"):
+            with self.subTest(layout=layout), patch.dict("sys.modules", torch=fake_torch):
+                pairs = [(Cache(int(layout == "turing-pair" and layer >= 16)),) * 2 for layer in range(32)]
+                self.assertEqual(verify_kv(pairs, 7, "test", layout), 7 * 524288)
+                with self.assertRaisesRegex(ValueError, "32 KV layers"):
+                    verify_kv(pairs[:-1], 7, "test", layout)
+                with self.assertRaisesRegex(ValueError, "layer 0"):
+                    verify_kv(pairs, 8, "test", layout)
+                pairs[0][0].device = ("cuda", 1)
+                with self.assertRaisesRegex(ValueError, "layer 0"):
+                    verify_kv(pairs, 7, "test", layout)
 
     def test_shared_reservations(self):
         cards = {c: Lock() for c in ("0", "1")}

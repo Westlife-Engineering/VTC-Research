@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
-sys.path.append(str(HERE.parent / "fourier-llava"))
+sys.path.append(str(HERE.parent / "E002-llava-fourier-budget-sweep"))
 
 from protocol import offline
 offline()
@@ -42,7 +42,7 @@ class BaselineLlava(Llava):
         ready(arm)
         self.arm = arm
         self.budget = 576 if arm == "vanilla" else int(budget)
-        self.placement = "turing-pair"
+        self.placement = os.environ.get("FOURIER_PLACEMENT", "turing-pair")
         check_numerics = os.environ.get("BASELINE_VERIFY_KV") == "1"
         if arm in ("f144", "tokenpacker") and self.budget != 144:
             raise ValueError(f"{arm} has a fixed 144-token checkpoint")
@@ -54,8 +54,9 @@ class BaselineLlava(Llava):
             dominant, contextual = int(dominant), int(contextual)
             if dominant < 2 or contextual < 1 or dominant + contextual != self.budget or self.budget > 577:
                 raise ValueError("VisionZip budget and dominant/contextual split disagree")
-        apply_llava_compat()
+        self.compat = apply_llava_compat()
 
+        projector = "query_abstractor" if arm == "mqt" else "mm_projector"
         with ExitStack() as stack:
             if arm == "mqt":
                 build = source_module(arm, "projector").build_matryoshka_query_transformer
@@ -67,9 +68,6 @@ class BaselineLlava(Llava):
                     self.query_abstractor = build(config)
 
                 stack.enter_context(patch.object(LlavaLlamaModel, "__init__", mqt_init))
-                mapping = placement.layer_map()
-                mapping["model.query_abstractor"] = mapping.pop("model.mm_projector")
-                stack.enter_context(patch.object(placement, "layer_map", lambda: mapping))
             elif arm == "tokenpacker":
                 build = source_module(arm, "projector").build_vision_projector
                 stack.enter_context(patch.object(llava_arch, "build_vision_projector", build))
@@ -92,22 +90,14 @@ class BaselineLlava(Llava):
                 return model
 
             stack.enter_context(patch.object(LlavaLlamaForCausalLM, "from_pretrained", load))
-            stack.enter_context(placement.paired_loader())
-
-            self.visible_uuids = placement.visible_uuids()
-            floor = int(os.environ.get("FOURIER_MIN_FREE_MIB", "9000")) * 2**20
-            requested = os.environ["CUDA_VISIBLE_DEVICES"].split(",")
-            if all(x.startswith("GPU-") for x in requested) and requested != self.visible_uuids:
-                raise RuntimeError(f"Requested {requested}, resolved {self.visible_uuids}")
-            self.free_before_load = [torch.cuda.mem_get_info(i)[0] for i in (0, 1)]
-            if min(self.free_before_load) < floor:
-                raise RuntimeError(f"GPU free-memory floor {floor}: {self.free_before_load}")
-            for i in (0, 1):
-                torch.cuda.reset_peak_memory_stats(i)
-            placement.phase("load", arm=arm, devices=self.visible_uuids)
-            super().__init__(pretrained=str(checkpoint(arm)), model_name="llava-v1.5-7b",
-                             device="cuda:0", device_map="auto", **kwargs)
-            placement.verify_placement(self.model)
+            stack.enter_context(placement.fixed_loader(self.placement, projector))
+            self.visible_uuids, self.free_before_load = placement.before_load(self.placement, arm)
+            try:
+                super().__init__(pretrained=str(checkpoint(arm)), model_name="llava-v1.5-7b",
+                                 device="cuda:0", device_map="auto", **kwargs)
+            except Exception:
+                placement.phase("load-failed", arm=arm, memory=placement.snapshot(self.placement))
+                raise
         if self.accelerator.num_processes != 1 or self.batch_size != 1 or self.config.image_aspect_ratio != "pad":
             raise ValueError("Expected one process, batch size 1 and the 336 padding path")
         if self.config._attn_implementation != "sdpa":
@@ -126,8 +116,9 @@ class BaselineLlava(Llava):
             projector = module.query_abstractor if arm == "mqt" else module.mm_projector
             if not all(torch.isfinite(p).all() for p in projector.parameters()):
                 raise ValueError(f"{arm} has nonfinite FP16 projector parameters")
-        self.loaded_memory = placement.snapshot()
-        self.load_peak_allocated = [torch.cuda.max_memory_allocated(i) for i in (0, 1)]
+        placement.verify_placement(self.model, self.placement, projector)
+        self.loaded_memory = placement.snapshot(self.placement)
+        self.load_peak_allocated = [torch.cuda.max_memory_allocated(i) for i in placement.ordinals(self.placement)]
         placement.phase("loaded", arm=arm, budget=self.budget, memory=self.loaded_memory)
 
     def generate_until(self, requests):
@@ -173,7 +164,7 @@ class BaselineLlava(Llava):
         def capture_kv(module, args, out):
             step = current.get("verified_steps", 0)
             if step < 2:
-                placement.verify_kv(out.past_key_values, current["prefill"] + step, f"{self.arm} step {step}")
+                placement.verify_kv(out.past_key_values, current["prefill"] + step, f"{self.arm} step {step}", self.placement)
                 if not torch.isfinite(out.logits[:, -1]).all():
                     raise ValueError(f"{self.arm} nonfinite logits: {current['task']}/{current['doc_id']}")
                 current["verified_steps"] = step + 1

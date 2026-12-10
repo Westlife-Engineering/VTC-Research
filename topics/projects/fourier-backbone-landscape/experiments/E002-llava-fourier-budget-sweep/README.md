@@ -2,7 +2,7 @@
 experiment_id: "E002"
 topic_id: "fourier-backbone-landscape"
 title: "Fourier–LLaVA 多预算复现"
-stage: "五臂质量与测速已验收"
+stage: "五臂质量与测速已验收，单卡 RTX 3090 延迟已复核"
 finding: "五臂完成同协议评测，Vanilla 的 ScienceQA-IMG 得分仍偏离论文。"
 next_step: "追查协议差异时参见 E005。"
 ---

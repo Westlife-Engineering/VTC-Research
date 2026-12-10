@@ -1,0 +1,1397 @@
+{
+  "acceptance": {
+    "attempt_counts": {
+      "contaminated": 29,
+      "recorded": 36,
+      "superseded": 17,
+      "unmonitored": 2
+    },
+    "case_count": 36,
+    "dataset": "lmms-lab/DocVQA",
+    "manual_review": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/manual-review.json",
+    "profiler": "Separate CUDA profiler for timed decode; pinned same-card receipts",
+    "question_id": 56438,
+    "repeats": 100,
+    "split": "validation",
+    "stage": "formal",
+    "thresholds": null,
+    "warmups": 20
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003",
+  "command": [
+    "/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-prep/launch/case_latency.py",
+    "/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af",
+    "--smoke",
+    "/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T155031Z-smoke-c4523f59",
+    "--previous-formal",
+    "/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T160134Z-formal-c28980cf"
+  ],
+  "config_hash": "f5826f58347597a21bf7bd88db23e6fbb93ff0c82df84ae403f863a22f0d52af",
+  "dataset_revision": "539088ef8a8ada01ac8e2e6d4e372586748a265e",
+  "environment": {
+    "freeze": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/pip-freeze.txt",
+    "torch": "2.5.1+cu124",
+    "transformers": "4.40.2"
+  },
+  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "085348d6e57837591823ba7d77d830a741f3fc56fdcc18a9fdd8997102fa8bcf",
+      "size_bytes": 136017,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "dc35661492bbd04cdb424f5fc673335ca6980c4d580f214b998b5b0d2878ab05",
+      "size_bytes": 51039,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/review-blocks.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "3d342806ec3949033b226efa589b4d61db9470230b2df10c7e35d991989ff5d9",
+      "size_bytes": 2479,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/manual-review.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "73bd8e1cf8b8cbbac66694b4dfdde0745f9dca62",
+  "gpu_hours": 2.7675852259043476,
+  "hardware": {
+    "cards": [
+      [
+        4,
+        "GPU-0944de37-be30-db09-0684-03a22cc09a0a",
+        1
+      ]
+    ],
+    "gpu": "RTX 3090",
+    "host": "gpu41",
+    "placement": "single",
+    "precision": "FP16 LLaVA/KV"
+  },
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 165.9306283569336
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 165.7700958251953
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 202.18432006891817
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 196.4396929834038
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 633.8697888469324
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 629.1130019817501
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-64/attempt-007/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 2034.5269810571335
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-64/attempt-007/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 2029.1764959692955
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-64/attempt-007/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0
+    },
+    {
+      "arm": "vanilla",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-64/attempt-007/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14958670336
+    },
+    {
+      "arm": "vanilla",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/clean-64/attempt-007/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 15141437440
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 636.8865628680214
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 632.7958725159988
+    },
+    {
+      "arm": "vanilla",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 28.84612051645915
+    },
+    {
+      "arm": "vanilla",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.398109832778573
+    },
+    {
+      "arm": "vanilla",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 3.68287053424865
+    },
+    {
+      "arm": "vanilla",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 2043.6355112190358
+    },
+    {
+      "arm": "vanilla",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 2039.746346999891
+    },
+    {
+      "arm": "vanilla",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.021146199059864
+    },
+    {
+      "arm": "vanilla",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.9761594934389
+    },
+    {
+      "arm": "vanilla",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/vanilla/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 10.5698510305956
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 84.73664688110351
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 84.69806289672852
+    },
+    {
+      "arm": "f144",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.958192051070368
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-1/attempt-003/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 117.36387656535953
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-1/attempt-003/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 114.29012648295611
+    },
+    {
+      "arm": "f144",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-1/attempt-003/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.7227133764308
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-16/attempt-008/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 554.0058532147668
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-16/attempt-008/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 547.9081659577787
+    },
+    {
+      "arm": "f144",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-16/attempt-008/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.1441572055037572
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1940.5382514582016
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1934.78874838911
+    },
+    {
+      "arm": "f144",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0484343606874562
+    },
+    {
+      "arm": "f144",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14484817920
+    },
+    {
+      "arm": "f144",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14543749120
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 548.4867120743729
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 544.3860839586705
+    },
+    {
+      "arm": "f144",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 28.5518133799235
+    },
+    {
+      "arm": "f144",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.4695439813658595
+    },
+    {
+      "arm": "f144",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 3.5220819991081953
+    },
+    {
+      "arm": "f144",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1979.0874564507976
+    },
+    {
+      "arm": "f144",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1972.621399560012
+    },
+    {
+      "arm": "f144",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.247529832143634
+    },
+    {
+      "arm": "f144",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.854262717999518
+    },
+    {
+      "arm": "f144",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/f144/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 37.832651170901954
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 86.01460159301757
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 85.86735916137695
+    },
+    {
+      "arm": "mqt",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.929098377296947
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-1/attempt-002/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 119.59504275815561
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-1/attempt-002/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 116.02215014863759
+    },
+    {
+      "arm": "mqt",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-1/attempt-002/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.690574420193771
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 551.6738457349129
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 547.5410860963166
+    },
+    {
+      "arm": "mqt",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.148993728355061
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-64/attempt-004/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1952.244838704355
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-64/attempt-004/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1948.0836091097444
+    },
+    {
+      "arm": "mqt",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-64/attempt-004/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0421474503205175
+    },
+    {
+      "arm": "mqt",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-64/attempt-004/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14461519872
+    },
+    {
+      "arm": "mqt",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/clean-64/attempt-004/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14508097536
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 559.811953206081
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 553.8046221481636
+    },
+    {
+      "arm": "mqt",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.086523628234865
+    },
+    {
+      "arm": "mqt",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.440449072048068
+    },
+    {
+      "arm": "mqt",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 6.263536051847041
+    },
+    {
+      "arm": "mqt",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1967.2589145065285
+    },
+    {
+      "arm": "mqt",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1962.0935964630917
+    },
+    {
+      "arm": "mqt",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.088225561474996
+    },
+    {
+      "arm": "mqt",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.756380941718817
+    },
+    {
+      "arm": "mqt",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/mqt/segments-64/attempt-003/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 14.009987353347242
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 84.02553344726563
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 83.90315246582031
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.9747643549454112
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 118.11384573113173
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 113.80406201351434
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.7117749305120429
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 560.6031703180633
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 555.1810599863529
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.1306924798290037
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-64/attempt-003/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1978.3361283736303
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-64/attempt-003/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1973.1669115135446
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-64/attempt-003/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0284030867543712
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-64/attempt-003/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14518558720
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/clean-64/attempt-003/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14575206400
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 554.9649599543773
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 550.18848949112
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.030971717834472
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.396532786078751
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 4.99257049523294
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1966.6385183739476
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1962.7300349529833
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.132936598762633
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.694828134961426
+    },
+    {
+      "arm": "tokenpacker",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/tokenpacker/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 10.436876560561359
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 86.55541625976562
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 86.50014114379883
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.917045004543115
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 122.0840897411108
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 116.97339406237006
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.6561070365324948
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 572.8059322643094
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 566.751685924828
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-16/attempt-002/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.1066047908080086
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-64/attempt-005/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1966.4501700317487
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-64/attempt-005/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1963.1438279757276
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-64/attempt-005/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0346191386198642
+    },
+    {
+      "arm": "visionzip",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-64/attempt-005/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14521331712
+    },
+    {
+      "arm": "visionzip",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/clean-64/attempt-005/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14562623488
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 561.3275995478034
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 555.9376920573413
+    },
+    {
+      "arm": "visionzip",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.31782512664795
+    },
+    {
+      "arm": "visionzip",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.267128857783973
+    },
+    {
+      "arm": "visionzip",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-16/attempt-003/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 10.813993867486715
+    },
+    {
+      "arm": "visionzip",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1949.4908821047284
+    },
+    {
+      "arm": "visionzip",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1945.6978909438476
+    },
+    {
+      "arm": "visionzip",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 28.856366505698553
+    },
+    {
+      "arm": "visionzip",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.44271186273545
+    },
+    {
+      "arm": "visionzip",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/visionzip/segments-64/attempt-002/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 17.44593703188002
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 137.02038146972657
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 136.6531219482422
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/continuous-1/attempt-001/profile.json",
+      "split": "continuous-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.2109923106117937
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 170.01572675071657
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 165.57678510434926
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-1/attempt-001/profile.json",
+      "split": "clean-1",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.189209515690089
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-16/attempt-003/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 590.2742003602907
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-16/attempt-003/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 584.863752941601
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-16/attempt-003/profile.json",
+      "split": "clean-16",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0738565034013545
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1990.2294156118296
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1986.3846451044083
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean_speedup_vs_vanilla",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "x",
+      "value": 1.0222575171976775
+    },
+    {
+      "arm": "cdpruner",
+      "name": "peak_allocated",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 14984603136
+    },
+    {
+      "arm": "cdpruner",
+      "name": "peak_reserved",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/clean-64/attempt-002/profile.json",
+      "split": "clean-64",
+      "task": "single-page-latency",
+      "unit": "bytes",
+      "value": 15070134272
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 602.5107097788714
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 597.3974228836596
+    },
+    {
+      "arm": "cdpruner",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 29.314816029866535
+    },
+    {
+      "arm": "cdpruner",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 5.446536123752594
+    },
+    {
+      "arm": "cdpruner",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-16/attempt-002/profile.json",
+      "split": "segments-16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 12.533669942058623
+    },
+    {
+      "arm": "cdpruner",
+      "name": "mean",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1977.47972616693
+    },
+    {
+      "arm": "cdpruner",
+      "name": "p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 1972.900663036853
+    },
+    {
+      "arm": "cdpruner",
+      "name": "tpot_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms/token",
+      "value": 28.637066931951615
+    },
+    {
+      "arm": "cdpruner",
+      "name": "wall_minus_segments_abs_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 16.60847868770361
+    },
+    {
+      "arm": "cdpruner",
+      "name": "wall_vs_clean_abs_delta_p50",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/E003/cdpruner/segments-64/attempt-001/profile.json",
+      "split": "segments-64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 13.48398206755519
+    }
+  ],
+  "model_revision": {
+    "cdpruner": "4481d270cc22fd5c4d1bb5df129622006ccd9234",
+    "clip": "ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+    "f144": "00087a79da8cfc2c1bdb797a1bb186ece02a3991",
+    "mqt": "089bfb3094e9c8c27c8cc557fc3e1a54bd3394ee",
+    "tokenpacker": "204173b35d1ada0e996aae72a445714a4704597a",
+    "vanilla": "4481d270cc22fd5c4d1bb5df129622006ccd9234",
+    "visionzip": "4481d270cc22fd5c4d1bb5df129622006ccd9234"
+  },
+  "parent_run_ids": [
+    "20261208T155031Z-gpu41-163d7a0d92cc53118550ebf78a6d2976",
+    "20261208T160134Z-gpu41-05848841087058168176d3091a0a20b2"
+  ],
+  "run_id": "20261208T164017Z-gpu41-e856d042375756d7a33dc04a2492aca7",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/fourier-llava/single-3090-latency-20261208T164017Z-formal-cases-6fa7a4af/source.diff",
+  "source_snapshots": {
+    "source-followup-467456de81e3.diff": "467456de81e32848cd558008f2cef5018886de80809d97dc94693dba366303d0",
+    "source-followup.diff": "62493ecad3bf90feb69ba67cdf53a6638a137ef163e5825ab0374ce4f3c33e04",
+    "source.diff": "7b8c39786fbcb057a47dfdbfe2778172a47d404b0053824185ef7c541b6efba3"
+  },
+  "status": "passed",
+  "working_tree_hash": "7b8c39786fbcb057a47dfdbfe2778172a47d404b0053824185ef7c541b6efba3"
+}

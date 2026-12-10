@@ -113,16 +113,15 @@ def install_cdpruner(model, budget):
     text_tokenizer = CLIPTokenizerFast.from_pretrained(clip, local_files_only=True)
     weight = torch.load(clip / "pytorch_model.bin", map_location="cpu",
                         weights_only=True, mmap=True)["visual_projection.weight"]
-    projection = weight.to(device=device, dtype=torch.float32)
+    text_model.register_buffer(
+        "vtc_visual_projection", weight.to(device=device, dtype=torch.float32), persistent=False
+    )
+    model.vtc_clip_text = text_model
     max_positions = text_model.config.max_position_embeddings
 
-    def encode(self, images):
-        text = PROMPT.get()
-        if not text:
-            raise ValueError("CDPruner requires the question text alongside the image")
-        features = self.get_vision_tower()(images)
+    def clip_embeddings(features, text):
         features_for_text = tower.vision_tower.vision_model.post_layernorm(features)
-        image_embed = F.linear(features_for_text.float(), projection)
+        image_embed = F.linear(features_for_text.float(), text_model.vtc_visual_projection)
         seq = text_tokenizer(text=text, return_tensors="pt", verbose=False)
         rest = -seq.input_ids.shape[1] % max_positions
         # Match the authors' pad/segment rule, including each segment's mask.
@@ -137,15 +136,29 @@ def install_cdpruner(model, budget):
             text_embed = text_model(**tokens).text_embeds
         finally:
             torch.set_default_dtype(default_dtype)
-        projected = self.get_model().mm_projector(features)
+        return image_embed, text_embed
+
+    def prune(projected, image_embed, text_embed):
         selected, kernel, coefficients = dpp_indices(projected, image_embed, text_embed, budget)
-        if self.vtc_check_numerics:
+        if model.vtc_check_numerics:
             if not torch.isfinite(kernel).all() or not torch.isfinite(coefficients).all():
                 raise ValueError("Nonfinite CDPruner kernel or DPP residual")
             if selected.unique().numel() != budget:
                 raise ValueError("CDPruner selected duplicate tokens")
-        self.vtc_selected = selected
+        model.vtc_selected = selected
         return projected.gather(1, selected.unsqueeze(-1).expand(-1, -1, projected.shape[-1]))
 
+    def encode(self, images):
+        text = PROMPT.get()
+        if not text:
+            raise ValueError("CDPruner requires the question text alongside the image")
+        features = self.get_vision_tower()(images)
+        image_embed, text_embed = self.vtc_clip_embeddings(features, text)
+        projected = self.get_model().mm_projector(features)
+        return self.vtc_prune(projected, image_embed, text_embed)
+
+    model.vtc_clip_embeddings = clip_embeddings
+    model.vtc_prune = prune
     model.encode_images = MethodType(encode, model)
-    return {"clip_text": str(next(text_model.parameters()).device)}
+    return {"clip_text": str(next(text_model.parameters()).device),
+            "visual_projection": str(text_model.vtc_visual_projection.device)}

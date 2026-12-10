@@ -118,9 +118,7 @@ def signature(unit, placement="single"):
             placement,
         ]
     )
-    sources = [HERE / "llava_entry.py", HERE / "llava_compat.py", HERE / "protocol.py"]
-    if placement == "turing-pair":
-        sources.append(HERE / "placement.py")
+    sources = [HERE / name for name in ("llava_entry.py", "llava_compat.py", "protocol.py", "placement.py")]
     sources.extend([HERE / name for name in ("weights.lock.json", "datasets.lock.json", "offline_tasks.py")])
     if measure:
         sources.append(HERE / "page_probe.py")

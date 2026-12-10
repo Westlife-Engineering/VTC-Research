@@ -1,13 +1,14 @@
-"""Paired 2080 Ti timing for the same pinned DocVQA page as Fourier."""
+"""Baseline timing on the same pinned DocVQA page as Fourier."""
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import torch
 
 from baseline_entry import BaselineLlava, digest
-from measure import trial
+from measure import CASE_NAMES, TIMING_CASES, run_profile, trial
 from operators import PROMPT, condition
 from page_probe import inputs, page
 from placement import verify_kv
@@ -20,12 +21,26 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("--budget", type=int, default=144)
     parser.add_argument("--repeats", type=int, default=2)
+    parser.add_argument("--warmups", type=int)
+    parser.add_argument("--case", choices=CASE_NAMES)
+    parser.add_argument("--probe-receipt", type=Path)
     opts = parser.parse_args()
-    model = BaselineLlava(arm=opts.arm, budget=opts.budget, attn_implementation="sdpa")
+    if opts.probe_receipt is not None and not opts.case:
+        parser.error("--probe-receipt requires --case")
+    if opts.case and os.environ.get("FOURIER_PLACEMENT", "turing-pair") == "turing-pair":
+        parser.error("--case requires single-card placement")
+    if opts.repeats < 2 or (opts.warmups is not None and opts.warmups < 0):
+        parser.error("Expected nonnegative warmups and at least two repeats")
     image, text = page()
-    ids, kwargs = inputs(model, image, text)
+    model = BaselineLlava(arm=opts.arm, budget=opts.budget, attn_implementation="sdpa")
     token = PROMPT.set(condition(text))
     try:
+        warmups = opts.warmups if opts.warmups is not None else (20 if opts.repeats >= 100 else 1)
+        if model.placement != "turing-pair":
+            cases = (CASE_NAMES[opts.case],) if opts.case else TIMING_CASES
+            run_profile(model, image, text, opts.folder / "profile.json", warmups, opts.repeats, cases, opts.probe_receipt)
+            return
+        ids, kwargs = inputs(model, image, text)
         prefill = model.model(input_ids=ids, **kwargs, use_cache=True, return_dict=True)
         length = ids.shape[1] - 1 + model.budget
         verify_kv(prefill.past_key_values, length, "profile prefill")
@@ -43,7 +58,7 @@ def main():
         cases = [("continuous", 1), ("clean", 1), ("clean", 16), ("clean", 64)]
         rows = []
         for mode, n in cases:
-            for _ in range(20 if opts.repeats >= 100 else 1):
+            for _ in range(warmups):
                 trial(model, image, text, mode, n)
             for i in range(opts.repeats):
                 row = trial(model, image, text, mode, n)

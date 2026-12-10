@@ -1,84 +1,10 @@
 {
-  "experiment_id": "E003",
-  "run_id": "legacy-gpu39-baselines-fixed-profile-visionzip",
-  "kind": "evaluation",
-  "status": "passed",
-  "parent_run_ids": [],
-  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/visionzip/profile/1796482113037160224",
-  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
-  "source_records": [
-    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/RUN-REPORT-GPU39.md"
-  ],
-  "evidence": [
-    {
-      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
-      "retention": "key",
-      "state": "persisted",
-      "sha256": "05ab3f9ecf34d6617f81d892d11c0f9f32403082b43125fd00709bf2c2d63428",
-      "size_bytes": 47982658,
-      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence.tar.gz",
-      "verified_at": "2026-12-07",
-      "archive_members": 1378,
-      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence-files.json",
-      "member_index_sha256": "58cb8cdea7d68b36fe8fcab79c5c92a8163698396e302dfc41d2019dbf33bd6c"
-    }
-  ],
   "acceptance": {
-    "question_id": 56438,
     "budget": 144,
+    "question_id": 56438,
     "record_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json"
   },
-  "metrics": [
-    {
-      "name": "clean_median",
-      "value": 136.6537231951952,
-      "task": "single-page-latency",
-      "arm": "visionzip",
-      "split": "clean-out1",
-      "unit": "ms",
-      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json"
-    },
-    {
-      "name": "clean_median",
-      "value": 654.7413766384125,
-      "task": "single-page-latency",
-      "arm": "visionzip",
-      "split": "clean-out16",
-      "unit": "ms",
-      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json"
-    },
-    {
-      "name": "clean_median",
-      "value": 2316.5326565504074,
-      "task": "single-page-latency",
-      "arm": "visionzip",
-      "split": "clean-out64",
-      "unit": "ms",
-      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json"
-    },
-    {
-      "name": "continuous_median",
-      "value": 99.70414352416992,
-      "task": "single-page-latency",
-      "arm": "visionzip",
-      "split": "continuous-out1",
-      "unit": "ms",
-      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json"
-    }
-  ],
-  "hardware": {
-    "host": "gpu39",
-    "gpu": "RTX 2080 Ti",
-    "precision": "fp16",
-    "cards": [
-      8,
-      9
-    ],
-    "gpu_uuids": [
-      "GPU-941193d1-909b-7339-6070-1760322ddbee",
-      "GPU-5884d538-1597-aa95-e2c8-70212d85d9ce"
-    ]
-  },
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/visionzip/profile/1796482113037160224",
   "command": [
     "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
     "-B",
@@ -90,6 +16,82 @@
     "--repeats",
     "100"
   ],
+  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+  "evidence": [
+    {
+      "archive_members": 1378,
+      "member_index_sha256": "58cb8cdea7d68b36fe8fcab79c5c92a8163698396e302dfc41d2019dbf33bd6c",
+      "member_index_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence-files.json",
+      "persistent_uri": "ssh://gpu39/home/zengzx/vtc-evidence/fourier-backbone-landscape/20261207-gpu39/E003-evidence.tar.gz",
+      "retention": "key",
+      "sha256": "05ab3f9ecf34d6617f81d892d11c0f9f32403082b43125fd00709bf2c2d63428",
+      "size_bytes": 47982658,
+      "state": "persisted",
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines",
+      "verified_at": "2026-12-07"
+    }
+  ],
+  "experiment_id": "E003",
+  "hardware": {
+    "cards": [
+      8,
+      9
+    ],
+    "gpu": "RTX 2080 Ti",
+    "gpu_uuids": [
+      "GPU-941193d1-909b-7339-6070-1760322ddbee",
+      "GPU-5884d538-1597-aa95-e2c8-70212d85d9ce"
+    ],
+    "host": "gpu39",
+    "precision": "fp16"
+  },
+  "historical_gap": "历史追溯登记。各执行尝试的精确命令、环境、模型/数据和代码指纹由已验收的原始执行元数据定位，部分尝试缺独立 Git 提交、实际 GPU·h 或样本清单摘要。",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "visionzip",
+      "name": "clean_median",
+      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json",
+      "split": "clean-out1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 136.6537231951952
+    },
+    {
+      "arm": "visionzip",
+      "name": "clean_median",
+      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json",
+      "split": "clean-out16",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 654.7413766384125
+    },
+    {
+      "arm": "visionzip",
+      "name": "clean_median",
+      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json",
+      "split": "clean-out64",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 2316.5326565504074
+    },
+    {
+      "arm": "visionzip",
+      "name": "continuous_median",
+      "source": "ssh://gpu39/home/zengzx/vtc-runs/other-algorithms-baselines/formal-profile/summary.json",
+      "split": "continuous-out1",
+      "task": "single-page-latency",
+      "unit": "ms",
+      "value": 99.70414352416992
+    }
+  ],
   "model_revision": "/home/zengzx/vtc-assets/cache/hf-hub/models--liuhaotian--llava-v1.5-7b/snapshots/4481d270cc22fd5c4d1bb5df129622006ccd9234",
-  "evaluator_revision": "9a895c4424b71c65745cf260c6a6b25b25c3e428"
+  "parent_run_ids": [],
+  "reporting_status": "superseded",
+  "run_id": "legacy-gpu39-baselines-fixed-profile-visionzip",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E003-llava-baseline-comparison/RUN-REPORT-GPU39.md"
+  ],
+  "status": "passed",
+  "superseded_by": "20261208T164017Z-gpu41-e856d042375756d7a33dc04a2492aca7"
 }
