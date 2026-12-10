@@ -93,7 +93,7 @@ done
 
 ## 当前状态与 Tier 3 授权
 
-2026-12-10：论文 `partial`（已读章节见 SOURCES.md），官方训练/合并及 Fourier 路径 `core-path-verified`（源码静态），资源 `requirements-listed`，执行 `not-run`，latest run `n/a`。缺 Vicuna、训练数据及带 DeepSpeed 的训练环境。静态审查已将旧起点订正为 Vicuna，将单阶段子集替换为两套完整训练，并明确 E002 的 7B 权重映射与 32 层设备映射均需适配。源码显示 Stage 1 的 projector 保存和 Stage 2 的完整续训断点走不同分支，已分别处理。独立复核已确认（verified）三组全局 batch、LoRA 参数量、资产目录与上述源码分支。分布式运行、恢复、吞吐与最终导出的数值一致性待短跑（pending-check）。
+2026-12-10：论文 `partial`（已读章节见 SOURCES.md），官方训练/合并及 Fourier 路径 `core-path-verified`（源码静态），资源 `ready`，执行 `not-run`，latest run `n/a`。Vicuna-13B（9 文件 SHA/blob 校验通过，见 SOURCES.md）、全量 558K + 665K 数据（全图 PIL 解码 0 缺失/0 损坏，见 DATA.md）以及独立训练环境 `~/vtc-envs/e007-train`（CPU 导入通过，见 TRAINING.md）均已在 gpu41 就绪；256 档 4×3090 短跑与 Stage 1 微调已进入 Tier 3 执行，尚未验收。静态审查已将旧起点订正为 Vicuna，将单阶段子集替换为两套完整训练，并明确 E002 的 7B 权重映射与 32 层设备映射均需适配。源码显示 Stage 1 的 projector 保存和 Stage 2 的完整续训断点走不同分支，已分别处理。独立复核已确认（verified）三组全局 batch、LoRA 参数量、资产目录与上述源码分支。分布式运行、恢复、吞吐与最终导出的数值一致性待短跑（pending-check）。
 
 进入 Tier 3 前，请确定：
 

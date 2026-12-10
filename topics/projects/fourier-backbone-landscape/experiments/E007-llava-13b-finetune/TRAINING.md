@@ -10,6 +10,8 @@
 
 以下在 gpu41 新目录建环境。训练时 run.sh 通过 PYTHONPATH 加载上述 LLaVA checkout。Fourier 从已核对的本地归档安装。运行前保存 pip freeze、实际导入路径及 LLaVA 工作树 diff。
 
+> **2026-12-10 实况（`local-measurement`）**：`~/vtc-envs/e007-train` 已在 gpu41 创建完成（实占 `5.2 GiB`，完整清单见 `~/vtc-envs/e007-train/pip-freeze.txt`），实测 CPU 离线导入通过：`torch==2.5.1+cu124`、`torchvision==0.20.1+cu124`、`transformers==4.40.2`、`accelerate==0.30.1`、`peft==0.10.0`、`deepspeed==0.15.4`、`einops==0.8.2`、`Fourier-Compressor@3e30ffa8`、`llava.train.train` 与 `llava_compat`；分布式 GPU 训练仍待短跑验收。
+
 ```bash
 set -eu
 basepy=$HOME/vtc-envs/tools/python/cpython-3.10.18-linux-x86_64-gnu/bin/python3.10

@@ -17,7 +17,7 @@ next_step: "待决定论文提示校准，以及何时恢复暂缓的诊断。"
 
 **下一步** 待研究者决定论文提示校准，以及何时恢复 VisionZip 选点比较、RefCOCO 全量诊断、CDPruner 剩余差距归因和 ScienceQA 历史环境复跑。
 
-**2026-12-10 · E007 微调计划** 在 gpu41 从 Vicuna-13B 为 256、64 token 各自执行全量 558K 对齐和 665K 两轮指令微调，交付两套合并权重。当前为 Tier 2、训练未运行。待确认卡数、磁盘/卡时、资产准备顺序与首档预算，再按短步实测选择 Stage 2 拓扑。[E007 计划](experiments/E007-llava-13b-finetune/PLAN.md)
+**2026-12-10 · E007 微调准备就绪** 在 gpu41 从 Vicuna-13B 为 256、64 token 各自执行全量 558K 对齐和 665K 两轮指令微调。Vicuna-13B（9 文件校验通过）、全量 558K + 665K 数据（全图 PIL 解码 0 缺失/0 损坏，共 97 GiB）与 `~/vtc-envs/e007-train` 环境均已验收就绪；已进入 Tier 3 4×3090 短跑与 256 档 Stage 1 执行，尚未验收。[E007 计划](experiments/E007-llava-13b-finetune/PLAN.md)
 
 [经验证的主要发现](FINDINGS.md) · [跨实验综合](reports/research-synthesis.md)
 

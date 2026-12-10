@@ -150,3 +150,8 @@ PY
 - **Stage 1**：558K JSON（0.18 GB）+ `images.zip`（27.36 GB）≈ **27.54 GB（25.65 GiB）下载**；解压删包后留存约 **28–33 GiB**，解包峰值约 **60 GiB**。
 - **Stage 2**：665K JSON（1.03 GB）+ 五个未压缩 tar（72.07 GB）≈ **73.10 GB（68.08 GiB）下载**；逐包解压删包后留存约 **72–82 GiB**，叠加最大单包 `gqa.tar`（20.58 GiB）暂存，单阶段峰值约 **105 GiB**。
 - **两阶段合计**：首轮网络传输约 **100.64 GB（93.73 GiB）**，留存 **100–115 GiB**，逐包解包并及时删临时包预留 **145 GiB**（若同时保留全部原始归档则预留 **215 GiB**）。取得后用 `du -sh "$DATA_ROOT"` 记录实际占盘。gpu41 本次 `df -B1 /home` 余 1,220,262,092,800 字节（1.11 TiB）；该余量由共享用户共同使用。
+## gpu41 实际落盘与验收（2026-12-10，`local-measurement`）
+
+- **Stage 1（558K）**：`$DATA_ROOT/LLaVA-Pretrain` 实占 **28 GiB**；`stage1.pil.json` 验收 `558,128` 行、`0` 纯文本、`558,128` 唯一图、`0` 缺失、`0` 损坏。
+- **Stage 2（665K）**：实占 **70 GiB**（`llava_v1_5_mix665k.json` 983 MiB + `coco` 19 GiB + `gqa` 21 GiB + `vg` 15 GiB + `ocr_vqa` 8.3 GiB + `textvqa` 6.7 GiB）；`$DATA_ROOT` 总占 **97 GiB**。`stage2.pil.json` 验收 `665,298` 行（纯文本 `40,688`）、`349,034` 唯一图（`coco` 88,524、`gqa` 72,140、`ocr_vqa` 80,000、`textvqa` 21,953、`vg` 86,417）、`0` 缺失、`0` 损坏。
+- **OCR-VQA 备用包补图**：`sanaka87/ocr_vqa.tar` 解包后检出缺损项，按上文已锁定的 `kaiyuyue/llava-1.5-665k-instructions@f321f47bf67bf43969756ef22650e04ab367bcaa` `train_split/ocr_vqa.tar.gz` 补齐 **12,918** 张图，逐文件出处记录于 `$DATA_ROOT/.e007-download/ocr-fallback-provenance.jsonl`；验收凭证见同目录 `stage1.ready`、`stage2.ready`、`stage1.pil.json`、`stage2.pil.json`。

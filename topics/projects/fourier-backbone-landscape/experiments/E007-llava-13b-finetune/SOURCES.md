@@ -28,10 +28,10 @@
 
 gpu41 本地已有 lock 中的 CLIP 与两个评测权重。E002 评测环境中已装 Fourier，`compress.py`、`dct.py` 和 `integrations/llava/monkey_patch.py` 的 Git blob 均与固定 commit 一致，原始归档在 `~/vtc-runs/fourier-llava/bootstrap-20261203T220955-TGO8hR/sources/`。同目录有 E002 版本的 lmms-eval 归档。评测清单 `~/vtc-assets/datasets/fourier-llava-snapshots.json` 指定 GQA testdev、ScienceQA-IMG test、OCRBench test、DocVQA validation 的 revision 与 parquet，逐条确认文件存在。 [官方 Fourier 实现](https://github.com/whyisverysmart/Fourier-Compressor/tree/3e30ffa8dd24fde54f1326cacf217529344f6a16/fourier_compressor)
 
-Vicuna 尚待获取。gpu41 查询 hf-mirror 模型 API 得到固定 commit 及三片 LFS SHA-256，合计约 24.24 GiB 权重；镜像也出现过限流。授权后在 E007 目录运行以下命令（`unverified`），下载按完整 SHA 固定，在本地校验每个模型文件的 LFS SHA-256 或 Git blob ID。 [Vicuna 文件树](https://huggingface.co/lmsys/vicuna-13b-v1.5/tree/c8327bf999adbd2efe2e75f6509fa01436100dc2)
+Vicuna 已于 2026-12-10 获取：在 gpu41 按下述命令下载，9 个文件逐一通过 LFS SHA-256 或 Git blob ID 校验，合计 26,032,412,263 字节（24.245 GiB）；`sha256sum` 与 `git hash-object` 另行独立复核，结果一致（`local-measurement`，原始记录 `~/vtc-runs/E007/download-vicuna-20261210T084717Z/verification.txt`）。固定 commit 与三片 LFS SHA-256 来自 hf-mirror 模型 API，三片权重合计约 24.24 GiB；镜像出现过限流。命令在 E007 目录运行，下载按完整 SHA 固定并在本地校验；三片并发下载，失败或中断后原样重跑，按 `.incomplete` 断点续传。`HF_HUB_DISABLE_XET` 与 `OPENSSL_CONF` 是 gpu41 的 `~/vtc-envs/fourier-llava/env` 所需：其 Python 自带 OpenSSL 3.5.3，默认握手对 hf-mirror 与 `cas-bridge`、`cas-server`、`transfer.xethub.hf.co` 全部超时，[openssl-clienthello.cnf](openssl-clienthello.cnf) 将曲线组限制为经典曲线后恢复（仍为 TLS 1.3）；`hf_xet` 1.8.0 的 Rust 客户端不受该配置影响，对 `cas-server.xethub.hf.co` 的请求仍全部超时，因此关闭 Xet、改走普通 HTTP。 [Vicuna 文件树](https://huggingface.co/lmsys/vicuna-13b-v1.5/tree/c8327bf999adbd2efe2e75f6509fa01436100dc2)
 
 ```bash
-HF_ENDPOINT=https://hf-mirror.com ~/vtc-envs/fourier-llava/env/bin/python - <<'PY'
+HF_ENDPOINT=https://hf-mirror.com HF_HUB_DISABLE_XET=1 OPENSSL_CONF="$PWD/openssl-clienthello.cnf" ~/vtc-envs/fourier-llava/env/bin/python - <<'PY'
 import hashlib
 import json
 import pathlib
