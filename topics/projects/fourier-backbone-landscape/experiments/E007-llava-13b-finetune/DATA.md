@@ -1,95 +1,152 @@
-# E007 · 数据来源、抽样与监督
+# 两阶段训练数据
 
-2026-12-10 · Tier 2 静态核查。两条 SFT 臂都从完整的 `liuhaotian/llava-v1.5-13b@901a44b9113dea67b976e71f58d4e372cf9de81a` 独立初始化，分别实际插入 64 和 256 个视觉槽，读取同一份有序 665K 子集。首轮 4,096 条 train、256 条 dev，每条对应一张独立源图。558K 用于解释公开配方和记录复现资产。 [主计划](PLAN.md) · [评测](BENCHMARK.md) · [Vanilla 发布快照](https://huggingface.co/liuhaotian/llava-v1.5-13b/tree/901a44b9113dea67b976e71f58d4e372cf9de81a)
+两档模型（256 / 64）共享同一份作者标注、对话顺序和图像树。Stage 1 与 Stage 2 的标注、图像目录和验收**完全解耦**：
+- **Stage 1（558K）** 仅读 `$DATA_ROOT/LLaVA-Pretrain/blip_laion_cc_sbu_558k.json` 与 `$DATA_ROOT/LLaVA-Pretrain/images/`；
+- **Stage 2（665K）** 仅读 `$DATA_ROOT/llava_v1_5_mix665k.json` 与 `$DATA_ROOT/{coco,gqa,ocr_vqa,textvqa,vg}/`（含纯文本 ShareGPT 和一图多条记录）。
 
-## 1. 官方发布资产
+**并行流水线**：优先完成 Stage 1（约 27.5 GB）下载、解压与独立验收；只要 Vicuna、训练环境和 Stage 1 数据就绪，即可启动 Stage 1 训练，同时在后台并行下载并解压 Stage 2 数据（暂存隔离在 `$DATA_ROOT/.e007-download`，与 `LLaVA-Pretrain/` 无写冲突）。训练目录固定 `DATA_ROOT=$HOME/vtc-assets/training/playground/data`。[上游 pretrain.sh](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/scripts/v1_5/pretrain.sh) · [上游图源与目录](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/README.md#visual-instruction-tuning)
 
-### 558K 对齐语料
+## gpu41 静态与带宽核查（2026-12-10）
 
-LLaVA-1.5 将 558K 用于冻结视觉塔和 LLM 的视觉特征对齐。上游 README 和 LCS-558K 数据卡把它描述成概念分布均衡的 LAION/CC/SBU 子集。数据卡区分用于训练的合成对话与供参考的 BLIP caption 元数据，称默认回答来自原 caption。卡片还记录发布时约 15% 的原始图像 URL 已无法访问，作者因研究复现上传了图像 ZIP，原始图像沿用来源条款。LLaVA 的正式论文给出 558K 对齐、665K 指令微调（`primary-paper`）。 [Liu 等，Improved Baselines with Visual Instruction Tuning，CVPR 2024 正文 PDF p.5 表 4](https://openaccess.thecvf.com/content/CVPR2024/papers/Liu_Improved_Baselines_with_Visual_Instruction_Tuning_CVPR_2024_paper.pdf#page=5) · [LLaVA 训练说明](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/README.md#pretrain-feature-alignment) · [LCS-558K 数据卡](https://huggingface.co/datasets/liuhaotian/LLaVA-Pretrain/blob/70f9d1e5e1a697fe35830875cfc7de1dd590d727/README.md)
+`local-measurement`。检查 `~/vtc-assets` 未见上述训练标注与整包图像。`gpu41` 到 `hf-mirror.com` 的固定快照 API 可读；对固定归档发 `curl -fsSL -r 0-65535 --max-filesize 65536 URL` 均返回 206：558K ZIP 首个图像成员为 `00001/000015879.jpg`（须解入 `LLaVA-Pretrain/images/`），五个 Stage 2 tar 均自带顶层目录（可直接解至 `DATA_ROOT`）。
 
-固定发布 `liuhaotian/LLaVA-Pretrain@70f9d1e5e1a697fe35830875cfc7de1dd590d727`。下表为 2026-12-10 查阅的发布元数据。若日后另立两阶段实验，优先核作者 ZIP 与元数据中 ID 和成员路径的对应。 [发布文件](https://huggingface.co/datasets/liuhaotian/LLaVA-Pretrain/tree/70f9d1e5e1a697fe35830875cfc7de1dd590d727) · [带 LFS 指纹的发布 API](https://huggingface.co/api/datasets/liuhaotian/LLaVA-Pretrain/revision/70f9d1e5e1a697fe35830875cfc7de1dd590d727?blobs=true)
+| 原始训练图源 | 首选镜像归档（`sanaka87`） | 在成员头中读到的路径 | 大小 / SHA-256 |
+|---|---|---|---|
+| Stage 1 · LCS-558K | `liuhaotian/LLaVA-Pretrain` `images.zip` | `00001/000015879.jpg`（解入 `LLaVA-Pretrain/images/`） | 27.36 GB / `05459d8cb059bd32322b1c466c1cbd4568b09b1ce1db748425b7977236912660` |
+| COCO train2017 | `coco.tar` | `coco/train2017/000000465545.jpg` | 19.41 GB / `26f6e4854fa8cf16c0b4b90383cba028f30cda1451366dc9a0a2e4a82602b32e` |
+| GQA | `gqa.tar` | `gqa/images/n536881.jpg` | 22.09 GB / `c1ce800c5b6788d29d9c60b429099b11bf56a5f00b92736dda7cfffe9efa6a16` |
+| OCR-VQA | `ocr_vqa.tar` | `ocr_vqa/images/810957310.jpg` | 8.05 GB / `dd3fde892994e0793e642f226f8985051038fbaa3325bdcf062698229d13fcf6` |
+| TextVQA | `textvqa.tar` | `textvqa/train_images/3c4feae4abb40544.jpg` | 7.11 GB / `b02c8ad9bc3d215233a6f738d1c4a9d74756c34cbdccd0f1c7af5c97bed61d0e` |
+| Visual Genome 两部分 | `vg.tar` | `vg/VG_100K/1159695.jpg`；包尾 64 KiB 含 `vg/VG_100K_2/2404815.jpg` | 15.41 GB / `2aba1a816b99f65d5171bc83519fe3167b9bac1f6b734a6c12f5f5243070b9c8` |
 
-| 文件 | 发布字节 | 发布 SHA-256 |
-| --- | ---: | --- |
-| `blip_laion_cc_sbu_558k.json` | 180,506,011 | `fe0a999808f30dba5067297a1283d0937a0f519101298ad639d178d8564dfcd6` |
-| `blip_laion_cc_sbu_558k_meta.json` | 147,365,298 | `b83a45928ea612555b630245d7f7dc8d92f477332a146c4eb66b760dafd6e8ba` |
-| `images.zip` | 27,356,108,382 | `05459d8cb059bd32322b1c466c1cbd4568b09b1ce1db748425b7977236912660` |
+两份作者标注（必须单取作者原文件，勿用第三方镜像中 SHA 不同的同名 JSON）：
+- Stage 1：`liuhaotian/LLaVA-Pretrain@70f9d1e5e1a697fe35830875cfc7de1dd590d727` `blip_laion_cc_sbu_558k.json`（0.18 GB，SHA-256 `fe0a999808f30dba5067297a1283d0937a0f519101298ad639d178d8564dfcd6`）
+- Stage 2：`liuhaotian/LLaVA-Instruct-150K@011f884bcf152693aca1d531d067f31e748bea02` `llava_v1_5_mix665k.json`（1.03 GB，SHA-256 `ce959ce6e23073ee1cd1a8a2ef1c633768c10d4174327b8b2dc7113b91af6cf8`）
 
-### 665K 指令与图像
+**带宽实测与下载策略参考**（`local-measurement`，2026-12-10 在 `gpu41` 6 秒有界测速）：
+- **勿走论文原始官网直连**：COCO 官网 33 KB/s、Stanford GQA 官网 19 KB/s、Meta TextVQA 553 KB/s、`huggingface.co` 直连超时，且 OCR-VQA 原始外链大量失效。
+- **`hf-mirror.com` 实测**：支持 HTTP 206 断点续传；单线程 `558K images.zip` ~3.17 MB/s、`ocr_vqa.tar` ~2.42 MB/s、`coco.tar` 波动至 0.35 MB/s；4 路并行 Range 拉 `coco.tar` 合计 ~4.0 MB/s（单路峰值 2.83 MB/s）。`modelscope.cn` 在 `gpu41` 亦直连可达。
+- **不变量与执行自由度**：必须严格锁定的是**两份作者标注的 SHA-256、表内各归档文件的 SHA-256、目标目录树、以及最终每张引用图存在且可 PIL 解码**。切换下载工具（如并发 HTTP Range）或镜像源（如 ModelScope）时，**同一归档仍须精确匹配上表 SHA-256**——全路径存在且可解码仅能证明覆盖完整，不能证明图像内容逐字节相同。只有 OCR-VQA 出现少量缺图时，才按已锁定的 `kaiyuyue` 备用包逐项补齐并记录来源。下载并发度与断点续传工具由执行阶段按实时吞吐与限流灵活调整；若与 Stage 1 训练/测速并行，注意错开短跑测速时段并在日志注明是否有后台解包或多线程验图。
 
-训练文本固定为 `liuhaotian/LLaVA-Instruct-150K@011f884bcf152693aca1d531d067f31e748bea02/llava_v1_5_mix665k.json`，发布对象为 `1,029,887,963` bytes，SHA-256 为 `ce959ce6e23073ee1cd1a8a2ef1c633768c10d4174327b8b2dc7113b91af6cf8`，仓卡标 CC BY 4.0。按发布的 `id`、单图相对路径 `image` 和有序 `conversations[].{from,value}` 读取。数据含 ShareGPT 纯文本，且一个源图可有多条记录。官方数量为约数，精确总体、候选与各筛选阶段统计由校验后的 JSON 生成。 [固定标注](https://huggingface.co/datasets/liuhaotian/LLaVA-Instruct-150K/blob/011f884bcf152693aca1d531d067f31e748bea02/llava_v1_5_mix665k.json) · [发布 API](https://huggingface.co/api/datasets/liuhaotian/LLaVA-Instruct-150K/revision/011f884bcf152693aca1d531d067f31e748bea02?blobs=true) · [LLaVA 数据格式](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/docs/Finetune_Custom_Data.md)
+OCR-VQA 的目录名、扩展名和字符串 ID（含末尾 `X`，如 `ocr_vqa/images/187051811X.jpg`）须原样保留。若 `sanaka87/ocr_vqa.tar` 经全量覆盖检查出现少量缺图，备用 `kaiyuyue/llava-1.5-665k-instructions@f321f47bf67bf43969756ef22650e04ab367bcaa` 的 `train_split/ocr_vqa.tar.gz`（SHA-256 `f7e1d8b40dba44992ce60e97df3a6b3790a7eeaec6f47d8dedc53fbd8486fe2e`，内层顶目录为连字符 `ocr-vqa/`），仅在独立暂存目录解包后按原文件名补齐缺失项并记录来源。核查 API：[作者 558K](https://huggingface.co/api/datasets/liuhaotian/LLaVA-Pretrain/revision/70f9d1e5e1a697fe35830875cfc7de1dd590d727?blobs=true)、[作者 665K](https://huggingface.co/api/datasets/liuhaotian/LLaVA-Instruct-150K/revision/011f884bcf152693aca1d531d067f31e748bea02?blobs=true)、[sanaka 图像包](https://huggingface.co/api/datasets/sanaka87/LLaVA-Instruct-150K/revision/4a73daee7c0fd49c9fc92d3a46f80354bbdd6c16?blobs=true)、[kaiyuyue 后备包](https://huggingface.co/api/datasets/kaiyuyue/llava-1.5-665k-instructions/revision/f321f47bf67bf43969756ef22650e04ab367bcaa?blobs=true)。
 
-CVPR 2024 正式补充材料 PDF p.1 §A.2 表 1 的约数（`primary-paper`）包括 LLaVA 158K、ShareGPT 40K、VQAv2 83K、GQA 72K、OKVQA 9K、OCRVQA 80K、A-OKVQA 66K、TextCaps 22K、RefCOCO 48K 和 VG 86K。§A.2 说明同图 VQA 问答合为对话，RefCOCO 可分成多条对话。TextCaps 用 TextVQA 的图像划分，官方 LLaVA 将对应的 OpenImages 图像放在 `textvqa/train_images/`。抽样层采用实际图像目录，能从原记录核实的任务来源另记。 [Liu 等，CVPR 2024 补充材料 PDF p.1](https://openaccess.thecvf.com/content/CVPR2024/supplemental/Liu_Improved_Baselines_with_CVPR_2024_supplemental.pdf#page=1) · [arXiv:2310.03744v2 §A.2 与表 7](https://arxiv.org/html/2310.03744v2#A1.SS2) · [Sidorov 等，TextCaps，ECCV 2020 正文 PDF p.5 §3.1](https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123470732.pdf#page=5) · [LLaVA 官方图像目录](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/README.md#visual-instruction-tuning)
+## 分阶段下载、解压与独立验收（Tier 3，参考实现，`unverified`）
 
-| 665K 路径 | 固定图像来源与定位 |
-| --- | --- |
-| `coco/train2017/<id>.jpg` | COCO 2017 `train2017.zip` 内 `train2017/<id>.jpg`，19,336,861,798 bytes，SHA-256 `69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929`（TFDS 下载校验）。保留原图 ID、Flickr 出处和 `images[].license`，标注与原图按 COCO 条款分别识别。 [COCO 官方归档](http://images.cocodataset.org/zips/train2017.zip) · [COCO 条款](https://cocodataset.org/dataset/termsofuse.htm) · [TFDS 指纹](https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/url_checksums/coco_captions.txt) · [同 SHA 镜像](https://huggingface.co/datasets/pcuenq/coco-2017-mirror/blob/5200d2cffae8121713bec767b4693bdafc0eeb0b/train2017.zip) |
-| `gqa/images/<id>.jpg` | Stanford GQA `images.zip`，21,817,965,542 bytes，ETag `"5c55f4cb-51473bbe6"`，Last-Modified `2019-02-02 19:51:39 GMT`（官方响应头）。按完整图像 ID 和 ZIP 索引读成员，含 `n...` 命名的 ID 原样保留。Questions v1.2、Scene Graphs v1.1 是另列的资产版本。GQA 场景图来自 Visual Genome，整包实算 SHA 记入取得记录。 [官方图像归档](https://downloads.cs.stanford.edu/nlp/data/gqa/images.zip) · [GQA 发布说明](https://cs.stanford.edu/people/dorarad/gqa/download.html) · [GQA 图源说明](https://cs.stanford.edu/people/dorarad/gqa/about.html) |
-| `ocr_vqa/images/<book-id>.jpg` | OCR-VQA ICDAR 2019 作者发布索引与脚本。先记索引 SHA，再按保留前导零的书封 ID 查 URL，官方 README 示例键是 `imgURL`（字段列表写作 `imageURL`，加载前检查实际 schema）。原生 LLaVA 将原图保存为 `.jpg` 路径，用实际文件格式解码并记录原 URL、响应、宽高、原始字节 SHA。检查 CDN 占位图、失效链接和格式错误。Book Cover Dataset 对 Amazon 书封归属及学术用途有单独说明。 [OCR-VQA 官方文件夹](https://drive.google.com/drive/folders/1_GYPY5UkUy7HIcR0zq3ZCFgeZN7BAfm_) · [OCR-VQA README](https://ocr-vqa.github.io/kvqa_ProjectFiles/README.txt) · [Book Cover Dataset 条款](https://github.com/uchidalab/book-dataset#disclaimer) |
-| `textvqa/train_images/<id>.jpg` | Meta `train_val_images.zip`，7,072,297,970 bytes，SHA-256 `ecf35005640d0708eae185aab1c0a10f89b2db7420b29185a1ed92a8f4290498`。按成员索引和 OpenImages ID 定位，候选由 665K 的原记录定义。TextCaps v0.1、TextVQA v0.5.1 用于核对 ID、划分和出处，保留 OpenImages/Flickr 归属和旋转元数据。 [Meta 官方归档](https://dl.fbaipublicfiles.com/textvqa/images/train_val_images.zip) · [TextVQA v0.5.1](https://textvqa.org/dataset/) · [TextCaps v0.1](https://textvqa.org/textcaps/download/) · [Meta 构建指纹](https://huggingface.co/datasets/facebook/textvqa/blob/a014c2cdba456a2fbd44c788b3ea24a5f441e54a/dataset_infos.json) |
-| `vg/VG_100K/<id>.jpg`、`vg/VG_100K_2/<id>.jpg` | Visual Genome v1.0 和 v1.2 发布页指向同一对图像归档。 `images.zip` 9,731,705,982 bytes，SHA-256 `51c682d2721f880150720bb416e0346a4c787e4c55d7f80dfd1bd3f73ba81646`。`images2.zip` 5,471,658,058 bytes，SHA-256 `99da1a0ddf87011319ff3b05cf9176ffee2731cc3c52951162d9ef0d68e3cfb5`。按父目录与 ID 定位，v1.2 `image_data.json` 的 `image_id`、`coco_id`、`flickr_id` 用于跨库连接。HF 镜像公布的两个 SHA 与原作者构建元数据一致，原图条款及出处沿用原库。 [官方发布页](https://homes.cs.washington.edu/~ranjay/visualgenome/api.html) · [图像元数据 schema](https://homes.cs.washington.edu/~ranjay/visualgenome/api_readme.html) · [原作者构建指纹](https://huggingface.co/datasets/ranjaykrishna/visual_genome/blob/bbaa2b64cf92065514fc76ed292425b93a57cab9/dataset_infos.json) · [同 SHA 镜像快照](https://huggingface.co/datasets/BoyangZ/VisualGenome_VG_100K_1_and_2/tree/9290d7375e55257e3f775ffcded0047e298374cb) |
+以下脚本给出 Stage 1 与 Stage 2 独立执行的参考路径（单流断点续传；执行时可替换为并发 Range 下载器以提速，但落盘后须过同一 SHA-256 校验与解包流程）。逐包解压成功后立即删除临时归档以控制磁盘峰值。
 
-## 2. gpu39 取图路线
+### Stage 1 数据（558K，优先交付）
 
-2026-12-10 在 gpu39 用 `hostname -s`、`df -h /home /tmp` 和限定路径扫描核验，`/home` 余 56 GiB，`/tmp` 所在盘余 13 GiB。已见 Vanilla 13B 的固定 revision 快照软链和约 25 GiB 的 Hub 缓存，本节未重算权重 SHA。训练图包与 558K/665K 标注文件未在检查的资产路径中找到，评测缓存见 §3。665K 官方五个 ZIP 加标注约 60.0 GiB，另有 OCR-VQA、解压与训练产物。按图源轮换处理小包，只长期保留冻结图和清单。4,352 张成品按 0.1–1 MiB/张估计约 0.43–4.25 GiB，另存 0.96 GiB 原标注、来源元数据和一个正在处理的包（`estimate`）。网络量按每路实际读取的 shard/归档大小累计，和本地峰值分别核算。顺序下载并逐包清理只降低峰值占盘。
+```bash
+set -euo pipefail
+export DATA_ROOT=${DATA_ROOT:-$HOME/vtc-assets/training/playground/data}
+scratch="$DATA_ROOT/.e007-download"
+mkdir -p "$scratch" "$DATA_ROOT/LLaVA-Pretrain/images"
+endpoint=${HF_ENDPOINT:-https://hf-mirror.com}
+pre=liuhaotian/LLaVA-Pretrain/resolve/70f9d1e5e1a697fe35830875cfc7de1dd590d727
 
-### Hub 上已有的图像包
+fetch() {
+    local url=$1 target=$2 sha=$3
+    if [[ -f "$target" ]]; then
+        echo "$sha  $target" | sha256sum -c -
+        return
+    fi
+    curl -fL --retry 6 --retry-delay 5 -C - "$endpoint/datasets/$url" -o "$target.part"
+    echo "$sha  $target.part" | sha256sum -c -
+    mv "$target.part" "$target"
+}
 
-以下 SHA 为 Hub LFS 字段和对象响应头的版本证据。首个 shard 的表结构、tar 成员名和 ZIP 目录为 gpu39 的有界字节探测结果，未落盘整包。图像文本一律以 §1 中官方 JSON 为准。
+j=blip_laion_cc_sbu_558k.json
+fetch "$pre/$j" "$DATA_ROOT/LLaVA-Pretrain/$j" fe0a999808f30dba5067297a1283d0937a0f519101298ad639d178d8564dfcd6
+fetch "$pre/images.zip" "$scratch/images.zip" 05459d8cb059bd32322b1c466c1cbd4568b09b1ce1db748425b7977236912660
+unzip -oq "$scratch/images.zip" -d "$DATA_ROOT/LLaVA-Pretrain/images"
+rm -- "$scratch/images.zip"
+```
 
-| 固定快照 | 图像路径、字段和使用价值 |
-| --- | --- |
-| `CHOI0126/llava-c3-stage2@3f616baa2c343c14a744d372b72878ba6d321d9b` | 包含原 SHA 相同的官方 665K 标注、TextVQA 和两个 VG ZIP。GQA ZIP 大小与 Stanford 原包一致且发布 SHA 为 `02ce5c49c793accd5305356de9c39a50f80a7aaac193b0203de30dbbc65bde62`，成员对应仍需核验。COCO 为 18 个 ZIP，约 0.70–1.10 GB/片。首片 `images/coco/chunk_1.zip`（`0d81acfb53726baa8ef4a8daea684a71ef71f5db3e29e4647d60444e67d65ed2`）小探测查见 6,702 个成员和 `train2017/<12位ID>.jpg` 路径。OCR-VQA 的 20 个 parquet 与下行 Howard 快照的分片逐一同 SHA。发布的 `setup.sh` 读 `image_id`、`image.bytes` 后用质量 92 重新编码 JPEG，本轮直接留分片内图像字节。 [C3 资产及脚本](https://huggingface.co/datasets/CHOI0126/llava-c3-stage2/tree/3f616baa2c343c14a744d372b72878ba6d321d9b) · [固定文件元数据](https://huggingface.co/api/datasets/CHOI0126/llava-c3-stage2/revision/3f616baa2c343c14a744d372b72878ba6d321d9b?blobs=true) |
-| `howard-hou/OCR-VQA@88234cc092c5f6d199b5cf3b471e3b490a69c07b` | 16 train、2 validation、2 test 个 parquet，总约 9.14 GB。首份 train shard 为 450,735,350 bytes、SHA `be168da621a1e6d1527751b465e8c2cd928064032b7845881b3722bfac418f06`。同一确切书封 ID 用 `image_id` 匹配，`image_url`、`set_name` 和原始图像宽高提供出处线索，按 `image.bytes` 取字节。首片 footer 已见这些字段、10,377 行、11 个 row groups。保持书号字符串及前导零。分片 split 作为镜像出处，训练资格和图像排除由 665K 原记录与 §3 定义。遇到同 ID 内容冲突查来源与像素后裁定。 [数据卡](https://huggingface.co/datasets/howard-hou/OCR-VQA/blob/88234cc092c5f6d199b5cf3b471e3b490a69c07b/README.md) · [固定分片元数据](https://huggingface.co/api/datasets/howard-hou/OCR-VQA/revision/88234cc092c5f6d199b5cf3b471e3b490a69c07b?blobs=true) |
-| `sanaka87/LLaVA-Instruct-150K@4a73daee7c0fd49c9fc92d3a46f80354bbdd6c16` | 每图源一个 tar，适合逐包顺序扫描。OCR-VQA 的 `ocr_vqa.tar` 为 8,052,500,480 bytes、SHA `dd3fde892994e0793e642f226f8985051038fbaa3325bdcf062698229d13fcf6`。小探测确认 `ocr_vqa/images/<书封ID>.jpg`。该仓同名 665K JSON 的 SHA 与原版不同。 [固定资产元数据](https://huggingface.co/api/datasets/sanaka87/LLaVA-Instruct-150K/revision/4a73daee7c0fd49c9fc92d3a46f80354bbdd6c16?blobs=true) |
-| `kaiyuyue/llava-1.5-665k-instructions@f321f47bf67bf43969756ef22650e04ab367bcaa` | 论文配套，每图源一个 `train_split/*.tar.gz`，五包约 74.4 GB。原版同名 JSON 的 SHA 与官方一致，可作文本镜像。OCR-VQA 的 `train_split/ocr_vqa.tar.gz` 为 8,943,548,609 bytes、SHA `f7e1d8b40dba44992ce60e97df3a6b3790a7eeaec6f47d8dedc53fbd8486fe2e`，首成员路径为 `ocr-vqa/images/<书封ID>.jpg`，规范化首层目录后与原始标注路径匹配。 [发布说明及图像包](https://huggingface.co/datasets/kaiyuyue/llava-1.5-665k-instructions/tree/f321f47bf67bf43969756ef22650e04ab367bcaa) · [固定文件元数据](https://huggingface.co/api/datasets/kaiyuyue/llava-1.5-665k-instructions/revision/f321f47bf67bf43969756ef22650e04ab367bcaa?blobs=true) |
-| `Icey444/llava_v1_5_mix665k@0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9` | 188 个 parquet / 约 92.5 GB。仓卡字段名和实际 schema 有出入。首片 576,190,014 bytes、SHA `dbddd68924c652e8be859f987dcfc9f9a07744dc2219058c35f5a1d5b70da37b`，footer 3,539 行、5 个 row groups，有原相对路径 `image`、`id`、`model`、`conversations` 和嵌入图像 `image_object.{bytes,path}`。仅以原始路径连接，优先投影读路径，定位后再读需要的图列或逐片轮换。服务端 Viewer 对超过 5 GB 的过滤索引可能只覆盖前部，故不可由查无结果推断缺图。无全量路径索引时，随机样本可能触及大部分分片。 [固定快照](https://huggingface.co/datasets/Icey444/llava_v1_5_mix665k/tree/0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9) · [固定分片元数据](https://huggingface.co/api/datasets/Icey444/llava_v1_5_mix665k/revision/0c2b7047a360f64ef90eff02976c0cc0ed8e7bf9?blobs=true) · [Viewer 索引说明](https://huggingface.co/docs/dataset-viewer/filter) |
+### Stage 2 数据（665K，可与 Stage 1 训练并行准备）
 
-另两类资产只作覆盖核查线索。`Ethlake/llava-665k@235a8adf266bb6dc02a099dc0221d28dec058f54` 为 54 个 Arrow shard（约 93.4 GB），表述的列为 `id, subset, images, texts`，缺少完整原相对路径，且卡片记录 355 个 OCR-VQA 图已重编码。仅凭示例 ID 或行序不足以替代原始路径匹配。`lmms-lab/M4-Instruct-Data@9078d03bb7442cef5a71771a29a2af9ec0f63134/OCR-VQA.zip` 为 218,249,353 bytes、SHA `4701e97e89a7409d671f69a4368b7105ae8606941d86cfc73e57c14a7cf6b6ed`。小探测见 4,504 个归档成员，含 `OCR-VQA/full/full.json` 和重编号的 `OCR-VQA/full/images/0.jpg` 等成员。用于训练前需证实可恢复书封 ID 和覆盖候选。 [Arrow 数据卡](https://huggingface.co/datasets/Ethlake/llava-665k/blob/235a8adf266bb6dc02a099dc0221d28dec058f54/README.md) · [M4 ZIP 指纹](https://huggingface.co/datasets/lmms-lab/M4-Instruct-Data/blob/9078d03bb7442cef5a71771a29a2af9ec0f63134/OCR-VQA.zip)
+```bash
+set -euo pipefail
+export DATA_ROOT=${DATA_ROOT:-$HOME/vtc-assets/training/playground/data}
+scratch="$DATA_ROOT/.e007-download"
+mkdir -p "$scratch"
+endpoint=${HF_ENDPOINT:-https://hf-mirror.com}
+mix=liuhaotian/LLaVA-Instruct-150K/resolve/011f884bcf152693aca1d531d067f31e748bea02
+imgs=sanaka87/LLaVA-Instruct-150K/resolve/4a73daee7c0fd49c9fc92d3a46f80354bbdd6c16
 
-### 实际取得顺序
+fetch() {
+    local url=$1 target=$2 sha=$3
+    if [[ -f "$target" ]]; then
+        echo "$sha  $target" | sha256sum -c -
+        return
+    fi
+    curl -fL --retry 6 --retry-delay 5 -C - "$endpoint/datasets/$url" -o "$target.part"
+    echo "$sha  $target.part" | sha256sum -c -
+    mv "$target.part" "$target"
+}
 
-若 Python/OpenSSL 3.5.3 与镜像握手超时，复用 gpu39 已有的 `~/vtc-runs/e007-llava-13b-finetune/assets-vanilla/openssl-classic-groups.cnf`，只为取数子进程设置 `OPENSSL_CONF`，限定 `Groups = X25519:P-256`，保留 CA 与主机名验证。记录解释器、OpenSSL 版本、配置 SHA 和 HTTP 状态。证书链失败的来源改用同指纹镜像。
+j=llava_v1_5_mix665k.json
+fetch "$mix/$j" "$DATA_ROOT/$j" ce959ce6e23073ee1cd1a8a2ef1c633768c10d4174327b8b2dc7113b91af6cf8
+while read -r file digest; do
+    fetch "$imgs/$file" "$scratch/$file" "$digest"
+    tar --no-same-owner -xf "$scratch/$file" -C "$DATA_ROOT"
+    rm -- "$scratch/$file"
+done <<'PACKS'
+coco.tar 26f6e4854fa8cf16c0b4b90383cba028f30cda1451366dc9a0a2e4a82602b32e
+gqa.tar c1ce800c5b6788d29d9c60b429099b11bf56a5f00b92736dda7cfffe9efa6a16
+textvqa.tar b02c8ad9bc3d215233a6f738d1c4a9d74756c34cbdccd0f1c7af5c97bed61d0e
+vg.tar 2aba1a816b99f65d5171bc83519fe3167b9bac1f6b734a6c12f5f5243070b9c8
+ocr_vqa.tar dd3fde892994e0793e642f226f8985051038fbaa3325bdcf062698229d13fcf6
+PACKS
+```
 
-1. 复用经校验的本地资产，获取官方 665K JSON 并重算完整 SHA，先做 §4 的文本盘点。gpu39 连接 `huggingface.co` 和 `datasets-server.huggingface.co` 直连超时，`hf-mirror.com` 的元数据返回 200，固定官方 JSON、同 SHA 的 Kai JSON、两套 OCR tar、Howard/C3 OCR parquet、C3 首个 COCO 分片和 Icey 首片的对象有界请求可达。首探仅核有限字节和发布大小/指纹，持续传输和全文件 SHA 到手后再验。
-2. 优先逐个处理固定分片或单图源归档。先完成候选路径表，COCO 可轮换校验 C3 的各 ZIP，OCR 先核 Howard 的 `image_id` 与 URL，再从匹配行读 `image.bytes`。可逐片读元数据或暂存单 shard，边筛边留入选图，复核出处后删除本次创建的可重取暂存。OCR 覆盖不足时先查同 ID 的固定 tar 和官方索引 URL。TextVQA、VG 可取同 SHA 的官方归档镜像，GQA 可用官方 ZIP 或经成员核对的锁定镜像。镜像大包按单包真实大小对剩余峰值和总下载预算验收，并保留运输失败、回退、成员目录与匹配记录。原图源 ZIP 的目录与包内路径按 §1 映射。同 ID 在两个快照中的内容差异、缩放或重编码必须记录并审计，确定本轮采用的唯一版本后再冻结。
-3. 如果逐片或单包流程仍超限，最后才考虑原始 ZIP 的 HTTP Range。前一次探测 COCO 官方 HTTP、GQA 与 TextVQA 官方 HTTPS、VG v1.2 图像元数据 HTTPS 返回 206。COCO HTTPS 域名证书不匹配、VG 两 Stanford 归档有 CA 链问题。Range 需验证 `206`、`Content-Range`、对象版本、ZIP64 目录和成员 CRC32，拒绝回整包的请求。VG 元数据 1,780,854 bytes，经 gpu39 小文件流式计算 SHA `b87a94918cb2ff4d952cf1dfeca0b9cf6cd6fd204c2f8704645653be1163681a` 与原作者构建记录一致。OCR-VQA 官方索引文件夹直连曾超时，README 的 Amazon 示例采用 HTTPS 后回 206。一条样本无法推断候选覆盖率。 [VG v1.2 官方元数据](https://homes.cs.washington.edu/~ranjay/visualgenome/data/dataset/image_data.json.zip) · [OCR-VQA 官方 README](https://ocr-vqa.github.io/kvqa_ProjectFiles/README.txt)
-4. 落盘逐图 SHA 记录的是实际固定源的字节。留 repo/revision、文件 SHA、相对路径或 shard 行/ID、上游 URL 与逐图内容哈希。路径找不到、网络状态或图像损坏按固定队列补取。源层候选或数据预算耗尽时记录缺口及失败分母，冻结后两臂离线读取同一图像清单。 [复现协议](../../../../../protocols/reproducibility.md)
+### 分阶段离线覆盖与全图解码验收
 
-## 3. 评测图排除与同源分组
+传参 `stage1`、`stage2` 或 `all`（按阶段独立验收，无需等另一阶段完成）。逐一验证每张唯一引用图像存在且可完整 PIL 解码，同时输出行数、纯文本数和唯一图数；可用多线程加速 CPU 解码。
 
-1. 先冻结 OCRBench v1 `echo840/OCRBench@92a54bd1384387c178d5a07140a2d85e0a3d12e1` 的 `test` 和 GQA `lmms-lab/GQA@a6e72d6e1b912da88af8b2f9eba05d5ea8ec2dd8` 的两份 `testdev` config。gpu39 的 `/home/zengzx/vtc-assets/cache/hf-hub` 已见这两个 revision 的缓存。只读 parquet 元数据和 ID 得到 OCRBench 1,000 行，GQA `testdev_balanced_instructions` 12,578 题与 `testdev_balanced_images` 398 个唯一图像 ID，指令 `imageId` 与图像侧 `id` 集合一致（`local-measurement`，读取缓存 `metadata.num_rows`、ID 和 `dataset` 列）。排除覆盖两套评测的全部图像。OCRBench 缓存源标签含 `textVQA` 与 `ocrVQA` 各 50 行、`cocotext` 8 行。 [E002 数据锁](../E002-llava-fourier-budget-sweep/datasets.lock.json) · [OCRBench 固定快照](https://huggingface.co/datasets/echo840/OCRBench/tree/92a54bd1384387c178d5a07140a2d85e0a3d12e1) · [GQA 固定快照](https://huggingface.co/datasets/lmms-lab/GQA/tree/a6e72d6e1b912da88af8b2f9eba05d5ea8ec2dd8)
-2. 归并相同相对路径及相同来源 ID。COCO ID 转为无前导零的十进制，OCR-VQA ID、OpenImages ID、GQA ID 字符串原样保留。对有证据对应的 GQA/VG `image_id`、VG/COCO `coco_id`、以及经过复核的一致 `flickr_id` 或原始 URL 建立别名。GQA 的 `n...` 图像 ID 使用官方对应关系或像素依据。OCRBench 用固定行号与实际 `dataset`、题面、答案定位原表候选，需由图像出处、内容或原 ID 确认。TextVQA 回查 OpenImages ID，OCRVQA 回查书封 ID，COCOText 裁图回查完整 COCO 父图。已确认衍生图继承父图组。 [OCRBench，arXiv:2305.07895v7，PDF p.3 §3.1](https://arxiv.org/pdf/2305.07895v7#page=3) · [PDF p.15 表 5](https://arxiv.org/pdf/2305.07895v7#page=15)
-3. 全部评测图、参与筛选的候选原图以及已接纳的 train/dev 图做字节 SHA-256、EXIF 方向归一后的 RGB 像素 SHA-256（`uint32be(width) || uint32be(height) || RGB_bytes`）。近重使用固定 Pillow/ImageHash/SciPy 版本的 64 位 pHash（`hash_size=8, highfreq_factor=4`），Hamming ≤4 且宽高比对数差绝对值 ≤0.1 进入复核。这个筛查主要覆盖全图重编码与缩放，裁切、旋转或书封版式变化结合父图和人工证据判断。已匹配或无法排除同源的评测候选整组移出 train/dev。train 与 dev 近重冲突时保留先冻结的 dev，train 按固定顺序补取。
-4. 审计按图源分别报告有原图 ID、仅像素核验、不可用、映射不确定、匹配排除的图像数和题数，保留近重候选对、距离、别名证据和结论。父图归属未解析的评测行继续执行像素筛查，报告时披露该覆盖边界。这里的筛查约束 E007 新增的训练暴露，Vanilla 公开权重已经历官方两阶段训练。
+```bash
+python - stage1 <<'PY'  # 验收 Stage 2 时改为 stage2，全量改为 all
+import concurrent.futures, json, os, sys
+from pathlib import Path
+from PIL import Image
 
-## 4. 选样、次序与训练入口文件
+stage = sys.argv[1]
+root = Path(os.environ["DATA_ROOT"])
+targets = {
+    "stage1": [("LLaVA-Pretrain/blip_laion_cc_sbu_558k.json", root / "LLaVA-Pretrain/images")],
+    "stage2": [("llava_v1_5_mix665k.json", root)],
+}
+selected = targets["stage1"] + targets["stage2"] if stage == "all" else targets[stage]
 
-协议参数（`workspace-inference`）为 4,096 train、256 dev、每个跨库源图组一条原始单图多轮或单轮对话、seed `42`。候选记录严格 `human/gpt` 交替、从 `human` 起、到 `gpt` 止。恰好一个 `<image>` 出现在首个用户消息。图像必须是可查来源的安全相对路径，保留完整原对话和答复格式提示。统一使用 §5 的 tokenizer、掩码和长度筛选，拒绝纯文本、多图、无监督或需裁截的记录。
+def check_one(item):
+    images, rel = item
+    try:
+        with Image.open(images / rel) as im:
+            im.load()
+        return None
+    except (OSError, ValueError) as err:
+        return (rel, str(err))
 
-1. 在取图前先流式遍历已校验的官方 JSON，保留 0-based `row_index`，出具 `text_inventory.json`。同时报告原始条数、纯文本/单图/无法解析路径数、每个路径来源的对话数与唯一图数、任务来源可判定数、对话轮数、`L_raw` 及有效助手 token 的分布。长度至少分 `≤704`、`705–769`、`≥770`，附各层 p50/p90/p95/max 和正文 ID 0 的样本数。对畸形结构、空监督、模板不一致、超长分别计漏斗，报告每层合格组数、长样候选组数及预期配额。然后做元数据排除及已知同源分组。每组取 `SHA256(UTF-8("E007/v1/42/row\0" + 十进制 row_index))` 最小的合格记录作为代表，平局按 `row_index`。组 ID 取该组有证据的带命名空间源 ID 中 UTF-8 字节序最小值。代表路径决定五个互斥层 `coco, gqa, ocr_vqa, textvqa, vg`。每个 split 按合格源图组比例给层分配名额，用最大余数法补齐，平局按层名 ASCII 升序。
-2. 先完成 dev，再完成 train。每层按 `SHA256(UTF-8("E007/v1/42/" + split + "\0" + group_id))` 升序扫描，平局按 `group_id`。通过 §2/§3 的候选加入 split。失败、测试同源与跨 split 冲突按该层固定队列补取下一候选，并保存尝试及归并记录。冻结前用全部图像指纹复核跨 split，同源图只进一个 split。文件最终按各自 split 的同一候选哈希全局排序，训练按 `train.json` 文件行序读取。
-3. 以 256 档展开 960–1,024（`L_raw=705–769`）作为长样本范围。train 至少要有 4 条长样本。若自然抽中的 train 少于 4 条，沿固定候选排序在有长候选的相同图源层补到最少数量，移出该层训练集中哈希最大的非长记录，完整保留替换原因与行号。dev 保持自然抽样。若自然分布及补齐候选不足以提供长样本，记录缺口，保留长度门槛。
-4. `smoke.json` 取 train 中候选哈希最前的 4 条长样本，依次放入第 1、17、33、49 条，每个 16 条梯度累积窗口以长样本起始。其余位置由 train 文件序中最前的 60 条非长样本填入。`throughput.json` 取 train 文件序前 256 条，使用自然长度分布，记录实际分布。smoke 与 throughput 可复用 train 图和对话，dev 始终独立。两个预算臂使用完全相同的每个数组、数组次序和监督 token。
-5. 四个输入均为 LLaVA JSON 数组，记录原始 `id`、`image`（相对图像根）、`conversations`，以及必填 `image_sha256`（原图文件字节）。清单另记 split、行序、原数组行号、原始图源层和可证的任务来源、源图组、取得路径、校验与像素 SHA、宽高、对话轮次、`L_raw`、两档展开长与监督 token 数及顺序摘要。对四个数组、清单、候选与排除审计、脚本和配置计算 SHA-256，固定 JSON 字段序、UTF-8、LF。逐层报告原始占比、文本合格组占比、计划配额、取图成功率和 train/dev 实际占比，给出对应百分比点差、raw 长度分布及长样保留率。每个层的已确认同源和评测排除、格式/长度失败、缺图、补取与长样替换单列。先审核分布及长样可得性，再冻结。比例大幅变化、图源整层缺失或长样不足时，保留缺口和处置决定。
+for name, images in selected:
+    rows = json.loads((root / name).read_bytes())
+    paths = sorted({row["image"] for row in rows if "image" in row})
+    print(name, "rows", len(rows), "text-only", sum("image" not in r for r in rows),
+          "unique images", len(paths), flush=True)
+    damaged = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+        for err in pool.map(check_one, ((images, rel) for rel in paths), chunksize=256):
+            if err is not None:
+                damaged.append(err)
+                if len(damaged) <= 20:
+                    print("DAMAGED:", err[0], err[1], flush=True)
+    if damaged:
+        raise SystemExit(f"{len(damaged)} unresolved images in {name}")
+    print("VERIFIED:", name, flush=True)
+PY
+```
 
-冻结的 `dataset_manifest.json` 以 `files` 对象记录 `train.json`、`dev.json`、`smoke.json`、`throughput.json`，每个文件记录 `sha256` 和 `bytes`。将该 manifest 本身的 SHA-256 记入运行配置，四个文件与 manifest 同目录。
+## 数据磁盘预算
 
-仓外建议根为 `/home/zengzx/vtc-assets/training/llava-v1.5-665k/`。其中 `raw/` 持有锁定的源标注和元数据，`images/` 按原相对路径放原始字节，`E007/v1/` 保存有序输入和清单。准备工具的接口和实现待验证（`unverified`），启动训练前先完成冻结和离线读回。
-
-| 准备步骤 | 输入与产出 |
-| --- | --- |
-| `index` | 读取已验 SHA 的官方 665K、来源 ID 元数据、两套固定评测、本地 Vanilla tokenizer。先写 `text_inventory.json` 与各来源长度漏斗，再写候选队列 `candidates.jsonl`、评测排除 `eval_exclusion.jsonl`、`quotas.json` 和版本。 |
-| `materialize` | 按候选队列复用或拉取所需原图，依据长度、像素、图源及评测排除规则冻结四个 JSON 数组、`manifest.jsonl`、`dataset_manifest.json` 和 `data_audit.jsonl`。记录增量下载字节、峰值占盘、缺口与裁决。 |
-| `verify --offline` | 回读图像与监督，验证四个数组的行序、唯一源图、跨 split 排除、缺口、文件 SHA、长度边界和监督序列。经验证的路径、图像根和哈希传给 [主计划](PLAN.md) 的训练入口。 |
-
-正式回报使用独立的 `$E007_SUBSET_MANIFEST` JSON。冻结 `dataset_manifest.json` 后将其文件 SHA-256 写入顶层 `dataset_sha256`，另有 `ocrbench`、`gqa` 两个完整数组。每题包含整数 `doc_id`、`source_rgb`（与 bench 取图回调一致的原生 RGB 字节 SHA-256，另存含尺寸的去重指纹）、非空字符串 `group`（GQA 为原始 imageId 字符串，OCRBench 取父图键或尺寸与 RGB 组合键）及布尔 `clean`（仅可核无新增重叠为 true）。在查看适配臂输出前冻结，两个预算共用同一份文件和哈希。
-
-## 5. 原生预处理与长度验收
-
-- 沿用 LLaVA `c121f0432da27facab705978f83c4ada465e46fd` 的 `LazySupervisedDataset.__getitem__`、`preprocess_multimodal`、`preprocess_v1` 和 `conv_templates["v1"]`（`vicuna_v1` 双分隔符）。原生 PIL RGB 解码，`image_aspect_ratio=pad` 使用 CLIP 处理器的 RGB 均值填方，固定 CLIP ViT-L/14 336 处理器。保存 `flat`、`patch`、抽取层 `-2`、`mm_use_im_start_end=false`、`mm_use_im_patch_token=false`。EXIF 归一用于指纹，训练输入遵循原生图像处理。用非方图验证训练预处理与上游逐元素一致。 [模板](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/conversation.py) · [训练数据实现](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/train/train.py) · [上游 LoRA 启动参数](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/scripts/v1_5/finetune_lora.sh)
-- 使用同一 Vanilla revision 的 `tokenizer.model`（SHA-256 `9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347`）与 `tokenizer_config.json`，加载慢 `LlamaTokenizer`，`legacy=false`。公开配置 `pad_token=null` 由入口显式设 `unk_token`，核验真实 tokenizer 的 `pad_token_id=unk_token_id=0`。原版 `preprocess_v1` 的 `target.ne(tokenizer.pad_token_id).sum()` 会把正文 ID 0 误计成 padding，从而在长度失配时把标签整条屏蔽。首轮允许正文 ID 0，盘点其数量和位置。文本索引与实际训练共用 `UnpaddedTokenizer`，只在单例 `preprocess_v1` 计长时提供词表外哨兵 `pad_token_id=-100`，实际 tokenizer 和分词输出保持原值。当前 microbatch=1，数据是未 pad 的单样本，前向从真实长度创建全 True mask，不走按 ID 值生成 mask 的上游 collator。逐轮验证系统、用户和助手角色前缀的屏蔽，保留助手正文及原生终止符。抽验用户或助手含 ID 0 的样例，确保位置掩码和助手监督符合模板，仍排除真实模板失配、掩码错位及空监督。 [Vanilla tokenizer 文件](https://huggingface.co/liuhaotian/llava-v1.5-13b/tree/901a44b9113dea67b976e71f58d4e372cf9de81a) · [上游监督实现](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/train/train.py#L416-L490) · [E007 单样本路径](train.py#L202)
-- `tokenizer_image_token` 将单一图像占位转成 `IMAGE_TOKEN_INDEX=-200`。`L_raw` 是模板展开后、含图像占位且未 padding/截断的文本 token 数。预算 `B` 的实际展开长度为 `L_raw-1+B`，统一 `L_raw≤769` 可使 64/256 两档均 ≤1,024。图像插槽必须全部 `attention_mask=1,label=-100`，pad 为 `attention_mask=0,label=-100`。因果移位后监督数量为正，两档有效标签数量和顺序逐例一致（含终止符）。读回验收覆盖多轮、非方图、raw=705/769 边界以及缺图、纯文本和越界反例。训练入口逐条读取样本，手动增加 batch 维，在插入前检查长度、保留正文 ID 0，出现次数由数据盘点记录，插入后验证完整标签与实际视觉长度。 [图像占位实现](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/mm_utils.py) · [视觉插槽与长度处理](https://github.com/haotian-liu/LLaVA/blob/c121f0432da27facab705978f83c4ada465e46fd/llava/model/llava_arch.py#L144-L290)
-
-**阶段状态。** 上游数据代码和发布元数据已查，gpu39 的评测行数、ID、镜像端点和样例包索引已查。完整文本分布、训练图、源图映射、raw 长样本数量和掩码行为待核，资源状态 `requirements-listed`，执行里程碑 `not-run`。数据冻结后按实施阶段验收并保存实际命令、输入摘要和原图出处。
+`estimate`。按发布对象字节：
+- **Stage 1**：558K JSON（0.18 GB）+ `images.zip`（27.36 GB）≈ **27.54 GB（25.65 GiB）下载**；解压删包后留存约 **28–33 GiB**，解包峰值约 **60 GiB**。
+- **Stage 2**：665K JSON（1.03 GB）+ 五个未压缩 tar（72.07 GB）≈ **73.10 GB（68.08 GiB）下载**；逐包解压删包后留存约 **72–82 GiB**，叠加最大单包 `gqa.tar`（20.58 GiB）暂存，单阶段峰值约 **105 GiB**。
+- **两阶段合计**：首轮网络传输约 **100.64 GB（93.73 GiB）**，留存 **100–115 GiB**，逐包解包并及时删临时包预留 **145 GiB**（若同时保留全部原始归档则预留 **215 GiB**）。取得后用 `du -sh "$DATA_ROOT"` 记录实际占盘。gpu41 本次 `df -B1 /home` 余 1,220,262,092,800 字节（1.11 TiB）；该余量由共享用户共同使用。
