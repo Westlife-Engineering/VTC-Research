@@ -1,0 +1,111 @@
+{
+  "checked": "2026-12-10",
+  "scope": "Vanilla and CLIP verified on gpu39 on 2026-12-10. Instructions, images and split manifests pending. Alignment assets excluded from E007 SFT.",
+  "base": {
+    "repo": "liuhaotian/llava-v1.5-13b",
+    "revision": "901a44b9113dea67b976e71f58d4e372cf9de81a",
+    "files": {
+      "config.json": {
+        "bytes": 1162,
+        "sha256": "39ca696904c95fec1d43d673f34e7d056a587ae7df036669c84a09deda1de842"
+      },
+      "generation_config.json": {
+        "bytes": 154,
+        "sha256": "832e765b6975c3dad45306019b33b6cceeeaa4a36ec7e1007a6f90ce4c072a40"
+      },
+      "pytorch_model-00001-of-00003.bin": {
+        "bytes": 9948728430,
+        "sha256": "c64e0b62f8b154e7c8ceb1f95b39ae645d71070b6d00d76bff7b40f083c2d627"
+      },
+      "pytorch_model-00002-of-00003.bin": {
+        "bytes": 9904165024,
+        "sha256": "13546a4b6616206edf83646d1caaf073a2d008dde4aa4b295a1ef4aef976b086"
+      },
+      "pytorch_model-00003-of-00003.bin": {
+        "bytes": 6241920065,
+        "sha256": "0c5e0caccab8b461962252a0b75c8e80084d5e48f292ab65ff1a78c03a973fcd"
+      },
+      "pytorch_model.bin.index.json": {
+        "bytes": 33724,
+        "sha256": "b751a2dd09a404d929da1d052ce97e16b981607baee8f9df13600eb639f69366"
+      },
+      "special_tokens_map.json": {
+        "bytes": 438,
+        "sha256": "719833ff26ac897a3ec8ed946028a135de2a351470af59b4008744ab1f0ee9b7"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 749,
+        "sha256": "cf01145c6de57f061991ff871e85d0402c38481f968daea8874c431cd0c7740f"
+      }
+    }
+  },
+  "clip": {
+    "repo": "openai/clip-vit-large-patch14-336",
+    "revision": "ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+    "files": {
+      "config.json": {
+        "bytes": 4757,
+        "sha256": "51b1c14aabcdf639c4a0370eeda1010b773bbe1df78319c7d0f5882c22ac0ac0"
+      },
+      "preprocessor_config.json": {
+        "bytes": 316,
+        "sha256": "d253881f65322dc546df59cf925a408e5538b8ecb5a1b496cdd36af9992686d4"
+      },
+      "pytorch_model.bin": {
+        "bytes": 1711974081,
+        "sha256": "c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801"
+      }
+    }
+  },
+  "instructions": {
+    "repo": "liuhaotian/LLaVA-Instruct-150K",
+    "revision": "011f884bcf152693aca1d531d067f31e748bea02",
+    "files": {
+      "llava_v1_5_mix665k.json": {
+        "bytes": 1029887963,
+        "sha256": "ce959ce6e23073ee1cd1a8a2ef1c633768c10d4174327b8b2dc7113b91af6cf8"
+      }
+    }
+  },
+  "code": {
+    "https://github.com/whyisverysmart/Fourier-Compressor": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+    "https://github.com/haotian-liu/LLaVA": "c121f0432da27facab705978f83c4ada465e46fd",
+    "https://github.com/EvolvingLMMs-Lab/lmms-eval": "9a895c4424b71c65745cf260c6a6b25b25c3e428"
+  },
+  "workspace_sha256": {
+    "../E002-llava-fourier-budget-sweep/llava_compat.py": "d7c6c281daa36469bf2daeaa46932ad9e7cee3d6785722d2bf8c294d91b27844",
+    "../E002-llava-fourier-budget-sweep/datasets.lock.json": "31579e8a9eff8136aba532213e8ab9849c9024cc387b290390a0486bd83634ed",
+    "../E002-llava-fourier-budget-sweep/protocol.py": "78e42d01d54d757e83fba4ed78506d3524e29be4f976678eca5168baf7ae30da",
+    "../E002-llava-fourier-budget-sweep/offline_tasks.py": "c1832236ada451a29c7d6388a727af69467fcdc1f2258a1010c5f07e62b7aadc",
+    "../E002-llava-fourier-budget-sweep/quality.py": "e98f946f64b427ac60771d1b28b3700ad4dc25328c10dea1da1aa9f76904d436"
+  },
+  "alignment_reference_only": {
+    "repo": "liuhaotian/LLaVA-Pretrain",
+    "revision": "70f9d1e5e1a697fe35830875cfc7de1dd590d727",
+    "files": {
+      "blip_laion_cc_sbu_558k.json": {
+        "bytes": 180506011,
+        "sha256": "fe0a999808f30dba5067297a1283d0937a0f519101298ad639d178d8564dfcd6"
+      },
+      "blip_laion_cc_sbu_558k_meta.json": {
+        "bytes": 147365298,
+        "sha256": "b83a45928ea612555b630245d7f7dc8d92f477332a146c4eb66b760dafd6e8ba"
+      },
+      "images.zip": {
+        "bytes": 27356108382,
+        "sha256": "05459d8cb059bd32322b1c466c1cbd4568b09b1ce1db748425b7977236912660"
+      }
+    }
+  },
+  "lmms_sha256": {
+    "models/simple/llava.py": "d9a81fa9709dafe0bafeb4bb3841d8d6181256deb9de0b7b4d18d8a4a3ab9a32",
+    "tasks/gqa/gqa.yaml": "ad6a5105ff52b3256de225e8fd07afa2e52c683b9a437a2c2d1356ca6027ed7e",
+    "tasks/gqa/utils.py": "98e355175e18d733c245b42c1fe5e1ed91139bd9b58c2acc580e11e90ba8ec03",
+    "tasks/ocrbench/ocrbench.yaml": "1aea500ddb88009771bd22751c4e0d3595bc1f5c9232701c38f12129e2502adc",
+    "tasks/ocrbench/utils.py": "d4b69f0cbc46b706af56add2a8323e9f888a1b081bc022308cb0c81a18e41416"
+  }
+}

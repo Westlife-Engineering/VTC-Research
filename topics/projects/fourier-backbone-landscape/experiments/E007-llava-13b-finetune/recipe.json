@@ -1,0 +1,156 @@
+{
+  "experiment_id": "E007",
+  "status": "unverified",
+  "assets": "assets.lock.json",
+  "seed": 42,
+  "environment": {
+    "python": "3.10.18",
+    "torch": "2.5.1+cu118",
+    "torchvision": "0.20.1+cu118",
+    "transformers": "4.40.2",
+    "accelerate": "0.30.1",
+    "peft": "0.10.0",
+    "bitsandbytes": "0.43.3",
+    "tokenizers": "0.19.1",
+    "sentencepiece": "0.2.0",
+    "numpy": "1.26.4",
+    "protobuf": "4.25.3",
+    "safetensors": "0.4.5",
+    "Pillow": "10.4.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "data": {
+    "train_conversations": 4096,
+    "dev_conversations": 256,
+    "images_per_conversation": 1,
+    "max_expanded_length": 1024,
+    "max_raw_length_including_image_marker": 769,
+    "truncation": false,
+    "packing": false,
+    "conversation": "v1",
+    "use_fast": false,
+    "legacy": false,
+    "padding_side": "right",
+    "image_token_index": -200,
+    "ignore_index": -100,
+    "smoke_long_raw_min": 705,
+    "pad_token_id": 0
+  },
+  "vision": {
+    "image_aspect_ratio": "pad",
+    "size": 336,
+    "patch_size": 14,
+    "mm_vision_select_layer": -2,
+    "mm_vision_select_feature": "patch",
+    "mm_patch_merge_type": "flat",
+    "mm_projector_type": "mlp2x_gelu",
+    "mm_use_im_patch_token": false,
+    "mm_use_im_start_end": false,
+    "norm": "ortho",
+    "dct_dtype": "float32",
+    "reserve_by_tokens": {
+      "64": 8,
+      "256": 16
+    }
+  },
+  "model": {
+    "class": "LlavaLlamaForCausalLM",
+    "torch_dtype": "float16",
+    "attn_implementation": "sdpa",
+    "autocast": "float16",
+    "trainable_dtype": "float32",
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float16",
+    "llm_int8_skip_modules": [
+      "mm_projector",
+      "lm_head",
+      "vision_tower"
+    ],
+    "repo": "liuhaotian/llava-v1.5-13b",
+    "revision": "901a44b9113dea67b976e71f58d4e372cf9de81a"
+  },
+  "lora": {
+    "task_type": "CAUSAL_LM",
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "init_lora_weights": true,
+    "target_modules": "^model\\.layers\\.([0-9]|[1-3][0-9])\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))$"
+  },
+  "training": {
+    "visual_tokens": [
+      64,
+      256
+    ],
+    "world_size": 1,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "epochs": 1,
+    "updates": 256,
+    "loss_reduction": "mean_over_supervised_tokens_in_update",
+    "optimizer": "bnb.optim.PagedAdamW8bit",
+    "lora_lr": 0.0002,
+    "projector_lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "grad_scaler_init_scale": 1024,
+    "scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "warmup_steps": 8,
+    "gradient_checkpointing": true,
+    "use_reentrant": false,
+    "use_cache": false,
+    "save_every_updates": 64,
+    "export_update": 256,
+    "smoke_updates": 4,
+    "smoke_resume_at": 2,
+    "throughput_updates": 16,
+    "max_consecutive_skips": 5,
+    "dev_at_updates": [
+      0,
+      64,
+      256
+    ],
+    "warmup_first_factor": 0.125
+  },
+  "benchmark": {
+    "arms": [
+      "vanilla-576",
+      "f64-direct",
+      "f256-direct",
+      "f64-adapted",
+      "f256-adapted"
+    ],
+    "batch_size": 1,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "max_new_tokens": {
+      "ocrbench": 128,
+      "gqa": 16
+    },
+    "primary": [
+      "ocrbench",
+      "gqa"
+    ],
+    "paired_image_bootstrap_replicates": 10000,
+    "temperature": 0,
+    "top_p": 1.0,
+    "initial_ocr_arms": [
+      "vanilla-576",
+      "f256-direct",
+      "f64-direct",
+      "f256-direct-scaled",
+      "f64-direct-scaled"
+    ],
+    "scaled_probe_multiplier": "reserve / 24"
+  }
+}
