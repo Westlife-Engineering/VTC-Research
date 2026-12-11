@@ -1,0 +1,147 @@
+{
+  "experiment_id": "E008",
+  "resolved": "2026-12-11",
+  "models": {
+    "training_base": {
+      "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+    },
+    "official_fourier_reference": {
+      "repo": "whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67",
+      "revision": "efa34af7f4a8a63503d700e5e8595235960f8a67"
+    }
+  },
+  "code": {
+    "fourier": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+    "transformers_4.51.3": "5f4ecf2d9f867a1255131d2461d75793c0cf1db2",
+    "qwen_finetuning_comparator": "dda092435b49d083cbadd8984ac0abdcfbfca09d",
+    "lmms_eval": "9a895c4424b71c65745cf260c6a6b25b25c3e428",
+    "torch": "2.5.1+cu118",
+    "accelerate": "1.10.1",
+    "deepspeed": "0.16.4"
+  },
+  "training_data": {
+    "repo": "lmms-lab/LLaVA-NeXT-Data",
+    "revision": "c8aef391ce214167c4ebc7f06bc05a50dee2e75f",
+    "split": "train",
+    "expected_source_rows": 779289,
+    "min_single_image_rows": 600000
+  },
+  "evaluation": {
+    "mme": [
+      "lmms-lab-encoder/MME",
+      "d6c9023f017b564f7b3ccccf5348166bce8fdbcd",
+      "test",
+      2374
+    ],
+    "textvqa_val": [
+      "lmms-lab-encoder/textvqa",
+      "9c0699cd19768ac5ab97568f6b3cbac4c0062884",
+      "validation",
+      5000
+    ],
+    "docvqa_val": [
+      "lmms-lab-encoder/DocVQA",
+      "539088ef8a8ada01ac8e2e6d4e372586748a265e",
+      "validation",
+      5349
+    ],
+    "ocrbench": [
+      "echo840/OCRBench",
+      "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+      "test",
+      1000
+    ]
+  },
+  "prescreen": {
+    "source": "RefCOCO",
+    "revision": "a5dff0b3194715fda69b2d6a0d2aaafb41eaa407",
+    "shard": "data/val-00000-of-00004.parquet",
+    "rows": "first 8",
+    "training_use": false
+  },
+  "file_locks": {
+    "models.lock.json": "0891b0b28432285fc9a8661585ae45c4032bcf6554889204f0a00ea9d87d6e36",
+    "data.lock.json": "280f72b51b6c094c088bb2681470675e5a8d59ed1e9f60eb401311e9f9a1f877"
+  },
+  "evaluation_shards": {
+    "mme": [
+      {
+        "path": "lmms-lab/MME/data/test-00000-of-00004-a25dbe3b44c4fda6.parquet",
+        "bytes": 34854593,
+        "sha256": "1563fd59c8049dbbabe211a049c38b2e20a6d58da94a75c90cfc937d1f6c52e3"
+      },
+      {
+        "path": "lmms-lab/MME/data/test-00001-of-00004-7d22c7f1aba6fca4.parquet",
+        "bytes": 109541429,
+        "sha256": "3623728c0c98807cc7eef9cbd10dfa18c21654321c4b02b7b19bc8e6fc86d830"
+      },
+      {
+        "path": "lmms-lab/MME/data/test-00002-of-00004-594798fd3f5b029c.parquet",
+        "bytes": 694888210,
+        "sha256": "c169d85bdf84e21b005170698217e96380bef172e8bd7432fc75ddce51dcaabe"
+      },
+      {
+        "path": "lmms-lab/MME/data/test-00003-of-00004-53ae1794f93b1e35.parquet",
+        "bytes": 24734047,
+        "sha256": "aec84886b2bb6dd7bffc94eb3bbca9319e0671f3ee989a08e0758bc2de6c67f6"
+      }
+    ],
+    "textvqa_val": [
+      {
+        "path": "lmms-lab/textvqa/data/validation-00000-of-00003.parquet",
+        "bytes": 310398494,
+        "sha256": "491649b5b8add2c5bde13a1e36707002fcd11898699255d65e2e568ac4fbddff"
+      },
+      {
+        "path": "lmms-lab/textvqa/data/validation-00001-of-00003.parquet",
+        "bytes": 311190265,
+        "sha256": "909ad12a378217431548a7f4b66fda163a6def9d21e70844c96449e64206c2dd"
+      },
+      {
+        "path": "lmms-lab/textvqa/data/validation-00002-of-00003.parquet",
+        "bytes": 298732781,
+        "sha256": "a770d03ec95fef58def04cda949d97669b7666caaf174af927856d75684e6fe6"
+      }
+    ],
+    "ocrbench": [
+      {
+        "path": "echo840/OCRBench/test-00000-of-00001.parquet",
+        "bytes": 67576988,
+        "sha256": "d9cc9f488e5310143d8d89956c19d0bdfd71e7089025da5202643f73720df7f5"
+      }
+    ],
+    "docvqa_val": [
+      {
+        "path": "lmms-lab/DocVQA/validation-00000-of-00006.parquet",
+        "bytes": 114817746,
+        "sha256": "a31507f0b700ac64f3ead52057c5dc3ccfb0baadcc62bc0d19d17159f080a4d8"
+      },
+      {
+        "path": "lmms-lab/DocVQA/validation-00001-of-00006.parquet",
+        "bytes": 160435747,
+        "sha256": "ce63ba45f11bfb4e17362f9c073984b4c6c84a0e966ba3d33a86fa285a1fb3dc"
+      },
+      {
+        "path": "lmms-lab/DocVQA/validation-00002-of-00006.parquet",
+        "bytes": 184452290,
+        "sha256": "2d580a39996ad05226ad462f2d31bad0df02f0f47f46263d96ad8df584a5667b"
+      },
+      {
+        "path": "lmms-lab/DocVQA/validation-00003-of-00006.parquet",
+        "bytes": 177861893,
+        "sha256": "588a587567d1548a174b83b160132d97eb2b12a7d57374675d3c45b431403354"
+      },
+      {
+        "path": "lmms-lab/DocVQA/validation-00004-of-00006.parquet",
+        "bytes": 206232388,
+        "sha256": "b43b8aa3e28a1b0f8728243fdf776b798a684b5baafb27d6a734edbbe3983302"
+      },
+      {
+        "path": "lmms-lab/DocVQA/validation-00005-of-00006.parquet",
+        "bytes": 212034964,
+        "sha256": "5bba6d5f7b8e6ee0b64df2e4c2885f93cd759c732998e4d6f9b86ce4c690fcf2"
+      }
+    ]
+  }
+}

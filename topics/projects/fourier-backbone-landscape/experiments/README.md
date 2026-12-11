@@ -11,6 +11,7 @@
 | E003 | [LLaVA 同预算多方法基线](E003-llava-baseline-comparison/README.md) | 六臂评测与重评分已验收 | RefCOCO 主表采用标准 UNC val 与原图坐标，DocVQA 使用多参考 ANLS。 | 跨方法比较沿用已审计的评分口径。 |
 | E004 | [RefCOCO 位置映射诊断](E004-refcoco-position-mapping/README.md) | 冻结子集诊断已验收 | 恢复原位置提高了 CDPruner 和 VisionZip 在冻结子集上的定位准确率。 | 待决定是否扩大样本并检验选点差异。 |
 | E005 | [ScienceQA-IMG 图像预处理诊断](E005-scienceqa-preprocessing/README.md) | 预处理诊断已验收 | 中心裁剪降低本机 Vanilla 准确率，官方题面与解析器仍未消除论文余差。 | 取得历史环境后再复核余差。 |
-| E007 | [Vicuna-13B 两阶段训练 Fourier-256 与 Fourier-64](E007-llava-13b-finetune/README.md) | Tier 3 准备就绪（模型、数据与环境已验收） | — | 在 gpu41 4×3090 完成 256 档 20 步短跑验收，并衔接正式 Stage 1/2 微调。 |
+| E007 | [Vicuna-13B 两阶段训练 Fourier-256 与 Fourier-64](E007-llava-13b-finetune/README.md) | Tier 3 准备就绪（模型、全量数据与训练环境已验收，短跑与训练待验收） | — | 在 gpu41 4×3090 完成 256 档 20 步短跑验收，并衔接正式 Stage 1/2 微调。 |
+| E008 | [Qwen2.5-VL-3B 全参 Fourier 三预算微调](E008-qwen25vl-3b-fourier-finetune/README.md) | gpu39 有界预筛已执行，正式训练磁盘受阻 | 八卡 FP16 + ZeRO-3 CPUAdam 已有严格 batch 128 全参更新和配对能耗证据。 | 确认完整数据卷与时间预算后，复核微批 2 或在 gpu41 用 BF16 做同协议短跑。 |
 
 <!-- END GENERATED INDEX -->

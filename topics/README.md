@@ -8,7 +8,7 @@
 
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-10 | bounded-repro-verified | 待决定论文提示校准，以及何时恢复暂缓的诊断。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
+| [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
 
 ## 候选方向（5）
 

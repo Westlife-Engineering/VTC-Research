@@ -1,0 +1,46 @@
+{
+  "experiment_id": "E008",
+  "run_id": "20261211T151607Z-gpu39-b11cf771d4e65d4f82dd1cd879ec45db",
+  "kind": "analysis",
+  "status": "failed",
+  "parent_run_ids": [],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Ccpu01",
+  "git_commit": "deab8e7057b45a2b4e22063cfcd123c95de33d4a",
+  "config_hash": "9a7bb0abfed574299d572b3fe60fdd9fdf1127785183e1167a10747deb7bbfe7",
+  "command": "CUDA_VISIBLE_DEVICES=0\\,1\\,2\\,3\\,4\\,5\\,6\\,7 python -m torch.distributed.run --standalone --nproc_per_node=8 /home/zengzx/VTC-Research/topics/projects/fourier-backbone-landscape/experiments/E008-qwen25vl-3b-fourier-finetune/train.py --model-dir /home/zengzx/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8 --train-manifest /home/zengzx/vtc-runs/E008/prescreen-20261211/samples/mixed.jsonl --image-root /home/zengzx/vtc-runs/E008/prescreen-20261211/samples --output-dir /home/zengzx/vtc-runs/E008/prescreen-20261211/Ccpu01 --deepspeed /home/zengzx/vtc-runs/E008/prescreen-20261211/Ccpu01/ds.json --ratio 2/3 --precision fp16 --epochs 2 --micro-batch-size 1 --gradient-accumulation-steps 16 --min-pixels 200704 --max-pixels 1806336 --max-seq-length 128000 --workers 0 --probe --max-steps 5",
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "dataset_revision": "RefCOCO@a5dff0b3194715fda69b2d6a0d2aaafb41eaa407; mixed.jsonl SHA256 3a4fd911e2641d8247aa8c94a572e38509ad871b0bd1ff77c1f83d23dcb6a488",
+  "evaluator_revision": "resource/gradient probes; no quality scoring",
+  "hardware": {
+    "host": "gpu39",
+    "gpu": "RTX 2080 Ti",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "devices": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Ccpu01/devices.csv"
+  },
+  "environment": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/environment.freeze.txt",
+  "gpu_hours": 0.019,
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Ccpu01.log",
+      "sha256": "575f128cb0faeaf55af639f9456932c558629bf6e8f8d5f2d9a7cd5501249313",
+      "state": "available",
+      "retention": "key"
+    }
+  ],
+  "acceptance": {
+    "scope": "bounded feasibility, no quality evaluation",
+    "step_boundaries": 0,
+    "updates_with_three_master_deltas": [],
+    "reason": "processor resize validation"
+  },
+  "snapshot_gap": "Before immutable source snapshots; attempted train.py digest is in inputs.sha256; preparatory failure before gradient execution."
+}

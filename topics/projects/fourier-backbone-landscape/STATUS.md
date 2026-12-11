@@ -4,9 +4,9 @@ category: "project"
 status: "pending"
 execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
-updated: "2026-12-10"
+updated: "2026-12-12"
 title: "Fourier 压缩主干全景"
-next_step: "待决定论文提示校准，以及何时恢复暂缓的诊断。"
+next_step: "审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
@@ -18,6 +18,8 @@ next_step: "待决定论文提示校准，以及何时恢复暂缓的诊断。"
 **下一步** 待研究者决定论文提示校准，以及何时恢复 VisionZip 选点比较、RefCOCO 全量诊断、CDPruner 剩余差距归因和 ScienceQA 历史环境复跑。
 
 **2026-12-10 · E007 微调准备就绪** 在 gpu41 从 Vicuna-13B 为 256、64 token 各自执行全量 558K 对齐和 665K 两轮指令微调。Vicuna-13B（9 文件校验通过）、全量 558K + 665K 数据（全图 PIL 解码 0 缺失/0 损坏，共 97 GiB）与 `~/vtc-envs/e007-train` 环境均已验收就绪；已进入 Tier 3 4×3090 短跑与 256 档 Stage 1 执行，尚未验收。[E007 计划](experiments/E007-llava-13b-finetune/PLAN.md)
+
+**2026-12-12 · E008 预筛完成** gpu39 已在严格 batch 128、上限图及多图夹具上测得八卡 FP16 全参真实更新，默认 8/10 卡 GPU AdamW 配置在首个 optimizer 步 OOM。两种微批的配对吞吐与板卡用电已入档。训练数据、正式长跑及三臂质量校准尚待验收。正式阶段优先解决训练卷，并考虑在 gpu41 八卡 BF16 下复测；0.67 通过后才展开其余两档。[E008 计划](experiments/E008-qwen25vl-3b-fourier-finetune/PLAN.md) · [gpu39 实测](experiments/E008-qwen25vl-3b-fourier-finetune/FEASIBILITY-SMOKE.md)
 
 [经验证的主要发现](FINDINGS.md) · [跨实验综合](reports/research-synthesis.md)
 

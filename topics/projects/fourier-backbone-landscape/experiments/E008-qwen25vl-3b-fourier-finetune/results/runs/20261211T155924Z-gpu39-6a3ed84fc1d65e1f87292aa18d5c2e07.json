@@ -1,0 +1,44 @@
+{
+  "experiment_id": "E008",
+  "run_id": "20261211T155924Z-gpu39-6a3ed84fc1d65e1f87292aa18d5c2e07",
+  "kind": "analysis",
+  "status": "incomplete",
+  "parent_run_ids": [],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01",
+  "git_commit": "deab8e7057b45a2b4e22063cfcd123c95de33d4a",
+  "config_hash": "9a7bb0abfed574299d572b3fe60fdd9fdf1127785183e1167a10747deb7bbfe7",
+  "command": "CUDA_VISIBLE_DEVICES=0\\,1\\,2\\,3\\,4 python -m torch.distributed.run --standalone --nproc_per_node=5 /home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01/source/train.py --model-dir /home/zengzx/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8 --train-manifest /home/zengzx/vtc-runs/E008/prescreen-20261211/samples/mixed.jsonl --image-root /home/zengzx/vtc-runs/E008/prescreen-20261211/samples --output-dir /home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01 --deepspeed /home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01/ds.json --ratio 2/3 --precision fp16 --epochs 2 --micro-batch-size 1 --gradient-accumulation-steps 24 --min-pixels 200704 --max-pixels 1806336 --max-seq-length 128000 --workers 0 --probe --max-steps 3",
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "dataset_revision": "RefCOCO@a5dff0b3194715fda69b2d6a0d2aaafb41eaa407; mixed.jsonl SHA256 3a4fd911e2641d8247aa8c94a572e38509ad871b0bd1ff77c1f83d23dcb6a488",
+  "evaluator_revision": "resource/gradient probes; no quality scoring",
+  "hardware": {
+    "host": "gpu39",
+    "gpu": "RTX 2080 Ti",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "devices": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01/devices.csv"
+  },
+  "environment": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/environment.freeze.txt",
+  "gpu_hours": 1.5289,
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01.log",
+      "sha256": "58eb6697ae932db000858f8d382eee94729f1acec478b9bcdd2c3298c9ec748f",
+      "state": "available",
+      "retention": "key"
+    }
+  ],
+  "acceptance": {
+    "scope": "bounded feasibility, no quality evaluation",
+    "step_boundaries": 1,
+    "updates_with_three_master_deltas": [],
+    "reason": "bounded stop"
+  },
+  "snapshot_uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Bcpu01/source/",
+  "working_tree_hash": "b25bc020a39f8a1504eee40e4d8b0f2653265b74cb82e9d76b8f5a6760703f0d"
+}
