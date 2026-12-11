@@ -4,6 +4,7 @@ import argparse
 from array import array
 from collections import defaultdict
 import hashlib
+from itertools import islice
 import json
 import math
 from pathlib import Path
@@ -14,7 +15,8 @@ import time
 import numpy as np
 from PIL import Image
 import torch
-from torch.utils.data import Dataset
+from accelerate.data_loader import SeedableRandomSampler
+from torch.utils.data import Dataset, Sampler
 from transformers import AutoProcessor, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments, set_seed
 from transformers import __version__ as transformers_version
 from transformers.models.qwen2_vl.image_processing_qwen2_vl import smart_resize
@@ -33,12 +35,18 @@ IGNORE_INDEX = -100
 
 
 class Manifest(Dataset):
-    def __init__(self, manifest):
+    def __init__(self, manifest, *, verify_length_cache=False):
         self.path = Path(manifest)
         self.offsets = array("Q")
+        digest = hashlib.sha256() if verify_length_cache else None
         with self.path.open("rb") as stream:
-            for line in iter(stream.readline, b""):
-                self.offsets.append(stream.tell() - len(line))
+            offset = 0
+            for line in stream:
+                self.offsets.append(offset)
+                offset += len(line)
+                if digest is not None:
+                    digest.update(line)
+        self.sha256 = digest.hexdigest() if digest is not None else None
         if not self.offsets:
             raise ValueError(f"Training manifest is empty: {self.path}")
         self.padding = 0
@@ -52,6 +60,41 @@ class Manifest(Dataset):
         with self.path.open("rb") as stream:
             stream.seek(self.offsets[index])
             return json.loads(stream.readline())
+
+
+class WithinUpdateLengthSampler(Sampler):
+    """Group similar lengths while keeping every optimizer update's sample set fixed."""
+
+    def __init__(self, dataset, keys, global_batch, seed):
+        self.random = SeedableRandomSampler(dataset, data_seed=seed)
+        self.keys = keys
+        self.global_batch = global_batch
+
+    def set_epoch(self, epoch):
+        self.random.set_epoch(epoch)
+
+    def __len__(self):
+        return len(self.random)
+
+    def __iter__(self):
+        rows = iter(self.random)
+        while group := list(islice(rows, self.global_batch)):
+            yield from sorted(group, key=self.keys.__getitem__)
+
+
+def read_length_keys(path, dataset, args):
+    with np.load(path, allow_pickle=False) as cache:
+        keys = cache["lengths"]
+        metadata = json.loads(cache["metadata"].item())
+    expected = dict(manifest_sha256=dataset.sha256, rows=len(dataset.offsets), ratio=str(args.ratio),
+                    min_pixels=args.min_pixels, max_pixels=args.max_pixels,
+                    image_root=str(args.image_root.resolve()))
+    if (any(metadata.get(key) != value for key, value in expected.items())
+            or keys.shape != (len(dataset.offsets),)
+            or not np.issubdtype(keys.dtype, np.integer)
+            or np.any(keys <= 0)):
+        raise ValueError("Length cache does not match the training manifest and preprocessing")
+    return np.pad(keys, (0, dataset.padding)).tolist()
 
 
 def load_processor(model_dir, min_pixels, max_pixels):
@@ -268,8 +311,9 @@ class Probe(TrainerCallback):
         "llm": "model.layers.0.self_attn.q_proj.weight",
     }
 
-    def __init__(self, ratio, args):
+    def __init__(self, ratio, args, zero_stage):
         self.ratio = ratio
+        self.zero_stage = zero_stage
         self.handles = []
         self.device, self.rank = args.device, args.process_index
         self.step = None
@@ -290,9 +334,17 @@ class Probe(TrainerCallback):
 
         samples = {}
         for group, param in self.params.items():
-            shard = safe_get_local_fp32_param(param)
+            if self.zero_stage == 2:
+                # DeepSpeed 0.16.4 links each locally owned ZeRO-2 fragment to
+                # its master storage. Some ranks own no part of this tensor.
+                mapping = param._hp_mapping
+                if mapping is None:
+                    continue
+                shard = mapping.get_hp_fragment()
+            else:
+                shard = safe_get_local_fp32_param(param)
             if shard is None or shard.dtype != torch.float32:
-                raise RuntimeError(f"Cannot read ZeRO-3 FP32 master shard for {group}")
+                raise RuntimeError(f"Cannot read ZeRO-{self.zero_stage} FP32 master shard for {group}")
             count = min(512, shard.numel())
             stride = max(1, shard.numel() // count)
             samples[group] = shard.detach().reshape(-1)[::stride][:count].clone()
@@ -307,6 +359,7 @@ class Probe(TrainerCallback):
         self.step = state.global_step + 1
         self.gradients = defaultdict(list)
         self.batch_sizes, self.lengths, self.targets, self.row_ids = [], [], [], []
+        self.unpadded_tokens = []
         self.original_tokens, self.compressed_tokens = [], []
         self.before = self.master_samples()
         self.lr = {group["name"]: group["lr"] for group in self.optimizer.param_groups}
@@ -322,6 +375,7 @@ class Probe(TrainerCallback):
         self.batch_sizes.append(inputs["input_ids"].shape[0])
         self.lengths.append(inputs["input_ids"].shape[1])
         self.targets.append(inputs["labels"].ne(IGNORE_INDEX).sum())
+        self.unpadded_tokens.append(inputs["attention_mask"].sum())
         grid = inputs.get("image_grid_thw")
         if grid is not None:
             self.original_tokens.append((grid[:, 0] * (grid[:, 1] // MERGE_SIZE) * (grid[:, 2] // MERGE_SIZE)).sum())
@@ -344,7 +398,8 @@ class Probe(TrainerCallback):
             for name in self.PARAMS
         }
         after = self.master_samples()
-        change = {group: float((after[group] - before).abs().max()) for group, before in self.before.items()}
+        change = {group: float((after[group] - self.before[group]).abs().max()) if group in after else 0.0
+                  for group in self.PARAMS}
         overflow = bool(getattr(self.optimizer, "overflow", False))
         unclipped = float(self.optimizer._global_grad_norm) if not overflow else None
         clip_coeff = (max(1.0, (unclipped + 1e-6) / args.max_grad_norm)
@@ -356,6 +411,7 @@ class Probe(TrainerCallback):
             started_epoch=self.started_epoch, ended_epoch=self.started_epoch + elapsed,
             row_ids=self.row_ids, per_micro_samples=self.batch_sizes, per_micro_padded_length=self.lengths,
             assistant_targets=sum(map(int, self.targets)),
+            unpadded_input_tokens=sum(map(int, self.unpadded_tokens)), sampled_master_groups=sorted(after),
             original_visual_tokens=sum(map(int, self.original_tokens)),
             compressed_visual_tokens=sum(map(int, self.compressed_tokens)),
             gradient_norms={name: [finite_or_none(value) for value in values] for name, values in grad_norm.items()},
@@ -380,11 +436,18 @@ class Probe(TrainerCallback):
 
 
 class FourierTrainer(Trainer):
-    def __init__(self, *args, merger_learning_rate, optimizer_offload, probe=None, **kwargs):
+    def __init__(self, *args, merger_learning_rate, optimizer_offload, probe=None, length_keys=None, **kwargs):
+        self.length_keys = length_keys
         self.merger_learning_rate = merger_learning_rate
         self.optimizer_offload = optimizer_offload
         self.probe = probe
         super().__init__(*args, **kwargs)
+
+    def _get_train_sampler(self):
+        if self.length_keys is None:
+            return super()._get_train_sampler()
+        batch = self.args.train_batch_size * self.args.world_size * self.args.gradient_accumulation_steps
+        return WithinUpdateLengthSampler(self.train_dataset, self.length_keys, batch, self.args.data_seed)
 
     def _load_rng_state(self, checkpoint):
         # 4.51.3 loads RNG state with weights_only=True but only applies this
@@ -448,6 +511,7 @@ def arguments():
     parser.add_argument("--weight-decay", type=float, default=0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--resume-from-checkpoint", type=Path)
+    parser.add_argument("--length-cache", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--probe", action="store_true")
     mode.add_argument("--preflight", action="store_true", help="Scan exact token lengths using image headers")
@@ -469,7 +533,7 @@ def main():
     if transformers_version != MODEL_VERSION:
         raise RuntimeError(f"Expected transformers {MODEL_VERSION}, got {transformers_version}")
     processor = load_processor(args.model_dir, args.min_pixels, args.max_pixels)
-    dataset = Manifest(args.train_manifest)
+    dataset = Manifest(args.train_manifest, verify_length_cache=args.length_cache is not None)
     collator = FourierCollator(processor, args.image_root, args.ratio, args.max_seq_length, probe_ids=args.probe)
     if args.preflight:
         maximum = (0, None)
@@ -482,12 +546,13 @@ def main():
         return
 
     if not torch.cuda.is_available():
-        raise RuntimeError("This ZeRO-3 training entrypoint requires CUDA")
+        raise RuntimeError("This ZeRO training entrypoint requires CUDA")
     ds_config = json.loads(args.deepspeed.read_text())
     zero = ds_config["zero_optimization"]
-    if zero["stage"] != 3 or ds_config.get("optimizer") is not None:
-        raise ValueError("Expected ZeRO-3 with the Python-defined optimizer groups")
-    if not args.probe and not zero.get("stage3_gather_16bit_weights_on_model_save"):
+    zero_stage = zero["stage"]
+    if zero_stage not in (2, 3) or ds_config.get("optimizer") is not None:
+        raise ValueError("Expected ZeRO-2 or ZeRO-3 with the Python-defined optimizer groups")
+    if zero_stage == 3 and not args.probe and not zero.get("stage3_gather_16bit_weights_on_model_save"):
         raise ValueError("Model export requires ZeRO-3 16-bit weight gathering")
     optimizer_offload = zero.get("offload_optimizer", {}).get("device") == "cpu"
 
@@ -527,6 +592,7 @@ def main():
     # group. Full groups also preserve exact update boundaries when resuming.
     real_rows = len(dataset)
     dataset.padding = -real_rows % global_batch
+    length_keys = read_length_keys(args.length_cache, dataset, args) if args.length_cache else None
     set_seed(args.seed)
     model = FourierQwenForTraining.from_pretrained(
         args.model_dir, torch_dtype=getattr(torch, "float16" if args.precision == "fp16" else "bfloat16"),
@@ -536,11 +602,12 @@ def main():
     if not all(param.requires_grad for param in model.parameters()):
         raise RuntimeError("Expected every model parameter to be trainable")
 
-    probe = Probe(args.ratio, training_args) if args.probe else None
+    probe = Probe(args.ratio, training_args, zero_stage) if args.probe else None
     trainer = FourierTrainer(
         model=model, args=training_args, train_dataset=dataset, data_collator=collator,
         processing_class=processor, callbacks=[probe] if probe else [UpdateAudit()],
         merger_learning_rate=args.merger_learning_rate, optimizer_offload=optimizer_offload, probe=probe,
+        length_keys=length_keys,
     )
     emit(
         "training_ready", evidence=probe.evidence if probe is not None else None,
@@ -548,7 +615,7 @@ def main():
         rows=real_rows, tail_padding_rows=dataset.padding, ratio=str(args.ratio), precision=args.precision,
         optimizer="DeepSpeedCPUAdam" if optimizer_offload else "AdamW",
         learning_rate=args.learning_rate, merger_learning_rate=args.merger_learning_rate,
-        global_batch=global_batch,
+        global_batch=global_batch, zero_stage=zero_stage, group_by_length=length_keys is not None,
     )
     try:
         trainer.train(resume_from_checkpoint=str(args.resume_from_checkpoint) if args.resume_from_checkpoint else None)

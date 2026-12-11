@@ -1,11 +1,16 @@
 """Differentiable Fourier compression for the Transformers 4.51.3 Qwen2.5-VL path."""
 
 import math
+import types
 from fractions import Fraction
 
 import torch
-from torch.nn.functional import cross_entropy
+from torch.nn.functional import cross_entropy, scaled_dot_product_attention
 from transformers import Qwen2_5_VLForConditionalGeneration
+from transformers.models.qwen2_5_vl.modeling_qwen2_5_vl import (
+    Qwen2_5_VLVisionSdpaAttention,
+    apply_rotary_pos_emb_vision,
+)
 
 FOURIER_COMMIT = "3e30ffa8dd24fde54f1326cacf217529344f6a16"
 SUPPORTED_RATIOS = (Fraction(3, 4), Fraction(2, 3), Fraction(1, 2))
@@ -88,8 +93,88 @@ def compress_visual(features, original_grid, llm_grid):
     return torch.cat(result, dim=0).to(features.dtype)
 
 
+def _block_diagonal_sdpa(q, k, v, cu_seqlens):
+    """Exact block-diagonal SDPA along cu_seqlens without an O(L^2) dense boolean mask."""
+    lengths = (cu_seqlens[1:] - cu_seqlens[:-1]).tolist()
+    if not lengths:
+        return q.new_empty(q.shape)
+    if len(lengths) == 1:
+        out = scaled_dot_product_attention(
+            q.transpose(0, 1).unsqueeze(0),
+            k.transpose(0, 1).unsqueeze(0),
+            v.transpose(0, 1).unsqueeze(0),
+            dropout_p=0.0,
+        )
+        return out.squeeze(0).transpose(0, 1)
+    if len(set(lengths)) == 1:
+        chunk_len = lengths[0]
+        batch = len(lengths)
+        out = scaled_dot_product_attention(
+            q.reshape(batch, chunk_len, q.shape[1], q.shape[2]).transpose(1, 2),
+            k.reshape(batch, chunk_len, k.shape[1], k.shape[2]).transpose(1, 2),
+            v.reshape(batch, chunk_len, v.shape[1], v.shape[2]).transpose(1, 2),
+            dropout_p=0.0,
+        )
+        return out.transpose(1, 2).reshape(q.shape)
+
+    q_chunks = q.split(lengths, dim=0)
+    k_chunks = k.split(lengths, dim=0)
+    v_chunks = v.split(lengths, dim=0)
+    groups = {}
+    for idx, chunk_len in enumerate(lengths):
+        if chunk_len > 0:
+            groups.setdefault(chunk_len, []).append(idx)
+    out_chunks = [None] * len(lengths)
+    for chunk_len, idxs in groups.items():
+        if len(idxs) == 1:
+            i = idxs[0]
+            out = scaled_dot_product_attention(
+                q_chunks[i].transpose(0, 1).unsqueeze(0),
+                k_chunks[i].transpose(0, 1).unsqueeze(0),
+                v_chunks[i].transpose(0, 1).unsqueeze(0),
+                dropout_p=0.0,
+            )
+            out_chunks[i] = out.squeeze(0).transpose(0, 1)
+        else:
+            qb = torch.stack([q_chunks[i] for i in idxs], dim=0).transpose(1, 2)
+            kb = torch.stack([k_chunks[i] for i in idxs], dim=0).transpose(1, 2)
+            vb = torch.stack([v_chunks[i] for i in idxs], dim=0).transpose(1, 2)
+            out = scaled_dot_product_attention(qb, kb, vb, dropout_p=0.0).transpose(1, 2)
+            for pos, i in enumerate(idxs):
+                out_chunks[i] = out[pos]
+    return torch.cat([chunk for chunk in out_chunks if chunk is not None], dim=0)
+
+
+def _fast_vision_sdpa_forward(self, hidden_states, cu_seqlens, rotary_pos_emb=None, position_embeddings=None):
+    seq_length = hidden_states.shape[0]
+    q, k, v = self.qkv(hidden_states).reshape(seq_length, 3, self.num_heads, -1).permute(1, 0, 2, 3).unbind(0)
+    if position_embeddings is None:
+        emb = torch.cat((rotary_pos_emb, rotary_pos_emb), dim=-1)
+        cos, sin = emb.cos(), emb.sin()
+    else:
+        cos, sin = position_embeddings
+    q, k = apply_rotary_pos_emb_vision(q, k, cos, sin)
+    attn_output = _block_diagonal_sdpa(q, k, v, cu_seqlens)
+    attn_output = attn_output.reshape(seq_length, -1)
+    return self.proj(attn_output)
+
+
+def patch_block_diagonal_vision_sdpa(model):
+    """Replace O(L^2) dense-mask vision SDPA on this model instance with exact block-diagonal SDPA."""
+    patched = 0
+    for module in model.visual.modules():
+        if isinstance(module, Qwen2_5_VLVisionSdpaAttention):
+            module.forward = types.MethodType(_fast_vision_sdpa_forward, module)
+            patched += 1
+    return patched
+
+
 class FourierQwenForTraining(Qwen2_5_VLForConditionalGeneration):
     accepts_loss_kwargs = True
+
+    def __init__(self, config):
+        super().__init__(config)
+        patch_block_diagonal_vision_sdpa(self)
 
     def prepare_multimodal_inputs(self, input_ids, attention_mask, pixel_values, image_grid_thw):
         if self.config.vision_config.spatial_merge_size != MERGE_SIZE:

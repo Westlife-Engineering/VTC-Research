@@ -128,7 +128,10 @@ def summary(folder, telemetry, board_counters=None):
             continue
         obs = {"uuid":rows[0]["uuid"], "pci_bus_id":rows[0]["pci.bus_id"], "n":len(rows), "start_epoch":rows[0]["time"],
                "stop_epoch":rows[-1]["time"], "pstates":sorted({r["pstate"] for r in rows}),
-               "throttle_bitmasks":sorted({r["clocks_throttle_reasons.active"] for r in rows})}
+               "throttle_bitmasks": sorted({
+                   r.get("clocks_event_reasons.active") or r["clocks_throttle_reasons.active"]
+                   for r in rows
+               })}
         for field, name in fields.items():
             vals = [float(r[name]) for r in rows if r[name] not in {"[N/A]", "N/A"}]
             if vals:

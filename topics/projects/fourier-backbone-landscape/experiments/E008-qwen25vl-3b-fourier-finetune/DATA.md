@@ -4,9 +4,9 @@
 
 `primary-paper`。Fourier Compressor（ECCV 2026 Spotlight）使用约 600,000 条 LLaVA-NeXT 单图对话对 Qwen-VL 续训。arXiv v3 PDF 第 9 页 §5.1 与表 2 给出数据来源、近似数量和 2 个 epoch。v2 PDF 第 6 页 §4.3 与第 10 页表 6 也给出同样的数据来源与数量。已查作者仓库的公开目录和 README，以及 3B 权重卡，未定位到逐条训练清单、数据 revision 或筛选规则。E008 冻结公开原始数据的版本，作者训练行的交集仍未知。 [arXiv v3](https://arxiv.org/pdf/2508.06038v3#page=9) · [arXiv v2](https://arxiv.org/pdf/2508.06038v2#page=6) · [作者仓库](https://github.com/whyisverysmart/Fourier-Compressor/tree/3e30ffa8dd24fde54f1326cacf217529344f6a16) · [3B 权重卡](https://huggingface.co/whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67/blob/efa34af7f4a8a63503d700e5e8595235960f8a67/README.md)
 
-发布方元数据，访问日期 2026-12-11。锁定 `lmms-lab/LLaVA-NeXT-Data@c8aef391ce214167c4ebc7f06bc05a50dee2e75f` 的 `train`，原始格式为一份标注和 11 个配套图像包。发行卡记录 779,289 行、约 15,000 条用户数据因许可及政策未公开，且说明用途为学术研究和教育。发行卡描述 DocVQA、SynDog-EN、ChartQA、DVQA、AI2D 等图文构成，这些来源影响 OCR 和文档类评测的解释。评测只读取冻结的评测 split。使用同名源任务时，分开记录训练来源和评测图像 ID 的交集核查，未核查时保留重叠未知。 [固定版数据卡](https://huggingface.co/datasets/lmms-lab/LLaVA-NeXT-Data/blob/c8aef391ce214167c4ebc7f06bc05a50dee2e75f/README.md#dataset-description) · [原始格式目录](https://huggingface.co/datasets/lmms-lab/LLaVA-NeXT-Data/tree/c8aef391ce214167c4ebc7f06bc05a50dee2e75f/llava_next_raw_format)
+发布方元数据，访问日期 2026-12-11。锁定 `lmms-lab/LLaVA-NeXT-Data@c8aef391ce214167c4ebc7f06bc05a50dee2e75f` 的 `train`，原始格式为一份标注和 11 个配套图像包。发行卡的默认 `data/train-*` 配置记录 779,289 行，并说明约 15,000 条用户数据因许可及政策未公开。发行卡描述 DocVQA、SynDog-EN、ChartQA、DVQA、AI2D 等图文构成，这些来源影响 OCR 和文档类评测的解释。评测只读取冻结的评测 split。使用同名源任务时，分开记录训练来源和评测图像 ID 的交集核查，未核查时保留重叠未知。 [固定版数据卡](https://huggingface.co/datasets/lmms-lab/LLaVA-NeXT-Data/blob/c8aef391ce214167c4ebc7f06bc05a50dee2e75f/README.md#dataset-description) · [原始格式目录](https://huggingface.co/datasets/lmms-lab/LLaVA-NeXT-Data/tree/c8aef391ce214167c4ebc7f06bc05a50dee2e75f/llava_next_raw_format)
 
-实验协议。读取完整发布标注，恰好有一个图像路径且未引用视频的对话全部进入训练。其他行按纯文本、多图、视频计数。保留原顺序与重复出现的图像，每行保留原 `source_id`，以从 0 开始的源行号作为唯一 `id`。保留每轮问答文本与顺序，规范单图占位符至一个，优先保留最早的人类消息标记，无标记时加在第一条人类消息，额外的人类消息占位符去掉并计数。助手或系统消息中发现图像标记，或其他无法解析、无法解码的输入，均使验收失败。全量至少应产生 600,000 条单图对话。实际条数待清点，超过门槛的行全部保留。三个训练档及任何匹配续训对照读取同一份清单与图像树。
+实验协议。读取完整发布标注，恰好有一个图像路径且未引用视频的对话全部进入训练。其他行按纯文本、多图、视频计数。保留原顺序与重复出现的图像，每行保留原 `source_id`，以从 0 开始的源行号作为唯一 `id`。保留每轮问答文本与顺序，规范单图占位符至一个，优先保留最早的人类消息标记，无标记时加在第一条人类消息，额外的人类消息占位符去掉并计数。助手或系统消息中发现图像标记，或其他无法解析、无法解码的输入，均使验收失败。全量至少应产生 600,000 条单图对话。gpu41 实测原始格式的 738,590 条单图全部保留。三个训练档及任何匹配续训对照读取同一份清单与图像树。
 
 ## 传输与磁盘
 
@@ -19,7 +19,7 @@
 
 ## 全生命周期磁盘账本
 
-`local-measurement`，gpu39 2026-12-11 23:21:48 +08:00。目标 `/home` 已用 5,604,667,707,392 B，可用 **46,402,719,744 B（43.22 GiB）**。`du -s -B1` 显示 W0 初始化约 7.00 GiB，W1 官方参照约 7.00 GiB，E008 现有训练环境约 0.75 GiB，E008 已有运行记录约 46 MiB。工作区共享的 datasets 目录约 9.05 GiB。上述资产已占用的字节已反映在可用量中。同一卷当时未发现 E008 主训练数据目录，三个正式出口和续训断点均按新增项预算。gpu41 只引用 E007 历史测量，E008 尚未复查该机可用量。
+`local-measurement`，gpu39 2026-12-11 23:21:48 +08:00。目标 `/home` 已用 5,604,667,707,392 B，可用 **46,402,719,744 B（43.22 GiB）**。`du -s -B1` 显示 W0 初始化约 7.00 GiB，W1 官方参照约 7.00 GiB，E008 现有训练环境约 0.75 GiB，E008 已有运行记录约 46 MiB。工作区共享的 datasets 目录约 9.05 GiB。上述资产已占用的字节已反映在可用量中。同一卷当时未发现 E008 主训练数据目录，三个正式出口和续训断点均按新增项预算。gpu41 E008 实测账本见本文末节。
 
 `estimate`。一个 16-bit 参数 payload `W = 7,509,245,952 B ≈ 7 GiB`，包含训练中三个档都持有的同数量参数。一个可恢复 ZeRO-3 断点按全参数 FP32 master 权重、Adam 一阶与二阶状态各 `2W`，再计一份分片 16-bit 模型 `W`，得到 `7W ≈ 49 GiB`。Trainer 的 `save_model` 还可能在同一个断点目录另外写一份聚合 HF 权重，保守计单断点 `C = 8W ≈ 56 GiB`。这两个估计按全部 rank 的文件总和计，另有目录、分片 padding、配置、tokenizer、scheduler、RNG 和日志。CPU 优化器 offload 的状态同样进入断点，实际持久化量通过第一次可恢复保存测定。 `save_total_limit=2` 在新断点完成写入后轮转，写入期间可能并存三份。导出先写同卷暂存目录再重命名，正常路径只有一份新导出。 [Transformers v4.51.3 的保存与轮转](https://github.com/huggingface/transformers/blob/5f4ecf2d9f867a1255131d2461d75793c0cf1db2/src/transformers/trainer.py#L2910-L2955) · [聚合保存分支](https://github.com/huggingface/transformers/blob/5f4ecf2d9f867a1255131d2461d75793c0cf1db2/src/transformers/trainer.py#L3554-L3569) · [DeepSpeed 断点](https://deepspeed.readthedocs.io/en/latest/model-checkpointing.html#zero-checkpoint-fp32-weights-recovery)
 
@@ -50,7 +50,7 @@ for path in "$e008_data" "$e008_data/downloads" "$e008_runs" \
 done
 ```
 
-## 全量落盘与 PIL 验收（Tier 3，实包未运行）
+## 全量落盘与 PIL 验收
 
 执行前按授权在目标卷运行 `df -B1`。主方案下载器可替换，保留锁定文件大小与 SHA-256。运行需 Python 3.10+、Pillow 和 curl。
 
@@ -84,4 +84,27 @@ python prepare_data.py verify-e007-665k \
 
 `local-measurement`，2026-12-12。对主标注固定对象的首 65,536 字节复核锁定 prefix SHA-256，提取其中 46 条完整行；`write_manifest` 保留 46 条 COCO 单图对话，格式错误为零，输出 SHA-256 `d718a5ad57a81451fbad7011aee96961cdde7c0696039a779b93a17ec67fd5ed`。最后一条不完整记录未参与前缀测试。这里只核了公开格式和转换行为，完整发布版来源组成与总行数验收仍待全量落盘。证据在 gpu39 的 `~/vtc-runs/E008/prescreen-20261211/annotation-prefix-check.json`。
 
-完整数据验收后，[audit_overlap.py](audit_overlap.py) 将四个通用校准 split 按已锁分片和源图顺序读取，对全部训练清单中的唯一图像比较尺寸与解码 RGB 字节 SHA-256，输出对应训练路径、来源行标识、评测 doc_id 和源图组。训练与评测共用原图但有损重编码或裁剪会避开精确匹配，须按来源 ID 补核。脚本已在两种不同编码的同图、相同像素数但尺寸不同的图和重复训练引用上做合成检查。真实全量交集尚未执行；[训练计划](PLAN.md) 将 overlap.json 的训练清单指纹和四库分母作为阶段 2 的放行条件。
+完整数据验收后，[audit_overlap.py](audit_overlap.py) 将四个通用校准 split 按已锁分片和源图顺序读取，对全部训练清单中的唯一图像比较尺寸与解码 RGB 字节 SHA-256，输出对应训练路径、来源行标识、评测 doc_id 和源图组。训练与评测共用原图但有损重编码或裁剪会避开精确匹配，须按来源 ID 补核。脚本已在两种不同编码的同图、相同像素数但尺寸不同的图和重复训练引用上做合成检查。四库全量交集尚未完成；[训练计划](PLAN.md) 将 overlap.json 的训练清单指纹和四库分母作为阶段 2 的放行条件。
+
+## gpu41 全量数据与磁盘实测（2026-12-12）
+
+`local-measurement`。锁定 raw JSON 的 844,510,658 B 与 SHA-256 `2feb5f5a24b5b80f2833153ce5ab160c935f355e639aec6c2e621be5b08b2efe` 一致。按顶层数组逐项解码和独立全量解析均得 738,590 条，全部为单图，格式错误为 0。此前预期的 779,289 来自发行卡的 `data/train-*` 默认配置。首次数据流程沿用了该值，在解包后因行数门槛退出；将锁文件的预期行数修正为同一 raw 对象的实数后，`prepare_data.py verify-primary --workers 8` 通过。对象 revision、标注和 11 个归档的大小、哈希与 600,000 行门槛沿用原锁。原锁、发行卡、两种计数及首次退出见 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d`。 [固定版数据卡](https://huggingface.co/datasets/lmms-lab/LLaVA-NeXT-Data/blob/c8aef391ce214167c4ebc7f06bc05a50dee2e75f/README.md)
+
+全部 11 个包通过 SHA-256、解包并释放临时归档。436,445 张引用图与归档凭证的唯一图像集合一致，PIL 解码及 RGB 转换全部通过，损坏、缺图、缺失凭证和成员哈希不符均为 0。数据目录实占 **56,648,929,280 B（52.76 GiB）**。清单 SHA-256 为 `d9b78e51fd94cafb511a459be78dcf0945dd302bcff4936ae3bf67a6e1c03207`，验收报告 SHA-256 为 `b13d1d6d8fc3e03318a3eccb03e3ede0aaf89384c5bf9b262c2d1a3107885850`。证据在 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d/acceptance.json`、`data.log`、`data-acceptance.log` 和 `data.allocated.tsv`。
+
+三档 `train.py --preflight` 各完整扫过 738,590 行，长度统计使用同一训练编码器，按每行 token 数统计。证据在 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d/preflight-r*.log` 与同名 JSON 直方图。
+
+|每轴比例|P50|P95|P99|最大|
+|---|---:|---:|---:|---:|
+|2/3|334|987|1,193|5,333|
+|3/4|375|1,041|1,385|5,370|
+|1/2|265|923|994|5,260|
+
+用 `audit_overlap.py` 的相同逻辑审计现场已核验分片。OCRBench 为 0/1,000 道题精确 RGB 重叠，DocVQA 为 9/5,349 道题，涉及 2 张训练图、2 个评测源图组。本机缺少锁定的 MME、TextVQA 分片，四库全审计待完成。报告 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d/overlap-available-only.json` 的 SHA-256 为 `088e9950357e0449f0678117192cdd737ca471424dee6738df814d6927cb3642`。来源 ID、改码和裁剪重叠仍待补核。
+
+|8 卡 BF16 3B 实测|文件字节合计|目录实占字节|
+|---|---:|---:|
+|ZeRO-3 `checkpoint-2`，含可恢复状态和聚合 HF 权重|52,584,227,459|52,584,337,408|
+|从 step 2 恢复至 step 3 后的 HF 导出|7,525,461,466|7,525,502,976|
+
+两项约为 48.97 GiB 和 7.01 GiB。占盘从 `du -s -B1` 读取。明细、文件尺寸、导出指纹及清理凭证在 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d/8-real-minimal/checkpoint-export-receipt/`。此前 gpu39 账本的全生命周期容量属于估算。

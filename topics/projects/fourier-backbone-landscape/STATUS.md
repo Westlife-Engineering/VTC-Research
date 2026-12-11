@@ -19,7 +19,7 @@ next_step: "审查 E008 完整训练卷、硬件与预算；论文提示校准�
 
 **2026-12-10 · E007 微调准备就绪** 在 gpu41 从 Vicuna-13B 为 256、64 token 各自执行全量 558K 对齐和 665K 两轮指令微调。Vicuna-13B（9 文件校验通过）、全量 558K + 665K 数据（全图 PIL 解码 0 缺失/0 损坏，共 97 GiB）与 `~/vtc-envs/e007-train` 环境均已验收就绪；已进入 Tier 3 4×3090 短跑与 256 档 Stage 1 执行，尚未验收。[E007 计划](experiments/E007-llava-13b-finetune/PLAN.md)
 
-**2026-12-12 · E008 预筛完成** gpu39 已在严格 batch 128、上限图及多图夹具上测得八卡 FP16 全参真实更新，默认 8/10 卡 GPU AdamW 配置在首个 optimizer 步 OOM。两种微批的配对吞吐与板卡用电已入档。训练数据、正式长跑及三臂质量校准尚待验收。正式阶段优先解决训练卷，并考虑在 gpu41 八卡 BF16 下复测；0.67 通过后才展开其余两档。[E008 计划](experiments/E008-qwen25vl-3b-fourier-finetune/PLAN.md) · [gpu39 实测](experiments/E008-qwen25vl-3b-fourier-finetune/FEASIBILITY-SMOKE.md)
+**2026-12-12 · E008 完成双机摸底并暂缓长训** gpu39（FP16+CPUAdam）与 gpu41（8×3090 BF16，ZeRO-3 65.5 s/步、ZeRO-2 52.9 s/步）均完成有界短跑；gpu41 已验收全量 738,590 条单图 `LLaVA-NeXT-Data`（52.76 GiB）与完整 3B ZeRO-3 断点/导出闭环，并修复 `transformers 4.51.3` 视觉 SDPA $O(L^2)$ 稠密掩码（CPU 三档 parity 通过，GPU 提速未复测）。因无 NVLink（NCCL 2.30 GB/s）下全量训练仍需数天连续占卡，暂缓正式开训，保留本分支待大显存 NVLink 节点复用。[E008 计划](experiments/E008-qwen25vl-3b-fourier-finetune/PLAN.md) · [实测记录](experiments/E008-qwen25vl-3b-fourier-finetune/FEASIBILITY-SMOKE.md)
 
 [经验证的主要发现](FINDINGS.md) · [跨实验综合](reports/research-synthesis.md)
 

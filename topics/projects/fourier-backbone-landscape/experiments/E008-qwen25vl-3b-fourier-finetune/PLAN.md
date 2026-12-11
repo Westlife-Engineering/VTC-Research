@@ -21,9 +21,9 @@
 |A|10 × 12 = 120；10 × 16 = 160|ZeRO-3 无 offload 或 optimizer offload，两种 batch 偏离 128，不能直接锁作正式配方|
 |B|5 × 24 = 120；另一 PIX 组作为第二任务需独立验收|测 CPUAdam、内存和同机竞争。不能用单组结果推断双组吞吐，阶段 1 通过前禁止并跑新预算|
 |C|8 × 16 = 128|ZeRO-3 ± optimizer offload，满足样本批量，余卡保留给校验；正式选择以实测表为准|
-|gpu41|8 × RTX 3090，8 × 16 = 128，BF16 + SDPA + ZeRO-3|目标主机另做同一 worst-case 矩阵，首选无 offload，显存不足改 optimizer CPU offload|
+|gpu41|8 × RTX 3090，8 × 4 × 4 = 128，BF16 + SDPA + ZeRO-3|真实数据有界短跑通过，纯 GPU AdamW，正式 0.67 待批准|
 
-设备裁决及对应命令、分项失败、更新时间和换算见 [FEASIBILITY-SMOKE.md](FEASIBILITY-SMOKE.md)。正式训练授权尚待目标机、卡数、占盘、墙钟与卡时上限、断点保留和执行范围。gpu41 路径需在目标机重验驱动/torch CUDA、BF16 原生、空闲 GPU、host RAM、两个固定 checkpoint、官方补丁 fingerprint 和完整训练卷；复用已验资产，保留单一正式源码位置。短跑至少完成 5 个非跳过更新，单/多图及上限分辨率均有限，确认ViT、merger、LLM 三个模块均有非零更新，测实际训练分布再预算。BF16 关闭 FP16 loss scaling。CPUAdam 构建须匹配该机本地 CUDA/PyTorch ABI。gpu41 在本轮授权外，以上为 unverified。
+设备裁决及对应命令、分项失败、更新时间和换算见 [FEASIBILITY-SMOKE.md](FEASIBILITY-SMOKE.md)。正式训练授权尚待目标机、卡数、占盘、墙钟与卡时上限、断点保留和执行范围。gpu41 已核验两套模型、BF16、全量数据以及完整 3B 保存、恢复和导出加载。8 卡候选为微批 4、累积 4、workers 4、50M 子组及 50M 通信桶，真实数据五步中记录四步非零更新。正式 0.67 仍待四库重叠审计补齐与研究者授权。
 
 **gpu39 预筛决策（local-measurement；跨全量为 estimate）。** 实测支持继续验证 8 卡 FP16 + SDPA、ZeRO-3 optimizer CPU offload、每卡微批 2 × 累积 8。与微批 1 × 累积 16 做同一批样本的逐步配对，两对实际非零更新合计耗时 575.9→414.3 s、板卡能耗 150.17→117.37 Wh，有效吞吐提高 39.0%。在 600000 行参考情形，按微批 2 有效步中位数 207.1 s 粗估单档两轮 22.5 天、4316 GPU·h。若真实单图清单接近 779289 行，按同一夹具速率约 29.2 天。默认 8 卡与 10 卡 GPU AdamW 均首步 OOM；8 卡缩小为 50M 子组也在下一步反传申请 594 MiB 失败。微批 1 + CPUAdam 作显存或数值诊断对照。在训练数据验收、真实长尾、至少 5 个有效更新、正式可恢复断点及容量解决前，gpu39 正式启动为 No-Go。gpu41 八卡原生 BF16 是另一路独立候选，其速度和显存需现场测定。主机间不按型号推算加速比；若 gpu39 完整数据不满足可承受墙钟、再次发生 FP16 持续溢出或无法满足长尾显存，保持所有 E008 科学参数迁移至 gpu41，再据同一批数据选择最快通过方案。详细时长、能耗与失败位置见[实测表](FEASIBILITY-SMOKE.md)。
 
@@ -33,6 +33,9 @@
 
 ```bash
 set -euo pipefail
+if [[ $(hostname -s) == gpu41 ]]; then
+  source "$HOME/vtc-envs/e008-train/env.sh"
+fi
 export MODEL_DIR="$HOME/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8"
 DATA_ROOT="$HOME/vtc-assets/training/e008/next"
 python prepare_data.py stage-primary --data-root "$DATA_ROOT" --workers 8
@@ -45,7 +48,12 @@ export CUDA_VISIBLE_DEVICES="${IDLE_EIGHT:?填入现场复核的八张空闲卡}
 # 在经过新授权的目标机选择对应的实测/待测路径
 case "$(hostname -s)" in
   gpu39) export PRECISION=fp16 MICRO_BATCH=2; opt=cpu ;;
-  gpu41) export PRECISION=bf16 MICRO_BATCH=1; opt=none ;;
+  gpu41)
+    export PRECISION=bf16 MICRO_BATCH=4 WORKERS=4 ZERO_SUBGROUP=50000000
+    export DS_OVERLAP_COMM=1 DS_REDUCE_BUCKET=50000000 DS_PREFETCH_BUCKET=50000000
+    export DS_MAX_LIVE_PARAMS=200000000 DS_MAX_REUSE_DIST=200000000
+    opt=none
+    ;;
   *) exit 2 ;;
 esac
 R="$HOME/vtc-runs/E008/official-calibration"

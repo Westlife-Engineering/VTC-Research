@@ -58,12 +58,19 @@ CHECK
 fi
 precision=${PRECISION:-fp16}
 case "$precision" in fp16|bf16) ;; *) exit 2;; esac
+stage=${DS_STAGE:-3}
+case "$stage" in 2|3) ;; *) echo "DS_STAGE must be 2 or 3" >&2; exit 2;; esac
+case "${GROUP_BY_LENGTH:-0}" in
+  0) ;;
+  1) : "${LENGTH_CACHE:?set the precomputed length cache}"; args+=(--length-cache "$LENGTH_CACHE");;
+  *) echo "GROUP_BY_LENGTH must be 0 or 1" >&2; exit 2;;
+esac
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
 out=$(realpath "$out")
-python - "$offload" "$out/ds.json" "$precision" "${ZERO_SUBGROUP:-}" <<'PY'
+python - "$offload" "$out/ds.json" "$precision" "$stage" "${ZERO_SUBGROUP:-}" <<'PY'
 import json, os, sys
-offload, path, dtype, subgroup = sys.argv[1:]
+offload, path, dtype, stage, subgroup = sys.argv[1:]
 fast = (dtype == "bf16" and offload == "none")
 def env_int(name, default):
     v = os.environ.get(name, "")
@@ -71,20 +78,25 @@ def env_int(name, default):
 def env_bool(name, default):
     v = os.environ.get(name, "").lower()
     return v in ("1", "true", "yes") if v else default
-zero = dict(
-    stage=3,
-    overlap_comm=env_bool("DS_OVERLAP_COMM", fast),
-    contiguous_gradients=True,
-    reduce_bucket_size=env_int("DS_REDUCE_BUCKET", 50000000 if fast else 5000000),
-    stage3_prefetch_bucket_size=env_int("DS_PREFETCH_BUCKET", 50000000 if fast else 5000000),
-    stage3_param_persistence_threshold=env_int("DS_PERSIST_THRESHOLD", 100000 if fast else 10000),
-    stage3_max_live_parameters=env_int("DS_MAX_LIVE_PARAMS", 200000000 if fast else 40000000),
-    stage3_max_reuse_distance=env_int("DS_MAX_REUSE_DIST", 200000000 if fast else 40000000),
-    stage3_gather_16bit_weights_on_model_save=True,
-)
-if subgroup:
-    zero["sub_group_size"] = int(subgroup)
-    if int(subgroup) <= 0: raise ValueError("ZERO_SUBGROUP must be positive")
+if stage == "2":
+    zero = dict(stage=2, allgather_partitions=True, allgather_bucket_size=200000000,
+                reduce_scatter=True, reduce_bucket_size=200000000,
+                overlap_comm=True, contiguous_gradients=True)
+else:
+    zero = dict(
+        stage=3,
+        overlap_comm=env_bool("DS_OVERLAP_COMM", fast),
+        contiguous_gradients=True,
+        reduce_bucket_size=env_int("DS_REDUCE_BUCKET", 50000000 if fast else 5000000),
+        stage3_prefetch_bucket_size=env_int("DS_PREFETCH_BUCKET", 50000000 if fast else 5000000),
+        stage3_param_persistence_threshold=env_int("DS_PERSIST_THRESHOLD", 100000 if fast else 10000),
+        stage3_max_live_parameters=env_int("DS_MAX_LIVE_PARAMS", 200000000 if fast else 40000000),
+        stage3_max_reuse_distance=env_int("DS_MAX_REUSE_DIST", 200000000 if fast else 40000000),
+        stage3_gather_16bit_weights_on_model_save=True,
+    )
+    if subgroup:
+        zero["sub_group_size"] = int(subgroup)
+        if int(subgroup) <= 0: raise ValueError("ZERO_SUBGROUP must be positive")
 if offload == "cpu":
     zero["offload_optimizer"] = {"device": "cpu", "pin_memory": env_bool("DS_PIN_MEMORY", False)}
 cfg=dict(zero_optimization=zero,train_micro_batch_size_per_gpu="auto",train_batch_size="auto",
@@ -106,6 +118,9 @@ cmd=(python -m torch.distributed.run --standalone --nproc_per_node="$world" "$ou
 printf 'CUDA_VISIBLE_DEVICES=%q ' "$CUDA_VISIBLE_DEVICES" > "$out/command.sh"
 printf '%q ' "${cmd[@]}" >> "$out/command.sh"
 sha256sum "$out/source/"* "$MANIFEST" "$out/ds.json" > "$out/inputs.sha256"
+if [[ ${GROUP_BY_LENGTH:-0} == 1 ]]; then
+    sha256sum "$LENGTH_CACHE" >> "$out/inputs.sha256"
+fi
 nvidia-smi --query-gpu=index,uuid,name,memory.used --format=csv > "$out/devices.csv"
 # Collect the allocated devices only. Preserve torchrun's exit status and release the sampler.
 date +%z > "$out/gpu-utc-offset"

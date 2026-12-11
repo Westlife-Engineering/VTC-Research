@@ -56,7 +56,7 @@ python -c 'import torch, transformers, accelerate, deepspeed; print(torch.__vers
 
 SM75 单卡上按原生视觉注意力形状（FP16，16 heads，9216 patch，head dim 80，布尔 mask）和语言注意力形状（1219 positions，16 heads，head dim 128，causal）调用 SDPA。PyTorch profiler 两者均记录 efficient-attention forward/backward，输入梯度均有限。此为独立内核探针；端到端吞吐仅取未开 profiler 的 ZeRO 实测。本机 FP16 autocast 下官方与训练版 DCT 在 96×96、30×46 原始 patch 网格的前向和输入梯度逐元素相等。原始日志见 FEASIBILITY-SMOKE。
 
-### gpu41 迁移（Tier 2 草案，unverified）
+### gpu41 overlay 安装配方
 
 复核 `nvidia-smi -L`、`nvidia-smi topo -m`、`df -h /home`、主机可用 RAM 以及八张实际空闲卡。在有新授权的执行机按下列步骤复用 E007 经验证可导入的 PyTorch/torchvision 和已锁定的独立 Fourier 源；不向 E007 的环境内装包。若另建独立环境，选择与该机驱动兼容且支持 Ampere BF16 的 PyTorch，记录 CUDA 变体及完整 freeze。正式训练之前接通本地锁定资产与源图目录。历史 E007 的 nvcc 11.1 不代表 cu124 CPUAdam JIT 成功，采用无 offload 的 AdamW 先实测；若需 offload 单独匹配工具链并复验 CPUAdam。
 
@@ -75,6 +75,24 @@ python -c 'import transformers, deepspeed, accelerate, torch; from transformers 
 
 根据实际环境补齐 DeepSpeed 的 hjson、ninja、py-cpuinfo 等依赖，并复核固定 Fourier 源文件。gpu41 在一次实际 step 中记录 GPU UUID、BF16 dtype、SDPA、视觉/位置轨迹、三个 master 更新、逐卡峰值、内存、更新耗时和可恢复 checkpoint，按实际测得的 sec/update 重算卡时。gpu39 的时长不能直接按显存、设备数或 GPU 型号比例换算到 gpu41。
 
-`local-measurement`，2026-12-12。另外在 gpu39 的 8、9 号卡用 4,960,160 参数的随机小 Qwen 走真实 ZeRO-3、FP16、两 rank、相同通用 fixture 和短分辨率的断点链。连续 3 步与从第 2 步断点恢复到第 3 步，两份导出的全部 56 个张量指纹逐项相同；官方补丁重新加载后均生成 [198, 198]。相对小模型起点，采样的 ViT / merger / LLM 张量分别有 4559 / 3105 / 144 个元素发生变化。首个恢复尝试揭示 4.51.3 在 torch 2.5.1 用 weights_only=True 读取 NumPy RNG 状态却没有启用其用于 torch 2.6 的 NumPy allowlist；修正为仅在加载 RNG 状态时使用同一受限集合并按 NumPy 主版本选择 core。首个兼容改法在 NumPy 1.x 取错命名空间，这一失败也已留档。D/tinyresume01.log、tinyresume02.log、tinyresume03.log 和 tiny-evidence/ 依次记录错误与复验，临时模型、checkpoint、export 已清理。3B 全量的正式断点及导出仍须独立复验。
+`local-measurement`，2026-12-12。另外在 gpu39 的 8、9 号卡用 4,960,160 参数的随机小 Qwen 走真实 ZeRO-3、FP16、两 rank、相同通用 fixture 和短分辨率的断点链。连续 3 步与从第 2 步断点恢复到第 3 步，两份导出的全部 56 个张量指纹逐项相同；官方补丁重新加载后均生成 [198, 198]。相对小模型起点，采样的 ViT / merger / LLM 张量分别有 4559 / 3105 / 144 个元素发生变化。首个恢复尝试揭示 4.51.3 在 torch 2.5.1 用 weights_only=True 读取 NumPy RNG 状态却没有启用其用于 torch 2.6 的 NumPy allowlist；修正为仅在加载 RNG 状态时使用同一受限集合并按 NumPy 主版本选择 core。首个兼容改法在 NumPy 1.x 取错命名空间，这一失败也已留档。D/tinyresume01.log、tinyresume02.log、tinyresume03.log 和 tiny-evidence/ 依次记录错误与复验，临时模型、checkpoint、export 已清理。真实 3B 断点及导出随后在 gpu41 单独验收，见本文末节。
 
-正式入口由 rank 0 在 optimizer-updates.jsonl 保留每个同步边界的 overflow、scale 和未裁剪全局范数。DeepSpeed 跳过更新时 Trainer 已经消费对应样本，故正式作业在该次 overflow 或非有限范数时立即失败。恢复时从最近完整、已经验收的 checkpoint 重放未提交的样本并核对步号。预筛保留动态降档事件供诊断。该正式回调已做 CPU 模拟，通过正常、overflow 与非有限三条分支；完整 3B 正式验收仍待执行。
+正式入口由 rank 0 在 optimizer-updates.jsonl 保留每个同步边界的 overflow、scale 和未裁剪全局范数。DeepSpeed 跳过更新时 Trainer 已经消费对应样本，故正式作业在该次 overflow 或非有限范数时立即失败。恢复时从最近完整、已经验收的 checkpoint 重放未提交的样本并核对步号。预筛保留动态降档事件供诊断。该正式回调已做 CPU 模拟，通过正常、overflow 与非有限三条分支；真实 3B 的有界验收见本文末节。
+
+## gpu41 迁移环境与完整 3B 闭环实测
+
+`local-measurement`。从 `~/vtc-envs/e008-train/env.sh` 加载只读 overlay。基础 Python 为 3.10.18、torch 为 2.5.1+cu124、torchvision 为 0.20.1+cu124。overlay 为 Transformers 4.51.3、tokenizers 0.21.4、Accelerate 1.10.1、DeepSpeed 0.16.4、nvidia-ml-py 13.620.70 和 PyArrow 25.0.1。复用 E007 的基础 Python 与依赖，DeepSpeed 安装记录中所有编译 op 均为 false。`pip-freeze.txt`、`overlay-pip-list.txt`、`overlay-imports.log` 均在 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d`。
+
+训练起点 `Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3` 和官方参照 `whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67@efa34af7f4a8a63503d700e5e8595235960f8a67` 均通过 `check_assets.py`，并保存全文件 SHA-256。安装版 Fourier 的固定 Python 文件和源归档锁定成员均匹配 `3e30ffa8dd24fde54f1326cacf217529344f6a16`，CPU `verify_training.py parity --ratio 2/3` 通过。3090 实际 Qwen 注意力函数探针记录视觉上限图与语言 padding 走 BF16 Efficient，语言 causal 走 BF16 Flash，梯度有限。Profiler 单独运行。
+
+真实清单在 8 卡、微批 4、累积 4、workers 4、纯 GPU AdamW 与 50M 子组上使用固定三步调度。第 2 步完整保存，独立 torchrun 恢复后只记录第 3 步，汇聚导出 824 个张量。CUDA `verify_training.py export --ratio 2/3 --precision bf16 --require-update --generate --device cuda` 通过，生成 token ID 为 `[19576, 151645]`。相对初始权重，被抽查的 ViT、merger、LLM 张量分别有 32,383、1,215,454、41,840 个 BF16 元素变化。证据位于 `~/vtc-runs/E008/gpu41-migration-20261211T174455Z-ac56a43a-3c6b-42e5-a150-b25c5d47134d/8-real-minimal/` 的 `save-step-2/`、`resume-export/` 和 `checkpoint-export-receipt/`。GPU 占位恢复后清理了重建所需的大文件，保留断点元数据、张量指纹与验证日志。占盘见 [DATA.md](DATA.md)。
+
+## 视觉块对角 SDPA 修复与高阶卡复用备注（2026-12-12）
+
+源码审计发现，固定版 `transformers==4.51.3` 的 `Qwen2_5_VLVisionSdpaAttention.forward` 未按 `cu_seqlens` 切分，而是对整个微批拼接后的全部视觉 patch 分配 `[1, L, L]` 稠密布尔掩码并逐窗填充（`mb4` 分桶时 `L=29,044`，单层掩码约 843 MB），将 28 层 64-patch 局部窗口注意力的扫描规模放大至 $O(L^2)$。
+
+- **修复实现**：[fourier_training.py](fourier_training.py) 新增 `_block_diagonal_sdpa` 与 `patch_block_diagonal_vision_sdpa`，在 `FourierQwenForTraining.__init__` 仅对训练实例生效（不修改原生推理类）。实现按 `cu_seqlens` 将等长窗口聚合为无掩码（`attn_mask=None`）批处理 `F.scaled_dot_product_attention`，不依赖外部 `flash-attn` 编译即可在 Ampere/Hopper 上原生走 FlashAttention 内核。
+- **已验收范围（`local-measurement`，2026-12-12，gpu41 CPU）**：
+  - 单层对照原生 `Qwen2_5_VLVisionSdpaAttention`：单块 `[48]` 前向/梯度最大差 `1.192e-7 / 1.192e-7`；均匀窗口 `[64×4]` 为 `1.863e-7 / 2.086e-7`；混合变长窗口 `[64,32,64,16,48,32]` 为 `2.682e-7 / 4.172e-7`。
+  - 完整小模型 `verify_training.py parity` 覆盖全部三档（`3/4`、`2/3`、`1/2`）均返回 `parity: passed`。
+- **未验证边界**：该补丁尚未在 `gpu41` GPU 上重测实际步速与显存降幅（`unverified`）。未来迁移至 8×80G NVLink 节点（如 A100/H100）复用本分支时，优先测试 `ZeRO-1`（仅切分 45 GB 优化器，每卡静态约 20.6 GB）、关闭 `gradient_checkpointing` 与大微批（如 `mb=8/16`），并先复跑 5 步短跑核验吞吐与显存。
