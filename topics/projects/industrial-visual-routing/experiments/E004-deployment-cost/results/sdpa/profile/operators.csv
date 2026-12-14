@@ -1,0 +1,81 @@
+scale,backend,task,arm,card,pid,run,stage,kind,name,n
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::_scaled_dot_product_attention_math,32
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::scaled_dot_product_attention,32
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_efficient_attention_forward,36
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,36
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::scaled_dot_product_attention,36
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",36
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::_scaled_dot_product_flash_attention,108
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::scaled_dot_product_attention,108
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 3, true>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,defect,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::_scaled_dot_product_attention_math,32
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::scaled_dot_product_attention,32
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_efficient_attention_forward,36
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,36
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::scaled_dot_product_attention,36
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",36
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::_scaled_dot_product_flash_attention,108
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::scaled_dot_product_attention,108
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,defect,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::_scaled_dot_product_attention_math,32
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::scaled_dot_product_attention,32
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_efficient_attention_forward,36
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,36
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::scaled_dot_product_attention,36
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",36
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::_scaled_dot_product_flash_attention,108
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::scaled_dot_product_attention,108
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 3, true>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,reading,D,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::_scaled_dot_product_attention_math,32
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,image,dispatch,aten::scaled_dot_product_attention,32
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_efficient_attention_forward,36
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,36
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,dispatch,aten::scaled_dot_product_attention,36
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",36
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::_scaled_dot_product_flash_attention,108
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,dispatch,aten::scaled_dot_product_attention,108
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)",108
+3B,sdpa,reading,C,1,2522997,20261214T113617Z-gpu41-0636fe6b2fda4dc3809803bb67367540,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",108
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::_scaled_dot_product_attention_math,32
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::scaled_dot_product_attention,32
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_efficient_attention_forward,28
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,28
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::scaled_dot_product_attention,28
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",28
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::_scaled_dot_product_flash_attention,84
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::scaled_dot_product_attention,84
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 3, true>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,defect,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::_scaled_dot_product_attention_math,32
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::scaled_dot_product_attention,32
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_efficient_attention_forward,28
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,28
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::scaled_dot_product_attention,28
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",28
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::_scaled_dot_product_flash_attention,84
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::scaled_dot_product_attention,84
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,defect,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::_scaled_dot_product_attention_math,32
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::scaled_dot_product_attention,32
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_efficient_attention_forward,28
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,28
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::scaled_dot_product_attention,28
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",28
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::_scaled_dot_product_flash_attention,84
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::scaled_dot_product_attention,84
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 3, true>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,reading,D,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::_scaled_dot_product_attention_math,32
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,image,dispatch,aten::scaled_dot_product_attention,32
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_efficient_attention_forward,28
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::_scaled_dot_product_efficient_attention,28
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,dispatch,aten::scaled_dot_product_attention,28
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,prefill,cuda,"fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 128, 128, true, true>::Params)",28
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::_scaled_dot_product_flash_attention,84
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,dispatch,aten::scaled_dot_product_attention,84
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_combine_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, 4, 1, true>(pytorch_flash::Flash_fwd_params)",84
+7B,sdpa,reading,C,3,2523044,20261214T113619Z-gpu41-a728f14cc76747a199718ef82e114133,decode,cuda,"void pytorch_flash::flash_fwd_splitkv_kernel<pytorch_flash::Flash_fwd_kernel_traits<128, 64, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<128, 64, 128, 4, cutlass::bfloat16_t> >, false, false, false, false, true, true, false>(pytorch_flash::Flash_fwd_params)",84

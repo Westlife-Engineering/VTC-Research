@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' file:; connect-src 'none'">
+<title>Industrial routing | Paired cases</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1520;--card:#142332;--line:#334658;--ink:#eff5fb;--sub:#a1b5c8;--teal:#73e4ce;--red:#ff8090;--gold:#f4ce79}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","DejaVu Sans",sans-serif}main{max-width:1550px;margin:auto;padding:27px 3.2vw 32px} header,.between,.deckhead,.read{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:18px} h1{font-weight:620;line-height:1.1;letter-spacing:-.04em;font-size:clamp(24px,3vw,38px);margin:6px 0 1px} h2{font-size:17px;letter-spacing:-.01em;margin:0} .caption{color:var(--sub);font-size:13px}.kicker{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.17em;color:var(--teal)} .guard{border:1px solid var(--line);padding:7px 12px;border-radius:6px;font-size:12px;color:#c1d1df} .filters{display:grid;grid-template-columns:1.3fr 1.8fr 1.4fr 1.4fr 1.3fr 1.6fr;gap:12px;margin:18px 0 14px} .filters label{font-size:12px;color:var(--sub);display:block}select,button{font:inherit;color:var(--ink);background:var(--card);padding:8px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}select{display:block;width:100%;font-size:14px;margin-top:5px}button{font-size:14px;line-height:1.3}button:hover,select:hover{border-color:var(--teal)}button:disabled{opacity:.38;cursor:default}.toggles{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px;font-size:13px}.toggles label{cursor:pointer;display:inline-flex;align-items:center;gap:4px}.toggles select{font-size:13px;margin:0;padding:4px 8px;width:auto}input{accent-color:var(--teal)}.spacer{flex:1}.pager{display:flex;align-items:center;gap:8px}.meta{border-left:3px solid var(--teal);padding:2px 0 2px 12px;margin:15px 0}.id{font:12px/1.6 "DejaVu Sans Mono",monospace;white-space:normal;overflow-wrap:anywhere;color:var(--sub)}.count{color:var(--teal);font-variant-numeric:tabular-nums}.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:15px}article{background:var(--card);border-radius:10px;border:1px solid var(--line);overflow:hidden}.deckhead{padding:11px 14px}.frame{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#060a0d}.inside{position:absolute;transform-origin:0 0;left:0;top:0;width:100%;height:100%}.inside>*{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}.mask{opacity:.73}.detail{padding:13px 15px}.read{font-size:14px;gap:6px}.code,.num{font-family:"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}.code{font-size:16px}.num{font-size:12px} .ok{color:var(--teal)}.bad{color:var(--red)}.sub{color:var(--sub)}.line{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}.legend{font-size:13px;display:flex;gap:17px;flex-wrap:wrap;color:var(--sub);margin:16px 0 9px}.legend b{font-size:17px;margin-right:5px}details{font-size:13px;color:var(--sub);margin-top:12px}summary{cursor:pointer}footer{margin-top:16px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}a{color:var(--teal)}#empty{padding:36px;text-align:center;border:1px dashed var(--line);border-radius:10px;margin:20px 0;color:var(--sub)}.legend span{white-space:nowrap}@media(max-width:1040px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.panels{gap:8px}.code{font-size:13px}.detail{padding:10px}}@media(max-width:740px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.spacer{display:none}main{padding:15px}.toggles{gap:8px}.legend{gap:5px 15px}}
+</style>
+<script src="catalog.js"></script>
+</head>
+<body>
+<main>
+<header><div><span class="kicker" id="run">Industrial visual routing</span>
+<h1>Where did the answer change?</h1></div><div class="guard">PRIVATE &nbsp; / &nbsp; GPU41 &nbsp; / &nbsp; OFFLINE</div></header>
+<section class="filters" aria-label="Choose a comparison">
+<label>Dataset<select id="set"></select></label><label>Category<select id="category"></select></label>
+<label>Subset<select id="scope"></select></label><label>Compared with dense<select id="arm"></select></label>
+<label>Transition<select id="event"></select></label><label>Inspect alongside<select id="other"></select></label>
+</section>
+<div class="toggles">
+<label><input type="checkbox" id="truth" checked>Targets</label>
+<label><input type="checkbox" id="points" checked>Selections</label>
+<label><input type="checkbox" id="quotas">Region quotas</label>
+<label><input type="checkbox" id="layout">Original aspect</label>
+<label>Zoom<select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+<span class="spacer"></span><div class="pager"><button id="back" aria-label="Previous image">←</button><span id="rank"></span><button id="forward" aria-label="Next image">→</button></div></div>
+<div class="meta"><div class="between"><div id="target"></div><div id="den" class="count"></div></div><div id="identifier" class="id"></div></div>
+<div id="empty" hidden>No cases in this cell. Try a different transition or subset.</div>
+<div class="panels" id="panels" aria-live="polite"></div>
+<div class="legend"><span><b style="color:#ff4779">■</b>Mask or character boxes</span><span><b style="color:#32f6e5">●</b>Kept native cell</span><span><b style="color:#fac654">◆</b>Background anchor</span><span><b style="color:#e5e9fa">#</b>Slots allocated</span></div>
+<div class="caption" id="limit"></div>
+<details><summary>Reading the panel</summary>
+<p>Loss means dense was correct and the selected arm was wrong. Gain means the opposite. The third panel is for inspection and does not determine sampling. Examples are the first five by SHA-256 of 42|case|id within each cell. Arrows step through this sample. The target mask follows the original image coordinates. View zoom changes the display only.</p>
+<p>Visual counts are merger rows kept / available. Dense and image resizing retain their entire grids. The overlay is drawn on the original RGB source to compare alignment. It does not simulate the image processed by a resized model. An area fraction measures spatial support, which can differ from information retained after visual encoding. M3 counts only full-resolution blocks as native coverage. A displayed decimal and leading zeros are part of the transcription. The numeric-only subset has no verified string and is judged by numerical equality alone.</p>
+</details>
+<footer><a href="denominators.csv">Cell counts</a> &nbsp; · &nbsp; <a href="sampled.csv">Sample keys</a> &nbsp; · &nbsp; <span id="raw"></span></footer>
+</main>
+<script>
+"use strict";
+const q=id=>document.getElementById(id), catalog=window.routingCatalog, setNames=[...new Set(catalog.catalog.map(c=>c.set))];
+const names={D:"Dense",Z:"Resize 392",U:"Uniform",V:"DivPrune",Q:"Question DPP",N:"DPP",A:"Global ERC",B:"Equal quotas",C:"S²Prune",L:"Local top ERC",UP:"Hash + pool",UD:"Hash + DCT",LP:"Lap. + pool",LD:"Lap. + DCT",G:"Gray variance",H:"High frequency"};
+const labels={loss:"Loss",gain:"Gain",both_wrong:"Both wrong",classified:"All test labels",exact:"Verified string",numeric_only:"Numeric only",point:"Decimal point",leading:"Leading zeros",anomaly:"Defective",normal:"Normal",micro:"Small defect",low_contrast:"Low contrast",high_texture:"High texture",highlight:"Bright normal"};
+if(catalog.split==="DEV")labels.classified="Both labels";
+const fmt=v=>typeof v==="number"?(100*v).toFixed(1)+"%":"—", signed=v=>(v>=0?"+":"")+v.toFixed(3);
+const label=v=>names[v]?v+" · "+names[v]:labels[v]||v;
+const option=(el,ls,prev)=>{el.replaceChildren(...ls.map(v=>new Option(label(v),v)));if(ls.includes(prev))el.value=prev;};
+const node=(tag,cls="",text="")=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n;};
+let data, group, pos=0, generation=0;
+q("run").textContent="Industrial visual routing   /   "+catalog.model+"   /   "+catalog.split;
+q("raw").textContent="Raw run "+catalog.raw+" · "+catalog.unique+" images";
+q("limit").textContent=catalog.split==="DEV"?"Development only. Defect judgments use the free response. No operating threshold is applied.":"Defect judgments use a strict threshold from the matching normal training subset. The free response is listed separately.";
+option(q("set"),setNames,"KSDD2");
+option(q("event"),["loss","gain","both_wrong"],"loss");
+function populate(){
+ const choices=catalog.catalog.filter(x=>x.set===q("set").value);
+ option(q("category"),choices.map(x=>x.category),q("category").value);
+ loadGroup();
+}
+function loadGroup(){
+ const serial=++generation;
+ q("panels").replaceChildren(); q("target").textContent="Loading…"; q("identifier").textContent=""; q("den").textContent="";
+ group=catalog.catalog.find(x=>x.set===q("set").value && x.category===q("category").value);
+ option(q("arm"),group.arms,q("arm").value||"C");
+ const s=document.createElement("script");s.src=group.asset;
+ s.onerror=()=>{q("target").textContent="Local case data could not be loaded."};
+ s.onload=()=>{
+  s.remove(); if(serial!==generation)return;
+  data=window.routingCases;
+  const scopes=[...new Set(data.events.map(r=>r.scope))];
+  option(q("scope"),scopes,q("scope").value);
+  selectArm();
+ };
+ document.head.append(s);
+}
+function selectArm(){
+ option(q("other"),group.arms.filter(v=>v!==q("arm").value),q("other").value||"V");
+ pos=0;render();
+}
+function picture(im,a){
+ const frame=node("div","frame"), inner=node("div","inside");
+ const w=im.size[0],h=im.size[1];
+ if(q("layout").checked){
+   const r=w/h;inner.style.width=100*Math.min(1,r)+"%";inner.style.height=100*Math.min(1,1/r)+"%";
+   inner.style.left=50*Math.max(0,1-r)+"%";inner.style.top=50*Math.max(0,1-1/r)+"%";
+ }
+ const base=node("img","original");base.src=im.image;base.alt="Original image "+im.id;inner.append(base);
+ if(q("truth").checked&&im.mask){const mask=node("img","mask");mask.src=im.mask;mask.alt="Defect mask";inner.append(mask)}
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 2400 2400");svg.setAttribute("preserveAspectRatio","none");
+ const add=(name,attrs,text)=>{const el=document.createElementNS(ns,name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.append(el)};
+ if(q("truth").checked&&im.verified_chars){for(const [symbol,b]of im.verified_chars){
+    const [l,t,r,d]=b;add("rect",{x:l*2400/w,y:t*2400/h,width:(r-l)*2400/w,height:(d-t)*2400/h,stroke:"#ff4779","stroke-width":7,fill:"#ff4779","fill-opacity":.22});
+ }}
+ if(q("points").checked && a.keep){
+   for(const i of a.keep){const x=i%24*100,y=Math.floor(i/24)*100;
+     add("rect",{x:x+2,y:y+2,width:96,height:96,fill:"#0bd1b7","fill-opacity":.15,stroke:"#1df6dc","stroke-opacity":.35,"stroke-width":3});
+     add("circle",{cx:x+50,cy:y+50,r:13,fill:"#35fbe7",stroke:"#052c35","stroke-width":5});}
+   for(const i of a.anchors||[]){const x=i%24*100+50,y=Math.floor(i/24)*100+50;
+     add("rect",{x:x-14,y:y-14,width:28,height:28,fill:"#ffc953",stroke:"#332600","stroke-width":5,transform:"rotate(45 "+x+" "+y+")"});}
+ }
+ if(q("quotas").checked && a.edges){
+   const n=a.edges.length-1,e=a.edges.map(v=>100*v);
+   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
+    const x=e[k],y=e[j],v=a.quotas[n*j+k];
+    add("rect",{x,y,width:e[k+1]-x,height:e[j+1]-y,fill:"none",stroke:"#fff","stroke-width":6,"stroke-opacity":.8});
+    add("rect",{x:x+7,y:y+7,width:76,height:70,rx:8,fill:"#001a2c","fill-opacity":.85});
+    add("text",{x:x+45,y:y+62,fill:"#fff","font-size":61,"font-weight":600,"text-anchor":"middle"},v);
+   }
+ }
+ inner.append(svg);
+ const z=Number(q("zoom").value),b=im.box||[0,0,w,h];
+ const center=(p)=>Math.max(0,Math.min(1-1/z,p-.5/z));
+ inner.style.transform="scale("+z+") translate("+(-100*center((b[0]+b[2])/(2*w)))+"%, "+(-100*center((b[1]+b[3])/(2*h)))+"%)";
+ frame.append(inner);return frame;
+}
+function panel(im,l){
+ const a=im.arms[l],read=im.source==="TRODO",ok=read&&!im.gold?a.numeric_ok:a.ok;
+ const article=node("article"),header=node("div","deckhead");
+ header.append(node("h2","",label(l)),node("span","num",a.k+" / "+a.n+" rows"));article.append(header,picture(im,a));
+ const detail=node("div","detail"),top=node("div","read");
+ const answer=read?(a.valid?a.prediction:"Invalid"):(a.alarm?"Alarm":"Clear");
+ top.append(node("span","code",answer),node("span",ok?"ok":"bad",ok?"Correct":"Wrong"));detail.append(top);
+ const m=read?(im.gold?"Edits "+a.edits+" / "+a.chars+" · Numeric "+(a.numeric_ok?"yes":"no"):"No string reference"):
+    "s "+signed(a.s)+(a.threshold===undefined?" · Free response":" · Threshold "+signed(a.threshold));
+ detail.append(node("div","num sub",m));
+ let support=a.keep?"Native area "+fmt(a.coverage):"Full input grid";
+ if(a.anchors)support+=" · "+a.anchors.length+" anchors";
+ if(a.point_coverage!==undefined)support+=" · Point "+fmt(a.point_coverage);
+ detail.append(node("div","line caption",support));
+ const raw=node("div","caption","Raw  ");raw.append(node("span","num",JSON.stringify(a.raw)+" · "+a.nt+" IDs"));detail.append(raw);
+ article.append(detail);return article;
+}
+function render(){
+ if(!data)return;
+ const r=data.events.find(row=>row.arm===q("arm").value&&row.scope===q("scope").value&&row.event===q("event").value);
+ const n=r.items.length;pos=Math.max(0,Math.min(n-1,pos));
+ q("empty").hidden=n>0;q("rank").textContent=n?(pos+1)+" / "+n:"0 / 0";
+ q("back").disabled=pos<=0;q("forward").disabled=pos+1>=n;
+ q("den").textContent=r.eligible+" of "+r.n+" in this cell  ·  "+n+" shown";
+ if(!n){q("target").textContent=labels[r.event]+" vs dense";q("identifier").textContent="";q("panels").replaceChildren();return;}
+ const im=data.images[r.items[pos]],display=im.source==="TRODO";
+ let info=display?(im.gold?"Reference "+im.gold:"Numeric reference "+im.numeric):(im.gold?"Defective":"Normal");
+ if(!display&&im.gold)info+=" · "+im.subtype+" · "+(im.micro?"small":"larger")+" · contrast "+(im.contrast===null?"NA":im.contrast.toFixed(3));
+ if(!display&&!im.gold)info+=" · "+im.texture+" texture"+(im.bright?" · high brightness":"");
+ q("target").textContent=info+"   /   "+im.size[0]+" × "+im.size[1];
+ q("identifier").textContent=im.id+"   ·   SHA-256 "+im.sha.slice(0,16);
+ q("panels").replaceChildren(...["D",q("arm").value,q("other").value].map(l=>panel(im,l)));
+}
+q("set").onchange=populate;q("category").onchange=loadGroup;q("arm").onchange=selectArm;
+for(const id of ["scope","event"])q(id).onchange=()=>{pos=0;render()};
+for(const id of ["other","truth","points","quotas","zoom","layout"])q(id).onchange=render;
+q("back").onclick=()=>{pos--;render()};q("forward").onclick=()=>{pos++;render()};
+window.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")q("forward").click();if(e.key==="ArrowLeft")q("back").click()});
+populate();
+</script>
+</body>
+</html>

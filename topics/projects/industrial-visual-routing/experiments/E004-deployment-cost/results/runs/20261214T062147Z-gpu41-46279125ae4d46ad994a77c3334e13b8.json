@@ -1,0 +1,147 @@
+{
+  "acceptance": {
+    "expected": 0,
+    "rows": 0,
+    "summary": {
+      "exploratory": true,
+      "reps": 2000,
+      "seed": 42,
+      "tables": {
+        "contrasts": 120,
+        "joint_misses": 3,
+        "transfer": 180
+      },
+      "thresholds": "frozen"
+    },
+    "tag": "sdstability"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8",
+  "attempts": [
+    {
+      "end": "2026-12-14T06:22:04.915+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T06:21:47.549+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T06:22:04.915+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 1229292,
+          "pid_role": "worker",
+          "run": "20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8",
+          "start": "2026-12-14T06:21:47.549+00:00",
+          "tag": "sdstability",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze sdstability /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/backend_stability.py --ap --parents sdscore7 sdscore3 scoretest7 scoretest3",
+  "config_hash": "e3bfccfea91c0d8ad8ced3c1d90dd305f350586a67355169295ff09ac9419bfa",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "a8bfc536dff2fa70900529097ed042ef91a84f19777100551ec7f471423558e2"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 829450,
+      "contained_files": 111,
+      "retention": "key",
+      "sha256": "1a84c6dee60035ec1b4ada50dadb4c01e440c22473fc08250202f1d3536591a0",
+      "size_bytes": 19212,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [],
+  "model_revision": {
+    "3B": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261214T061841Z-gpu41-207eb4e30ee642be8c5c18eb5769a923",
+    "20261214T041816Z-gpu41-ae799dfdfb804bdda9fb20e6284ce14d",
+    "20261214T000430Z-gpu41-8df76c0b7717476d9cac3dee1e08025d",
+    "20261214T003557Z-gpu41-5089b9fec1784862939177a36acea98e"
+  ],
+  "run_id": "20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T062147Z-gpu41-46279125ae4d46ad994a77c3334e13b8/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/robustness/contrasts.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/robustness/joint_misses.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/robustness/summary.json",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/robustness/transfer.csv"
+  ],
+  "status": "passed",
+  "tag": "sdstability",
+  "working_tree_hash": "a8bfc536dff2fa70900529097ed042ef91a84f19777100551ec7f471423558e2"
+}

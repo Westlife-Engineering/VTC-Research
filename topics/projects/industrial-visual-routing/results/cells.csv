@@ -1,0 +1,774 @@
+experiment,tier,question,scale,source,split,arm,side,input_visual,visual_after,full_layers_before,items,unit,status,raw,analysis,table,detail
+E001,P0,R1,7B,MMBench,en_dev,576,672,576,576,,4329,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,MMBench,en_dev,64,672,576,64,1,4329,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,MMBench,en_dev,192,672,576,192,1,4329,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,POPE,adversarial,576,672,576,576,,3000,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,POPE,adversarial,64,672,576,64,1,3000,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,POPE,adversarial,192,672,576,192,1,3000,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,TextVQA,val,576,672,576,576,,5000,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P0,R1,7B,TextVQA,val,192,672,576,192,1,5000,predictions,passed,replay,score1a,experiments/E001-qwen-public-replay/results/public.csv,release path
+E001,P2,M4_pressure,7B,POPE,adversarial,FastV,672,576,192,2,3000,predictions,passed,pressure,pressurescore,experiments/E001-qwen-public-replay/results/pressure.csv,
+E001,P2,M4_pressure,7B,POPE,adversarial,C64,672,576,64,1,3000,predictions,passed,pressure,pressurescore,experiments/E001-qwen-public-replay/results/pressure.csv,C64 cross-check against R1
+E001,P2,M4_pressure,7B,POPE,adversarial,V64,672,576,64,0,3000,predictions,passed,pressure,pressurescore,experiments/E001-qwen-public-replay/results/pressure.csv,
+E001,P2,M4_pressure,7B,POPE,adversarial,Q64,672,576,64,0,3000,predictions,passed,pressure,pressurescore,experiments/E001-qwen-public-replay/results/pressure.csv,
+E002,P0,R2_checks,7B,TextVQA,dev,O_D,1008,1296,1296,,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_V512,1008,1296,512,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q512,1008,1296,512,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_V256,1008,1296,256,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q256,1008,1296,256,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q512neg,1008,1296,512,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q512compact,1008,1296,512,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q256neg,1008,1296,256,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2_checks,7B,TextVQA,dev,O_Q256compact,1008,1296,256,0,108,predictions,passed,r2pilot,scorepilot,experiments/E002-qwen-ocrbench/results/pilot_scores.csv,pilot
+E002,P0,R2,7B,OCRBench,test_v1,O_D,1008,1296,1296,,1000,predictions,passed,ocr,scoreocr,experiments/E002-qwen-ocrbench/results/ocr_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2,7B,OCRBench,test_v1,O_V512,1008,1296,512,0,1000,predictions,passed,ocr,scoreocr,experiments/E002-qwen-ocrbench/results/ocr_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2,7B,OCRBench,test_v1,O_Q512,1008,1296,512,0,1000,predictions,passed,ocr,scoreocr,experiments/E002-qwen-ocrbench/results/ocr_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2,7B,OCRBench,test_v1,O_V256,1008,1296,256,0,1000,predictions,passed,ocr,scoreocr,experiments/E002-qwen-ocrbench/results/ocr_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2,7B,OCRBench,test_v1,O_Q256,1008,1296,256,0,1000,predictions,passed,ocr,scoreocr,experiments/E002-qwen-ocrbench/results/ocr_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_D,1008,1296,1296,,1000,predictions,passed,ocrstack,scoreocrstack,experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V512,1008,1296,512,0,1000,predictions,passed,ocrstack,scoreocrstack,experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q512,1008,1296,512,0,1000,predictions,passed,ocrstack,scoreocrstack,experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V256,1008,1296,256,0,1000,predictions,passed,ocrstack,scoreocrstack,experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q256,1008,1296,256,0,1000,predictions,passed,ocrstack,scoreocrstack,experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_D,1008,1296,1296,,1000,predictions,passed,ocrvqa,scoreocrvqa,experiments/E002-qwen-ocrbench/results/ocrvqa_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V512,1008,1296,512,0,1000,predictions,passed,ocrvqa,scoreocrvqa,experiments/E002-qwen-ocrbench/results/ocrvqa_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q512,1008,1296,512,0,1000,predictions,passed,ocrvqa,scoreocrvqa,experiments/E002-qwen-ocrbench/results/ocrvqa_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V256,1008,1296,256,0,1000,predictions,passed,ocrvqa,scoreocrvqa,experiments/E002-qwen-ocrbench/results/ocrvqa_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q256,1008,1296,256,0,1000,predictions,passed,ocrvqa,scoreocrvqa,experiments/E002-qwen-ocrbench/results/ocrvqa_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_D,1008,1296,1296,,1000,predictions,passed,ocrkit,scoreocrkit,experiments/E002-qwen-ocrbench/results/ocrkit_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V512,1008,1296,512,0,1000,predictions,passed,ocrkit,scoreocrkit,experiments/E002-qwen-ocrbench/results/ocrkit_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q512,1008,1296,512,0,1000,predictions,passed,ocrkit,scoreocrkit,experiments/E002-qwen-ocrbench/results/ocrkit_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_V256,1008,1296,256,0,1000,predictions,passed,ocrkit,scoreocrkit,experiments/E002-qwen-ocrbench/results/ocrkit_scores.csv,"working-point transfer, paper gap retained"
+E002,P0,R2_checks,7B,OCRBench,test_v1,O_Q256,1008,1296,256,0,1000,predictions,passed,ocrkit,scoreocrkit,experiments/E002-qwen-ocrbench/results/ocrkit_scores.csv,"working-point transfer, paper gap retained"
+E003,P0,M1,7B,KSDD2,dev,D,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,Z,392,196,196,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,U,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,V,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,N,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,Q,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,A,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,B,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,C,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,KSDD2,dev,L,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Rand,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Wrong,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,Z308,308,121,121,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,V128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,N128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,Q128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,A128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,B128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,C128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,KSDD2,dev,L128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,KSDD2,dev,UP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,KSDD2,dev,UD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,KSDD2,dev,LP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,KSDD2,dev,LD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,KSDD2,dev,G,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,KSDD2,dev,H,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,KSDD2,dev,R42,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,KSDD2,dev,R43,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,KSDD2,dev,R44,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Qneg,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Qcompact,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,KSDD2,dev,B128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,KSDD2,dev,C128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_pressure,7B,KSDD2,dev,FastV,672,576,192,2,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_pressure,7B,KSDD2,dev,C64,672,576,64,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_pressure,7B,KSDD2,dev,V64,672,576,64,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_pressure,7B,KSDD2,dev,Q64,672,576,64,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,geometry,7B,KSDD2,dev,Pad,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,geometry,7B,KSDD2,dev,Hi,1008,1296,1296,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,geometry,7B,KSDD2,dev,HiPad,1008,1296,1296,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Vtarget,672,576,192,0,32,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Vrandom,672,576,192,0,32,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Ctarget,672,576,192,1,32,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,KSDD2,dev,Crandom,672,576,192,1,32,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,geometry,7B,KSDD2,dev,ROI,672,576,576,,32,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,D,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,Z,392,196,196,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,U,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,V,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,N,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,Q,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,A,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,B,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,C,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,MVTec,dev,L,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,MVTec,dev,Rand,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,MVTec,dev,Wrong,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,Z308,308,121,121,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,V128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,N128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,Q128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,A128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,B128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,C128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,MVTec,dev,L128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,MVTec,dev,UP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,MVTec,dev,UD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,MVTec,dev,LP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,MVTec,dev,LD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,MVTec,dev,G,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,MVTec,dev,H,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,MVTec,dev,R42,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,MVTec,dev,R43,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,MVTec,dev,R44,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,MVTec,dev,Qneg,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,MVTec,dev,Qcompact,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,MVTec,dev,B128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,MVTec,dev,C128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,TRODO,dev,D,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,Z,392,196,196,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,U,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,V,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,N,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,Q,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,A,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,B,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,C,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,TRODO,dev,L,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Rand,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Wrong,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,Z308,308,121,121,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,V128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,N128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,Q128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,A128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,B128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,C128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_128,7B,TRODO,dev,L128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M3,7B,TRODO,dev,UP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M3,7B,TRODO,dev,UD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M3,7B,TRODO,dev,LP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M3,7B,TRODO,dev,LD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_signals,7B,TRODO,dev,G,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_signals,7B,TRODO,dev,H,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_signals,7B,TRODO,dev,R42,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_signals,7B,TRODO,dev,R43,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_signals,7B,TRODO,dev,R44,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Qneg,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Qcompact,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,controls,7B,TRODO,dev,B128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,controls,7B,TRODO,dev,C128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Vtarget,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Vrandom,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Ctarget,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,7B,TRODO,dev,Crandom,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_pressure,7B,TRODO,dev,FastV,672,576,192,2,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_pressure,7B,TRODO,dev,C64,672,576,64,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_pressure,7B,TRODO,dev,V64,672,576,64,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_pressure,7B,TRODO,dev,Q64,672,576,64,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,7B,TRODO,dev,Pad,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,7B,TRODO,dev,Hi,1008,1296,1296,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,7B,TRODO,dev,HiPad,1008,1296,1296,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,7B,TRODO,dev,ROI,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_252,7B,TRODO,dev,UP252,672,576,252,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_252,7B,TRODO,dev,UD252,672,576,252,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_252,7B,TRODO,dev,LP252,672,576,252,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_252,7B,TRODO,dev,LD252,672,576,252,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,M4_252,7B,TRODO,dev,Z448,448,256,256,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,VisA,dev,D,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,Z,392,196,196,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,U,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,V,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,N,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,Q,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,A,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,B,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,C,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,M1,7B,VisA,dev,L,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,VisA,dev,Rand,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,VisA,dev,Wrong,672,576,576,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,Z308,308,121,121,,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,V128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,N128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,Q128,672,576,128,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,A128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,B128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,C128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_128,7B,VisA,dev,L128,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,VisA,dev,UP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,VisA,dev,UD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,VisA,dev,LP,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M3,7B,VisA,dev,LD,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,VisA,dev,G,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,VisA,dev,H,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,VisA,dev,R42,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,VisA,dev,R43,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,M4_signals,7B,VisA,dev,R44,672,576,192,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,VisA,dev,Qneg,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,7B,VisA,dev,Qcompact,672,576,192,0,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,VisA,dev,B128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,controls,7B,VisA,dev,C128g9,672,576,128,1,64,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,D,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,Z,392,196,196,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,U,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,V,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,N,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,Q,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,A,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,B,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,C,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,KSDD2,dev,L,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,KSDD2,dev,Rand,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,KSDD2,dev,Wrong,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,D,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,Z,392,196,196,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,U,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,V,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,N,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,Q,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,A,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,B,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,C,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,MVTec,dev,L,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,MVTec,dev,Rand,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,MVTec,dev,Wrong,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,TRODO,dev,D,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,Z,392,196,196,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,U,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,V,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,N,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,Q,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,A,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,B,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,C,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,TRODO,dev,L,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,3B,TRODO,dev,Rand,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,controls,3B,TRODO,dev,Wrong,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P1,M2_3B,3B,VisA,dev,D,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,Z,392,196,196,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,U,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,V,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,N,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,Q,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,A,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,B,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,C,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P1,M2_3B,3B,VisA,dev,L,672,576,192,1,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,VisA,dev,Rand,672,576,192,0,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P0,controls,3B,VisA,dev,Wrong,672,576,576,,64,predictions,passed,dev3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,development only
+E003,P2,geometry,3B,TRODO,dev,Pad,672,576,576,,64,predictions,passed,hi3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,3B,TRODO,dev,Hi,1008,1296,1296,,64,predictions,passed,hi3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,3B,TRODO,dev,HiPad,1008,1296,1296,,64,predictions,passed,hi3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P2,geometry,3B,TRODO,dev,ROI,672,576,576,,64,predictions,passed,hi3,devfinal,experiments/E003-industrial-quality/results/dev_summary.csv,reviewed annotations and swap exclusions in corrected_dev.csv
+E003,P0,M1,7B,POPE,dev,D,672,576,576,,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,Z,392,196,196,,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,U,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,V,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,N,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,Q,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,A,672,576,192,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,B,672,576,192,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,C,672,576,192,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,POPE,dev,L,672,576,192,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,POPE,dev,Qneg,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,POPE,dev,Qcompact,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,POPE,dev,Qshuffle,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,POPE,dev,Rand,672,576,192,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,controls,7B,POPE,dev,B128g9,672,576,128,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,controls,7B,POPE,dev,C128g9,672,576,128,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,POPE,dev,Wrong,672,576,576,,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,POPE,dev,V128,672,576,128,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,POPE,dev,Q128,672,576,128,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,POPE,dev,B128,672,576,128,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,POPE,dev,C128,672,576,128,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P2,M4_pressure,7B,POPE,dev,FastV,672,576,192,2,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P2,M4_pressure,7B,POPE,dev,C64,672,576,64,1,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P2,M4_pressure,7B,POPE,dev,V64,672,576,64,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P2,M4_pressure,7B,POPE,dev,Q64,672,576,64,0,192,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,D,672,576,576,,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,Z,392,196,196,,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,U,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,V,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,N,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,Q,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,A,672,576,192,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,B,672,576,192,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,C,672,576,192,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,M1,7B,TextVQA,dev,L,672,576,192,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,TextVQA,dev,Qneg,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,TextVQA,dev,Qcompact,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,TextVQA,dev,Qshuffle,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,TextVQA,dev,Rand,672,576,192,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,controls,7B,TextVQA,dev,B128g9,672,576,128,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,controls,7B,TextVQA,dev,C128g9,672,576,128,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P0,controls,7B,TextVQA,dev,Wrong,672,576,576,,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,TextVQA,dev,V128,672,576,128,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,TextVQA,dev,Q128,672,576,128,0,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,TextVQA,dev,B128,672,576,128,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E003,P1,M2_128,7B,TextVQA,dev,C128,672,576,128,1,108,predictions,passed,dev7b,devfinal,experiments/E003-industrial-quality/results/dev_general.csv,development only
+E004,P0,iso,7B,balanced,dev,Z308,308,121,121,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Z,392,196,196,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Z448,448,256,256,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Z504,504,324,324,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Z560,560,400,400,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Z616,616,484,484,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,D,672,576,576,,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,V,672,576,192,0,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,Q,672,576,192,0,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E004,P0,iso,7B,balanced,dev,C,672,576,192,1,192,measured requests,passed,iso7 iso7b,isochoose,experiments/E004-deployment-cost/results/iso_summary.csv,"96 images, two orders"
+E003,P0,M1,7B,KSDD2,cal,D,672,576,576,,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,Z,392,196,196,,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,U,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,V,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,N,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,Q,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,A,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,B,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,C,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,cal,L,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,Z308,308,121,121,,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,V128,672,576,128,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,N128,672,576,128,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,Q128,672,576,128,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,A128,672,576,128,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,B128,672,576,128,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,C128,672,576,128,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_128,7B,KSDD2,cal,L128,672,576,128,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M3,7B,KSDD2,cal,UP,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M3,7B,KSDD2,cal,UD,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M3,7B,KSDD2,cal,LP,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P1,M3,7B,KSDD2,cal,LD,672,576,192,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_signals,7B,KSDD2,cal,G,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_signals,7B,KSDD2,cal,H,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_signals,7B,KSDD2,cal,R42,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_signals,7B,KSDD2,cal,R43,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_signals,7B,KSDD2,cal,R44,672,576,192,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,equal_time,7B,KSDD2,cal,Z616,616,484,484,,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_pressure,7B,KSDD2,cal,FastV,672,576,192,2,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_pressure,7B,KSDD2,cal,C64,672,576,64,1,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_pressure,7B,KSDD2,cal,V64,672,576,64,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P2,M4_pressure,7B,KSDD2,cal,Q64,672,576,64,0,1668,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/KSDD2/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,D,672,576,576,,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,Z,392,196,196,,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,U,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,V,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,N,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,Q,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,A,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,B,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,C,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,MVTec,cal,L,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,Z308,308,121,121,,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,V128,672,576,128,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,N128,672,576,128,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,Q128,672,576,128,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,A128,672,576,128,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,B128,672,576,128,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,C128,672,576,128,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M2_128,7B,MVTec,cal,L128,672,576,128,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M3,7B,MVTec,cal,UP,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M3,7B,MVTec,cal,UD,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M3,7B,MVTec,cal,LP,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P1,M3,7B,MVTec,cal,LD,672,576,192,0,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P2,M4_signals,7B,MVTec,cal,G,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P2,M4_signals,7B,MVTec,cal,H,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P2,M4_signals,7B,MVTec,cal,R42,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P2,M4_signals,7B,MVTec,cal,R43,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P2,M4_signals,7B,MVTec,cal,R44,672,576,192,1,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,equal_time,7B,MVTec,cal,Z616,616,484,484,,2908,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/MVTec/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,D,672,576,576,,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,Z,392,196,196,,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,U,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,V,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,N,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,Q,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,A,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,B,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,C,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,VisA,cal,L,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,Z308,308,121,121,,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,V128,672,576,128,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,N128,672,576,128,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,Q128,672,576,128,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,A128,672,576,128,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,B128,672,576,128,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,C128,672,576,128,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M2_128,7B,VisA,cal,L128,672,576,128,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M3,7B,VisA,cal,UP,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M3,7B,VisA,cal,UD,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M3,7B,VisA,cal,LP,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P1,M3,7B,VisA,cal,LD,672,576,192,0,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P2,M4_signals,7B,VisA,cal,G,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P2,M4_signals,7B,VisA,cal,H,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P2,M4_signals,7B,VisA,cal,R42,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P2,M4_signals,7B,VisA,cal,R43,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P2,M4_signals,7B,VisA,cal,R44,672,576,192,1,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,equal_time,7B,VisA,cal,Z616,616,484,484,,6932,predictions,passed,cal7,scorecal7,experiments/E003-industrial-quality/results/7B/VisA/thresholds.csv,normal only
+E003,P0,M1,7B,KSDD2,test,D,672,576,576,,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,Z,392,196,196,,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,U,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,V,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,N,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,Q,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,A,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,B,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,C,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,KSDD2,test,L,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,Z308,308,121,121,,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,V128,672,576,128,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,N128,672,576,128,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,Q128,672,576,128,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,A128,672,576,128,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,B128,672,576,128,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,C128,672,576,128,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,KSDD2,test,L128,672,576,128,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,KSDD2,test,UP,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,KSDD2,test,UD,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,KSDD2,test,LP,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,KSDD2,test,LD,672,576,192,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,KSDD2,test,G,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,KSDD2,test,H,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,KSDD2,test,R42,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,KSDD2,test,R43,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,KSDD2,test,R44,672,576,192,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,equal_time,7B,KSDD2,test,Z616,616,484,484,,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,KSDD2,test,FastV,672,576,192,2,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,KSDD2,test,C64,672,576,64,1,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,KSDD2,test,V64,672,576,64,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,KSDD2,test,Q64,672,576,64,0,1004,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,D,672,576,576,,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,Z,392,196,196,,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,U,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,V,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,N,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,Q,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,A,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,B,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,C,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,MVTec,test,L,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,Z308,308,121,121,,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,V128,672,576,128,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,N128,672,576,128,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,Q128,672,576,128,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,A128,672,576,128,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,B128,672,576,128,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,C128,672,576,128,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,MVTec,test,L128,672,576,128,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,MVTec,test,UP,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,MVTec,test,UD,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,MVTec,test,LP,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,MVTec,test,LD,672,576,192,0,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,MVTec,test,G,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,MVTec,test,H,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,MVTec,test,R42,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,MVTec,test,R43,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,MVTec,test,R44,672,576,192,1,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,equal_time,7B,MVTec,test,Z616,616,484,484,,1725,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,D,672,576,576,,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,Z,392,196,196,,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,U,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,V,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,N,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,Q,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,A,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,B,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,C,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,TRODO,test,L,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,Z308,308,121,121,,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,V128,672,576,128,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,N128,672,576,128,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,Q128,672,576,128,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,A128,672,576,128,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,B128,672,576,128,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,C128,672,576,128,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,TRODO,test,L128,672,576,128,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,TRODO,test,UP,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,TRODO,test,UD,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,TRODO,test,LP,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,TRODO,test,LD,672,576,192,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,TRODO,test,G,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,TRODO,test,H,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,TRODO,test,R42,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,TRODO,test,R43,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,TRODO,test,R44,672,576,192,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,equal_time,7B,TRODO,test,Z616,616,484,484,,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,TRODO,test,FastV,672,576,192,2,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,TRODO,test,C64,672,576,64,1,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,TRODO,test,V64,672,576,64,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_pressure,7B,TRODO,test,Q64,672,576,64,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_252,7B,TRODO,test,UP252,672,576,252,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_252,7B,TRODO,test,UD252,672,576,252,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_252,7B,TRODO,test,LP252,672,576,252,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_252,7B,TRODO,test,LD252,672,576,252,0,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_252,7B,TRODO,test,Z448,448,256,256,,1936,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,D,672,576,576,,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,Z,392,196,196,,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,U,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,V,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,N,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,Q,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,A,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,B,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,C,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,M1,7B,VisA,test,L,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,Z308,308,121,121,,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,V128,672,576,128,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,N128,672,576,128,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,Q128,672,576,128,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,A128,672,576,128,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,B128,672,576,128,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,C128,672,576,128,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_128,7B,VisA,test,L128,672,576,128,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,VisA,test,UP,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,VisA,test,UD,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,VisA,test,LP,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M3,7B,VisA,test,LD,672,576,192,0,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,VisA,test,G,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,VisA,test,H,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,VisA,test,R42,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,VisA,test,R43,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P2,M4_signals,7B,VisA,test,R44,672,576,192,1,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P0,equal_time,7B,VisA,test,Z616,616,484,484,,2162,predictions,passed,test7,stats7,experiments/E003-industrial-quality/results/7B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,cal,D,672,576,576,,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,Z,392,196,196,,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,U,672,576,192,0,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,V,672,576,192,0,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,N,672,576,192,0,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,Q,672,576,192,0,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,A,672,576,192,1,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,B,672,576,192,1,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,C,672,576,192,1,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,cal,L,672,576,192,1,1668,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/KSDD2/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,D,672,576,576,,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,Z,392,196,196,,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,U,672,576,192,0,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,V,672,576,192,0,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,N,672,576,192,0,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,Q,672,576,192,0,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,A,672,576,192,1,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,B,672,576,192,1,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,C,672,576,192,1,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,MVTec,cal,L,672,576,192,1,2908,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/MVTec/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,D,672,576,576,,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,Z,392,196,196,,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,U,672,576,192,0,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,V,672,576,192,0,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,N,672,576,192,0,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,Q,672,576,192,0,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,A,672,576,192,1,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,B,672,576,192,1,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,C,672,576,192,1,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,VisA,cal,L,672,576,192,1,6932,predictions,passed,cal3,scorecal3,experiments/E003-industrial-quality/results/3B/VisA/thresholds.csv,normal only
+E003,P1,M2_3B,3B,KSDD2,test,D,672,576,576,,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,Z,392,196,196,,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,U,672,576,192,0,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,V,672,576,192,0,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,N,672,576,192,0,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,Q,672,576,192,0,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,A,672,576,192,1,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,B,672,576,192,1,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,C,672,576,192,1,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,KSDD2,test,L,672,576,192,1,1004,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/KSDD2/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,D,672,576,576,,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,Z,392,196,196,,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,U,672,576,192,0,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,V,672,576,192,0,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,N,672,576,192,0,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,Q,672,576,192,0,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,A,672,576,192,1,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,B,672,576,192,1,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,C,672,576,192,1,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,MVTec,test,L,672,576,192,1,1725,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/MVTec/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,D,672,576,576,,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,Z,392,196,196,,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,U,672,576,192,0,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,V,672,576,192,0,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,N,672,576,192,0,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,Q,672,576,192,0,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,A,672,576,192,1,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,B,672,576,192,1,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,C,672,576,192,1,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,TRODO,test,L,672,576,192,1,1936,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/TRODO/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,D,672,576,576,,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,Z,392,196,196,,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,U,672,576,192,0,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,V,672,576,192,0,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,N,672,576,192,0,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,Q,672,576,192,0,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,A,672,576,192,1,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,B,672,576,192,1,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,C,672,576,192,1,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E003,P1,M2_3B,3B,VisA,test,L,672,576,192,1,2162,predictions,passed,test3,stats3,experiments/E003-industrial-quality/results/3B/VisA/quality.csv,"all images, sub-denominators in table"
+E004,P0,main,7B,reading,natural,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,natural,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force1,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force16,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force64,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,natural,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force1,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force16,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force64,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,natural,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force1,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force16,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force64,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,natural,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force16,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force64,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force16,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force64,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,Z,392,196,196,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,U,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,V,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,N,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,Q,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,A,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,B,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,C,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,L,672,576,192,1,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,natural,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force16,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force64,UP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,natural,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force1,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force16,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force64,UD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force1,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force16,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force64,LP,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,natural,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force1,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force16,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force64,LD,672,576,192,0,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force16,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force64,Z616,616,484,484,,200,measured requests per arm,passed,time7,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,reading,force1,LD,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,Q,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,force1,C,672,576,192,1,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,force1,UP,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,natural,A,672,576,192,1,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,U,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,N,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,B,672,576,192,1,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,7B,defect,natural,LP,672,576,192,0,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,defect,natural,Z616,616,484,484,,200,measured requests per arm,passed,time7r1b,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,main,7B,reading,force1,B,672,576,192,1,200,measured requests per arm,passed,time7r2,bench7,experiments/E004-deployment-cost/results/7B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,Z,392,196,196,,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,V,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,N,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,Q,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,A,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,B,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,C,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,L,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,reading,natural,UP,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,reading,natural,UD,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,reading,natural,LP,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,reading,natural,LD,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,Z616,616,484,484,,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,Z,392,196,196,,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,U,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,V,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,N,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,Q,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,B,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,C,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,L,672,576,192,1,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,defect,natural,UP,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,defect,natural,UD,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,defect,natural,LP,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,7B,defect,natural,LD,672,576,192,0,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,Z616,616,484,484,,100,measured requests per arm,passed,parts7,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,reading,natural,U,672,576,192,0,100,measured requests per arm,passed,parts7r1,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P0,segments,7B,defect,natural,A,672,576,192,1,100,measured requests per arm,passed,parts7r1,split7,experiments/E004-deployment-cost/results/7B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,natural,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force1,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force16,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force64,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,natural,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force1,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force16,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force64,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,natural,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force1,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force16,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force64,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,natural,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force16,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force64,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force1,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force16,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force64,Z,392,196,196,,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,natural,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force1,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force16,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force64,V,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,natural,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force1,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force16,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force64,Q,672,576,192,0,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,natural,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force1,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force16,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,force64,C,672,576,192,1,200,measured requests per arm,passed,time3,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,reading,force1,C,672,576,192,1,200,measured requests per arm,passed,time3r1,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,main,3B,defect,natural,Z,392,196,196,,200,measured requests per arm,passed,time3r1,bench3,experiments/E004-deployment-cost/results/3B/main/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,reading,natural,Z,392,196,196,,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,reading,natural,V,672,576,192,0,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,reading,natural,Q,672,576,192,0,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,reading,natural,C,672,576,192,1,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,defect,natural,Z,392,196,196,,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,defect,natural,V,672,576,192,0,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,defect,natural,Q,672,576,192,0,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"
+E004,P1,segments,3B,defect,natural,C,672,576,192,1,100,measured requests per arm,passed,parts3,split3,experiments/E004-deployment-cost/results/3B/segments/decisions.csv,"D paired, same UUID and PID, warm-up excluded"

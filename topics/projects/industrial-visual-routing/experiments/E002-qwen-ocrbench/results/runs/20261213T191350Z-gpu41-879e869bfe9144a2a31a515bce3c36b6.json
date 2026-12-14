@@ -1,0 +1,149 @@
+{
+  "acceptance": {
+    "bootstrap": 2000,
+    "exact_paper_match": false,
+    "expected": 0,
+    "primary": false,
+    "rows": 0,
+    "scored": 5000,
+    "scorer": "a863517758764b2da7be0b5649d68fa744ab73e6",
+    "seed": 42,
+    "tag": "scoreocrstack"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6",
+  "attempts": [
+    {
+      "end": "2026-12-13T19:13:59.021+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-13T19:13:51.002+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-13T19:13:59.021+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 547820,
+          "pid_role": "worker",
+          "run": "20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6",
+          "start": "2026-12-13T19:13:51.002+00:00",
+          "tag": "scoreocrstack",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze scoreocrstack /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/rescore_ocr.py --parents ocrstack --files /home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/7B-texts.json /home/zengzx/VTC-Research-routing/.tmp/ivr/peer/kit.sha256 /home/zengzx/vtc-assets/baseline-sources/gpu41-official/S2Prune/../lmms-eval/lmms_eval/tasks/ocrbench/utils.py",
+  "config_hash": "6e6c1d5b33f740ff626dee28c003151e0e7b62f7f469d6eca2efee26b7597fa4",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6/config.json",
+  "dataset_revision": {
+    "OCRBench": {
+      "items": 1000,
+      "revision": "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+      "sha256": "da897a7fb20f74e5dfd681ff3d31e3d9ddf3f099bc31692ffc61652ff81839d2",
+      "splits": {
+        "test": 1000
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/public/OCRBench.json"
+    }
+  },
+  "environment": {
+    "sha256": "d511562e71f7e0f84c709ca9b16314d810f9db537ad2271ea80f5630de92770e",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inference-complete.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "c921925dc8903a445f1ee3b9e92d9858493958ad43d8b33e801bd46811a27b56"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 365262,
+      "contained_files": 49,
+      "retention": "key",
+      "sha256": "1e1862a4910f2e5551fbd8221245b3e10b4d402af0e70be02abe1b81512b2272",
+      "size_bytes": 8120,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6/artifacts.json"
+    }
+  ],
+  "experiment_id": "E002",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "ocrstack.O_D",
+      "name": "total",
+      "source": "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+      "split": "v1/test",
+      "task": "OCRBench",
+      "unit": "points/1000",
+      "value": 764.0
+    },
+    {
+      "arm": "ocrstack.O_V512",
+      "name": "total",
+      "source": "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+      "split": "v1/test",
+      "task": "OCRBench",
+      "unit": "points/1000",
+      "value": 706.0
+    },
+    {
+      "arm": "ocrstack.O_Q512",
+      "name": "total",
+      "source": "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+      "split": "v1/test",
+      "task": "OCRBench",
+      "unit": "points/1000",
+      "value": 615.0
+    },
+    {
+      "arm": "ocrstack.O_V256",
+      "name": "total",
+      "source": "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+      "split": "v1/test",
+      "task": "OCRBench",
+      "unit": "points/1000",
+      "value": 599.0
+    },
+    {
+      "arm": "ocrstack.O_Q256",
+      "name": "total",
+      "source": "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+      "split": "v1/test",
+      "task": "OCRBench",
+      "unit": "points/1000",
+      "value": 483.0
+    }
+  ],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261213T190152Z-gpu41-9591c3281afb4674a7e2ca3ebca681b1"
+  ],
+  "run_id": "20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T191350Z-gpu41-879e869bfe9144a2a31a515bce3c36b6/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_scores.csv",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_category.csv",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_paired.csv",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/ocrstack_transitions.csv"
+  ],
+  "status": "passed",
+  "tag": "scoreocrstack",
+  "working_tree_hash": "c921925dc8903a445f1ee3b9e92d9858493958ad43d8b33e801bd46811a27b56"
+}

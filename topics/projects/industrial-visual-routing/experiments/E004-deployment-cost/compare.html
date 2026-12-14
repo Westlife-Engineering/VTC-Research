@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>工业视觉 Routing · 留出结果与计算代价</title>
+<style>
+:root{--ink:#142c3b;--dim:#516876;--rule:#dbe4e5;--light:#f2f5f4;--cool:#006c61;--soft:#e0f3ed;--warm:#a34221;--orange:#df6735;--muted:#7e94a2;--paper:#fff;--sans:Inter,"Segoe UI","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--ink);font:14px/1.58 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main,header,footer{max-width:1340px;margin:auto;padding:0 36px}
+header{padding-top:22px;padding-bottom:18px}
+.stamp,.subtle,label,.caption{color:var(--dim);font-size:13px}
+.stamp{font-size:11px;letter-spacing:1.6px;font-weight:750}
+.stamp b{color:var(--cool)}
+header:before{content:"";display:block;width:48px;height:4px;background:var(--cool);margin-bottom:12px}
+h1,h2,p,figure,h3{margin:0}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.8px;font-weight:750;line-height:1.28;margin:8px 0}
+h2{font-size:18px;line-height:1.5}
+p{max-width:86ch}.row,.controls,.title,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.title{justify-content:space-between}
+.title{align-items:flex-end}.title>div{min-width:0}
+.controls{gap:8px;justify-content:space-between;margin-bottom:16px}
+.tab{display:inline-flex;padding:4px;background:#e4ebea;border-radius:10px;gap:3px}
+button,select{appearance:none;border:1px solid var(--rule);background:white;border-radius:7px;color:var(--ink);font:inherit;font-size:13px;padding:7px 11px;cursor:pointer;max-width:100%}
+select{padding-right:28px;line-height:1.45;background-image:linear-gradient(45deg,transparent 50%,#647683 50%),linear-gradient(135deg,#647683 50%,transparent 50%);background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+select:disabled{opacity:.56;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #efac50;outline-offset:1px}
+.tab button{border:none;background:transparent;color:var(--dim);padding:8px 19px;font-weight:700}
+.tab button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:hover,select:hover{border-color:var(--cool);color:var(--cool)}
+.tag{border-radius:4px;padding:3px 7px;color:var(--dim);background:var(--light);font-size:12px}
+.block{background:var(--paper);border-radius:15px;border:1px solid var(--rule);padding:21px 23px;min-width:0}
+.top{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(375px,1fr);gap:16px}
+.tags label{display:flex;gap:6px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--dim);font-size:12px;align-items:center;margin:12px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--muted)}
+.legend i.front{background:var(--cool)}.legend i.sel{background:var(--orange);outline:1px solid #df67356e;outline-offset:2px}
+.legend i.dense{background:var(--ink);border-radius:1px}
+svg{width:100%;display:block;overflow:visible}
+svg text{font:12px var(--sans);fill:var(--dim)}
+svg .grid{stroke:#e7eeef;stroke-width:1}
+svg .axis{stroke:#93a9ae;stroke-dasharray:4 5;stroke-width:1}
+svg .pt{cursor:pointer}
+svg .pt:hover circle:last-of-type,svg .pt:focus circle:last-of-type{stroke:var(--ink);stroke-width:3}
+svg .lab{font-size:13px;font-weight:800;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#hover{font-size:13px;min-height:32px;padding:6px 10px;background:#f0f6f5;border-radius:5px;margin-top:2px;overflow-wrap:anywhere}
+.caption{font-size:12px;line-height:1.64;margin-top:9px}
+.col{display:grid;gap:16px}
+#effect .row{gap:6px}
+#effect h3{margin:13px 0 7px;font-size:16px;font-weight:650}
+#effect h3 b{color:var(--cool);margin-right:4px;font-weight:800}
+#effect p{font-size:12px;color:var(--dim)}
+.metric{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.metric strong{font-size:32px;line-height:1.22;font-weight:730;letter-spacing:-.75px}
+.metric span{font-size:13px;color:var(--dim)}
+.divider{border-top:1px solid var(--rule);margin:14px 0 12px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.tile{font-size:12px;color:var(--dim);padding:9px 10px;border:1px solid var(--rule);border-radius:8px}
+.tile strong{font-size:18px;display:block;line-height:1.45;color:var(--ink)}
+.tile i{font-style:normal;font-size:12px;line-height:1.2}
+.go,.tile strong.go{color:var(--cool)}.down,.tile strong.down{color:var(--warm)}
+#point{font-size:14px;max-width:100%;font-weight:700}
+#ref{max-width:116px}
+#detail{min-height:3em}
+.bar{display:flex;gap:2px;height:8px;overflow:hidden;border-radius:5px;margin-top:7px}
+.bar i{height:8px;border-radius:2px}
+.align{margin-top:16px}
+.scroll{overflow:auto;margin-top:10px;max-height:645px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;text-align:right;white-space:nowrap}
+td,th{padding:8px 11px;border-bottom:1px solid #eef1f1}
+th{position:sticky;top:0;background:#f1f5f5;color:var(--dim);font-size:12px;font-weight:640;z-index:2}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+td:first-child{background:#fff}th:first-child{z-index:3}
+td:first-child{font-weight:630}
+tbody tr:last-child td{border:0}
+#tableBody tr{cursor:pointer}
+#tableBody tr.picked td{background:var(--soft)}
+#tableBody tr:hover td{background:#f9f6ec}
+td button{padding:0 2px;border:0;color:var(--ink);font-weight:700;background:transparent}
+td b{font-size:12px;color:var(--dim);font-weight:450;margin-left:8px}
+td .tick{display:inline-block;width:7px;height:7px;background:var(--cool);border-radius:50%;margin:1px 0 1px 6px}
+.pad{display:inline-block;width:13px}
+.arrow{width:75px;margin-right:3px}
+.progress{height:6px;border-radius:8px;display:inline-block;background:#e4edec;width:64px;vertical-align:middle;margin-left:8px}
+.progress i{display:block;border-radius:8px;background:#5fa29d;height:100%}
+summary{cursor:pointer;font-size:16px;font-weight:650}
+dl{display:grid;grid-template-columns:80px 1fr;gap:10px 12px;margin-bottom:0}dt{font-weight:650}dd{margin:0;color:var(--dim)}
+#proof{font:11px/1.85 ui-monospace,monospace;margin-top:15px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}
+footer{padding-top:20px;padding-bottom:30px;color:var(--dim);font-size:12px}
+@media(max-width:1050px){main,header,footer{padding-left:19px;padding-right:19px}.block{padding:18px 16px}.top{grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr)}.tags{gap:6px}.tab button{padding:7px 12px}}
+@media(max-width:850px){.top{grid-template-columns:minmax(0,1fr)}.block{padding:18px}.stamp{letter-spacing:1px}.controls{gap:10px}svg text{font-size:14px}svg .lab{font-size:15px}.metric strong{font-size:27px}}
+@media(max-width:580px){main,header,footer{padding-left:11px;padding-right:11px}.tab{display:flex;width:100%}.tab button{padding:8px 2px;flex:1}.block{padding:15px 12px}.tags label{font-size:12px}select{font-size:12px}h2{font-size:16px}.top{gap:12px}.title{gap:6px}.stamp{font-size:10px}.align{margin-top:12px}.legend{gap:6px 11px}td,th{padding:8px 9px}td b{display:none}.progress{width:33px}dl{grid-template-columns:65px 1fr}}
+@media print{body{background:white}.block{break-inside:avoid}.scroll{max-height:none;overflow:visible}td,th{font-size:10px;padding:4px}.controls button[aria-pressed=false]{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="stamp"><b>VTC RESEARCH</b>　 /　 INDUSTRIAL VISUAL ROUTING　 •　 GPU41</div>
+<div class="title"><div><h1>保留哪些区域，能少犯多少错？</h1><p class="subtle">Qwen2.5-VL 留出评测　·　选点查看同图变化，再核对同卡代价。</p></div><div id="scale" class="tab" aria-label="模型规模"><button data-model="7B">7B</button><button data-model="3B">3B</button></div></div>
+</header>
+<main>
+<div class="controls">
+<div class="tab" id="source" aria-label="数据集"><button data-source="TRODO">TRODO</button><button data-source="MVTec">MVTec AD</button><button data-source="VisA">VisA</button><button data-source="KSDD2">KSDD2</button></div>
+<span id="context" class="subtle"></span>
+</div>
+<div class="top">
+<section class="block">
+<div class="row"><h2>质量与代价</h2><div class="tags">
+<label>横轴<select id="axis"><option value="ttft">首 ID 时间</option><option value="e2e">自然结束</option><option value="peak">峰值显存</option><option value="decision">判分时间</option></select></label>
+<label id="poolLabel">计时样本<select id="pool"><option value="pooled">均衡池</option><option value="local">仅本库</option></select></label>
+</div></div>
+<div class="legend"><span><i class="sel"></i>当前方法</span><span><i class="front"></i>非支配点</span><span><i></i>其他方法</span><span><i class="dense"></i>完整输入 D</span></div>
+<figure><div id="chart"></div><figcaption id="hover" aria-live="polite"></figcaption></figure>
+<p class="caption" id="explain"></p>
+</section>
+<section class="block" id="effect">
+<div class="row"><h2>同图对照</h2><div class="tags"><label>方法<select id="point"></select></label><label>对照<select id="ref"></select></label></div></div>
+<div aria-live="polite" id="evidence"></div>
+</section>
+</div>
+<section class="block align">
+<div class="row"><h2 id="tableTitle">方法比较</h2><div class="tags">
+<label>视觉行数<select id="budget"><option value="192">主档及计时</option><option value="128">128 档</option><option value="64">64 档</option><option value="252">252 档</option><option value="all">全部</option></select></label>
+<label>排序<select id="sort"><option value="score">主指标从高到低</option><option value="cost">当前代价从低到高</option><option value="k">视觉行数从少到多</option></select></label>
+</div></div>
+<div class="scroll" tabindex="0" aria-label="可横向和纵向滚动的方法表"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+<p class="caption" id="note"></p>
+</section>
+<section class="block align">
+<div class="row"><h2 id="sliceTitle">同一方法的切片</h2><span class="tag">探索性 · 切片可以交叠</span></div>
+<div class="scroll" tabindex="0" aria-label="分组统计"><table><thead id="sliceHead"></thead><tbody id="sliceBody"></tbody></table></div>
+<p class="caption" id="sliceNote"></p>
+</section>
+<details class="block align" open>
+<summary>这组数值如何使用</summary>
+<dl>
+<dt>算力口径</dt><dd>单卡 RTX 3090，B1、BF16、eager。每个方法有自己的同卡 D。图中时延为两轮合并后中位数之比，显存为 PyTorch 峰值 allocated 的最大值之比。D 固定为 1。峰值比取决于测量窗口，不能直接折算为吞吐率。判分时间包含返回首个 ID 和计算 Yes/No 分数。缺陷的 E2E 包含这次打分。</dd>
+<dt>质量口径</dt><dd>读数保留小数点与前导零，仅在可核实的字符串上计整串与 CER。图像组不能保证物理仪表独立。每个缺陷库独立评分，每类的阈值取该模型、方法的正常训练校准分数第 ⌈0.95 n⌉ 个，严格大于才报警。实际误报率由留出正常图决定。</dd>
+<dt>统计范围</dt><dd>主分差以图像组配对重采样 2,000 次，报告 95% 百分位区间，种子 42。区间跨零仍可包含有意义的收益或损失。未作多重比较校正。前沿按主指标和所选代价的点估计判定，仅比较实际测过的配置。</dd>
+<dt>插入位置</dt><dd>D 为 672² 完整输入。Z 系列缩小原图。U、V、N、Q 在语言模型入口选点。A、B、C、L 让首层先处理完整图。M3 的 UP、UD、LP、LD 在入口保留重点块，其余区域作汇聚。相同行数的实际计算仍可能不同。</dd>
+<dt>材料范围</dt><dd>此页只含聚合值，在本地离线打开。个例原图、选点和掩码留在受限的服务器目录。下面列出源运行和完成清单的 SHA-256。</dd>
+</dl><pre id="proof"></pre>
+</details>
+<noscript>请在启用 JavaScript 的本地浏览器中打开页面。静态表和图位于同项目的 E003、E004 结果目录。</noscript>
+</main>
+<footer>工业视觉 Routing　 /　 E003 工业质量　 +　 E004 部署开销　 /　 本机测量</footer>
+<script>
+"use strict";
+const data=/*REPLACE_DATA*/;
+const $=id=>document.getElementById(id), put=(id,val)=>$(id).innerHTML=val;
+const F=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
+const pct=(n,d=1)=>Number.isFinite(n)?F(100*n,d)+"%":"—";
+const diff=(n,d=2)=>Number.isFinite(n)?(n>0?"+":"")+F(100*n,d):"—";
+const ratio=x=>Number.isFinite(x)?F(x,3)+"×":"—";
+const cls=x=>x>0?"go":x<0?"down":"";
+const names={D:"完整输入",Z:"392² 缩图",U:"均匀取点",V:"DivPrune",N:"无条件 DPP",Q:"CDPruner",A:"全局 ERC",B:"等配额 + 子格",C:"S²Prune",L:"复杂度配额 + 区内 Top-K",G:"灰度方差配额",H:"高频占比配额",UP:"均匀块 + 均值",UD:"均匀块 + DCT",LP:"Laplacian 块 + 均值",LD:"Laplacian 块 + DCT",FastV:"两层后 FastV"};
+const nameOf=a=>names[a]||(a[0]==="Z"?a.slice(1)+"² 缩图":a[0]==="R"?"子格内随机 · "+a.slice(1):names[a.replace(/[0-9]+$/,"")]);
+const slices={verified:"可核整串",analog:"机械表",digital:"数字表",point:"含小数点",no_point:"不含点",leading:"含前导零",short:"字高 <14 px",mid:"14 ≤ 字高 < 28 px",tall:"字高 ≥28 px",cross_block:"跨块",same_block:"不跨块",point_cross:"点跨块",point_inside:"点在块内",unflagged_clusters:"剔除可疑近邻组",excluding_dev_values:"开发集未见数值",positive:"全部异常",micro:"微小缺陷",larger:"其他尺寸异常",micro_low:"微小且低对比",low_contrast:"低对比",medium_contrast:"中等对比",high_contrast:"高对比",scratch_proxy:"划痕或细长",normal:"全部正常",high_texture:"高纹理正常",middle_texture:"中纹理正常",low_texture:"低纹理正常",highlight:"高亮正常"};
+const metric={ttft:"TTFT",e2e:"E2E",decision:"判分时间",peak:"峰值显存"};
+const band={192:[192,196,484],128:[128,121],64:[64],252:[252,256]};
+let model="7B",set="TRODO",a="C",b="D",k="ttft",pool="pooled",rows,reading,scope,quality;
+const scopeName=()=>reading?"读数 100 张":scope==="pooled"?"缺陷均衡池 100 张":set+" "+rows.D.times[scope].ids+" 张";
+const measure=z=>rows[z].times[scope]?.[k];
+const cost=z=>measure(z)?.[k];
+const efficient=z=>measure(z)?.["efficient_"+k];
+const all=()=>Object.keys(rows);
+const option=(val,text)=>'<option value="'+val+'">'+text+'</option>';
+const match=(z,v)=>z==="D"||v==="all"||band[v].includes(rows[z].k);
+const score=z=>rows[z].score;
+const qfmt=n=>reading?pct(n,2):F(n,4);
+const delta=z=>reading?diff(z)+" pp":(z>0?"+":"")+F(z,4);
+const num=x=>x.toLocaleString("en-US");
+const picked=()=>$( "budget" ).value;
+const setOptions=(id,values,v)=>{put(id,values.map(x=>option(x,x)).join(""));$(id).value=v};
+function select(z){
+  a=z;
+  if(!match(a,picked())) $("budget").value="all";
+  update();
+}
+function group(){
+  rows=data.sets[model+set]; reading=set==="TRODO"; quality=reading?"整串准确率":set==="KSDD2"?"AUROC":"宏 AUROC";
+  if(!rows[a])a="C";
+  $("axis").querySelector('[value="decision"]').disabled=reading;
+  if(reading&&k==="decision")k="ttft";
+  $("axis").value=k; $("poolLabel").style.display=reading?"none":"flex";
+  for(let v of ["128","252","64"])$("budget").querySelector('[value="'+v+'"]').disabled=!all().some(x=>x!=="D"&&match(x,v));
+  if($("budget").selectedOptions[0].disabled)$("budget").value="192";
+  if(!match(a,picked()))a=picked()==="192"?"C":all().find(z=>z!=="D"&&match(z,picked()));
+  document.querySelectorAll("[data-source]").forEach(u=>u.setAttribute("aria-pressed",String(u.dataset.source===set)));
+  document.querySelectorAll("[data-model]").forEach(u=>u.setAttribute("aria-pressed",String(u.dataset.model===model)));
+  let d=rows.D;
+  $("context").textContent=reading?"图像组探索　·　"+num(d.verified)+" 个可核整串　/　"+num(d.n)+" 张图":"独立正常校准　·　"+num(d.pos)+" 张异常　+　"+num(d.neg)+" 张正常";
+  setOptions("point",all(),a);
+  update();
+}
+function describe(z){
+  let x=measure(z);
+  let m=x?ratio(cost(z))+"　"+(x.by?"被 "+x.by+" 支配":"非支配点"):"未独立测速";
+  $("hover").textContent=z+" · "+nameOf(z)+"　"+qfmt(score(z))+"　"+metric[k]+" "+m;
+}
+function graph(){
+  const width=$("chart").clientWidth;
+  const W=Math.max(322,width),H=W<435?276:Math.min(357,Math.max(274,W*.51)),L=reading?46:52,R=W-21,T=31,B=H-43;
+  const zs=all().filter(z=>measure(z)), y=zs.map(score),x=zs.map(cost);
+  function scale1(v,start,end,eps){
+    const lo=Math.min(...v),hi=Math.max(...v),span=Math.max(hi-lo,eps);
+    const min=lo-span*.099,max=hi+span*.099;
+    const f=n=>start+(end-start)*(n-min)/(max-min);
+    const q=(max-min)/(W<530?4:6),t=10**Math.floor(Math.log10(q));
+    const step=t*[1,1.5,2,2.5,3,4,5,7.5,10].find(z=>z+1e-10>=q/t);
+    let ticks=[];for(let u=Math.ceil(min/step)*step;u<=max+.0000001;u+=step)ticks.push(u);
+    return {f,ticks,step}
+  }
+  let X=scale1(x,L,R,.02),Y=scale1(y,B,T,.01);
+  const xx=z=>X.f(cost(z)),yy=z=>Y.f(score(z));
+  const decimals=(step,shift,min)=>Math.max(min,Math.min(4,[0,1,2,3,4].find(n=>Math.abs(step*10**(n+shift)-Math.round(step*10**(n+shift)))<1e-7)??4));
+  let svg='<svg role="img" aria-label="'+quality+'与相对'+metric[k]+'" viewBox="0 0 '+W+' '+H+'">';
+  const line=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" class="'+c+'"/>';
+  const text=(x,y,v,pos="middle",attr="")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'" '+attr+'>'+v+'</text>';
+  svg+=text(0,14,quality+" ↑","start") + text(R,14,"左上更优","end");
+  for(let tick of X.ticks){
+    svg+=line(X.f(tick),T,X.f(tick),B,"grid")+text(X.f(tick),B+17,F(tick,decimals(X.step,0,2)));
+  }
+  for(let tick of Y.ticks){
+    svg+=line(L,Y.f(tick),R,Y.f(tick),"grid")+text(L-7,Y.f(tick)+4,reading?pct(tick,decimals(Y.step,2,0)):F(tick,decimals(Y.step,0,2)),"end");
+  }
+  svg+=line(X.f(1),T,X.f(1),B,"axis")+line(L,yy("D"),R,yy("D"),"axis");
+  let border=zs.filter(efficient).sort((u,v)=>cost(u)-cost(v));
+  if(border.length>1)svg+='<polyline points="'+border.map(z=>xx(z)+","+yy(z)).join(" ")+'" fill="none" stroke="#338778" stroke-width="1.4" stroke-dasharray="3 3"/>';
+  svg+=text((R+L)/2,H-3,metric[k]+" / 同卡 D　↓");
+  let points=zs.map(z=>[xx(z),yy(z)]),occupied=[],tags="";
+  const inside=(box,p,pad=0)=>p[0]>=box[0]-pad&&p[0]<=box[2]+pad&&p[1]>=box[1]-pad&&p[1]<=box[3]+pad;
+  let priority=z=>z===a?5:z==="D"?4:efficient(z)?3:z===b?2:1;
+  let sorted=zs.slice().sort((u,v)=>priority(v)-priority(u));
+  const collides=(r,s)=>r[0]<s[2]+3&&r[2]>s[0]-3&&r[1]<s[3]+1&&r[3]>s[1]-1;
+  for(let z of sorted){
+    const tx=xx(z),ty=yy(z),w=z.length*8+3;
+    for(let [dx,dy] of [[0,-15],[0,16],[9+w/2,0],[-9-w/2,0],[8+w/2,-13],[-8-w/2,13],[0,-28],[0,29]]){
+      const cx=tx+dx,cy=ty+dy,box=[cx-w/2,cy-8,cx+w/2,cy+8];
+      if(box[0]<L-4||box[1]<T-10||box[2]>W-3||box[3]>B+3)continue;
+      if(occupied.some(r=>collides(box,r))||points.some(p=>inside(box,p,5.4)))continue;
+      const col=z===a?"#ae431f":z==="D"?"#142c3b":efficient(z)?"#006c61":"#526876";
+      if(Math.abs(dy)>17) tags+=line(tx,ty,cx,cy,"axis");
+      tags+=text(cx,cy+4,z,"middle",'class="lab" style="fill:'+col+'"');
+      occupied.push(box);break;
+    }
+  }
+  for(let z of sorted.reverse()){
+    const color=z===a?"#df6735":z==="D"?"#142c3b":efficient(z)?"#006c61":"#819aa6";
+    svg+='<g class="pt" tabindex="0" role="button" data-pick="'+z+'" aria-label="'+z+' '+nameOf(z)+' '+qfmt(score(z))+'" transform="translate('+xx(z)+' '+yy(z)+')"><circle r="10" fill="transparent"/>';
+    if(z===a)svg+='<circle r="9" stroke="#e99167" stroke-width="1.2" fill="white"/>';
+    svg+=(z==="D"?'<rect x="-5.5" y="-5.5" width="11" height="11"':'<circle r="'+(z===a?"6.5":"5.4")+'"')+' fill="'+color+'" stroke="white" stroke-width="1.1"/></g>';
+  }
+  put("chart",svg+tags+"</svg>");
+  for(let e of document.querySelectorAll(".pt")){
+    let z=e.dataset.pick;
+    e.onmouseenter=e.onfocus=()=>describe(z);
+    e.onmouseleave=e.onblur=()=>describe(a);
+    e.onclick=()=>select(z);
+    e.onkeydown=ev=>{if(["Enter"," "].includes(ev.key)){ev.preventDefault();select(z);document.querySelector('[data-pick="'+z+'"]')?.focus()}};
+  }
+  describe(a);
+  $("explain").textContent="计时用"+scopeName()+"，每张图按正反序各测一次。"+(k==="peak"?"显存取两轮最高分配量。":"横轴取中位数之比。")+"纵轴用全库的留出质量。图中有 "+zs.length+" 个实测方法，表中可切换其他预算。";
+}
+function tile(head,value,foot,c=""){return '<div class="tile">'+head+'<strong class="'+c+'">'+value+'</strong><i>'+foot+'</i></div>'}
+function evidence(){
+  const r=rows[a],gap=r.effects[b],tm=measure(a),ok=reading?r.correct:r.tp+r.neg-r.fp;
+  let html='<h3><b>'+a+'</b> '+nameOf(a)+'　<span class="tag">'+r.k+' / '+r.n_input+' 视觉行</span></h3>';
+  html+='<div class="metric"><strong>'+qfmt(r.score)+'</strong><span>'+quality+'　95% 区间 ['+qfmt(r.low)+', '+qfmt(r.high)+']</span></div>';
+  if(gap){
+    html+='<div class="divider"></div><strong class="'+cls(gap.value)+'">'+a+' − '+b+'　'+delta(gap.value)+'</strong> <span class="subtle">['+delta(gap.low)+', '+delta(gap.high)+']</span>';
+    html+='<p>'+gap.valid_reps+' 次有效配对重采样'+(gap.primary?" · 预设主对照":" · 描述性比较")+'</p>';
+    html+='<div class="duo">'+tile("由错到对",num(gap.gain)+" / "+num(gap.gain+gap.both_wrong),"占原错 "+pct(gap.gain/(gap.gain+gap.both_wrong)),"go")+tile("由对到错",num(gap.loss)+" / "+num(gap.loss+gap.both_right),"占原对 "+pct(gap.loss/(gap.loss+gap.both_right)),"down")+'</div>';
+    html+='<div class="bar" aria-hidden="true">'+["#87a9a2","#006c61","#cb653e","#cdd8df"].map((v,i)=>'<i style="background:'+v+';width:'+100*[gap.both_right,gap.gain,gap.loss,gap.both_wrong][i]/gap.n+'%"></i>').join("")+'</div>';
+    html+='<p>两者均对 '+num(gap.both_right)+' · 两者均错 '+num(gap.both_wrong)+' · '+(reading?"可核整串":"按各自阈值判断")+'</p>';
+  }else{
+    html+='<p>同卡基准。可在上方切换方法，查看相对 D 的同图差值。</p>';
+  }
+  html+='<div class="duo">';
+  if(reading){
+    html+=tile("完整读对",num(ok)+" / "+num(r.verified),"字符错误率 "+pct(r.cer,2))+tile("漏点 · 错位",r.miss+" · "+r.shift,"含点共 "+r.n_point+" 张");
+    html+='</div><p>前导零整串正确 '+r.leading_correct+" / "+r.n_leading+"　数值正确 "+pct(r.numeric,2)+"（全部 "+num(r.n)+" 张）</p>";
+  } else {
+    html+=tile("检出 TP / 异常",r.tp+" / "+num(r.pos),"使用 D 阈值　"+r.dense_tp+" / "+num(r.pos))+tile("误报 FP / 正常",r.fp+" / "+num(r.neg),"使用 D 阈值　"+r.dense_fp+" / "+num(r.neg));
+    html+='</div><p>类别宏平均召回 '+pct(r.recall,2)+' · 误报 '+pct(r.fpr,2)+' · AP '+F(r.ap,4)+'</p>';
+  }
+  html+='<div class="divider"></div>';
+  if(tm){
+    html+='<b>'+metric[k]+' / 同卡 D　'+ratio(cost(a))+'</b>';
+    if(k!=="peak"&&a!=="D") html+=' <span class="subtle">['+ratio(tm[k+"_low"])+", "+ratio(tm[k+"_high"])+']</span><p>正序 '+ratio(tm[k+"_forward"])+' · 反序 '+ratio(tm[k+"_reverse"])+' · '+scopeName()+'</p>';
+    else html+='<p>'+scopeName()+' · '+(a==="D"?"每一对都重测 D":"峰值取测量期最大值")+'</p>';
+  }else html+='<p>此方法未单独测速，保留完整质量记录。</p>';
+  put("evidence",html);
+}
+function table(){
+  let order=$("sort").value;
+  let filtered=all().filter(z=>match(z,picked()));
+  let rank=z=>order==="cost"?cost(z)??Infinity:order==="k"?rows[z].k:-score(z);
+  filtered.sort((u,v)=>rank(u)-rank(v)||score(v)-score(u)||u.localeCompare(v));
+  $("tableTitle").textContent=model+" · "+set+"　方法比较";
+  put("tableHead","<tr>"+["方法","视觉行",quality,reading?"相对 D (pp)":"相对 D",...(reading?["CER","整串正确","数字值正确率"]:["宏 AP","宏召回","宏误报"]),metric[k]+" / D","与 D 的翻转 ↑ / ↓"].map(v=>"<th>"+v+"</th>").join("")+"</tr>");
+  put("tableBody",filtered.map(z=>{
+    let r=rows[z],g=r.effects.D,eff=efficient(z);
+    let detail=reading?[pct(r.cer,2),r.correct+" / "+r.verified,pct(r.numeric,2)]:[F(r.ap,4),pct(r.recall,2),pct(r.fpr,2)];
+    return '<tr data-arm="'+z+'" '+(z===a?'class="picked"':'')+'><td><button>'+z+'</button><b>'+nameOf(z)+'</b></td><td>'+r.k+'</td><td><strong>'+qfmt(r.score)+'</strong></td><td class="'+cls(g?.value)+'">'+(!g?"基准":reading?diff(g.value):delta(g.value))+'</td>'+detail.map(v=>"<td>"+v+"</td>").join("")+'<td>'+ratio(cost(z))+(eff?'<span class="tick" aria-label="非支配点"></span>':'<span class="pad"></span>')+'</td><td>'+(g?'<span class="go">'+g.gain+'</span> / <span class="down">'+g.loss+'</span>':"—")+'</td></tr>';
+  }).join(""));
+  for(let tr of $("tableBody").rows)tr.onclick=()=>{select(tr.dataset.arm);$("effect").scrollIntoView({block:"nearest"})};
+  $("note").textContent="D 始终保留作参照。"+(reading?"整串与字符错误率使用同一批可核样本，数值正确率还包括仅能核实数值的样本。":"排序指标与阈值决策分开报告。两向翻转按各自的正常集阈值计数。")+"绿色圆点表示当前代价下的非支配点，破折号表示无可用值。";
+}
+function parts(){
+  const q=rows[a];
+  $("sliceTitle").textContent=a+" · "+nameOf(a)+" 的分组结果";
+  put("sliceHead","<tr>"+["分组","图数","图像组",reading?"整串正确":"判对数",reading?"整串正确率":"判对率","D 错转对","D 对转错","平均覆盖","零覆盖率"].map(v=>"<th>"+v+"</th>").join("")+"</tr>");
+  put("sliceBody",Object.keys(slices).filter(l=>q.parts[l]).map(l=>{
+    let r=q.parts[l],m=r.ok/r.n;
+    return "<tr><td>"+slices[l]+"</td><td>"+num(r.n)+"</td><td>"+r.groups+"</td><td>"+r.ok+"</td><td>"+pct(m)+'<span class="progress"><i style="width:'+100*m+'%"></i></span></td><td class="go">'+(r.gain??"—")+'</td><td class="down">'+(r.loss??"—")+'</td><td>'+pct(r.coverage)+'</td><td>'+pct(r.zero)+"</td></tr>";
+  }).join(""));
+  $("sliceNote").textContent=(reading?"读数按字符串计对错，字高按 672² 输入折算。":"异常图判对指检出，正常图判对指无误报。微小缺陷的掩码面积低于 0.25%。")+"覆盖按目标面积与原网格相交的比例计算。M3 只计保全的块，缩图和正常图不作覆盖比较。视觉塔会混合全图信息，交叠仅作空间代理。";
+}
+function update(){
+  scope=reading||pool==="pooled"?"pooled":set;
+  $("point").value=a;
+  if(!rows[a].effects[b])b="D";
+  setOptions("ref",a==="D"?["D"]:Object.keys(rows[a].effects).sort((x,y)=>x==="D"?-1:y==="D"?1:x.localeCompare(y)),b);
+  $("ref").disabled=a==="D";
+  graph();evidence();table();parts();
+}
+$("point").onchange=ev=>select(ev.target.value);
+$("ref").onchange=ev=>{b=ev.target.value;update()};
+$("axis").onchange=ev=>{k=ev.target.value;update()};
+$("pool").onchange=ev=>{pool=ev.target.value;update()};
+$("sort").onchange=table;
+$("budget").onchange=()=>{if(!match(a,picked())) a=all().find(z=>z!=="D"&&match(z,picked()));update()};
+for(const e of document.querySelectorAll("[data-source]"))e.onclick=()=>{set=e.dataset.source;group()};
+for(const e of document.querySelectorAll("[data-model]"))e.onclick=()=>{model=e.dataset.model;group()};
+$("proof").textContent=Object.entries(data.proofs).map(([tag,p])=>tag+"　"+p.run+"\n"+p.sha).join("\n");
+group();
+window.addEventListener("resize",()=>requestAnimationFrame(graph));
+</script>
+</body>
+</html>

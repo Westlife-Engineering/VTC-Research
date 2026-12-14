@@ -1,0 +1,927 @@
+{
+  "acceptance": {
+    "disposition": {
+      "clean": 32,
+      "instant": 16
+    },
+    "expected": 0,
+    "parity": {
+      "accepted": 15040,
+      "all": 22520,
+      "attempts": 48,
+      "bootstraps": 2000,
+      "checked_prefix64": 10,
+      "pending": [],
+      "prefix_ids": 78464,
+      "quality_run": "20261214T035938Z-gpu41-9944e1acde1a48caa98555f054efc80a",
+      "receipts": {
+        "20261214T061842Z-gpu41-b5096b7163d94612be585e191c3c246f": "438c14ce995b49b0a1ff9a6cdd8799bc4769034f5851fe491c3c0f073900fb73",
+        "20261214T065248Z-gpu41-83ac6cab438b4341ab1b95c649e002df": "3b3f59405d702b31f2252d4ef2944b01a6dff037c70a37531bbcb3017bbccac8",
+        "20261214T070459Z-gpu41-0cab82f38d0949b595752ca1841620bd": "a84176a90a0541a36710c9d28b1b63c5c3a35fa5071aec5f0af826f9bc63966f",
+        "20261214T082722Z-gpu41-8bffbbb616cb45939945205140258713": "586daeba4de6eddbf3e077e0ef1fc8c95b030365487136999a7d42b516dfd518",
+        "20261214T085304Z-gpu41-f45fb7dac3c54815abe0cb6bc0cd11ed": "f8a3fe01433d3d94a70bb943e5a45e3ffd83f82edc08506e427f0f1688220e61"
+      },
+      "references": 220,
+      "scale": "3B",
+      "seed": 42,
+      "selected": 32,
+      "suite": "main",
+      "timed": 12800
+    },
+    "rows": 0,
+    "tag": "sdbench3"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43",
+  "attempts": [
+    {
+      "end": "2026-12-14T09:07:36.518+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T09:07:30.052+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T09:07:36.518+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 1446473,
+          "pid_role": "worker",
+          "run": "20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43",
+          "start": "2026-12-14T09:07:30.052+00:00",
+          "tag": "sdbench3",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze sdbench3 /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/backend_timing.py --ap --parents sdscore3 sdtime3 sdtime3r1 sdtime3r2 sdtime3r3 sdtime3r4",
+  "config_hash": "72c400817b58af2e79a5053aae5e52f1876fe1ad606a49edc3ee5b9c72421a49",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 1319187,
+      "contained_files": 127,
+      "retention": "key",
+      "sha256": "95c9257757040c2b43829ee1877f1f15fca8ced3862ee6eec4d1433a055665d4",
+      "size_bytes": 21961,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 362.7090835
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 341.218077
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 1.06298320033
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 578.5272295
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 572.844512
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 1.00992017446
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 130.5229355
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 347.590683
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.375507577975
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 197.11143
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 413.9376785
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.476186247926
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 7722360320.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.958126293085
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_decision_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 130.634135
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_decision_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 347.704407
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_decision_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.375704570808
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 374.6566345
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 351.82559
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.06489307529
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 442.1983885
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 419.4821905
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.05415294979
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_decision_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 374.7680435
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_decision_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 351.942344
+    },
+    {
+      "arm": "3B.sdpa.Q",
+      "name": "median_decision_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.06485636039
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 340.8987445
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 347.7484205
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.980302783288
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 409.085304
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 415.753555
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.983961048752
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_decision_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 341.0151135
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_decision_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 347.86215
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_decision_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.98031681084
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 343.9584115
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 348.2272975
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.987741093158
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 562.171171
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 578.420164
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.971907976223
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.C",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 131.9043695
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 348.928678
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.378026736742
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 362.140376
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 580.342416
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.62401155941
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 7723587072.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.Z",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.958278498279
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 328.680774
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 346.704086
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.948015288173
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 555.0216895
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ms",
+      "value": 575.9841115
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.963605902348
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 321.7008015
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 340.2788755
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_ttft_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.945403387228
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 387.586868
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 406.444289
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_e2e_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.95360392184
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "bytes",
+      "value": 8059856384.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "peak_allocated_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_decision_candidate",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 321.8066005
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_decision_dense",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ms",
+      "value": 340.390439
+    },
+    {
+      "arm": "3B.sdpa.V",
+      "name": "median_decision_ratio",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+      "split": "test-100",
+      "task": "balanced_defects",
+      "unit": "ratio",
+      "value": 0.945404346389
+    }
+  ],
+  "model_revision": {
+    "3B": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+  },
+  "parent_run_ids": [
+    "20261214T041816Z-gpu41-ae799dfdfb804bdda9fb20e6284ce14d",
+    "20261214T061842Z-gpu41-b5096b7163d94612be585e191c3c246f",
+    "20261214T065248Z-gpu41-83ac6cab438b4341ab1b95c649e002df",
+    "20261214T070459Z-gpu41-0cab82f38d0949b595752ca1841620bd",
+    "20261214T082722Z-gpu41-8bffbbb616cb45939945205140258713",
+    "20261214T085304Z-gpu41-f45fb7dac3c54815abe0cb6bc0cd11ed"
+  ],
+  "run_id": "20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090730Z-gpu41-1928e6a5277f426d9d58fbd3d7bd1b43/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/decisions.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/distribution.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/fixed.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/memory.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/natural.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/prefix.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/rejected.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/summary.json",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/telemetry.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/3B/main/timing_pairs.csv"
+  ],
+  "status": "passed",
+  "tag": "sdbench3",
+  "working_tree_hash": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+}

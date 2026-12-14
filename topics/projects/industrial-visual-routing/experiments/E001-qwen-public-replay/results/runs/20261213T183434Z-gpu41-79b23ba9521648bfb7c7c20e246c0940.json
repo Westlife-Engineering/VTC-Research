@@ -1,0 +1,276 @@
+{
+  "acceptance": {
+    "bootstrap": 2000,
+    "expected": 0,
+    "matched": 14658,
+    "old_drift": 0,
+    "rows": 0,
+    "scored": 31987,
+    "seed": 42,
+    "tag": "score1a"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940",
+  "attempts": [
+    {
+      "end": "2026-12-13T18:34:48.668+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-13T18:34:34.930+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-13T18:34:48.668+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 497030,
+          "pid_role": "worker",
+          "run": "20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940",
+          "start": "2026-12-13T18:34:34.930+00:00",
+          "tag": "score1a",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -m shared.analyze score1a /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/rescore.py --parents replay score1 --files /home/zengzx/vtc-assets/baseline-sources/gpu41-official/S2Prune/s2prune/metrics.py /home/zengzx/VTC-Research-routing/.tmp/ivr/public/MMBench.json /home/zengzx/VTC-Research-routing/.tmp/ivr/public/POPE.json /home/zengzx/VTC-Research-routing/.tmp/ivr/public/TextVQA.json",
+  "config_hash": "c1d44c7b4e8081ff8fa5199ccb3db6135f46716b94d9df2eae062f094c12dd2f",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940/config.json",
+  "dataset_revision": {
+    "MMBench": {
+      "items": 4329,
+      "revision": "56ba1af8954932c4804bd3f522e05ed96e63b654",
+      "sha256": "40f0b5b83900fc6e60aeee41c5ce812ce8bb35d366a78db70ff43981b028d556",
+      "splits": {
+        "dev": 4329
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/public/MMBench.json"
+    },
+    "POPE": {
+      "items": 3000,
+      "revision": "4db1276663dfa5eb8ad16a52d24c31a09e470896",
+      "sha256": "caa371145adef56bb4592882b25db06b34660729cf031242ee13e5e73835cf44",
+      "splits": {
+        "adversarial": 3000
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/public/POPE.json"
+    },
+    "TextVQA": {
+      "items": 5000,
+      "revision": "9c0699cd19768ac5ab97568f6b3cbac4c0062884",
+      "sha256": "cd2badf06d625f7c92872dd7258b09221a28440681e5a09949468e13f83387cc",
+      "splits": {
+        "val": 5000
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/public/TextVQA.json"
+    }
+  },
+  "environment": {
+    "sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inference.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "4053c2a13aa08d89a8ca2d5d71432056361f6d0369eb16bbc4d44c8fd6f855c2"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 3051673,
+      "contained_files": 34,
+      "retention": "key",
+      "sha256": "c2a8e0ba246d8ba806f4caa7b3e114866f3fd44d97d350839d3a38845f261206",
+      "size_bytes": 5496,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940/artifacts.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "576",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "en/dev",
+      "task": "MMBench",
+      "unit": "%",
+      "value": 87.3873873874
+    },
+    {
+      "arm": "64",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "en/dev",
+      "task": "MMBench",
+      "unit": "%",
+      "value": 84.54608454609999
+    },
+    {
+      "arm": "192",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "en/dev",
+      "task": "MMBench",
+      "unit": "%",
+      "value": 86.90228690229999
+    },
+    {
+      "arm": "576",
+      "name": "F1",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 83.4776063229
+    },
+    {
+      "arm": "576",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 85.3666666667
+    },
+    {
+      "arm": "576",
+      "name": "TPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 73.9333333333
+    },
+    {
+      "arm": "576",
+      "name": "FPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 3.2
+    },
+    {
+      "arm": "64",
+      "name": "F1",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 74.0983606557
+    },
+    {
+      "arm": "64",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 78.9333333333
+    },
+    {
+      "arm": "64",
+      "name": "TPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 60.2666666667
+    },
+    {
+      "arm": "64",
+      "name": "FPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 2.4
+    },
+    {
+      "arm": "192",
+      "name": "F1",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 81.5668202765
+    },
+    {
+      "arm": "192",
+      "name": "accuracy",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 84.0
+    },
+    {
+      "arm": "192",
+      "name": "TPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 70.8
+    },
+    {
+      "arm": "192",
+      "name": "FPR",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "adversarial",
+      "task": "POPE",
+      "unit": "%",
+      "value": 2.8000000000000003
+    },
+    {
+      "arm": "576",
+      "name": "soft_vqa",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "val",
+      "task": "TextVQA",
+      "unit": "%",
+      "value": 73.98
+    },
+    {
+      "arm": "192",
+      "name": "soft_vqa",
+      "source": "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+      "split": "val",
+      "task": "TextVQA",
+      "unit": "%",
+      "value": 69.8133333333
+    }
+  ],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261213T175651Z-gpu41-214f1cbd8a1341c8b31e1cc870c1ba48",
+    "20261213T183401Z-gpu41-11f6c613eea54279a3a1258f756380b6"
+  ],
+  "run_id": "20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T183434Z-gpu41-79b23ba9521648bfb7c7c20e246c0940/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/checks.csv",
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/historical.csv",
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/paired.csv",
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/public.csv",
+    "topics/projects/industrial-visual-routing/experiments/E001-qwen-public-replay/results/transitions.csv"
+  ],
+  "status": "passed",
+  "tag": "score1a",
+  "working_tree_hash": "4053c2a13aa08d89a8ca2d5d71432056361f6d0369eb16bbc4d44c8fd6f855c2"
+}
