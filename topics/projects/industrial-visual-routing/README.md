@@ -2,7 +2,9 @@
 
 在相同视觉预算下，哪些区域应该多留位置，哪些位置真正改变读数或缺陷判断？以数字串和掩码作为可追溯的空间证据，以真实预测与同卡时间作为决策依据。
 
-- [总报告 PDF](REPORT.pdf)、[可追溯的 Markdown 版](REPORT.md)、[逐项验收](results/cells.csv)和[设计启示](FINDINGS.md)
+**[先读实验导引 · 五张图看懂工业路由](reports/阅读导引.md)**
+
+- [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)
 - [当前状态](STATUS.md)、[实验登记](experiments/README.md)、[资产与实现](ASSETS.md)、[复验入口](REPRODUCE.md)和[复核记录](REVIEW.md)
 - [唯一上游计划](../../surveys/block-local-freq-spatial-vtc/designs/06-GPU41-INDUSTRIAL-ROUTING/PLAN.md)与[问题来源](../../surveys/block-local-freq-spatial-vtc/designs/05-ROUTING-GPU41.md)
 - [R1 发布路径](experiments/E001-qwen-public-replay/PLAN.md)与[R2 补方复核](experiments/E002-qwen-ocrbench/PLAN.md)
@@ -13,4 +15,4 @@
 
 2026-12-14 研究者批准独立项目及 Tier 3 P0–P2。主线 0e1d653 上的 survey 只提供计划与历史对照。实验编号限定在本项目，未在其他分支分发。当前起点为原计划 SHA-256 `7c4976c541ca0211262b57ac0c729c465aee87ad4fab215f9a215e640f15fa9f`。各实验 PLAN 只记录执行落点与预先确定的实现选择。
 
-本次所有新增原始材料均在 gpu41 独立工作树的私有目录 `.tmp/ivr/`。该目录受 Git 忽略，含运行证据，请保留。关联上游权重和历史结果只读。机器外副本、Git 提交及推送未获授权。
+本次所有新增原始材料均在 gpu41 独立工作树的私有目录 `.tmp/ivr/`。该目录受 Git 忽略，含运行证据，请保留。关联上游权重和历史结果只读。提交 `f789557` 收录代码、报告与汇总表。原始样本、预测与日志留在服务器。

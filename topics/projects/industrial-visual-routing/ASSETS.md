@@ -48,4 +48,3 @@ TRODO 和 VisA 按所列 CC BY 4.0，MVTec AD 和 KSDD2 按 CC BY-NC-SA 4.0 在�
 - 读数提示为 `Read the total odometer mileage. Return only the displayed digits and decimal point, preserving leading zeros.`。Q 只读首句。禁止删除重复数字。只接受完整的数字与可选小数部分。点错位主指标比较小数位数。无效或 32 ID 截断按空串计。
 - 缺陷提示为 `Does this image show a defective product or surface? Answer yes or no only.`。Q 只读问号及以前的文字。两种模型在真实聊天边界的 Yes 和 No 均为单 ID 9454 和 2753。首生成位置 FP32 log-softmax 相减。自然回答、按库按类别的本臂报警和转用同模型 dense 阈值报警均分开。
 - `$R/inputs/{3B,7B}-texts.json` 按源与 ID 固定题干和 token。通用四库的输入、评分与例外分别见 [R1](experiments/E001-qwen-public-replay/REPORT.md)和 [R2](experiments/E002-qwen-ocrbench/REPORT.md)。POPE 沿用已核作者问题，TextVQA 使用本机 v0.5.1 规则，OCRBench 固定 v1。源文件及每套题的精确 revision 见上方资产清单。
-
