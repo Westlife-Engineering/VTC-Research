@@ -4,6 +4,8 @@
 
 **[先读实验导引 · 五张图看懂工业路由](reports/阅读导引.md)**
 
+**当前实验**　[E005 · DivPrune 的局部异常覆盖](experiments/E005-divprune-anomaly-routing/README.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [gpu41 执行交接](experiments/E005-divprune-anomaly-routing/RUNBOOK.md)。本地静态准备，尚未运行模型。以下结果来自 E001–E004。
+
 - [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)
 - [当前状态](STATUS.md)、[实验登记](experiments/README.md)、[资产与实现](ASSETS.md)、[复验入口](REPRODUCE.md)和[复核记录](REVIEW.md)
 - [唯一上游计划](../../surveys/block-local-freq-spatial-vtc/designs/06-GPU41-INDUSTRIAL-ROUTING/PLAN.md)与[问题来源](../../surveys/block-local-freq-spatial-vtc/designs/05-ROUTING-GPU41.md)
