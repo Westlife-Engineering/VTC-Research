@@ -12,5 +12,7 @@
 | E004 | [RefCOCO 位置映射诊断](E004-refcoco-position-mapping/README.md) | 冻结子集诊断已验收 | 恢复原位置提高了 CDPruner 和 VisionZip 在冻结子集上的定位准确率。 | 待决定是否扩大样本并检验选点差异。 |
 | E005 | [ScienceQA-IMG 图像预处理诊断](E005-scienceqa-preprocessing/README.md) | 预处理诊断已验收 | 中心裁剪降低本机 Vanilla 准确率，官方题面与解析器仍未消除论文余差。 | 取得历史环境后再复核余差。 |
 | E006 | [LLaVA-1.5-13B GQA 复现与 OCRBench 规模对照](E006-llava-13b-ocrbench/README.md) | GQA 与 OCRBench 1,000 题已验收 | 13B OCRBench 全量从 337 降至 310，六类纯文字识别合计持平。 | 本轮已完成，详见结果与逐题证据。 |
+| E007 | [Vicuna-13B 两阶段训练 Fourier-256 与 Fourier-64](E007-llava-13b-finetune/README.md) | Tier 3 准备就绪（模型、全量数据与训练环境已验收，短跑与训练待验收） | — | 在 gpu41 4×3090 完成 256 档 20 步短跑验收，并衔接正式 Stage 1/2 微调。 |
+| E008 | [Qwen2.5-VL-3B 全参 Fourier 三预算微调](E008-qwen25vl-3b-fourier-finetune/README.md) | 已暂缓（gpu41 短跑、全量数据与 3B 断点闭环已验收；待高阶大显存/NVLink 显卡复用） | gpu41 八卡 RTX 3090 无 NVLink（NCCL 2.30 GB/s）下，全参 738K×2 实测 ZeRO-3 65.5 s/步（8.74 天）、ZeRO-2 52.9 s/步（7.07 天）；已修复 transformers 4.51.3 视觉 SDPA 稠密 O(L^2) 掩码（CPU 等价性已验，GPU 提速未复测）。 | 保留完整资产与代码待 A100/H100 等大显存 NVLink 节点启用（推荐 ZeRO-1 + 大微批 + 块对角 SDPA）；当前先在 gpu39 用 Vanilla 与官方 0.67 推进工业基准评测。 |
 
 <!-- END GENERATED INDEX -->

@@ -4,9 +4,9 @@ category: "project"
 status: "pending"
 execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
-updated: "2026-12-10"
+updated: "2026-12-12"
 title: "Fourier 压缩主干全景"
-next_step: "待决定论文提示校准，以及何时恢复暂缓的诊断。"
+next_step: "审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
@@ -22,6 +22,10 @@ gpu41 单卡 RTX 3090 延迟重测已验收，效率主表采用同卡 Vanilla �
 2026-12-10，E006 的 OCRBench 全量补测已验收。合并原 250 题和新增 750 题，13B 全量为 337→310 / 1,000（−2.7 pp）。[全量对照与证据](experiments/E006-llava-13b-ocrbench/REPORT.md#ocrbench-v1-全量汇总)
 
 **下一步** 待研究者决定论文提示校准，以及何时恢复 VisionZip 选点比较、RefCOCO 全量诊断、CDPruner 剩余差距归因和 ScienceQA 历史环境复跑。
+
+**2026-12-10 · E007 微调准备就绪** 在 gpu41 从 Vicuna-13B 为 256、64 token 各自执行全量 558K 对齐和 665K 两轮指令微调。Vicuna-13B（9 文件校验通过）、全量 558K + 665K 数据（全图 PIL 解码 0 缺失/0 损坏，共 97 GiB）与 `~/vtc-envs/e007-train` 环境均已验收就绪；已进入 Tier 3 4×3090 短跑与 256 档 Stage 1 执行，尚未验收。[E007 计划](experiments/E007-llava-13b-finetune/PLAN.md)
+
+**2026-12-12 · E008 完成双机摸底并暂缓长训** gpu39（FP16+CPUAdam）与 gpu41（8×3090 BF16，ZeRO-3 65.5 s/步、ZeRO-2 52.9 s/步）均完成有界短跑；gpu41 已验收全量 738,590 条单图 `LLaVA-NeXT-Data`（52.76 GiB）与完整 3B ZeRO-3 断点/导出闭环，并修复 `transformers 4.51.3` 视觉 SDPA $O(L^2)$ 稠密掩码（CPU 三档 parity 通过，GPU 提速未复测）。因无 NVLink（NCCL 2.30 GB/s）下全量训练仍需数天连续占卡，暂缓正式开训，保留本分支待大显存 NVLink 节点复用。[E008 计划](experiments/E008-qwen25vl-3b-fourier-finetune/PLAN.md) · [实测记录](experiments/E008-qwen25vl-3b-fourier-finetune/FEASIBILITY-SMOKE.md)
 
 [经验证的主要发现](FINDINGS.md) · [跨实验综合](reports/research-synthesis.md)
 

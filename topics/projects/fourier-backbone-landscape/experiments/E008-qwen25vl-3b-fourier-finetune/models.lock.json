@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E008",
+  "metadata_verified_on": "2026-12-11",
+  "local_verification": {
+    "host": "gpu39",
+    "date": "2026-12-11",
+    "checksums": {
+      "path": "~/vtc-runs/E008/model-assets-20261211-wcJhCv/checksums.txt",
+      "sha256": "c89219c2bb0605de0a353e44553724f714735c7da7c43192ba068fe6908fe3ed"
+    },
+    "tokenizers_and_processors": {
+      "path": "~/vtc-runs/E008/model-assets-20261211-wcJhCv/tokenizers.txt",
+      "sha256": "7a8546460230a0ec7549b7f0a0797081e2c05cb5dc417814363938adf9dc81b1"
+    }
+  },
+  "upstream": {
+    "fourier_compressor": {
+      "repository": "https://github.com/whyisverysmart/Fourier-Compressor",
+      "commit": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+      "git_blob_sha1": {
+        "examples/infer_qwen2_5_vl.py": "e8ffb1f29a2fd13e245bd42c2475f97cee5cba54",
+        "fourier_compressor/compress.py": "e6df878c7c19bad6ddaf9bc271a02915a62a1e8a",
+        "fourier_compressor/dct.py": "70eff073cf7e8b25f9f0d3b1965b96cfccdf0b95",
+        "fourier_compressor/integrations/qwen_vl/README.md": "3a522167ccd0e7c0038a654d340b9ec6352754a8",
+        "fourier_compressor/integrations/qwen_vl/__init__.py": "185c77a041058cd07548ba1e900614c1dbc67629",
+        "fourier_compressor/integrations/qwen_vl/helpers.py": "0c49e4bf0d9254c356f6526e2fa8bf9457d7a53d",
+        "fourier_compressor/integrations/qwen_vl/monkey_patch.py": "ddf818ab71f53f3d16d81f427ec0a62665789984",
+        "fourier_compressor/integrations/qwen_vl/processor_patch.py": "2ebae854aa553098218772dcb437d87827fba629",
+        "fourier_compressor/integrations/qwen_vl/qwen2.py": "208188ab13eff3ffef2271158472aee96bbc46c7",
+        "fourier_compressor/integrations/qwen_vl/qwen2_5.py": "5bda94ac4db047ba9943081bd10dc5765c872efe"
+      }
+    }
+  },
+  "models": {
+    "training_base": {
+      "repo": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "gpu39_path": "~/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8",
+      "source_tree": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/tree/66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "metadata_source": "https://hf-mirror.com/api/models/Qwen/Qwen2.5-VL-3B-Instruct/revision/66285546d2b821cf421d4f5eb2576359d3770cd3?blobs=true",
+      "gated": false,
+      "total_bytes": 7520892432,
+      "file_sizes_bytes": {
+        "chat_template.json": 1050,
+        "config.json": 1373,
+        "generation_config.json": 216,
+        "merges.txt": 1671839,
+        "model-00001-of-00002.safetensors": 3982649232,
+        "model-00002-of-00002.safetensors": 3526688744,
+        "model.safetensors.index.json": 65448,
+        "preprocessor_config.json": 350,
+        "tokenizer.json": 7031645,
+        "tokenizer_config.json": 5702,
+        "vocab.json": 2776833
+      },
+      "git_blob_sha1": {
+        "chat_template.json": "732bd68bc5427d1fb6c06a59b3bf2456b2155d24",
+        "config.json": "0ae1866f05ab0153ad293bdc92bb1b842c4d95b1",
+        "generation_config.json": "1dfafa23e24b68b694722c6211e7da36730e9917",
+        "merges.txt": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+        "model.safetensors.index.json": "7a3ec4f48662e38593f8cab48fe12a4f28003aba",
+        "preprocessor_config.json": "7f3b746825e5eef53ed8ed57a91df9e86ee62c0a",
+        "tokenizer.json": "443909a61d429dff23010e5bddd28ff530edda00",
+        "tokenizer_config.json": "91684ea3dc135a7d815e2c932054ce88c1aab41f",
+        "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      },
+      "lfs_sha256": {
+        "model-00001-of-00002.safetensors": "41a8895c164b4d32bae6b302f4603fcbc1797f32dafa45c7e9bcda23c6755df8",
+        "model-00002-of-00002.safetensors": "365531ff8752420e89dee707b79d021fb2d6e25abafe486f080555a4fe6972e4"
+      }
+    },
+    "official_fourier_reference": {
+      "repo": "whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67",
+      "revision": "efa34af7f4a8a63503d700e5e8595235960f8a67",
+      "gpu39_path": "~/vtc-assets/models-by-rev/whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67@efa34af7f4a8",
+      "source_tree": "https://huggingface.co/whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67/tree/efa34af7f4a8a63503d700e5e8595235960f8a67",
+      "metadata_source": "https://hf-mirror.com/api/models/whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67/revision/efa34af7f4a8a63503d700e5e8595235960f8a67?blobs=true",
+      "gated": false,
+      "total_bytes": 7514469003,
+      "file_sizes_bytes": {
+        "added_tokens.json": 605,
+        "chat_template.json": 1050,
+        "config.json": 1489,
+        "generation_config.json": 260,
+        "merges.txt": 1671853,
+        "model-00001-of-00002.safetensors": 4997750760,
+        "model-00002-of-00002.safetensors": 2511587184,
+        "model.safetensors.index.json": 65448,
+        "preprocessor_config.json": 577,
+        "special_tokens_map.json": 613,
+        "tokenizer_config.json": 5757,
+        "vocab.json": 3383407
+      },
+      "git_blob_sha1": {
+        "added_tokens.json": "482ced4679301bf287ebb310bdd1790eb4514232",
+        "chat_template.json": "732bd68bc5427d1fb6c06a59b3bf2456b2155d24",
+        "config.json": "198f9ea5bc114cb611bce61c0469e091148edaf9",
+        "generation_config.json": "8f936c571b54624a7dfcf542e882d495a5725388",
+        "merges.txt": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "model.safetensors.index.json": "97a2999665f3984dab7f46e4e28a3bb001c4a63c",
+        "preprocessor_config.json": "ce776cfd17e9a124d35721982e393faa7d5bf773",
+        "special_tokens_map.json": "ac23c0aaa2434523c494330aeb79c58395378103",
+        "tokenizer_config.json": "ddf5d6d1d21b4958c80dcd30f0c9086e2af83b5c",
+        "vocab.json": "6bce3a0a3866c4791a74d83d78f6824c3af64ec3"
+      },
+      "lfs_sha256": {
+        "model-00001-of-00002.safetensors": "285cc4943dba771acdf0bfd34d283bdfa5e4936244a7984698c12b3b579ce440",
+        "model-00002-of-00002.safetensors": "2faf59eaf1e628c8d031aee6f5ed173358f7a59c5852ee8d8e11ec130fcc03b4"
+      }
+    }
+  }
+}

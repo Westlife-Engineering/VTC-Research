@@ -1,0 +1,49 @@
+{
+  "experiment_id": "E008",
+  "run_id": "20261211T170000Z-gpu39-bcc3b78ebd3f5794be24a9d42542e92f",
+  "kind": "analysis",
+  "status": "failed",
+  "parent_run_ids": [
+    "20261211T153045Z-gpu39-cd9245006ffb548a8b3dee2a3c969221"
+  ],
+  "artifact_uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02",
+  "git_commit": "deab8e7057b45a2b4e22063cfcd123c95de33d4a",
+  "config_hash": "f4644eaeeee8aecfa70660a2499745973b9add02c0998c85630b872bed8bb2aa",
+  "command": "CUDA_VISIBLE_DEVICES=0\\,1\\,2\\,3\\,4\\,5\\,6\\,7 python -m torch.distributed.run --standalone --nproc_per_node=8 /home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02/source/train.py --model-dir /home/zengzx/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8 --train-manifest /home/zengzx/vtc-runs/E008/prescreen-20261211/samples/mixed.jsonl --image-root /home/zengzx/vtc-runs/E008/prescreen-20261211/samples --output-dir /home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02 --deepspeed /home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02/ds.json --ratio 2/3 --precision fp16 --epochs 2 --micro-batch-size 1 --gradient-accumulation-steps 16 --min-pixels 200704 --max-pixels 1806336 --max-seq-length 128000 --workers 0 --probe --max-steps 2",
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "dataset_revision": "RefCOCO@a5dff0b3194715fda69b2d6a0d2aaafb41eaa407; mixed.jsonl SHA256 3a4fd911e2641d8247aa8c94a572e38509ad871b0bd1ff77c1f83d23dcb6a488",
+  "evaluator_revision": "resource/gradient probes; no quality scoring",
+  "hardware": {
+    "host": "gpu39",
+    "gpu": "RTX 2080 Ti",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "devices": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02/devices.csv"
+  },
+  "environment": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/environment.freeze.txt",
+  "gpu_hours": 0.7535,
+  "evidence": [
+    {
+      "uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02.log",
+      "sha256": "694892d5cbfe9b7df8da73b9b97c1357937fdbbb9ae0c7dc485e223f7cb8f971",
+      "state": "available",
+      "retention": "key"
+    }
+  ],
+  "acceptance": {
+    "scope": "bounded feasibility, no quality evaluation",
+    "step_boundaries": 1,
+    "updates_with_three_master_deltas": [],
+    "reason": "step 2 backward in ZeRO linear grad_weight matmul, 594 MiB, ranks 2 and 7"
+  },
+  "snapshot_uri": "ssh://gpu39/home/zengzx/vtc-runs/E008/prescreen-20261211/Cnone02/source/",
+  "working_tree_hash": "e810d75cba7fb0a6029955ed3fc4d30024af32f40ca36d84f0840b9da8d1369b"
+}
