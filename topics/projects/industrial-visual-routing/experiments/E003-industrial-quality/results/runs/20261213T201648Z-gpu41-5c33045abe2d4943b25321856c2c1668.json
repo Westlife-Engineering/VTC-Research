@@ -1,0 +1,203 @@
+{
+  "acceptance": {
+    "allocation_mismatches": 0,
+    "expected": 0,
+    "geometry": {
+      "checks": 3456,
+      "dev": true,
+      "groups": 2000,
+      "rechecked": {
+        "KSDD2": {
+          "A": 64,
+          "A128": 64,
+          "B": 64,
+          "B128": 64,
+          "C": 64,
+          "C128": 64,
+          "C64": 64,
+          "G": 64,
+          "H": 64,
+          "L": 64,
+          "L128": 64,
+          "R42": 64,
+          "R43": 64,
+          "R44": 64
+        },
+        "MVTec": {
+          "A": 64,
+          "A128": 64,
+          "B": 64,
+          "B128": 64,
+          "C": 64,
+          "C128": 64,
+          "G": 64,
+          "H": 64,
+          "L": 64,
+          "L128": 64,
+          "R42": 64,
+          "R43": 64,
+          "R44": 64
+        },
+        "TRODO": {
+          "A": 64,
+          "A128": 64,
+          "B": 64,
+          "B128": 64,
+          "C": 64,
+          "C128": 64,
+          "C64": 64,
+          "G": 64,
+          "H": 64,
+          "L": 64,
+          "L128": 64,
+          "R42": 64,
+          "R43": 64,
+          "R44": 64
+        },
+        "VisA": {
+          "A": 64,
+          "A128": 64,
+          "B": 64,
+          "B128": 64,
+          "C": 64,
+          "C128": 64,
+          "G": 64,
+          "H": 64,
+          "L": 64,
+          "L128": 64,
+          "R42": 64,
+          "R43": 64,
+          "R44": 64
+        }
+      },
+      "scale": "7B",
+      "seed": 42
+    },
+    "rows": 0,
+    "tag": "allocationpilot"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668",
+  "attempts": [
+    {
+      "end": "2026-12-13T20:16:51.382+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-13T20:16:48.439+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-13T20:16:51.382+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 625928,
+          "pid_role": "worker",
+          "run": "20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668",
+          "start": "2026-12-13T20:16:48.439+00:00",
+          "tag": "allocationpilot",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze allocationpilot /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/allocation_audit.py --ap --parents dev7b devreview --files /home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.review.json",
+  "config_hash": "f4d674da2d87a4ff6aba3bb6dfaff8b6621ed1326e22babec558dfe7d2276547",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "1d00f1c2e4a07c7a2741fdcf4bff2182848071c8b6a1920b8e443569983cc949"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 739932,
+      "contained_files": 70,
+      "retention": "key",
+      "sha256": "b6294e27f7231ccf2ef2d8e017c660266970377e8163fab59dd05476d068ea7e",
+      "size_bytes": 11841,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668/artifacts.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261213T185146Z-gpu41-27a652e15627464995e725ce4bd92a82",
+    "20261213T194938Z-gpu41-c479299510c04cdd91f71c50d3568804"
+  ],
+  "run_id": "20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T201648Z-gpu41-5c33045abe2d4943b25321856c2c1668/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/dev_allocation.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/dev_relevance.csv"
+  ],
+  "status": "passed",
+  "tag": "allocationpilot",
+  "working_tree_hash": "1d00f1c2e4a07c7a2741fdcf4bff2182848071c8b6a1920b8e443569983cc949"
+}

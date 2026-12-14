@@ -78,7 +78,7 @@ gpu41 可按[后台调度与 CLI agent 交接](../../../../protocols/reproducibi
 
 **多题对照。** TextVQA validation 和 POPE adversarial 各用前 10 题预热，再取固定连续子集（如 100 题），各档共用题号和顺序。每题只生成 1 个 token，Bifocal 对照表 10 的 prefill 和 TTFT，S²Prune 对照表 3 的 prefill。报均值、中位数、P90 和同机加速比。16 / 64 token 长生成留给固定单样本。
 
-**固定输入拆解。** 各从上述子集选 1 题，沿用 [Fourier 单卡方案](../../../projects/fourier-backbone-landscape/experiments/GPU41-SINGLE-GPU-LATENCY-PLAN.md)与[延迟协议](../../../../protocols/latency-measurement.md)。`probe` 核对设备、实际序列长度、有限 logits、KV 和注意力后端。计时项各预热 20 次、正式 100 次。
+**固定输入拆解。** 各从上述子集选 1 题，沿用 [Fourier 单卡方案](../../../projects/fourier-backbone-landscape/history/plans/GPU41-SINGLE-GPU-LATENCY-PLAN.md)与[延迟协议](../../../../protocols/latency-measurement.md)。`probe` 核对设备、实际序列长度、有限 logits、KV 和注意力后端。计时项各预热 20 次、正式 100 次。
 
 - `continuous` 从视觉塔入口到首 logits。`clean` 关闭插桩，从内存 RGB 图与问题到生成返回并同步，固定贪心生成 1 / 16 / 64 token，单 token 耗时近似 TTFT。
 - `segments` 拆解首 token 路径（预处理、视觉塔、压缩、投影、LLM prefill），16 / 64 token 再测 decode，TPOT 按后续 N−1 步计。核对各段之和与插桩墙钟、插桩墙钟与同长度 clean 的差值。

@@ -1,0 +1,113 @@
+{
+  "acceptance": {
+    "compare": {
+      "baseline": "20261213T183649Z-gpu41-754fd5ceb5d644c3b45db10189ebec16",
+      "bootstrap": 2000,
+      "controls": 40,
+      "groups": 930,
+      "new": "20261214T084311Z-gpu41-53dd8dd9ca9c4118a829f17a809148c9",
+      "non_primary": true,
+      "probe_disagreements": 0,
+      "prompt_or_geometry_mismatches": 0,
+      "protocol": "5a4afc64f111cc91566f51ea42dc8ad7da468ae00d691d935d310a58400768c8",
+      "raw_scores_verified": 10000,
+      "seed": 42,
+      "subjects": 1000
+    },
+    "expected": 0,
+    "rows": 0,
+    "tag": "contrastocr"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8",
+  "attempts": [
+    {
+      "end": "2026-12-14T09:04:09.508+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T09:03:58.697+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T09:04:09.508+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 1434239,
+          "pid_role": "worker",
+          "run": "20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8",
+          "start": "2026-12-14T09:03:58.697+00:00",
+          "tag": "contrastocr",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze contrastocr /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/attention_effect.py --ap --parents ocr ocrsdpa scoreocr scoreocrsdpa --files /home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/7B-texts.json /home/zengzx/vtc-assets/baseline-sources/gpu41-official/S2Prune/../lmms-eval/lmms_eval/tasks/ocrbench/utils.py /home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/r2-backend.json",
+  "config_hash": "b1ddc941c39f0e39f0224f208332654339915f14428e347bcce57d9b95eb8761",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8/config.json",
+  "dataset_revision": {
+    "OCRBench": {
+      "items": 1000,
+      "revision": "92a54bd1384387c178d5a07140a2d85e0a3d12e1",
+      "sha256": "da897a7fb20f74e5dfd681ff3d31e3d9ddf3f099bc31692ffc61652ff81839d2",
+      "splits": {
+        "test": 1000
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/public/OCRBench.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 889582,
+      "contained_files": 120,
+      "retention": "key",
+      "sha256": "7459dfead0a08a80fad1021d908a676a25d5dbc7bf3dc873e24b1ba169c007de",
+      "size_bytes": 20931,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8/artifacts.json"
+    }
+  ],
+  "experiment_id": "E002",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261213T183649Z-gpu41-754fd5ceb5d644c3b45db10189ebec16",
+    "20261214T084311Z-gpu41-53dd8dd9ca9c4118a829f17a809148c9",
+    "20261213T184939Z-gpu41-a898923803c04ddb8e0e0c7ec00fcfc4",
+    "20261214T090350Z-gpu41-227b8caef55d4701ab48f019a7c88832"
+  ],
+  "run_id": "20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T090358Z-gpu41-1dc13492c66d4903b9b26b84452869a8/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/attention_shift.csv",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/category_shift.csv",
+    "topics/projects/industrial-visual-routing/experiments/E002-qwen-ocrbench/results/attention.json"
+  ],
+  "status": "passed",
+  "tag": "contrastocr",
+  "working_tree_hash": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+}

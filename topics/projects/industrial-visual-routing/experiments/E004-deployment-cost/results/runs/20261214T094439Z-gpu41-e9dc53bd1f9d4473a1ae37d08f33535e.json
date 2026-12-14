@@ -1,0 +1,559 @@
+{
+  "acceptance": {
+    "expected": 0,
+    "rows": 0,
+    "summary": {
+      "crossed_predictions": 9216,
+      "draws": 2000,
+      "explicit_disagreements": 0,
+      "format_verified": 1662,
+      "input_mismatches": 0,
+      "native_checks": 880,
+      "protocol": "97b4e1906d5fc7e7c7fe8137d87dde4c997b5f174b06eaa1e1c072767aa45b26",
+      "scale_crossed": "7B",
+      "scope": "untimed exploratory dense-only controls",
+      "seed": 42,
+      "tables": {
+        "contrasts": 66,
+        "moves": 40,
+        "native": 20,
+        "operating": 4,
+        "quality": 44,
+        "transcription": 307
+      },
+      "tower_mismatches": 0
+    },
+    "tag": "driftcheck"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e",
+  "attempts": [
+    {
+      "end": "2026-12-14T09:45:25.558+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T09:44:39.997+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T09:45:25.558+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 1655390,
+          "pid_role": "worker",
+          "run": "20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e",
+          "start": "2026-12-14T09:44:39.997+00:00",
+          "tag": "driftcheck",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze driftcheck /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/bridge_report.py --ap --parents diag3e diag3s diag7e diag7s sdscore3 sdscore7",
+  "config_hash": "c8a62eab1f2aa82d40689c4b25931704b131c375ccf150edc999ab21fb039735",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 1191892,
+      "contained_files": 125,
+      "retention": "key",
+      "sha256": "3ebc3f93a39cd4dd9a326b1cb85ade43b5fba192558022e806912492f94c8c0e",
+      "size_bytes": 21663,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0812274368231
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0336943441637
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0788206979543
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0336943441637
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "numeric",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.246900826446
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "numeric",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.443181818182
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "numeric",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.241219008264
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "numeric",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.442665289256
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "digit_exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.178098676294
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "digit_exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.135379061372
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "digit_exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.182310469314
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "digit_exact",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.135980746089
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "valid",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.612603305785
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "valid",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.946280991736
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "valid",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.620351239669
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "valid",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.94576446281
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "trailing_point",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.197954271961
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "trailing_point",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0156438026474
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "trailing_point",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.198555956679
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "trailing_point",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.0138387484958
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "extra_dot_zero",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.15944645006
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "extra_dot_zero",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.379061371841
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "extra_dot_zero",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.160649819495
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "extra_dot_zero",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.379663056558
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "cer",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.601606255944
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "cer",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.41519602663
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "cer",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.59378632569
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "cer",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "TRODO",
+      "unit": "ratio",
+      "value": 0.416041424495
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "recall",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.327272727273
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "recall",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.472727272727
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "recall",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.3
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "recall",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.5
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "fpr",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.0369127516779
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "fpr",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.0548098434004
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "fpr",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.0413870246085
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "fpr",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.0503355704698
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "auroc",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.774455969087
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "auroc",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.832713036404
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "auroc",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.770169818995
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "auroc",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.832763880415
+    },
+    {
+      "arm": "7B.posthoc_dense.EE",
+      "name": "ap",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.387705130589
+    },
+    {
+      "arm": "7B.posthoc_dense.ES",
+      "name": "ap",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.525504056746
+    },
+    {
+      "arm": "7B.posthoc_dense.SE",
+      "name": "ap",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.385641221638
+    },
+    {
+      "arm": "7B.posthoc_dense.SS",
+      "name": "ap",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "ratio",
+      "value": 0.530374688294
+    }
+  ],
+  "model_revision": {
+    "3B": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261214T090437Z-gpu41-73add8b4b65b4979bea663bec13ece3f",
+    "20261214T090438Z-gpu41-e3164ccc40c84fc0a59e13c1cd06199f",
+    "20261214T091633Z-gpu41-efdea7d9a3e94aeab870dd5b058e4786",
+    "20261214T091634Z-gpu41-ce9caa36f5614573b5e83391c54111ff",
+    "20261214T041816Z-gpu41-ae799dfdfb804bdda9fb20e6284ce14d",
+    "20261214T061841Z-gpu41-207eb4e30ee642be8c5c18eb5769a923"
+  ],
+  "run_id": "20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T094439Z-gpu41-e9dc53bd1f9d4473a1ae37d08f33535e/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/contrasts.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/moves.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/native.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/operating.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/quality.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/summary.json",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/diagnostics/transcription.csv"
+  ],
+  "status": "passed",
+  "tag": "driftcheck",
+  "working_tree_hash": "fb3a129a46c6c7a73cb10ba7faba643d20514e32fcfad173019525ef630afdd8"
+}

@@ -1,0 +1,151 @@
+{
+  "acceptance": {
+    "by_status": {
+      "instant": 1
+    },
+    "capture_complete": true,
+    "decision_table": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/7B/main/decisions.csv",
+    "decision_unit": "task, candidate, fixed length, both arms and all phases including warm-up",
+    "eligible": 0,
+    "expected": 480,
+    "mask": 232,
+    "rows": 480,
+    "suite": "main",
+    "tag": "sdtime7r12"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8",
+  "attempts": [
+    {
+      "end": "2026-12-14T10:26:09.807+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T10:22:50.268+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T10:26:09.807+00:00",
+          "exit": 0,
+          "gpu_hours": 0.05542734530236986,
+          "index": 6,
+          "log": "attempt-01/6.log",
+          "pid": 2007436,
+          "pid_role": "worker",
+          "run": "20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8",
+          "start": "2026-12-14T10:22:50.268+00:00",
+          "tag": "sdtime7r12",
+          "uuid": "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4"
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -c 'import os, sys; sys.path.insert(0, os.environ[\"E4\"]); import shared.driver as driver; import backend_timing; check = driver.inventory_gpu; preferred = [6,3,1,2,0,7,4,5]; driver.inventory_gpu = lambda: sorted(check(), key=lambda slot: preferred.index(slot[0])); backend_timing.main()' sdtime7r12 7B main sdscore7 --devices 8 --retry sdtime7 sdtime7r1 sdtime7r2 sdtime7r3 sdtime7r4 sdtime7r5 sdtime7r6 sdtime7r7 sdtime7r8 sdtime7r9 sdtime7r10 sdtime7r11",
+  "config_hash": "9ecf88a27fcf091bc9bb331ae96bddd81fe317e1eb188a2d0ccb835c53098e58",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "d511562e71f7e0f84c709ca9b16314d810f9db537ad2271ea80f5630de92770e",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inference-complete.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "667e8a292660db352bc09bf8a15f2e789fde3dc0f8162ecff15cc1c32149ce0c"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 762220,
+      "contained_files": 81,
+      "retention": "key",
+      "sha256": "a2026ba5d4b2405f0155fcc64131e18a262b46724f58fa57b524b50749ea3b90",
+      "size_bytes": 12600,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.05542734530236986,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "RTX 3090 24 GiB",
+    "host": "gpu41",
+    "uuids": [
+      "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4"
+    ]
+  },
+  "kind": "evaluation",
+  "metrics": [],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261214T071049Z-gpu41-a755ff7ba2704b31a0358ee3d74a9833",
+    "20261214T091053Z-gpu41-cb19a1166dcf4f29a2d5f7237cfb6689",
+    "20261214T092215Z-gpu41-08b0a1c9db334a46982ec2f3c7f419d0",
+    "20261214T094436Z-gpu41-c165be663fdd46039fb42573a9215d28",
+    "20261214T094852Z-gpu41-797166458a09401fa255e5d08c77cafd",
+    "20261214T095322Z-gpu41-fe8be050cfd548da95abd2b445e0eeb5",
+    "20261214T095741Z-gpu41-2b7e3e9fe82643f38307dfd75b5a6e78",
+    "20261214T100155Z-gpu41-31ec916821314473baf3281ce2a7ecc2",
+    "20261214T100615Z-gpu41-336630b98a05414c820b43850cba58a4",
+    "20261214T101019Z-gpu41-54e63d14454e4e41b1583d299ec88209",
+    "20261214T101426Z-gpu41-e7112935f093457d9647749f96618477",
+    "20261214T101837Z-gpu41-d69f73808bd5439f9d7bb14d00cb5b81"
+  ],
+  "run_id": "20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T102249Z-gpu41-5368242ea9af4050bab9d48e5fce5da8/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/sdpa/7B/main/decisions.csv"
+  ],
+  "status": "passed",
+  "tag": "sdtime7r12",
+  "working_tree_hash": "667e8a292660db352bc09bf8a15f2e789fde3dc0f8162ecff15cc1c32149ce0c"
+}

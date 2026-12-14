@@ -1,0 +1,154 @@
+{
+  "acceptance": {
+    "derived_only": true,
+    "expected": 0,
+    "figures": [
+      "3B-decision.png",
+      "3B-e2e.png",
+      "3B-peak.png",
+      "3B-ttft.png",
+      "7B-decision.png",
+      "7B-e2e.png",
+      "7B-peak.png",
+      "7B-ttft.png",
+      "fixed-length.png",
+      "stages.png"
+    ],
+    "rows": 0,
+    "tag": "timefig"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d",
+  "attempts": [
+    {
+      "end": "2026-12-14T03:30:24.993+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T03:30:13.024+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T03:30:24.993+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 1053909,
+          "pid_role": "worker",
+          "run": "20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d",
+          "start": "2026-12-14T03:30:13.024+00:00",
+          "tag": "timefig",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze timefig /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/timing_figures.py --ap --parents fronts bench7 bench3",
+  "config_hash": "cc4880e73930607eda4130994a1f36c2b76c6213739a1bdc4fb38df5f5c64f35",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "740593bc1bb13d6bfd0a8180cb29732c74463e514f87cd5dfbb42e984dd086b7"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 3268412,
+      "contained_files": 103,
+      "retention": "key",
+      "sha256": "46578c1ae521ffc4423b4c5332404c755deb6f5ece7df4b4381ea0e8b65a77b1",
+      "size_bytes": 17533,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [],
+  "model_revision": {
+    "3B": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261214T032943Z-gpu41-822543cc879a460c91a2127a11ca609d",
+    "20261214T031943Z-gpu41-b2768ee8a9f34481b4c56900ea4a1660",
+    "20261214T032915Z-gpu41-aa0f63d168084bacaffd7b2f3f896302"
+  ],
+  "run_id": "20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T033012Z-gpu41-eb6ac58facc44eca914b19d5b931905d/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/3B-decision.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/3B-e2e.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/3B-peak.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/3B-ttft.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/7B-decision.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/7B-e2e.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/7B-peak.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/7B-ttft.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/fixed-length.png",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/figures/stages.png"
+  ],
+  "status": "passed",
+  "tag": "timefig",
+  "working_tree_hash": "740593bc1bb13d6bfd0a8180cb29732c74463e514f87cd5dfbb42e984dd086b7"
+}

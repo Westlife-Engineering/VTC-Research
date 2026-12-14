@@ -1,0 +1,476 @@
+{
+  "acceptance": {
+    "decision": {
+      "block_hash": "fccd16984624aa73510ca25d7bc298352b19dc66002556bd6001a851d7191488",
+      "blocks": {
+        "iso-0": "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+        "iso-1": "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+        "iso-2": "20261213T193910Z-gpu41-3c201e6dd1ef47d1b973c605398c6047",
+        "iso-3": "20261213T193910Z-gpu41-3c201e6dd1ef47d1b973c605398c6047",
+        "iso-4": "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+        "iso-5": "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+        "iso-6": "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+        "iso-7": "20261213T193910Z-gpu41-3c201e6dd1ef47d1b973c605398c6047"
+      },
+      "config": "e300d1141a0ce3fddb31b8363f0ac4ccff925564aa28e2263deb5d2e8588416a",
+      "extras": [
+        "Z616"
+      ],
+      "receipt": "6f5c513222ad4056ff40e8f30d485c7aff8e5c3343431bb838459c5911ce7780",
+      "rule": "pooled median TTFT, equally many requests per task on each matched GPU, then nearest side; both neighbours outside tolerance",
+      "run": "20261213T193910Z-gpu41-3c201e6dd1ef47d1b973c605398c6047",
+      "selection": [
+        {
+          "block": "all",
+          "relative_error": 0.03931622195524098,
+          "rule": "within-5%",
+          "side": 616,
+          "size_ttft": 415.5245195,
+          "target": "V",
+          "target_ttft": 399.80567099999996,
+          "task": "all"
+        },
+        {
+          "block": "all",
+          "relative_error": -0.05448524576192526,
+          "rule": "bracket",
+          "side": 616,
+          "size_ttft": 415.5245195,
+          "target": "Q",
+          "target_ttft": 439.46910149999997,
+          "task": "all"
+        },
+        {
+          "block": "all",
+          "relative_error": 0.08535578012644418,
+          "rule": "bracket",
+          "side": 672,
+          "size_ttft": 476.9803295,
+          "target": "Q",
+          "target_ttft": 439.46910149999997,
+          "task": "all"
+        },
+        {
+          "block": "all",
+          "relative_error": 0.009139023956450165,
+          "rule": "within-5%",
+          "side": 616,
+          "size_ttft": 415.5245195,
+          "target": "C",
+          "target_ttft": 411.761422,
+          "task": "all"
+        }
+      ],
+      "table": "2680d78a988cc7841a620ca79a19aaf24ccb2aa3b68d735b0c28f0fdb82e507b",
+      "timing": [
+        "Z616"
+      ]
+    },
+    "development_only": true,
+    "expected": 0,
+    "requests": 1920,
+    "rows": 0,
+    "tag": "isochoose",
+    "unique_devices": 7,
+    "unique_inputs": 96
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee",
+  "attempts": [
+    {
+      "end": "2026-12-13T19:42:04.350+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-13T19:42:03.736+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-13T19:42:04.350+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 588524,
+          "pid_role": "worker",
+          "run": "20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee",
+          "start": "2026-12-13T19:42:03.736+00:00",
+          "tag": "isochoose",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -m shared.analyze isochoose /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/choose.py --parents iso7 iso7b isoscore isoscoreb",
+  "config_hash": "be797ab025d897b628cc935df78c0faf9a5ff14fa49d0b4c40318f2b0b4ce126",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "items": 3335,
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+      "sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "splits": {
+        "cal": 1668,
+        "dev": 663,
+        "test": 1004
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/KSDD2.json"
+    },
+    "MVTec": {
+      "items": 5354,
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "splits": {
+        "cal": 2908,
+        "dev": 721,
+        "test": 1725
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/MVTec.json"
+    },
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    },
+    "VisA": {
+      "items": 10821,
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "splits": {
+        "cal": 6932,
+        "dev": 1726,
+        "quarantined": 1,
+        "test": 2162
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/VisA.json"
+    }
+  },
+  "environment": {
+    "sha256": "d511562e71f7e0f84c709ca9b16314d810f9db537ad2271ea80f5630de92770e",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inference-complete.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "308b4d082055f4316ee89e84686fd358128fe3cda5705ce48c2d352b9d506614"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 311842,
+      "contained_files": 52,
+      "retention": "key",
+      "sha256": "b2f7b3435cdc000c996efe937a12f0605e2ee59e417fdce40e4922d7841ca804",
+      "size_bytes": 8648,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee/artifacts.json"
+    }
+  ],
+  "experiment_id": "E004",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [
+    {
+      "arm": "Z308",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 117.2205195
+    },
+    {
+      "arm": "Z",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 166.6356335
+    },
+    {
+      "arm": "Z448",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 200.985031
+    },
+    {
+      "arm": "Z504",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 283.559103
+    },
+    {
+      "arm": "Z560",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 338.378515
+    },
+    {
+      "arm": "Z616",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 415.5245195
+    },
+    {
+      "arm": "D",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 476.9803295
+    },
+    {
+      "arm": "V",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 399.805671
+    },
+    {
+      "arm": "Q",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 439.4691015
+    },
+    {
+      "arm": "C",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "all",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 411.761422
+    },
+    {
+      "arm": "Z308",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 119.292385
+    },
+    {
+      "arm": "Z",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 168.9595025
+    },
+    {
+      "arm": "Z448",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 202.456341
+    },
+    {
+      "arm": "Z504",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 286.624792
+    },
+    {
+      "arm": "Z560",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 341.493528
+    },
+    {
+      "arm": "Z616",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 419.236416
+    },
+    {
+      "arm": "D",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 480.934496
+    },
+    {
+      "arm": "V",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 403.488903
+    },
+    {
+      "arm": "Q",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 442.9159225
+    },
+    {
+      "arm": "C",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "reading",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 416.465052
+    },
+    {
+      "arm": "D",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 475.2868445
+    },
+    {
+      "arm": "V",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 397.631316
+    },
+    {
+      "arm": "Q",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 437.5095605
+    },
+    {
+      "arm": "C",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 406.859973
+    },
+    {
+      "arm": "Z308",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 113.2226055
+    },
+    {
+      "arm": "Z",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 163.398236
+    },
+    {
+      "arm": "Z448",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 197.048868
+    },
+    {
+      "arm": "Z504",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 280.786292
+    },
+    {
+      "arm": "Z560",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 335.9979155
+    },
+    {
+      "arm": "Z616",
+      "name": "median",
+      "source": "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+      "split": "defect",
+      "task": "TTFT-dev",
+      "unit": "ms",
+      "value": 413.4817945
+    }
+  ],
+  "model_revision": {
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261213T193544Z-gpu41-433948fa38de4eaa8e7e37195b3ab04b",
+    "20261213T193910Z-gpu41-3c201e6dd1ef47d1b973c605398c6047",
+    "20261213T193837Z-gpu41-61ddc062deec4200a59d4ac0a198f829",
+    "20261213T194202Z-gpu41-af5d84100a39453aa12de91b9aa2d371"
+  ],
+  "run_id": "20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261213T194203Z-gpu41-bda40f31c3ce425788f6a5aa8a2fd2ee/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/iso_summary.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/selection.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/isoblocks.csv",
+    "topics/projects/industrial-visual-routing/experiments/E004-deployment-cost/results/decision.json"
+  ],
+  "status": "passed",
+  "tag": "isochoose",
+  "working_tree_hash": "308b4d082055f4316ee89e84686fd358128fe3cda5705ce48c2d352b9d506614"
+}

@@ -1,0 +1,126 @@
+{
+  "acceptance": {
+    "evidence": {
+      "replicates": 2000,
+      "rule": [
+        "exact",
+        "limit",
+        "empty",
+        "format",
+        "number_equal",
+        "point_only",
+        "wrong_digits"
+      ],
+      "seed": 42,
+      "tables": {
+        "errors": 846,
+        "form_compatibility": 625,
+        "hits": 288,
+        "label_sensitivity": 47,
+        "symbol_coverage": 176,
+        "symptom_delta": 1210,
+        "syntax_moves": 360
+      }
+    },
+    "expected": 0,
+    "rows": 0,
+    "scope": "matched exploratory diagnostics",
+    "tag": "symptoms"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58",
+  "attempts": [
+    {
+      "end": "2026-12-14T00:37:46.120+00:00",
+      "exception": null,
+      "id": "attempt-01",
+      "start": "2026-12-14T00:37:26.999+00:00",
+      "success": true,
+      "workers": [
+        {
+          "attempt": "attempt-01",
+          "end": "2026-12-14T00:37:46.120+00:00",
+          "exit": 0,
+          "gpu_hours": 0.0,
+          "index": null,
+          "log": "attempt-01/cpu.log",
+          "pid": 871360,
+          "pid_role": "worker",
+          "run": "20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58",
+          "start": "2026-12-14T00:37:26.999+00:00",
+          "tag": "symptoms",
+          "uuid": ""
+        }
+      ]
+    }
+  ],
+  "command": "/home/zengzx/VTC-Research-routing/.tmp/ivr/tools/bin/python -u -m shared.analyze symptoms /home/zengzx/VTC-Research-routing/topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/reading_errors.py --ap --parents scoretest7 scoretest3",
+  "config_hash": "c60d5b6b1b92dca2eb7ce98907b4db54284c49b1e68894a6acdb58e72ce15cf9",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58/config.json",
+  "dataset_revision": {
+    "TRODO": {
+      "items": 2389,
+      "revision": "fe8a7f9c441a9ba246a07e0eb69d7617c59ec5d502d398ee6cb89972041fb93f",
+      "sha256": "3efb055d7df5916c5e1af967a8146af5a828f37433b5eec1f96647ef29840582",
+      "splits": {
+        "dev": 453,
+        "test": 1936
+      },
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/inputs/TRODO.json"
+    }
+  },
+  "environment": {
+    "sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis.env"
+  },
+  "evaluator_revision": {
+    "metrics_sha": "2a3d13e7730f407a0e5a9ecd1df16325a23b784ec7f7f5a7bda92a803e99f23a",
+    "patch": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+    "source_snapshot": "09c458b53c18bb85aaeb515a928d9978267be49b56264463a24f55bad96fb4e6"
+  },
+  "evidence": [
+    {
+      "contained_bytes": 968636,
+      "contained_files": 95,
+      "retention": "key",
+      "sha256": "16b1d25055f0a65d4c72e63e4e4c9a7de10ad04601d006892037f9b8feb95a6d",
+      "size_bytes": 16156,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58/artifacts.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "0e1d653f663870b39703ca2483e56fd5c13e6d57",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "gpu_driver": "620.70.06",
+    "hardware": "CPU",
+    "host": "gpu41",
+    "uuids": []
+  },
+  "kind": "analysis",
+  "metrics": [],
+  "model_revision": {
+    "3B": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "7B": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261214T000430Z-gpu41-8df76c0b7717476d9cac3dee1e08025d",
+    "20261214T003557Z-gpu41-5089b9fec1784862939177a36acea98e"
+  ],
+  "run_id": "20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing/.tmp/ivr/20261214T003726Z-gpu41-5958fab3be604df1a17a6baa5929da58/snapshot",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/PLAN.md",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/errors.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/form_compatibility.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/hits.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/label_sensitivity.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/symbol_coverage.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/symptom_delta.csv",
+    "topics/projects/industrial-visual-routing/experiments/E003-industrial-quality/results/diagnostics/syntax_moves.csv"
+  ],
+  "status": "passed",
+  "tag": "symptoms",
+  "working_tree_hash": "09c458b53c18bb85aaeb515a928d9978267be49b56264463a24f55bad96fb4e6"
+}
