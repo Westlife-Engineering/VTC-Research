@@ -181,13 +181,13 @@ description: 引导式工作流，用于为 VTC Research 界定或细化视觉 t
 | --- | --- | --- | --- | --- |
 | **入口判定 & 阶段 1**<br>定轨/定题与防扎堆快检 | 判定 `Method / Diagnosis` 轨道与运行模式；做近 3–6 个月 arXiv 防扎堆快检；通读只读 `MLLM` 参考入口；与用户确认选题并写 `STATUS.md` | **Gemini 4**<br>*(Greenfield/快检可先由 GPT-6.2 Sol 探路)* | **高杠杆少量调用**<br>（全局编排） | 需综合 `MLLM` 长文档与近期预印本密度把控立题格局，同时用自然可读语言与用户对齐检查点。 |
 | **阶段 2**<br>Map the field | 检索并归并论文版本、建立分类，核心方法按 `knowledge/framework.md` 设计卡片填正交轴，登记证据定位与代码核查状态 | **GPT-6.2 Sol（high）**<br>主进程（全新探索 +2 互补视角子代理；延续默认单路） | 主进程统一复核写盘 | 全流程 Token 与轮次消耗最大。GPT-6.2 额度充裕，对版本号、精确页码、代码核心路径与结构化台账极度严谨。 |
-| **阶段 3**<br>Identify baseline & comparisons | `Method` 轨道锁定 1 个主改造 SOTA baseline 及最终对手；对照 `knowledge/framework.md` 一至五层与 `AGENTS.md` §7 核查协议雷区 | **GPT-6.2 Astra** | 独立上下文，接收阶段 2 审核后的版图 | 擅长揪出隐蔽口径陷阱（如跨层平均 token、早层全图泄露），帮方法课题守住对比底线。 |
+| **阶段 3**<br>Identify baseline & comparisons | `Method` 轨道锁定 1 个主改造 SOTA baseline 及最终对手；对照 `knowledge/framework.md` 一至五层与 `AGENTS.md` §7 核查协议雷区 | **GPT-6.3 Astra** | 独立上下文，接收阶段 2 审核后的版图 | 擅长揪出隐蔽口径陷阱（如跨层平均 token、早层全图泄露），帮方法课题守住对比底线。 |
 | **阶段 4**<br>Find testable gaps | 编制证据与缺口表，严格分列「设计/瓶颈缺口」与「归因/协议缺口」；随后扫描跨脉络与跨领域线索 | **承接阶段 3 的 Astra → 新开 Gemini 4** | Astra 建表，Gemini 扩视野 | Astra 先核对事实与场景损失；再交给 Gemini 4 做全局扫描，把缺口从“补消融”拉升到“跨领域高杠杆设计问题”。 |
 | **阶段 5**<br>Generate candidate ideas | 从主 baseline 限制反推能力需求、跨圈借成熟思想起草候选；随后由新开 Astra 补写不同预测、最强混淆与证伪实验 | **承接阶段 4 的 Gemini 4 → 新开独立 Astra** | Gemini 起草，新 Astra 红队质询 | Gemini 4 擅长跳出局部框架、提出简洁统一的通用机制；新开 Astra 专门压实不同预测与混淆控制。 |
 | **阶段 6**<br>Check novelty | 去黑话拆解 `(P, M, E)`；`Method` 候选优先查完整近邻，跑三项裁决与诊断降级/窄化熔断，落 `L1–L5` 档位 | **承接阶段 5 的 Astra**<br>（派 Sol 子代理广搜，主进程深挖裁决） | **纯 GPT 执行**<br>（高频查重） | 高频检索且查重彻底；按完整方法目标与熔断规则执行，既不给换皮放水，也不把通用方法误削为窄诊断。 |
 | **阶段 7**<br>Score and rank | Stage A 硬门槛（Novelty / Falsifiability / **Scope Gate**）；Stage B 分轨双轴打分（`Method` 含 `P` 且 `R` 仅备注、`T` 与免训解耦） | **承接阶段 6 的 Astra** | **纯 GPT 执行**<br>（防打分通胀） | 严格执行权重公式、体量门禁与护栏；若难判两个高分项的审稿叙事上限，可追加 1 次 Gemini 4 评估。 |
 | **阶段 8**<br>Fast-sprint testbed | 设计 4–6 行硬件自适应分钟级先导探针/试验台、数据切片、显存/耗时 `estimate` 与外推边界 | **GPT-6.2 Sol** | **纯 GPT 执行**<br>（工程测算） | 纯硬件与实验切片测算，天然承接下一步的 `vtc-baselines-and-benchmarks` 技能。 |
-| **Review Gate & 落盘**<br>（`AGENTS.md` §6） | 独立上下文两部分审查（Substantive + Structural check），保留纠错链，并复核顶部可读导读是否准确 | **全新干净上下文 GPT-6.2 Astra**<br>（可选 Gemini 4 润色用户决策导读） | **硬核异构互审** | 新开干净会话抓页码错位、二手转述冒充一手、体量不足或导读失真等问题。 |
+| **Review Gate & 落盘**<br>（`AGENTS.md` §6） | 独立上下文两部分审查（Substantive + Structural check），保留纠错链，并复核顶部可读导读是否准确 | **全新干净上下文 GPT-6.3 Astra**<br>（可选 Gemini 4 润色用户决策导读） | **硬核异构互审** | 新开干净会话抓页码错位、二手转述冒充一手、体量不足或导读失真等问题。 |
 
 ### 上下文连续性与文件交接契约
 

@@ -4,6 +4,8 @@
 
 **[先读实验导引 · 五张图看懂工业路由](reports/阅读导引.md)**
 
+相关调研见[工业异常检测中的 MLLM 视觉 Token 压缩](../../surveys/industrial-anomaly-and-visual-compression/README.md)，涵盖正常参考、微小缺陷重读、竞争方法与公平评测。
+
 **当前实验**　[E005 · DivPrune 的局部异常覆盖](experiments/E005-divprune-anomaly-routing/README.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [gpu41 执行交接](experiments/E005-divprune-anomaly-routing/RUNBOOK.md)。本地静态准备，尚未运行模型。以下结果来自 E001–E004。
 
 - [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)

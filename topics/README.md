@@ -21,13 +21,14 @@
 | [路线 4 · 统一理解与生成](candidates/fourier-unified-gen-understanding/README.md) | 暂缓 | 2026-12-01 | 2026-12-01 | not-run | 保留单卡保真探针，等待达到恢复主实验的条件。 | [STATUS](candidates/fourier-unified-gen-understanding/STATUS.md) |
 | [后 Fourier 路 2 · 边际纠错双速长视频](candidates/marginal-error-routed-video-dit/README.md) | 暂缓 | 2026-12-01 | 2026-12-02 | not-run | 先验证真实草稿计时、锚收益与逐层 K，再复议主轮。 | [STATUS](candidates/marginal-error-routed-video-dit/STATUS.md) |
 
-## 专题调研（4）
+## 专题调研（5）
 
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [并行方向 2 · 分块局部频空混合压缩](surveys/block-local-freq-spatial-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-09 | bounded-repro-verified | 首轮发布路径全量验收完成。Bifocal OCRBench 128 档与论文的 38 分差距待原评测记录对账。 | [STATUS](surveys/block-local-freq-spatial-vtc/STATUS.md) |
 | [并行方向 1 · 弹性频空配比与异构接口](surveys/elastic-freq-spatial-interface/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存弹性配比与异构接口资料供后续设计复用。 | [STATUS](surveys/elastic-freq-spatial-interface/STATUS.md) |
 | [并行方向 3 · DCT+残差 vs 特征金字塔](surveys/freq-vs-feature-pyramid-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存频域与金字塔机制对照及单卡探针设计。 | [STATUS](surveys/freq-vs-feature-pyramid-vtc/STATUS.md) |
+| [工业异常检测中的 MLLM 视觉 Token 压缩](surveys/industrial-anomaly-and-visual-compression/README.md) | 已完成 | 2026-12-15 | 2026-12-15 | not-run | 决定是否先验证报警前高清重读，并确定独立确认样本和正常参考权限。 | [STATUS](surveys/industrial-anomaly-and-visual-compression/STATUS.md) |
 | [并行方向 4 · 超越 Haar 的小波与几何变换压缩](surveys/wavelet-geometric-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存小波与几何变换的分册、证据卡和复用入口。 | [STATUS](surveys/wavelet-geometric-vtc/STATUS.md) |
 
 ## 历史归档（5）
