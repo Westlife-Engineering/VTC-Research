@@ -9,7 +9,7 @@
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
-| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-15 | bounded-repro-verified | 登记 E005 后在 gpu41 验证 DivPrune 动态异常覆盖，优先看微小缺陷召回。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
+| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-15 | bounded-repro-verified | 保留静态正常先验，在新批次核验局部连续选点与判分，不扩大当前动态抑制。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 
 ## 候选方向（5）
 

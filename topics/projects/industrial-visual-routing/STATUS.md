@@ -6,16 +6,20 @@ status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-14'
 updated: '2026-12-15'
-next_step: 登记 E005 后在 gpu41 验证 DivPrune 动态异常覆盖，优先看微小缺陷召回。
+next_step: 保留静态正常先验，在新批次核验局部连续选点与判分，不扩大当前动态抑制。
 ---
 
 # 当前状态
 
-**2026-12-15 · E005 本地 Tier 2**　[实验计划](experiments/E005-divprune-anomaly-routing/PLAN.md)把 7B 的 192 行入口压缩与检测质量放在首位，待[共享基线与执行授权](experiments/E005-divprune-anomaly-routing/RUNBOOK.md)。E005 为 not-run，历史里程碑来自 E001–E004。保形、高清重读与学习式评分留作后续选择。
+**2026-12-15 · [E005 实机报告](experiments/E005-divprune-anomaly-routing/REPORT.md)**　gpu41 的 Tier 3 单轮验收完成。固定 7B、672²、192 行，动态抑制比同权静态加权少检出 25/722 张微小缺陷，少误报 5/962 张正常图。配对召回差 −3.46 个百分点，95% 区间 [−5.96, −0.14]。工程执行通过，研究条件未达标。当前不扩大 DY。保留 AN、ST 与 V 的对照，在新批次区分连续覆盖、局部信息与判分的作用，另行设计和授权。见[证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。
+
+**决策沿革**　同日的 [E005 静态计划](experiments/E005-divprune-anomaly-routing/PLAN.md) 曾待共享基线和执行授权。随后按指定 main 提交 `d5ed14bb53c6c240659e3717cb019a2e2bb9840c` 执行，预设裁决保持原样。
+
+## E001–E004 历史归档
 
 **P0–P2 和追加后端诊断已完成。** 2026-12-14 研究者批准独立立项及 Tier 3 执行。工作树从 `origin/main@0e1d653` 建立。本轮全部实验结束，服务器原件和独立工作树中的报告可复验。全程使用冻结权重。轻量成果归档于 `f789557`，原始证据留在 gpu41。下一轮研究建议尚未执行。
 
-## 验收结果
+## E001–E004 验收结果
 
 - [主计划 773 项](results/cells.csv)涵盖 P0 326、P1 342、P2 105 项。[追加 325 项](results/cells-sdpa.csv)包含工业预测 140 项、测速 180 项与 OCRBench 5 项。每项可追到分析表、原始运行和样本数。[运行清单](results/runs.csv)另保留失败和恢复记录。
 - [R1](experiments/E001-qwen-public-replay/REPORT.md) 复核了 14,658 条历史问答。原定 eager 的 [R2](experiments/E002-qwen-ocrbench/REPORT.md) 与论文仍有分差。SDPA 将完整输入与论文的差距从 108 缩至 23 分，CDPruner 移植仍少 170 或 223 分。该项在同一工作点完成了对照，论文成绩未精确复现。

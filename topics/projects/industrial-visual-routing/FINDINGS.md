@@ -69,3 +69,9 @@ VisA 的 249 张共同漏检图中，每图都有一种 192 行的选择能覆�
 除去本项目其他 GPU 作业后，卡 4 在同一 3B 缺陷请求上固定输出 64 个 ID，连续采样的活动比例仍只有 41.0% 和 41.6%。但 SDPA 的 C/D 自然判分时间比从 0.9803 变成 0.9913，固定 64 的 C/D 全程比从 0.9966 变成 1.0006。时段和热历史仍有差异。见[主机调度边界](experiments/E004-deployment-cost/BACKEND.md#host)、[逐项时间](experiments/E004-deployment-cost/results/sdpa/concurrency/effects.csv)和[匹配设备](experiments/E004-deployment-cost/results/sdpa/same_card.csv)。
 
 **启示**　部署评估优先用目标环境的 SDPA 重新跑同图质量与时间。3B 读数的 C 在 SDPA 下仅净省约 4 ms 的分段成本，Q 耗时超过所省时间，先检查选点搬运和同步。7B 的 C 在 SDPA 下读数首词省 13.1%，固定 64 的全程只省 2.7%。短报警与长转录应分开做成本约束。按[实测前沿](experiments/E004-deployment-cost/results/sdpa/compare.html)筛查候选后，还应在实际框架与并发下复核小幅优势。
+
+## 10　正常参照有助定位，邻近异常格不能普遍视为冗余
+
+[E005](experiments/E005-divprune-anomaly-routing/REPORT.md) 固定 7B SDPA、直接缩放 672² 和 192 个视觉 token。在 VisA 的 722 张微小缺陷图中，动态抑制与同权静态加权各有 709 张至少选到一格目标，共同命中 698 张。选全相交格的图数从静态的 284 降至动态的 87。实际报警救回 26 张、丢失 51 张，召回差 −3.46 个百分点，重校准的 95% 区间为 [−5.96, −0.14]。正常图少误报 5/962。两臂同时全选的 83 张中，仍有 32 张共同漏报。[配对区间](experiments/E005-divprune-anomaly-routing/results/intervals.csv) · [交叉计数](experiments/E005-divprune-anomaly-routing/results/retention_pairs.csv)
+
+**启示**　在固定预算下优先验证是否应保留同一小区域内的相邻格。简单的异常优先选择在本批比 DivPrune 净多检出 30 张，用测试正常分数插值到相同 5% 误报率时，召回差的区间仍跨零。先用独立批次确认正常先验，再判断是否值得改变局部配额或读出。覆盖和决定共变，现有数据不足以给出因果解释。[补充对照](experiments/E005-divprune-anomaly-routing/results/paired_checks.csv)

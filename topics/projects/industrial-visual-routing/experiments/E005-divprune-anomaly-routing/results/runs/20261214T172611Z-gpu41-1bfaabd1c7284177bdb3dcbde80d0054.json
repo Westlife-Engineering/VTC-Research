@@ -1,0 +1,157 @@
+{
+  "acceptance": {
+    "answers": {
+      "No.": 144
+    },
+    "artifact_bytes": 775545,
+    "bytes": 746143,
+    "bytes_gzip": 746143,
+    "distinct_visuals": 16,
+    "files": 22,
+    "first_launch": "2026-12-14T17:26:44.486+00:00",
+    "images": 16,
+    "labels": {
+      "0": 8,
+      "1": 8
+    },
+    "last_release": "2026-12-14T17:27:34.864+00:00",
+    "layer_lengths": [
+      229,
+      613
+    ],
+    "layers": 28,
+    "peak_allocated": 17205012992,
+    "peak_reserved": 17729323008,
+    "predictions": 144,
+    "rows": 144,
+    "seconds": 47.91605567932129,
+    "tag": "smoke",
+    "zero_equal": 48
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054",
+  "attempts": [
+    {
+      "attempt": "attempt-001",
+      "log": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/attempt-001/failed.txt",
+      "outcome": "failed",
+      "reason": "Pre-dispatch stop helper lacked os.pidfd_open. No GPU process launched.",
+      "seconds": 0
+    },
+    {
+      "attempt": "attempt-002",
+      "command": "/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E005/topics/projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/worker.py --phase smoke --dataset KSDD2 --part 0 --parts 1 --out /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/shards/000.jsonl.gz",
+      "end": "2026-12-14T17:27:34.864+00:00",
+      "gpu": 0,
+      "log": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/attempt-002/worker.log",
+      "outcome": "passed",
+      "peak_allocated": 17205012992,
+      "peak_reserved": 17729323008,
+      "rows": 144,
+      "seconds": 50.37728142738342,
+      "shard_sha256": "a3ec1d959da08158308967e56ae263d3158d550c0c0fe281751da83f9eb4d1c8",
+      "start": "2026-12-14T17:26:44.486+00:00",
+      "uuid": "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6"
+    }
+  ],
+  "command": "CUDA_VISIBLE_DEVICES=0 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E005/topics/projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/worker.py --phase smoke --dataset KSDD2 --part 0 --parts 1 --out /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/shards/000.jsonl.gz",
+  "config_hash": "9528f608f85cb8d2c06eb75a527a507ca6e095f854aae57b4c2f7d53c5720923",
+  "dataset_revision": {
+    "KSDD2": {
+      "manifest_sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8"
+    }
+  },
+  "environment": {
+    "backend": "sdpa",
+    "cuda": "12.1",
+    "env_command": "source /home/zengzx/VTC-Research-routing-E005/.tmp/e005/env.sh",
+    "patch_sha256": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "pip_freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0",
+    "upstream_revision": "de3e6d497bc03e286c29fd79a3e443d76864a140"
+  },
+  "evaluator_revision": "5bdf3ba812c525690bfe01072f7842536844b4f5fbffb60d2bf96d3f6bd213b0",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "2f168f7974a1f16eae8053a333e6b48d74037bd2ebe09e0cd379d7e4534bdca6",
+      "size_bytes": 3547,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/artifacts.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "9528f608f85cb8d2c06eb75a527a507ca6e095f854aae57b4c2f7d53c5720923",
+      "size_bytes": 3378,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/resolved.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ed366f286a86ad741dc79cbd5ce90365b78397e5ed31d6bc7752abeece9221c8",
+      "size_bytes": 891,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/result.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "450990047a6c8c13ab71ae20189828b1657b5c08ce5e40bc9c336305d8afc8df",
+      "size_bytes": 316,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/acceptance.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "596e2b7b5cf3d204d2a5a067c183a2134b64787d917c346ec9ec676ac3bcb968",
+      "size_bytes": 45918,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/preflight.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "8ff6f7bd3bddee6e86debd18552dbe7cab6308e7d538bc1cc0dff266e9c2ea28",
+      "size_bytes": 4295,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/sha256.txt"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+      "size_bytes": 1014,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/pip-freeze.txt"
+    }
+  ],
+  "experiment_id": "E005",
+  "git_commit": "d5ed14bb53c6c240659e3717cb019a2e2bb9840c",
+  "gpu_hours": 0.0139936893,
+  "hardware": {
+    "device_type": "RTX 3090 24 GiB",
+    "devices": [
+      0
+    ],
+    "driver": "620.70.06",
+    "host": "gpu41",
+    "placement": "B1 independent full model per visible GPU"
+  },
+  "kind": "inference",
+  "metrics": [],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "other_commands_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054/resolved.json",
+  "parent_run_ids": [
+    "20261214T172439Z-gpu41-5c355983c9b84f2785b985285d2ba0b4"
+  ],
+  "run_id": "20261214T172611Z-gpu41-1bfaabd1c7284177bdb3dcbde80d0054",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B",
+  "split": "smoke",
+  "status": "passed",
+  "working_sources": {
+    "attempt-001/gpu.sh": "61f1cf4e9a4f2c3868fc7fbc146f5a82fefaf7288de2e2dfc8c8b77317fb7f0d",
+    "base_snapshot": "8ff6f7bd3bddee6e86debd18552dbe7cab6308e7d538bc1cc0dff266e9c2ea28",
+    "env.sh": "0c2f92931a6cc06fc202c1318b2f0159773ab22331f3a61ed5e5458d8d3f07d4",
+    "gpu.sh": "e6652161b1f34d15973ad806486f1e882ff14c7697800f10763bf5d40f18ebb6"
+  },
+  "working_tree_hash": "d3024423084d7d0210b82833f1887d63416c0ef877c8c934d03faa9252d6dd7c"
+}

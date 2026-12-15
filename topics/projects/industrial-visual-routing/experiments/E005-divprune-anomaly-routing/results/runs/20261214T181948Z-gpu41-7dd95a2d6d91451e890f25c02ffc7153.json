@@ -1,0 +1,406 @@
+{
+  "acceptance": {
+    "artifact_bytes": 28734,
+    "comparison": "DY minus named comparator",
+    "cuts_sha256": "b120ad5ea8b79831e0c103f5a482bd47d1684bc90cc5d945346e10ea17f94cc3",
+    "files": 11,
+    "freeze_sha256": "694f223ba3a72cee21d0972304888b95557474f401dc0ace42b25b1bfa4a3744",
+    "max_abs_error": 1.1102230246251565e-16,
+    "n": {
+      "fpr": 962,
+      "micro_at_05": 722,
+      "micro_recall": 722,
+      "recall": 1200
+    },
+    "repetitions": 2000,
+    "seed": 42,
+    "sha256": "1caae9fad5d194b127bf27b487fc66cf2b36843bfdc2210ecff8682ea3b0f31c",
+    "tag": "analysis-VisA"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153",
+  "attempts": [
+    {
+      "attempt": "cpu",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES='' /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B /home/zengzx/VTC-Research-routing-E005/topics/projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/intervals.py --dataset VisA --freeze /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172825Z-gpu41-74e1c04f512f4b169d1b289400596f88/result.json --cal-folder /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T173436Z-gpu41-8c3ebef94d8e4b048e14b37ff9e88bee/shards --test-folder /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T175809Z-gpu41-40f94074983f47f99b640ff9a7bc2d62/shards --cuts /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T173436Z-gpu41-8c3ebef94d8e4b048e14b37ff9e88bee/result.json --out /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/intervals.json"
+      ],
+      "logs": [
+        "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/intervals.log"
+      ],
+      "outcome": "passed"
+    }
+  ],
+  "command": "CUDA_VISIBLE_DEVICES='' /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B /home/zengzx/VTC-Research-routing-E005/topics/projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/intervals.py --dataset VisA --freeze /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T172825Z-gpu41-74e1c04f512f4b169d1b289400596f88/result.json --cal-folder /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T173436Z-gpu41-8c3ebef94d8e4b048e14b37ff9e88bee/shards --test-folder /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T175809Z-gpu41-40f94074983f47f99b640ff9a7bc2d62/shards --cuts /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T173436Z-gpu41-8c3ebef94d8e4b048e14b37ff9e88bee/result.json --out /home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/intervals.json",
+  "config_hash": "f7042f63460851a1813652d69fd013b0dc80f488ececcdc8f14872d0ffe5504c",
+  "dataset_revision": {
+    "VisA": {
+      "manifest_sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+    }
+  },
+  "environment": {
+    "backend": "sdpa",
+    "cuda": "12.1",
+    "env_command": "source /home/zengzx/VTC-Research-routing-E005/.tmp/e005/env.sh",
+    "patch_sha256": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "pip_freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0",
+    "upstream_revision": "de3e6d497bc03e286c29fd79a3e443d76864a140"
+  },
+  "evaluator_revision": "5bdf3ba812c525690bfe01072f7842536844b4f5fbffb60d2bf96d3f6bd213b0",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "47b45d7694f066d324656efb07ebb7ac7094687054951b88ebc6a59b8a352f50",
+      "size_bytes": 1760,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/artifacts.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "f7042f63460851a1813652d69fd013b0dc80f488ececcdc8f14872d0ffe5504c",
+      "size_bytes": 3272,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/resolved.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "34579c6d959c5e56300a9870e5e6410fb15484889f681ffd970547638a43f9b4",
+      "size_bytes": 120,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/verified.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "1caae9fad5d194b127bf27b487fc66cf2b36843bfdc2210ecff8682ea3b0f31c",
+      "size_bytes": 9358,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/intervals.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "596e2b7b5cf3d204d2a5a067c183a2134b64787d917c346ec9ec676ac3bcb968",
+      "size_bytes": 45918,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/preflight.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "8ff6f7bd3bddee6e86debd18552dbe7cab6308e7d538bc1cc0dff266e9c2ea28",
+      "size_bytes": 4295,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/sha256.txt"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+      "size_bytes": 1014,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B/pip-freeze.txt"
+    }
+  ],
+  "experiment_id": "E005",
+  "git_commit": "d5ed14bb53c6c240659e3717cb019a2e2bb9840c",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "device_type": "CPU",
+    "devices": [],
+    "driver": "620.70.06",
+    "host": "gpu41",
+    "placement": "no GPU"
+  },
+  "kind": "analysis",
+  "metrics": [
+    {
+      "arm": "DY-AN",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.006949188668866846
+    },
+    {
+      "arm": "DY-AN",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.009355509355509356
+    },
+    {
+      "arm": "DY-AN",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.0203139427516158
+    },
+    {
+      "arm": "DY-AN",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.04293628808864264
+    },
+    {
+      "arm": "DY-AN",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.03249999999999997
+    },
+    {
+      "arm": "DY-A_max",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.002567835533553331
+    },
+    {
+      "arm": "DY-A_max",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.010395010395010396
+    },
+    {
+      "arm": "DY-A_max",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.03150969529085873
+    },
+    {
+      "arm": "DY-A_max",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.03601108033241002
+    },
+    {
+      "arm": "DY-A_max",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.09749999999999998
+    },
+    {
+      "arm": "DY-D",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.006239906490649094
+    },
+    {
+      "arm": "DY-D",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.0031185031185031187
+    },
+    {
+      "arm": "DY-D",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.047437673130193925
+    },
+    {
+      "arm": "DY-D",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.05124653739612184
+    },
+    {
+      "arm": "DY-D",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.04249999999999998
+    },
+    {
+      "arm": "DY-SP",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.005316639163916448
+    },
+    {
+      "arm": "DY-SP",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.007276507276507277
+    },
+    {
+      "arm": "DY-SP",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.010041551246537384
+    },
+    {
+      "arm": "DY-SP",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.005540166204986152
+    },
+    {
+      "arm": "DY-SP",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.00833333333333336
+    },
+    {
+      "arm": "DY-ST",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.008814672717271765
+    },
+    {
+      "arm": "DY-ST",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.005197505197505198
+    },
+    {
+      "arm": "DY-ST",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.019736842105263164
+    },
+    {
+      "arm": "DY-ST",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.03462603878116344
+    },
+    {
+      "arm": "DY-ST",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.02999999999999997
+    },
+    {
+      "arm": "DY-V",
+      "name": "auroc_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.010678919141914323
+    },
+    {
+      "arm": "DY-V",
+      "name": "fpr_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.011434511434511435
+    },
+    {
+      "arm": "DY-V",
+      "name": "micro_at_05_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.004501385041551231
+    },
+    {
+      "arm": "DY-V",
+      "name": "micro_recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": -0.0013850415512465242
+    },
+    {
+      "arm": "DY-V",
+      "name": "recall_diff",
+      "source": "analysis-VisA",
+      "split": "analysis",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.004166666666666652
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "other_commands_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153/resolved.json",
+  "parent_run_ids": [
+    "20261214T172825Z-gpu41-74e1c04f512f4b169d1b289400596f88",
+    "20261214T173436Z-gpu41-8c3ebef94d8e4b048e14b37ff9e88bee",
+    "20261214T175809Z-gpu41-40f94074983f47f99b640ff9a7bc2d62"
+  ],
+  "run_id": "20261214T181948Z-gpu41-7dd95a2d6d91451e890f25c02ffc7153",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B",
+  "split": "analysis",
+  "status": "passed",
+  "working_sources": {
+    "base_snapshot": "8ff6f7bd3bddee6e86debd18552dbe7cab6308e7d538bc1cc0dff266e9c2ea28",
+    "env.sh": "0c2f92931a6cc06fc202c1318b2f0159773ab22331f3a61ed5e5458d8d3f07d4",
+    "gpu.sh": "e6652161b1f34d15973ad806486f1e882ff14c7697800f10763bf5d40f18ebb6",
+    "resources.py": "80f9c56c8560f6d95223e520f34923923b76d85a2b68e0b81ff694b00be6608f",
+    "suite.py": "1dec8f9d0136ec4878910e0bab0cd8ffd41848f74bf3434ffbdd63d4a59a313e"
+  },
+  "working_tree_hash": "a9f4023727b4ddacd58a82b9e1c5c413be4da79f32c3c0bc888ae203d166b126"
+}
