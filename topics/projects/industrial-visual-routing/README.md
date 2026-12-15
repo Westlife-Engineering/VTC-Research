@@ -2,9 +2,9 @@
 
 在相同视觉预算下，哪些区域应该多留位置，哪些位置真正改变读数或缺陷判断？以数字串和掩码作为可追溯的空间证据，以真实预测与同卡时间作为决策依据。
 
-**[先读实验导引 · 五张图看懂工业路由](reports/阅读导引.md)**
+**[E001–E004 导引 · 五张图看懂工业路由](reports/阅读导引.md)**
 
-**当前实验**　[E005 · DivPrune 的局部异常覆盖](experiments/E005-divprune-anomaly-routing/README.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [gpu41 执行交接](experiments/E005-divprune-anomaly-routing/RUNBOOK.md)。本地静态准备，尚未运行模型。以下结果来自 E001–E004。
+**当前实验**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。下一步优先核验静态正常先验与连续选区。以下导引和原归档对应 E001–E004。
 
 - [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)
 - [当前状态](STATUS.md)、[实验登记](experiments/README.md)、[资产与实现](ASSETS.md)、[复验入口](REPRODUCE.md)和[复核记录](REVIEW.md)
@@ -17,4 +17,4 @@
 
 2026-12-14 研究者批准独立项目及 Tier 3 P0–P2。主线 0e1d653 上的 survey 只提供计划与历史对照。实验编号限定在本项目，未在其他分支分发。当前起点为原计划 SHA-256 `7c4976c541ca0211262b57ac0c729c465aee87ad4fab215f9a215e640f15fa9f`。各实验 PLAN 只记录执行落点与预先确定的实现选择。
 
-本次所有新增原始材料均在 gpu41 独立工作树的私有目录 `.tmp/ivr/`。该目录受 Git 忽略，含运行证据，请保留。关联上游权重和历史结果只读。提交 `f789557` 收录代码、报告与汇总表。原始样本、预测与日志留在服务器。
+E001–E004 的原始材料均在 gpu41 独立工作树的私有目录 `.tmp/ivr/`。该目录受 Git 忽略，含运行证据，请保留。关联上游权重和历史结果只读。提交 `f789557` 收录代码、报告与汇总表。原始样本、预测与日志留在服务器。

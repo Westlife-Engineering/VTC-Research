@@ -1,0 +1,221 @@
+{
+  "ancillary_checks": [
+    {
+      "at_utc": "2026-12-14T17:37:47+00:00",
+      "file": "diagnostics.json",
+      "scope": [
+        "Decompose paired DY minus same-weight ST alarms into score and threshold terms averaged over the two change orders, as in E003. Apply to common VLM score scale only.",
+        "For defective images, separate no overlap, partial and full 192-cell target coverage. Count missed images despite full coverage. For DY minus ST, cross alarm transitions with area change of at least +/- 0.05 or smaller change.",
+        "At 32, 64 and 192 selections, count picks neighboring a previous pick in the 3x3 neighborhood. Distinguish target area, any hit, full grid, multi-component hit and half coverage. Only 192 is a VLM input.",
+        "Contrast A_max and AN, including paired alarm transitions. Check where the highest-A cell lands and distinguish token localization from image discrimination. No fused methods.",
+        "Count exact cutoff ties and natural Yes, invalid, positive s, and probabilities. Log the range of per-product outcomes and DY minus ST micro recall on deleting one product at a time.",
+        "For each product and event, keep one hashed case by protocol.rank and retain raw ID mappings only in the private directory. Keep normal false alarms and both directions of micro changes.",
+        "Compare anomaly-map dominance on the normal calibration trajectories using PLAN normal_scale. Report 8-connected components and localization validity explicitly."
+      ],
+      "sha256": "c463cf2245d042808c6fd88fa6385c3715a9c91993d282ec01a04d25ed1ff8ae"
+    },
+    {
+      "at_utc": "2026-12-14T17:59:21+00:00",
+      "file": "addendum.txt",
+      "scope": "Additional descriptive precision checks, locked after VisA calibration acceptance and before any E005 test predictions. No GPU jobs, new model/arm, tuning, new threshold, alternate cohort or change to the PLAN decision.\n1. For the planned product-level DY minus ST checks, derive paired intervals in each product from the already specified calibration/test resampling design.\n2. For interpretation only, report ST minus V and AN minus V (does a static normal prior survive the baseline comparison?) and A_max minus AN (do score and LLM readouts agree?). Apply exactly the seed, product grouping, weights, tie rule and independent recalibration of intervals.py. Recompute DY minus ST and require exact agreement with the primary interval program. Do not promote any of these to the primary comparison, do not rank on product subsets, and make no new tests or selection. The A_max vs AN contrast changes both aggregation and use of the LLM and is not a matched compute experiment.",
+      "sha256": "27af062c1e759d6d0276bdab7d404531759d87d83f7330a1eede63f2bf1b2936"
+    },
+    {
+      "at_utc": "2026-12-14T18:06:03+00:00",
+      "file": "retention.txt",
+      "scope": "For interpreting the planned retention and readout checks only, cross-tabulate the three geometric coverage states (zero, partial, all intersecting grid cells) of DY and its matched ST control on the same anomalous images at 192 tokens. Separate micro and other positives, preserve empty cells. Count both alarm directions, their shared misses with D or A_max sounding, and misses shared by all six language-model arms. This expands the pre-test diagnostics on coverage; it is descriptive only. A spatial overlap is not a measure of retained defect information and high coverage does not randomize the selection of the rest of the image. There is no fused arm, change to the primary criteria, extra model run or search over cutoffs.",
+      "sha256": "20a05bb631d4516f46072f6a7f3945cfb927c7a3a981f099ea7931467b84675e"
+    }
+  ],
+  "answer_tokens": {
+    "No": 2753,
+    "Yes": 9454
+  },
+  "asset_lock_sha256": "bff4c6217e488ce30c491f58a0f8d4233f4acc5d863db6be9bb84c0ca38d7589",
+  "base": "d5ed14bb53c6c240659e3717cb019a2e2bb9840c",
+  "batch_size": 1,
+  "bootstrap": {
+    "paired": true,
+    "recalibrate": true,
+    "repetitions": 2000,
+    "seed": 42,
+    "unit": "group_id"
+  },
+  "branch": "codex/industrial-routing-e005",
+  "budgets": {
+    "disk_gib": 60,
+    "gpu_hours": 96,
+    "gpu_model": "RTX 3090",
+    "hours": 24,
+    "max_gpu": 8,
+    "servers": [
+      "gpu41"
+    ]
+  },
+  "calibration": "per product and arm, ceil(.95*n) ascending, strict >",
+  "dataset_revision": {
+    "KSDD2": {
+      "manifest_sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8"
+    },
+    "MVTec": {
+      "manifest_sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+    },
+    "VisA": {
+      "manifest_sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+    }
+  },
+  "dtype": "BF16, FP32 selector distances, TF32 disabled",
+  "environment": {
+    "backend": "sdpa",
+    "cuda": "12.1",
+    "env_command": "source /home/zengzx/VTC-Research-routing-E005/.tmp/e005/env.sh",
+    "patch_sha256": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "pip_freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0",
+    "upstream_revision": "de3e6d497bc03e286c29fd79a3e443d76864a140"
+  },
+  "experiment_tree": "36532d1c8067fe9446ebf5ace4246bd173d501f1",
+  "first_test_dispatch_utc": "2026-12-14T18:10:53.478+00:00",
+  "geometry": "direct 672 x 672, no crops",
+  "github": "https://github.com/Westlife-Engineering/VTC-Research.git",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "offline": "A_max = max(AN.anomaly), over 576 cells",
+  "order_audit": {
+    "at_utc": "2026-12-14T18:16:39+00:00",
+    "file": "order-audit.txt",
+    "scope": "Implementation audit of the PLAN order/coverage diagnostics, specified while the first test shards were running, before reading their scores or aggregate outcomes. Exploratory only. At first divergence with the matched static arm, the displaced ST winner must have a neighbor in the common prefix. Otherwise its score would have been unchanged while all other candidates' scores could only decrease. Verify this for every full trajectory. On the existing predefined anomalous and micro slices count target membership of displaced and replacement cells and whether displaced target cells return by step 192. This is conditional on the first changed step, not a full counterfactual or an additional endpoint. No change to selection, bootstrap, decision rule or model runs.",
+    "sha256": "5daaa3558a393c900f775516c3a047f31b39f4d876b8720e87b988f82f128dcb"
+  },
+  "plan_sha256": "3b769b2774928681ae74bda88cb617019ec1c6c17f0f7f89277dcd1ec177f2bc",
+  "point_replay": [
+    {
+      "dataset": "VisA",
+      "matched_cuts": 84,
+      "max_abs": 5.551115123125783e-17,
+      "paired_checks_sha256": "225eec24f3f6ee7828dd8ed00611474090f4170e504534faacc3b2829d7d154e",
+      "pairs_per_arm": 96200,
+      "point_audit_sha256": "2d8d878eacdc03b77bee2d0c4e38305aff93c0388caadc4e03ef1d16287fc9c2",
+      "roles_sha256": "fa00ff2fd021f994158185425b3082c0692a4c3e2dee2e2a680aa94b8d2a35d1"
+    },
+    {
+      "dataset": "MVTec",
+      "matched_cuts": 105,
+      "max_abs": 1.1102230246251565e-16,
+      "paired_checks_sha256": "3165744133dae98524802e555e7f6b714295a8ef4a3c64b839e3b62c561aa7c6",
+      "pairs_per_arm": 39607,
+      "point_audit_sha256": "b73f12a808568b6fc9682e9f59bc5a95b482c427f6ddcbeafa579aa8016a0d0a",
+      "roles_sha256": "8641bfe9ab9a450d619ebdc262e4fcdf1a097d745af746c9065877e9df04ff43"
+    },
+    {
+      "dataset": "KSDD2",
+      "matched_cuts": 7,
+      "max_abs": 1.3877787807814457e-17,
+      "paired_checks_sha256": "d1c7411ec51e3a5bf3b3318662519524d6efb5df195517c5986d9c97977b19f5",
+      "pairs_per_arm": 98340,
+      "point_audit_sha256": "e205a2eee0af9130b727ccc2e5e617306d3a18d1b5f15ee43aeaf8404797213c",
+      "roles_sha256": "89a7d414c6b66b8e103120a306a57807cd3415a69539cd87cbf23636983e756a"
+    }
+  ],
+  "point_replay_script_sha256": "4ed0cd82cfbf8b5e846c0e70af74278755f67223008958b2f17dbc0f13d86d8d",
+  "preflight": {
+    "actual_patch_sha256": "a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12",
+    "artifact_bytes": 21411,
+    "code": "5bdf3ba812c525690bfe01072f7842536844b4f5fbffb60d2bf96d3f6bd213b0",
+    "files": 9,
+    "lock_sha256": "bff4c6217e488ce30c491f58a0f8d4233f4acc5d863db6be9bb84c0ca38d7589",
+    "locked_bank_images": 876,
+    "preflight_sha256": "596e2b7b5cf3d204d2a5a067c183a2134b64787d917c346ec9ec676ac3bcb968",
+    "tag": "preflight",
+    "unit_tests": 21,
+    "verified_sdpa_engine": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b"
+  },
+  "prompt": "Does this image show a defective product or surface? Answer yes or no only.",
+  "prompt_and_processor_positions": 37,
+  "protocol": "5bdf3ba812c525690bfe01072f7842536844b4f5fbffb60d2bf96d3f6bd213b0",
+  "roles": {
+    "cross_role_collisions": 0,
+    "distinct_group": 17902,
+    "distinct_id": 17906,
+    "distinct_image": 17906,
+    "distinct_pixel": 17906,
+    "rows": 17906
+  },
+  "runtime": {
+    "driver": "620.70.06",
+    "pillow": "10.4.0",
+    "plot_freeze_sha256": "3b38eca266457b2c70c7ec67d4a5051543b3fa32c9e4d6d8c5bc99e20e7ecd38",
+    "python": "3.10.18"
+  },
+  "score": "first-token log P(Yes) minus log P(No)",
+  "seed": 42,
+  "snapshot": "ssh://gpu41/home/zengzx/VTC-Research-routing-E005/.tmp/e005/code/e005.1Fw4ez9B",
+  "snapshot_sha256": "8ff6f7bd3bddee6e86debd18552dbe7cab6308e7d538bc1cc0dff266e9c2ea28",
+  "time_basis": "UTC, file completion mtimes for verification, launch configuration timestamps and coordinator dispatch events",
+  "timing": [
+    {
+      "cal_first_dispatch": "2026-12-14T17:34:36.964+00:00",
+      "cal_registered": "2026-12-14T17:34:36.287+00:00",
+      "cal_verified": "2026-12-14T17:58:08.492+00:00",
+      "dataset": "VisA",
+      "dev_verified": "2026-12-14T17:34:35.934+00:00",
+      "intervals_verified": "2026-12-14T18:20:33.651+00:00",
+      "test_first_dispatch": "2026-12-14T18:10:53.478+00:00",
+      "test_registered": "2026-12-14T17:58:09.665+00:00",
+      "test_verified": "2026-12-14T18:19:47.868+00:00"
+    },
+    {
+      "cal_first_dispatch": "2026-12-14T17:54:29.673+00:00",
+      "cal_registered": "2026-12-14T17:34:36.518+00:00",
+      "cal_verified": "2026-12-14T18:07:39.903+00:00",
+      "dataset": "MVTec",
+      "dev_verified": "2026-12-14T17:34:35.934+00:00",
+      "intervals_verified": "2026-12-14T18:27:36.179+00:00",
+      "test_first_dispatch": "2026-12-14T18:19:01.841+00:00",
+      "test_registered": "2026-12-14T18:07:41.029+00:00",
+      "test_verified": "2026-12-14T18:27:10.923+00:00"
+    },
+    {
+      "cal_first_dispatch": "2026-12-14T18:05:47.904+00:00",
+      "cal_registered": "2026-12-14T17:34:36.673+00:00",
+      "cal_verified": "2026-12-14T18:11:54.900+00:00",
+      "dataset": "KSDD2",
+      "dev_verified": "2026-12-14T17:34:35.934+00:00",
+      "intervals_verified": "2026-12-14T18:30:10.946+00:00",
+      "test_first_dispatch": "2026-12-14T18:26:28.266+00:00",
+      "test_registered": "2026-12-14T18:11:55.149+00:00",
+      "test_verified": "2026-12-14T18:29:57.286+00:00"
+    }
+  ],
+  "tuning": {
+    "chosen": {
+      "DY": 4.0,
+      "SP": 0.5,
+      "ST": 4.0
+    },
+    "dataset": "KSDD2",
+    "freeze_sha256": "694f223ba3a72cee21d0972304888b95557474f401dc0ace42b25b1bfa4a3744",
+    "grid": [
+      0.0,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "zero": "use verified V"
+  },
+  "visual_rows": {
+    "AN": 192,
+    "D": 576,
+    "DY": 192,
+    "SP": 192,
+    "ST": 192,
+    "V": 192
+  }
+}
