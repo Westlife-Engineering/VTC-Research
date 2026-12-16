@@ -1,0 +1,6 @@
+id,backbone,side,readout,query_tokens,source,compare_to
+PatchCore224,WideResNet50,224,max_patch_distance,NA,new,AnomalyDINO672
+AnomalyDINO672,DINOv2-S-14,672,mean_top_1_percent,NA,new,PatchCore224
+DINO192,DINOv2-S-14+Qwen2.5-VL-7B,672,yes_minus_no,192,new,AN16
+PC_MAP_1,WideResNet50+Qwen2.5-VL-7B,224+672,yes_minus_no,192,new,DINO192
+PC_MAP_5,WideResNet50+Qwen2.5-VL-7B,224+672,yes_minus_no,192,new,PC_MAP_1

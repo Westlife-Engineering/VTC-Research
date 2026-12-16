@@ -9,7 +9,7 @@
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
-| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-15 | bounded-repro-verified | 保留静态正常先验，在新批次核验局部连续选点与判分，不扩大当前动态抑制。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
+| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-17 | bounded-repro-verified | 在 gpu41 独立工作树实现 E006 的 64 项配置，先核验五个历史对照并小试。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 
 ## 候选方向（5）
 
@@ -28,7 +28,7 @@
 | [并行方向 2 · 分块局部频空混合压缩](surveys/block-local-freq-spatial-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-09 | bounded-repro-verified | 首轮发布路径全量验收完成。Bifocal OCRBench 128 档与论文的 38 分差距待原评测记录对账。 | [STATUS](surveys/block-local-freq-spatial-vtc/STATUS.md) |
 | [并行方向 1 · 弹性频空配比与异构接口](surveys/elastic-freq-spatial-interface/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存弹性配比与异构接口资料供后续设计复用。 | [STATUS](surveys/elastic-freq-spatial-interface/STATUS.md) |
 | [并行方向 3 · DCT+残差 vs 特征金字塔](surveys/freq-vs-feature-pyramid-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存频域与金字塔机制对照及单卡探针设计。 | [STATUS](surveys/freq-vs-feature-pyramid-vtc/STATUS.md) |
-| [工业异常检测中的 MLLM 视觉 Token 压缩](surveys/industrial-anomaly-and-visual-compression/README.md) | 已完成 | 2026-12-15 | 2026-12-15 | not-run | 决定是否先验证报警前高清重读，并确定独立确认样本和正常参考权限。 | [STATUS](surveys/industrial-anomaly-and-visual-compression/STATUS.md) |
+| [工业异常检测中的 MLLM 视觉 Token 压缩](surveys/industrial-anomaly-and-visual-compression/README.md) | 已完成 | 2026-12-15 | 2026-12-17 | not-run | 根据 E006 配对结果复核工业选点与评分公式，另议高清重读与独立确认样本。 | [STATUS](surveys/industrial-anomaly-and-visual-compression/STATUS.md) |
 | [并行方向 4 · 超越 Haar 的小波与几何变换压缩](surveys/wavelet-geometric-vtc/README.md) | 已完成 | 2026-12-02 | 2026-12-02 | not-run | 留存小波与几何变换的分册、证据卡和复用入口。 | [STATUS](surveys/wavelet-geometric-vtc/STATUS.md) |
 
 ## 历史归档（5）

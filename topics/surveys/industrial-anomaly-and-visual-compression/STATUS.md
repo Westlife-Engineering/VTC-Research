@@ -5,24 +5,26 @@ category: survey
 status: completed
 execution_milestone: not-run
 started: '2026-12-15'
-updated: '2026-12-15'
-next_step: 决定是否先验证报警前高清重读，并确定独立确认样本和正常参考权限。
+updated: '2026-12-17'
+next_step: 根据 E006 配对结果复核工业选点与评分公式，另议高清重读与独立确认样本。
 ---
 
 # 当前裁决
 
-**2026-12-15 · Tier 1＋Tier 2 调研收口。** 完成[四份分册](README.md)与[方法设计建议](designs/01-工业视觉压缩论文实验设计建议.md)。优先验证同位置原图重读能否胜过低清放大和等时缩图。双图匹配和局部对齐为有条件备选。尚未立项，未锁新实验方案，未继承执行授权。
+**2026-12-17 · Tier 1＋Tier 2 专项补查完成。** [05 竞争算法与复现可行性](literature/05-工业视觉Token压缩竞争算法与复现可行性.md) 补齐 AnoPrune 单图与热图对照、ADoRe 匿名原稿、KeepAD 选点差异及源码和权重核查。若主张工业选点优势，优先补 PatchCore 热图选点。若主张公式创新，先拆清 ST 与 MMR 的等价条件。五类对照已纳入 [E006 计划](../../projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/PLAN.md)，尚未运行。
+
+**2026-12-15 · 初次调研。** 原[四份分册](README.md)与[方法设计建议](designs/01-工业视觉压缩论文实验设计建议.md)提出同位置原图重读、双图匹配和局部对齐。高清重读仍需另行立项。
 
 | 轴 | 已核验范围 | 未核项 |
 |---|---|---|
 | Literature | 核心文献 `partial`，分册注明方法、表、附录和版本。仅摘要或项目入口者按 `screened` | 未做穷尽式引文计量。VMAD 刊版勘误和部分近期作者稿发表状态待查 |
 | Code | [协议册](literature/04-竞争方法与实验对比协议.md)与[评测册](literature/03-Benchmark与评价指标.md)列出已核核心路径、入口及 SHA | AnoPrune 同名库身份及实现、KeepAD 发布物、VMAD 适配路径、ADOPD 评测缺项。其他未列固定路径者 `unchecked` |
 | Resources | `requirements-listed`，缺直接实现者 `blocked`。旧 Qwen 及图像锁只作历史索引 | 未验收任何新环境、模型或数据。许可、实际修订、逐件跨库重叠、MMR-AD 多框匹配及 VisA 发布尺寸分布待核 |
-| Execution | `not-run`，latest_run `n/a` | 无新预测、训练、吞吐或延迟。[原项目](../../projects/industrial-visual-routing/STATUS.md)的 E005 仍为静态准备 |
+| Execution | `not-run`，latest_run `n/a` | 专题无新预测、训练、吞吐或延迟。[原项目](../../projects/industrial-visual-routing/STATUS.md)的 E005 已完成，E006 尚在静态准备 |
 
 ## 自查与纠错
 
-本轮为作者自查，未引入独立终审。以一手正文、固定源码和仓内汇总表抽查。未重新校验服务器私有原始样本。
+2026-12-17 对 05 册的论文和公式进行了独立抽查。已回查 AnoPrune 常数图预算、KeepAD 早退计时、ADoRe 大缺陷容量下界和 MMR 归一化。ADoRe 最新修订与决定、VMAD 勘误正文仍待核。以下为 2026-12-15 初次调研的作者自查记录，未重新校验服务器私有原始样本。
 
 | 初始疑问 | 复核位置与修订 | 状态 |
 |---|---|---|

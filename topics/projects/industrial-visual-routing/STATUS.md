@@ -5,11 +5,13 @@ category: project
 status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-14'
-updated: '2026-12-15'
-next_step: 保留静态正常先验，在新批次核验局部连续选点与判分，不扩大当前动态抑制。
+updated: '2026-12-17'
+next_step: 在 gpu41 独立工作树实现 E006 的 64 项配置，先核验五个历史对照并小试。
 ---
 
 # 当前状态
+
+**2026-12-17 · [E006 实验计划](experiments/E006-diversity-anomaly-suppression/PLAN.md)**　Tier 2 协议已登记，尚未实现或运行。沿用 ST，分别检验[多样性、异常度与抑制强度](IDEAS.md)的参数曲线。先看同一压缩预算下的检出和误报，补入五类选点和评分对照，另列 PatchCore 与 AnomalyDINO 的独立报警结果。保留 E005 的负结果。独立新样本确认、调整异常权重或覆盖定义、扩大文献调研均待本轮复盘。上方里程碑来自 E001–E005。
 
 **2026-12-15 · [E005 实机报告](experiments/E005-divprune-anomaly-routing/REPORT.md)**　gpu41 的 Tier 3 单轮验收完成。固定 7B、672²、192 行，动态抑制比同权静态加权少检出 25/722 张微小缺陷，少误报 5/962 张正常图。配对召回差 −3.46 个百分点，95% 区间 [−5.96, −0.14]。工程执行通过，研究条件未达标。当前不扩大 DY。保留 AN、ST 与 V 的对照，在新批次区分连续覆盖、局部信息与判分的作用，另行设计和授权。见[证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。
 

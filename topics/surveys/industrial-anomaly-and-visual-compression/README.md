@@ -1,5 +1,7 @@
 # 工业异常检测中的 MLLM 视觉 Token 压缩
 
+**评审 E006 先读 [05 竞争算法与复现可行性](literature/05-工业视觉Token压缩竞争算法与复现可行性.md)。** 单图报警先对齐 AnoPrune 附表 C，再看附表 D 的 PatchCore 热图选点。评分公式重点对照 IDPruner 的 MMR 与 KeepAD 的分层选点。[公式与创新风险](literature/05-工业视觉Token压缩竞争算法与复现可行性.md#score) · [ADoRe 原稿及工业竞品](literature/05-工业视觉Token压缩竞争算法与复现可行性.md#industry) · [代码核查](literature/05-工业视觉Token压缩竞争算法与复现可行性.md#code) · [基线分级](literature/05-工业视觉Token压缩竞争算法与复现可行性.md#recommend)
+
 **首选问题是哪些缺陷值得在报警前回到原图重读。** 正常库选点、参考图抽样、按题裁图和工业工具式放大都已有直接近邻。更有辨识度的贡献，是在相同误报与实际响应时间下，把有限像素和语言入口预算用在能改变判决的地方，并证明它对定位和诊断问答有用。固定工位只要判废，先比较专用模型和小模型筛查后转交的级联。
 
 [论文实验设计建议](designs/01-工业视觉压缩论文实验设计建议.md) · [静态协议](literature/04-竞争方法与实验对比协议.md) · [当前核验边界](STATUS.md)
@@ -12,6 +14,7 @@
 | 哪些想法已有先例 | [02 工业多模态大模型与视觉压缩](literature/02-工业多模态大模型与视觉压缩.md) | AnoPrune 的五任务、提示消融和共同错答。KeepAD 与 VMAD 的插点。工业宿主、高清重读与多图压缩 |
 | 不同任务的分母和参考权限如何分开 | [03 Benchmark 与评价指标](literature/03-Benchmark与评价指标.md) | 图级报警、像素、同件多视角、MMAD 七任务与 BBox，正常图库和母图泄漏 |
 | 哪些代码可以对齐 | [04 竞争方法与实验对比协议](literature/04-竞争方法与实验对比协议.md) | 固定 SHA、原实现和移植差异。读图、选点、提示、评分与时延边界 |
+| E006 应该和谁比 | [05 工业视觉 Token 压缩竞争算法与复现可行性](literature/05-工业视觉Token压缩竞争算法与复现可行性.md) | AnoPrune 表 3 和附表 C、D、I，KeepAD、ADoRe、Fast-ZSAD、VMAD，视频算法移植，原作权重和评分器 |
 | 何时停止优化选点 | [设计建议 §1–5](designs/01-工业视觉压缩论文实验设计建议.md) | 先证伪尺度、邻域、表征与输出契约，再在重读、配对参考和局部对齐中选一条 |
 
 ## 四个本地事实，四项外部约束
@@ -25,7 +28,7 @@
 | [计时分解](../../projects/industrial-visual-routing/FINDINGS.md)显示 SDPA 下 3B 读数 C 仅净省约 4 ms，Q 成本超过节省。7B C 首词省 13.1%，固定 64 ID 全程省 2.7% | 语言和视觉实际内核分开查。等时保形缩图、裁块、预处理后判分和自然生成分开验收 |
 | [读数与缺陷](../../projects/industrial-visual-routing/FINDINGS.md)中 7B 完整输入换 SDPA，里程表整串 8.12%→3.37%，数值 24.69%→44.27% | 读数受小数点与格式影响。报警读首位置候选。工业问答要逐类看答案、定位与证据，读数只作迁移压力测试 |
 
-[E005](../../projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/PLAN.md)研究 672² 固定输入、576→192 行的动态异常覆盖，尚未运行。本专题面向后续方法选题，保留 E005 的参数、划分和判断门槛。新增设计需另行决定。
+[E005 已完成](../../projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/REPORT.md)。在 672² 固定输入、576→192 行下，VisA 微小缺陷的动态抑制比同权静态加权少检出 25 张，少误报 5 张。[E006 计划](../../projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/PLAN.md) 将多样性、异常度和抑制强度分开检验，尚未运行。05 册提出的五类补充比较已纳入计划。
 
 ## 检索与复用
 

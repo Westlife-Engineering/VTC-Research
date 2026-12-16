@@ -6,7 +6,11 @@
 
 相关调研见[工业异常检测中的 MLLM 视觉 Token 压缩](../../surveys/industrial-anomaly-and-visual-compression/README.md)，涵盖正常参考、微小缺陷重读、竞争方法与公平评测。
 
-**当前实验**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。下一步优先核验静态正常先验与连续选区。以下导引和原归档对应 E001–E004。
+**研究思路**　[从一条划痕看懂 11 种选点方法](IDEAS.md) · [历次实验发现](FINDINGS.md)
+
+**当前计划**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/PLAN.md)固定 192 个视觉 token，比较各方法的参数曲线，另列工业专用检测器。已纳入五类补充对照，共 64 项配置，尚未运行。
+
+**最近完成**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。以下导引和原归档对应 E001–E004。
 
 - [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)
 - [当前状态](STATUS.md)、[实验登记](experiments/README.md)、[资产与实现](ASSETS.md)、[复验入口](REPRODUCE.md)和[复核记录](REVIEW.md)
