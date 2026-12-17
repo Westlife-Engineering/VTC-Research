@@ -1,6 +1,6 @@
 # 工业视觉 Routing 的证据边界
 
-实测为 local-measurement，研究建议为 workspace-inference。适用范围为 gpu41 上的两个冻结 Qwen2.5-VL-Instruct 检查点、指定提示、四库图像级任务和本机移植。分数差均在相同图像上配对。主比较见[工业结果](experiments/E003-industrial-quality/REPORT.md)，本页不以单次最高点作选型依据。
+实测为 local-measurement，研究建议为 workspace-inference。适用范围为 gpu41 上的两个冻结 Qwen2.5-VL-Instruct 检查点、指定提示、四库图像级任务和本机移植。第 11 节另含两项外部检测器及三项热图选点系统。分数差均在相同图像上配对。主比较见[工业结果](experiments/E003-industrial-quality/REPORT.md)与 [E006 对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md)，本页不以单次最高点作选型依据。
 
 ## 1　ERC 的方向需要按宿主和任务复核
 
@@ -75,3 +75,11 @@ VisA 的 249 张共同漏检图中，每图都有一种 192 行的选择能覆�
 [E005](experiments/E005-divprune-anomaly-routing/REPORT.md) 固定 7B SDPA、直接缩放 672² 和 192 个视觉 token。在 VisA 的 722 张微小缺陷图中，动态抑制与同权静态加权各有 709 张至少选到一格目标，共同命中 698 张。选全相交格的图数从静态的 284 降至动态的 87。实际报警救回 26 张、丢失 51 张，召回差 −3.46 个百分点，重校准的 95% 区间为 [−5.96, −0.14]。正常图少误报 5/962。两臂同时全选的 83 张中，仍有 32 张共同漏报。[配对区间](experiments/E005-divprune-anomaly-routing/results/intervals.csv) · [交叉计数](experiments/E005-divprune-anomaly-routing/results/retention_pairs.csv)
 
 **启示**　在固定预算下优先验证是否应保留同一小区域内的相邻格。简单的异常优先选择在本批比 DivPrune 净多检出 30 张，用测试正常分数插值到相同 5% 误报率时，召回差的区间仍跨零。先用独立批次确认正常先验，再判断是否值得改变局部配额或读出。覆盖和决定共变，现有数据不足以给出因果解释。[补充对照](experiments/E005-divprune-anomaly-routing/results/paired_checks.csv)
+
+## 11　残差方向值得复验，提升定位不能保证报警
+
+[E006](experiments/E006-diversity-anomaly-suppression/REPORT.md) 的 46 个参数配置中，只有 D1 残差方向有相邻两档通过 VisA 主筛查。5 和 10 个正常近邻分别检出 286、288 张微小缺陷，误报 57、52 张。10 近邻对 ST 救回 33 张、丢失 20 张，净增 13 张的逐项 95% 区间为 [−13, 26.025]。去掉 candle 后与 AN 检出数相同。MVTec AD 上，10 近邻比 ST 多检出 11 张 [−3, 17]，5 近邻只多 3 张 [−5, 11]。测试参与过选题，未经独立批次复验。[全参数对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [配对区间](experiments/E006-diversity-anomaly-suppression/results/paired_intervals.csv)
+
+在同一批 722 张 VisA 微小图上，AN16 比 ST 多 198 张选全相交格，只多报警 2 张。AP192 在 AN16 的信号上加参考相似性权重，选全图少 29 张，实际多检出 22 张，按 5% 测试误报率插值时顺序反转。外部系统中，AnomalyDINO672 直接检测为 359 张，DINO192 用同源热图选原 Qwen 行则为 285 张，后者有 311 张选全仍漏报。外部骨干和读出属于系统对照。[覆盖与报警](experiments/E006-diversity-anomaly-suppression/results/mechanisms/localization_to_alarm.csv) · [工作点](experiments/E006-diversity-anomaly-suppression/results/statistics/interpolation.csv)
+
+**启示**　复验时同时固定产品、批次、正常库、入口预算、比较对象和阈值规则。保留纯异常选点、参考加权和专家直接检测，逐图区分信号排序、选中范围和实际报警。当前证据不足以主张同宿主或工业检测领先。

@@ -1,0 +1,4706 @@
+{
+  "acceptance": {
+    "arms": 64,
+    "artifact_bytes": 8033219,
+    "bootstrap": 2000,
+    "end_utc": "2026-12-17T03:30:17.326+00:00",
+    "files": 48,
+    "manifest_sha256": "c58086ae8fafd4666a6834cb88f0f7d0734ad2051a1026b9218c6fd7fe33dfb7",
+    "receipt_sha256": "246d51619d7afeefbee09641b103b57b672ef9319dba698aaa97745d4d96298d",
+    "screen_passes_VisA": [
+      "D1_neighbors_5",
+      "D1_neighbors_10",
+      "D2_slope_1p5",
+      "A3_mid_weight_0p75",
+      "B_progress_linear_max_0p2"
+    ],
+    "seed": 42,
+    "start_utc": "2026-12-17T03:28:41.354+00:00",
+    "tag": "analysis-MVTec"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065",
+  "command": "source /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh && /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/analysis6.py MVTec",
+  "config_hash": "901ccdb7b2120343cc568c1796d03ef8adbd1561a0b837a2dc836c762e40c12e",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065/config.json",
+  "dataset_revision": {
+    "MVTec": {
+      "manifest_sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+    }
+  },
+  "environment": {
+    "backend": "SDPA",
+    "engine_sha256": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b",
+    "expert_freeze_sha256": "30476ef476f545c74f265db4853c8f31e03e6944e5be9fffd58bd4f2fd854df0",
+    "freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "3.10.18",
+    "script": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "1145060212969789af638be59c8560a9ef1f981f5c1278094b105c306b0b7fcb",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "c58086ae8fafd4666a6834cb88f0f7d0734ad2051a1026b9218c6fd7fe33dfb7",
+      "size_bytes": 8232,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "246d51619d7afeefbee09641b103b57b672ef9319dba698aaa97745d4d96298d",
+      "size_bytes": 8118,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065/accepted.json"
+    }
+  ],
+  "evidence_index_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065.json",
+  "execution_source": {
+    "release_sha256": "c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "release_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "scope": "analysis and audit sources"
+  },
+  "experiment_id": "E006",
+  "git_commit": "1abc5c96142d351597480445ed64cf8f4562d4c9",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu": "AMD EPYC 7742",
+    "gpus": [],
+    "host": "gpu41",
+    "mode": "CPU"
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "D",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 73
+    },
+    {
+      "arm": "D",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "D",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 864
+    },
+    {
+      "arm": "D",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5934959349593496
+    },
+    {
+      "arm": "D",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6868044515103339
+    },
+    {
+      "arm": "D",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "D",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9032411575375908
+    },
+    {
+      "arm": "D",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9534393676505903
+    },
+    {
+      "arm": "V",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 65
+    },
+    {
+      "arm": "V",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "V",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 803
+    },
+    {
+      "arm": "V",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5284552845528455
+    },
+    {
+      "arm": "V",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6383147853736089
+    },
+    {
+      "arm": "V",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "V",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8857297623669812
+    },
+    {
+      "arm": "V",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9443671885628692
+    },
+    {
+      "arm": "AN",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "AN",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "AN",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 836
+    },
+    {
+      "arm": "AN",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "AN",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6645468998410174
+    },
+    {
+      "arm": "AN",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "AN",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8985355302994869
+    },
+    {
+      "arm": "AN",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9499678498902349
+    },
+    {
+      "arm": "ST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 66
+    },
+    {
+      "arm": "ST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "ST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 824
+    },
+    {
+      "arm": "ST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5365853658536586
+    },
+    {
+      "arm": "ST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6550079491255962
+    },
+    {
+      "arm": "ST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "ST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9027341106627668
+    },
+    {
+      "arm": "ST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.953251050485001
+    },
+    {
+      "arm": "DY",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "DY",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "DY",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 822
+    },
+    {
+      "arm": "DY",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "DY",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6534181240063593
+    },
+    {
+      "arm": "DY",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "DY",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8930292134313834
+    },
+    {
+      "arm": "DY",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9484861105304218
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "AN16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "AN16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 820
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "AN16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6518282988871225
+    },
+    {
+      "arm": "AN16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "AN16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.896662684235365
+    },
+    {
+      "arm": "AN16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.951448774627648
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "AP192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "AP192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 825
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "AP192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6558028616852146
+    },
+    {
+      "arm": "AP192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "AP192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8973709143337317
+    },
+    {
+      "arm": "AP192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9520118105971878
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 66
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 824
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5365853658536586
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6550079491255962
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9027341106627668
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.953251050485001
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 842
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6693163751987281
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8977637119719557
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9492603517411694
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 78
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 20
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 846
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6341463414634146
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6724960254372019
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.042826552462526764
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8977317698897828
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9513978938935731
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 813
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6462639109697933
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8807957772442975
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9407451049642472
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 78
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 23
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 863
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6341463414634146
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6860095389507154
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.04925053533190578
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.902272207650084
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9531231664787486
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 75
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 19
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 838
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6097560975609756
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6661367249602543
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.04068522483940043
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9051461419014504
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9544702425608221
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 840
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6677265500794912
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8988770151625415
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9517604429798824
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 827
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6573926868044515
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8994420876469003
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9518275594269029
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 830
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6597774244833068
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9003571736596799
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.949633240284024
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 77
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 841
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6260162601626016
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6685214626391097
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9006002392533335
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9511401316026832
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 830
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6597774244833068
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9015517612015681
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9521820175529345
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 66
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 834
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5365853658536586
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6629570747217806
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8993420111622777
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9514603952750493
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 848
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6740858505564388
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9021703862013891
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9519533070857958
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 847
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6732909379968204
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9005887270298083
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9517269962048978
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 73
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 13
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 848
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5934959349593496
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6740858505564388
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.027837259100642397
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9112501624214782
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9585847809636128
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 836
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6645468998410174
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9059263044969341
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9543908051320252
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 851
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6764705882352942
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9107405948291802
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9572679027824779
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 826
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6565977742448331
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9054715005260775
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9537436831364992
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 70
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 834
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5691056910569106
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6629570747217806
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9036338269365866
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9536185425793983
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 836
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6645468998410174
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.90114553813313
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.949589743169533
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 835
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6637519872813991
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9010459007064197
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9505807100749583
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 849
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6748807631160573
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9023686737250639
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9504611643412415
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 835
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6637519872813991
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9018535113796577
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9506226259029519
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 76
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 22
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 832
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6178861788617886
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6613672496025437
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.047109207708779445
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.905036134995872
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9547704812872994
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 829
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6589825119236884
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8997176574069038
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9518761338335782
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 70
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 21
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 852
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5691056910569106
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6772655007949125
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.044967880085653104
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9043647244709726
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9542681553616181
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 73
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 13
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 815
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5934959349593496
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6478537360890302
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.027837259100642397
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8978024501931892
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9520855168157657
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 839
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6669316375198728
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8974364117949385
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9513942005354434
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 66
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 827
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5365853658536586
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6573926868044515
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9020924635826947
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9536635385112088
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 828
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6581875993640699
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9001861338728522
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9513003757841737
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 70
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 837
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5691056910569106
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.665341812400636
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9034648937886124
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9537191207375239
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 70
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 840
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5691056910569106
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6677265500794912
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8986812326063283
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9494263178898613
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 73
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 855
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5934959349593496
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6796502384737679
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8976259285612115
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9503978608003482
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 845
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6717011128775835
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9011939964392258
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9513680385994607
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 856
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6804451510333863
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9008164415042367
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9519062305400074
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 13
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 848
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6740858505564388
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.027837259100642397
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9076284758876614
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9554002979678733
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 851
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6764705882352942
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9052815693363042
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9546286229241908
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 844
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.670906200317965
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8999383196159507
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.951404662329294
+    },
+    {
+      "arm": "B1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "B1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 17
+    },
+    {
+      "arm": "B1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 842
+    },
+    {
+      "arm": "B1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "B1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6693163751987281
+    },
+    {
+      "arm": "B1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03640256959314775
+    },
+    {
+      "arm": "B1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.900263403157583
+    },
+    {
+      "arm": "B1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9522612918326927
+    },
+    {
+      "arm": "B2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "B2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "B2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 826
+    },
+    {
+      "arm": "B2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "B2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6565977742448331
+    },
+    {
+      "arm": "B2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "B2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9022215236258951
+    },
+    {
+      "arm": "B2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9529304732329849
+    },
+    {
+      "arm": "B3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "B3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "B3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 852
+    },
+    {
+      "arm": "B3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "B3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6772655007949125
+    },
+    {
+      "arm": "B3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "B3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9041484191919799
+    },
+    {
+      "arm": "B3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.953499741289686
+    },
+    {
+      "arm": "B5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 71
+    },
+    {
+      "arm": "B5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "B5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 842
+    },
+    {
+      "arm": "B5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5772357723577236
+    },
+    {
+      "arm": "B5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6693163751987281
+    },
+    {
+      "arm": "B5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "B5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9022925943464462
+    },
+    {
+      "arm": "B5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9527613021264879
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 838
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6661367249602543
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8971827803602633
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9502122704511391
+    },
+    {
+      "arm": "B4",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "B4",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 18
+    },
+    {
+      "arm": "B4",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 845
+    },
+    {
+      "arm": "B4",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "B4",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6717011128775835
+    },
+    {
+      "arm": "B4",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.03854389721627409
+    },
+    {
+      "arm": "B4",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.90549040914726
+    },
+    {
+      "arm": "B4",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9547274303173776
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 20
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 856
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6804451510333863
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.042826552462526764
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.902262599017785
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9519912359369804
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 73
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 19
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 853
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5934959349593496
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.678060413354531
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.04068522483940043
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9051107604530771
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9542281195878256
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 850
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6756756756756757
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9057535590350738
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9546003477235832
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 72
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 822
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5853658536585366
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6534181240063593
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8940920115112905
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9503116894441956
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 68
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 812
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5528455284552846
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6454689984101749
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8989882417066328
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9522493989116502
+    },
+    {
+      "arm": "B6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 69
+    },
+    {
+      "arm": "B6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "B6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 835
+    },
+    {
+      "arm": "B6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5609756097560976
+    },
+    {
+      "arm": "B6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6637519872813991
+    },
+    {
+      "arm": "B6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "B6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9042718995706907
+    },
+    {
+      "arm": "B6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9544631312865236
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 70
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 15
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 830
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5691056910569106
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6597774244833068
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.032119914346895075
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9031800118526949
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.954491797124487
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 75
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 12
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 851
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6097560975609756
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6764705882352942
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.02569593147751606
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9015268833550415
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9527801385976293
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 63
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 1041
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.5121951219512195
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.8275039745627981
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.1006423982869379
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9606415653435746
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9837532947760362
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 79
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 1167
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6422764227642277
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9276629570747218
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.08565310492505353
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9841665653014947
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9925109073341506
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "DINO192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 21
+    },
+    {
+      "arm": "DINO192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 855
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "DINO192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6796502384737679
+    },
+    {
+      "arm": "DINO192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.044967880085653104
+    },
+    {
+      "arm": "DINO192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9068728577696005
+    },
+    {
+      "arm": "DINO192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9558501266653544
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 76
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 16
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 854
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6178861788617886
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6788553259141494
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.034261241970021415
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9057821173951619
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9554473543356985
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 74
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 14
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "images",
+      "value": 852
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6016260162601627
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.6772655007949125
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.029978586723768737
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9084445264220822
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "proportion",
+      "value": 0.9559518674724264
+    }
+  ],
+  "model_revision": {
+    "external_assets_sha256": "f128640bc7332faea7153675bfae8658c7ac8aba1bd48c03cbf8c0cf2bd20675",
+    "external_protocol": "853bee7d4fb2e22b546519180c51dedf8368e0bd091b003e5f0e63a04920e4a9",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261217T020823Z-gpu41-768c410b179c42b48a1230cff9770195",
+    "20261216T225705Z-gpu41-f33c592245604e3c98b339ea0745bc15",
+    "20261217T015520Z-gpu41-591835598608412ba43eff53b8331dd8",
+    "20261216T212628Z-gpu41-1fc4f81f68e94ab4afb7819b2ff5adc9",
+    "20261216T204634Z-gpu41-8f4544eeeb964431b5aa60cd7e37c935",
+    "20261216T223411Z-gpu41-d28286785e1a48e389a216360a01d143",
+    "20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe"
+  ],
+  "receipt_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065/accepted.json",
+  "run_id": "20261217T032841Z-gpu41-fcf48a8dfa7948338f25e6541d02d065",
+  "science_snapshot": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "science_stamp": "7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523",
+  "split": "cal-test",
+  "status": "passed",
+  "working_tree_hash": "d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523"
+}

@@ -1,5 +1,7 @@
 # gpu41 复验入口
 
+请按实验选择执行树。[E006 复验与逐例读回](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md) · [E005 原始证据核查](experiments/E005-divprune-anomaly-routing/README.md)。以下命令对应 E001–E004 的历史归档。
+
 ## 最短检查
 
 在机器本人目录中执行。下列命令读取这次的原件，默认不启动 GPU。所有相对路径从独立工作树根目录起算。

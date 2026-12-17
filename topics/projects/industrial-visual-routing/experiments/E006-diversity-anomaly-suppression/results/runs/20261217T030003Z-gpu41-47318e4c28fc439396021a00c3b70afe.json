@@ -1,0 +1,4705 @@
+{
+  "acceptance": {
+    "arms": 64,
+    "artifact_bytes": 7619567,
+    "bootstrap": 2000,
+    "end_utc": "2026-12-17T03:02:17.587+00:00",
+    "files": 51,
+    "manifest_sha256": "d6b5343c9e7092fbd47852b11ee7bb55ecdd366f47eee7392535ada24acbd078",
+    "receipt_sha256": "c93c49a01eb9c46140724b9c7333b3117e67b82eef7c89b47c46bac0994b4efc",
+    "screen_passes_VisA": [
+      "D1_neighbors_5",
+      "D1_neighbors_10",
+      "D2_slope_1p5",
+      "A3_mid_weight_0p75",
+      "B_progress_linear_max_0p2"
+    ],
+    "seed": 42,
+    "start_utc": "2026-12-17T03:00:03.815+00:00",
+    "tag": "analysis-VisA"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe",
+  "command": "source /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh && /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/analysis6.py VisA",
+  "config_hash": "2d94ec95a3652c76030cc97c0a31289cd15807a137f53bbfc6cc4a9319e7b34e",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe/config.json",
+  "dataset_revision": {
+    "VisA": {
+      "manifest_sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+    }
+  },
+  "environment": {
+    "backend": "SDPA",
+    "engine_sha256": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b",
+    "expert_freeze_sha256": "30476ef476f545c74f265db4853c8f31e03e6944e5be9fffd58bd4f2fd854df0",
+    "freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "3.10.18",
+    "script": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "1145060212969789af638be59c8560a9ef1f981f5c1278094b105c306b0b7fcb",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "d6b5343c9e7092fbd47852b11ee7bb55ecdd366f47eee7392535ada24acbd078",
+      "size_bytes": 8728,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "c93c49a01eb9c46140724b9c7333b3117e67b82eef7c89b47c46bac0994b4efc",
+      "size_bytes": 8568,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe/accepted.json"
+    }
+  ],
+  "evidence_index_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe.json",
+  "execution_source": {
+    "release_sha256": "c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "release_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "scope": "analysis and audit sources"
+  },
+  "experiment_id": "E006",
+  "git_commit": "1abc5c96142d351597480445ed64cf8f4562d4c9",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu": "AMD EPYC 7742",
+    "gpus": [],
+    "host": "gpu41",
+    "mode": "CPU"
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "D",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 287
+    },
+    {
+      "arm": "D",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "D",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 579
+    },
+    {
+      "arm": "D",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3975069252077562
+    },
+    {
+      "arm": "D",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4825
+    },
+    {
+      "arm": "D",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.04885654885654886
+    },
+    {
+      "arm": "D",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7640740786578658
+    },
+    {
+      "arm": "D",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.809966447172627
+    },
+    {
+      "arm": "V",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 251
+    },
+    {
+      "arm": "V",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 61
+    },
+    {
+      "arm": "V",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 523
+    },
+    {
+      "arm": "V",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3476454293628809
+    },
+    {
+      "arm": "V",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.43583333333333335
+    },
+    {
+      "arm": "V",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.06340956340956341
+    },
+    {
+      "arm": "V",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7596350660066006
+    },
+    {
+      "arm": "V",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7950504546649847
+    },
+    {
+      "arm": "AN",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 281
+    },
+    {
+      "arm": "AN",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "AN",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 567
+    },
+    {
+      "arm": "AN",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.389196675900277
+    },
+    {
+      "arm": "AN",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4725
+    },
+    {
+      "arm": "AN",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "AN",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7772631738173817
+    },
+    {
+      "arm": "AN",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.806764242387557
+    },
+    {
+      "arm": "ST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 275
+    },
+    {
+      "arm": "ST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "ST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 564
+    },
+    {
+      "arm": "ST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3808864265927978
+    },
+    {
+      "arm": "ST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.47
+    },
+    {
+      "arm": "ST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "ST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7791286578657867
+    },
+    {
+      "arm": "ST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8092008563129932
+    },
+    {
+      "arm": "DY",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 250
+    },
+    {
+      "arm": "DY",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 50
+    },
+    {
+      "arm": "DY",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 528
+    },
+    {
+      "arm": "DY",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3462603878116344
+    },
+    {
+      "arm": "DY",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.44
+    },
+    {
+      "arm": "DY",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05197505197505198
+    },
+    {
+      "arm": "DY",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7703139851485149
+    },
+    {
+      "arm": "DY",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7996460354761497
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 277
+    },
+    {
+      "arm": "AN16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 50
+    },
+    {
+      "arm": "AN16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 571
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.38365650969529086
+    },
+    {
+      "arm": "AN16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.47583333333333333
+    },
+    {
+      "arm": "AN16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05197505197505198
+    },
+    {
+      "arm": "AN16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7788883113311331
+    },
+    {
+      "arm": "AN16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8164684789449442
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 299
+    },
+    {
+      "arm": "AP192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "AP192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 596
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.41412742382271467
+    },
+    {
+      "arm": "AP192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.49666666666666665
+    },
+    {
+      "arm": "AP192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "AP192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7795907315731573
+    },
+    {
+      "arm": "AP192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8182274572549114
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 275
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 564
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3808864265927978
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.47
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7791286578657867
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8092008563129932
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 266
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 56
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 548
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3684210526315789
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.45666666666666667
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.058212058212058215
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7780464933993398
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8070154859515376
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 282
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 61
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 560
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39058171745152354
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4666666666666667
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.06340956340956341
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7700906215621561
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8059313751768523
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 263
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 539
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.36426592797783935
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.44916666666666666
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.04885654885654886
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7731662541254126
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8048111779362378
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 274
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 567
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37950138504155123
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4725
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05301455301455302
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.763121589658966
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8067759955771029
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 281
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 563
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.389196675900277
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4691666666666667
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7807258938393838
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8128727860688142
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 274
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 557
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37950138504155123
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46416666666666667
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7750244499449946
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8068335953285931
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 273
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 557
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3781163434903047
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46416666666666667
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7801643564356436
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8125276080002736
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 286
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 573
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3961218836565097
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4775
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7795118674367436
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8083234260593044
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 288
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 52
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 573
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3988919667590028
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4775
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05405405405405406
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7853990099009901
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8167753468376032
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 272
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 56
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 561
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3767313019390582
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4675
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.058212058212058215
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7804703795379537
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8104678193376248
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 273
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 56
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 562
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3781163434903047
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4683333333333333
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.058212058212058215
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7783288778877887
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8089878937694251
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 278
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 567
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3850415512465374
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4725
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7779955583058306
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8087914415931389
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 285
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 60
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 574
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39473684210526316
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.47833333333333333
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.062370062370062374
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7773460808580858
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.808565933849496
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 283
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 575
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39196675900277006
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4791666666666667
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7695234460946095
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8042253138156658
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 280
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 61
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 573
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3878116343490305
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4775
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.06340956340956341
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7695541254125412
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8046362132078605
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 276
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 573
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.38227146814404434
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4775
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7719181655665565
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8067314133369005
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 277
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 567
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.38365650969529086
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4725
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7757519251925191
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8088171909342848
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 260
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 52
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 548
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3601108033240997
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.45666666666666667
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05405405405405406
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.773993000550055
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8069862610258904
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 267
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 553
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3698060941828255
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4608333333333333
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7803520764576458
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8092809440283065
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 266
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 553
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3684210526315789
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4608333333333333
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7739324119911991
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8044052262110047
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 278
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 53
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 565
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3850415512465374
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4708333333333333
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.0550935550935551
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7749773652365238
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8066869061052758
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 271
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 50
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 556
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37534626038781166
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4633333333333333
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05197505197505198
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7734797579757976
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8045258691388102
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 274
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 563
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37950138504155123
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4691666666666667
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.04885654885654886
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7731912403740373
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8153611131819373
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 279
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 52
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 573
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3864265927977839
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4775
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05405405405405406
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7763807893289328
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.812665505132049
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 280
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 50
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 569
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3878116343490305
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4741666666666667
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05197505197505198
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7693146589658966
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8098640861632128
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 258
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 529
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3573407202216066
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.44083333333333335
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7676440319031902
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8022158393780386
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 270
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 559
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3739612188365651
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4658333333333333
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7752219334433442
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8057124523114765
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 280
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 568
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3878116343490305
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.47333333333333333
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7737511413641364
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8063993998031321
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 282
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 52
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 572
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39058171745152354
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4766666666666667
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05405405405405406
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7754501237623762
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8122380967600954
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 256
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 548
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3545706371191136
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.45666666666666667
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7639828382838284
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8002845194746152
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 246
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 538
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3407202216066482
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4483333333333333
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7602247249724972
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.794802470158373
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 267
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 556
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3698060941828255
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4633333333333333
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7654639713971397
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7999146368655242
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 263
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 549
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.36426592797783935
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4575
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7637024339933993
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7984760106934329
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 276
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 58
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 565
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.38227146814404434
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4708333333333333
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.060291060291060294
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7721957920792079
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8020201079938073
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 264
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 57
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 557
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3656509695290859
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46416666666666667
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.059251559251559255
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7776959295929592
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8077275792433728
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 273
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 60
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 563
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3781163434903047
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4691666666666667
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.062370062370062374
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7708382425742575
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8042938385765283
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 271
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 61
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 562
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37534626038781166
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4683333333333333
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.06340956340956341
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7767446232123212
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8089053514794077
+    },
+    {
+      "arm": "B1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 276
+    },
+    {
+      "arm": "B1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "B1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 566
+    },
+    {
+      "arm": "B1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.38227146814404434
+    },
+    {
+      "arm": "B1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4716666666666667
+    },
+    {
+      "arm": "B1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "B1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7845312981298131
+    },
+    {
+      "arm": "B1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8116011674970006
+    },
+    {
+      "arm": "B2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 263
+    },
+    {
+      "arm": "B2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "B2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 550
+    },
+    {
+      "arm": "B2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.36426592797783935
+    },
+    {
+      "arm": "B2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4583333333333333
+    },
+    {
+      "arm": "B2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05301455301455302
+    },
+    {
+      "arm": "B2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7783106710671067
+    },
+    {
+      "arm": "B2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8072061339929792
+    },
+    {
+      "arm": "B3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 271
+    },
+    {
+      "arm": "B3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "B3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 560
+    },
+    {
+      "arm": "B3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37534626038781166
+    },
+    {
+      "arm": "B3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4666666666666667
+    },
+    {
+      "arm": "B3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.061330561330561334
+    },
+    {
+      "arm": "B3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7754375000000001
+    },
+    {
+      "arm": "B3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8049355038228616
+    },
+    {
+      "arm": "B5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 264
+    },
+    {
+      "arm": "B5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 56
+    },
+    {
+      "arm": "B5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 554
+    },
+    {
+      "arm": "B5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3656509695290859
+    },
+    {
+      "arm": "B5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46166666666666667
+    },
+    {
+      "arm": "B5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.058212058212058215
+    },
+    {
+      "arm": "B5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.771008910891089
+    },
+    {
+      "arm": "B5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.802606869082389
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 284
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 572
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39335180055401664
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4766666666666667
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.057172557172557176
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.780792794279428
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8092353481627711
+    },
+    {
+      "arm": "B4",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 258
+    },
+    {
+      "arm": "B4",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 60
+    },
+    {
+      "arm": "B4",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 552
+    },
+    {
+      "arm": "B4",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3573407202216066
+    },
+    {
+      "arm": "B4",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46
+    },
+    {
+      "arm": "B4",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.062370062370062374
+    },
+    {
+      "arm": "B4",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7753345572057206
+    },
+    {
+      "arm": "B4",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8029559307915664
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 251
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 541
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3476454293628809
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4508333333333333
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.04781704781704782
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7723325357535754
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8049188882015232
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 268
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 60
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 560
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37119113573407203
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4666666666666667
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.062370062370062374
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7776612073707371
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8054830513552856
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 267
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 61
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 556
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3698060941828255
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4633333333333333
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.06340956340956341
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7698100797579758
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8005207810385432
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 248
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 49
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 527
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.34349030470914127
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.43916666666666665
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05093555093555094
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7699833195819582
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8038905722529015
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 251
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 54
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 531
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3476454293628809
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4425
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.056133056133056136
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7696977172717272
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8030128409945627
+    },
+    {
+      "arm": "B6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 271
+    },
+    {
+      "arm": "B6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 56
+    },
+    {
+      "arm": "B6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 554
+    },
+    {
+      "arm": "B6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37534626038781166
+    },
+    {
+      "arm": "B6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46166666666666667
+    },
+    {
+      "arm": "B6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.058212058212058215
+    },
+    {
+      "arm": "B6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7700006875687567
+    },
+    {
+      "arm": "B6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8028897215773436
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 264
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 50
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 543
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3656509695290859
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4525
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05197505197505198
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7718910616061604
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8058476582860861
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 271
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 557
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.37534626038781166
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.46416666666666667
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05301455301455302
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7752992299229923
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.805285798848219
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 328
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 763
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.45429362880886426
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.6358333333333334
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.0446985446985447
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.886646287128713
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.9035780909484257
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 359
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 53
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 767
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.49722991689750695
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.6391666666666667
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.0550935550935551
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.9165950220022002
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.9096174550474618
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 285
+    },
+    {
+      "arm": "DINO192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "DINO192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 578
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.39473684210526316
+    },
+    {
+      "arm": "DINO192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4816666666666667
+    },
+    {
+      "arm": "DINO192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05301455301455302
+    },
+    {
+      "arm": "DINO192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.774445393289329
+    },
+    {
+      "arm": "DINO192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.815864874332637
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 273
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 565
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3781163434903047
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4708333333333333
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05301455301455302
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7764894526952696
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8177936189737672
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 280
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 49
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "images",
+      "value": 572
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.3878116343490305
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.4766666666666667
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.05093555093555094
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.7729640814081408
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "proportion",
+      "value": 0.8163320824220667
+    }
+  ],
+  "model_revision": {
+    "external_assets_sha256": "f128640bc7332faea7153675bfae8658c7ac8aba1bd48c03cbf8c0cf2bd20675",
+    "external_protocol": "853bee7d4fb2e22b546519180c51dedf8368e0bd091b003e5f0e63a04920e4a9",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261217T012342Z-gpu41-54559590d01648bd8aed43e738f6bfda",
+    "20261216T225648Z-gpu41-22c5014e62934c2189945a9c42650610",
+    "20261217T010757Z-gpu41-b6a3eb8ceb2e41ab802c21af251a7465",
+    "20261216T212628Z-gpu41-1fc4f81f68e94ab4afb7819b2ff5adc9",
+    "20261216T204634Z-gpu41-8f4544eeeb964431b5aa60cd7e37c935",
+    "20261216T223411Z-gpu41-d28286785e1a48e389a216360a01d143"
+  ],
+  "receipt_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe/accepted.json",
+  "run_id": "20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe",
+  "science_snapshot": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "science_stamp": "7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523",
+  "split": "cal-test",
+  "status": "passed",
+  "working_tree_hash": "d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523"
+}

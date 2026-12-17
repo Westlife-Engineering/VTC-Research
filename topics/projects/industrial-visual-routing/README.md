@@ -8,9 +8,9 @@
 
 **研究思路**　[从一条划痕看懂 11 种选点方法](IDEAS.md) · [历次实验发现](FINDINGS.md)
 
-**当前计划**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/PLAN.md)固定 192 个视觉 token，比较各方法的参数曲线，另列工业专用检测器。已纳入五类补充对照，共 64 项配置，尚未运行。
+**最近完成**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/REPORT.md) · [三库 64 项对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [机制与曲线](experiments/E006-diversity-anomaly-suppression/results/README.md) · [实机证据与复验](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md)。VisA 的 11 个预设代表值均未同时超过两项内部参照并满足约束。46 个参数配置有 5 项通过，只有 D1 近邻 5 和 10 相邻通过，微小检出均低于新增对照 AP192。
 
-**最近完成**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。以下导引和原归档对应 E001–E004。
+**前一轮**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。以下导引和原归档对应 E001–E004。
 
 - [完整技术报告](REPORT.md) · [设计启示](FINDINGS.md) · [逐项验收](results/cells.csv) · [PDF 存档](REPORT.pdf)
 - [当前状态](STATUS.md)、[实验登记](experiments/README.md)、[资产与实现](ASSETS.md)、[复验入口](REPRODUCE.md)和[复核记录](REVIEW.md)

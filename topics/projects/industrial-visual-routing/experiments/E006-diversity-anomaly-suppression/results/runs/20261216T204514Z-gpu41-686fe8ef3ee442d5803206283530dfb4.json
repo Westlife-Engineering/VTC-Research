@@ -1,0 +1,88 @@
+{
+  "accept_command": "source /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh && /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/industrial6.py smoke",
+  "acceptance": {
+    "artifact_bytes": 21387895,
+    "count": 16,
+    "direct_scores": 2,
+    "end_utc": "2026-12-16T20:54:15.828+00:00",
+    "files": 82,
+    "manifest_sha256": "5a0a7fb958f6bba841effc34d6b1059920ad6ae50e46d8a5fcc190a8a6491335",
+    "qwen_forwards": 0,
+    "receipt_sha256": "47524a96c794a5c033cae625b8dc5fb9744d417a682df869feae5b97db1d50a5",
+    "selector_orders": 3,
+    "start_utc": "2026-12-16T20:51:33.742+00:00",
+    "tag": "expert-smoke",
+    "teacher_checks": 2
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4",
+  "associated_inference_stamp": "7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "command": "cd /home/zengzx/VTC-Research-routing-E006\nexport PYTHONPATH=/home/zengzx/VTC-Research-routing-E006/.tmp/e006/expert/isolated\nexport PYTHONNOUSERSITE=1\nexport PYTHONDONTWRITEBYTECODE=1\nexport OMP_NUM_THREADS=4\nexport MKL_NUM_THREADS=4\nexport OPENBLAS_NUM_THREADS=4\nexport CUDA_VISIBLE_DEVICES=''\nexport MPLBACKEND=Agg\nexport MPLCONFIGDIR=/home/zengzx/VTC-Research-routing-E006/.tmp/e006/expert/mpl\nexport TMPDIR=/home/zengzx/VTC-Research-routing-E006/.tmp/e006/expert/tmp\nexport XFORMERS_DISABLED=1\n/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B /home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/attempt-001/source/expert.py --assets /home/zengzx/VTC-Research-routing-E006/.tmp/e006/expert --dataset KSDD2 --phase smoke --device cpu --threads 4 --manifest /home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/input.json --output-dir /home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/attempt-001/out --run-id 20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4",
+  "config_hash": "6288c5d2dd85c9367593f153d9c7852620168f017981de8c2d105466c56e1a13",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "manifest_sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8"
+    }
+  },
+  "environment": {
+    "backend": "SDPA",
+    "engine_sha256": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b",
+    "expert_freeze_sha256": "30476ef476f545c74f265db4853c8f31e03e6944e5be9fffd58bd4f2fd854df0",
+    "freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "3.10.18",
+    "script": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "1145060212969789af638be59c8560a9ef1f981f5c1278094b105c306b0b7fcb",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "5a0a7fb958f6bba841effc34d6b1059920ad6ae50e46d8a5fcc190a8a6491335",
+      "size_bytes": 15204,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "47524a96c794a5c033cae625b8dc5fb9744d417a682df869feae5b97db1d50a5",
+      "size_bytes": 18020,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/accepted.json"
+    }
+  ],
+  "evidence_index_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4.json",
+  "execution_source": {
+    "expert_protocol_sha256": "853bee7d4fb2e22b546519180c51dedf8368e0bd091b003e5f0e63a04920e4a9",
+    "release_sha256": "c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "release_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "scope": "CPU expert source snapshot"
+  },
+  "experiment_id": "E006",
+  "git_commit": "1abc5c96142d351597480445ed64cf8f4562d4c9",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu": "AMD EPYC 7742",
+    "gpus": [],
+    "host": "gpu41",
+    "mode": "CPU",
+    "threads_per_worker": 4
+  },
+  "kind": "inference",
+  "metrics": [],
+  "model_revision": {
+    "external_assets_sha256": "f128640bc7332faea7153675bfae8658c7ac8aba1bd48c03cbf8c0cf2bd20675",
+    "external_protocol": "853bee7d4fb2e22b546519180c51dedf8368e0bd091b003e5f0e63a04920e4a9",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261216T204218Z-gpu41-da4569d7baae4acd82f56519587a9cc5"
+  ],
+  "receipt_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/accepted.json",
+  "run_id": "20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261216T204514Z-gpu41-686fe8ef3ee442d5803206283530dfb4/attempt-001/source",
+  "split": "smoke",
+  "status": "passed",
+  "working_tree_hash": "3f0d4f635f19addf68a99d181a495e1c828e871c956d3ddd196064f02c1d6011"
+}

@@ -1,0 +1,4706 @@
+{
+  "acceptance": {
+    "arms": 64,
+    "artifact_bytes": 4303900,
+    "bootstrap": 2000,
+    "end_utc": "2026-12-17T03:46:04.437+00:00",
+    "files": 49,
+    "manifest_sha256": "a8ec61401737c0f27af888786c0d07cf5fbef99779afb4456eaf63203f6e41eb",
+    "receipt_sha256": "99421bcf0b5f5c697fb65b39442f9f30e71a01669073736e2ce959f9c9b652db",
+    "screen_passes_VisA": [
+      "D1_neighbors_5",
+      "D1_neighbors_10",
+      "D2_slope_1p5",
+      "A3_mid_weight_0p75",
+      "B_progress_linear_max_0p2"
+    ],
+    "seed": 42,
+    "start_utc": "2026-12-17T03:45:11.518+00:00",
+    "tag": "analysis-KSDD2"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223",
+  "command": "source /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh && /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u /home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/analysis6.py KSDD2",
+  "config_hash": "48bb00aa3c9fbbcdefd024fb47cd25fe86f58f34e57521bffafbe2493151915d",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223/config.json",
+  "dataset_revision": {
+    "KSDD2": {
+      "manifest_sha256": "e5a3297421b9060a0762fdf3eab60e77a99f862cc177cac9feb7d17319f0c324",
+      "revision": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8"
+    }
+  },
+  "environment": {
+    "backend": "SDPA",
+    "engine_sha256": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b",
+    "expert_freeze_sha256": "30476ef476f545c74f265db4853c8f31e03e6944e5be9fffd58bd4f2fd854df0",
+    "freeze_sha256": "81069e23b4e4ff352b1ddf5b2877d67af536d2d93f2213dc0fc4b22b11a1cab2",
+    "python": "3.10.18",
+    "script": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/runtime.sh",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "1145060212969789af638be59c8560a9ef1f981f5c1278094b105c306b0b7fcb",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "a8ec61401737c0f27af888786c0d07cf5fbef99779afb4456eaf63203f6e41eb",
+      "size_bytes": 8379,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "99421bcf0b5f5c697fb65b39442f9f30e71a01669073736e2ce959f9c9b652db",
+      "size_bytes": 8233,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223/accepted.json"
+    }
+  ],
+  "evidence_index_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/evidence/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223.json",
+  "execution_source": {
+    "release_sha256": "c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "release_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-c540b708fe1b899137382f6af65d9c694d67b8d2300a5f3efa93a7f51a70e068",
+    "scope": "analysis and audit sources"
+  },
+  "experiment_id": "E006",
+  "git_commit": "1abc5c96142d351597480445ed64cf8f4562d4c9",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "cpu": "AMD EPYC 7742",
+    "gpus": [],
+    "host": "gpu41",
+    "mode": "CPU"
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "D",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 1
+    },
+    {
+      "arm": "D",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "D",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "D",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.125
+    },
+    {
+      "arm": "D",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5
+    },
+    {
+      "arm": "D",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.050335570469798654
+    },
+    {
+      "arm": "D",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8327638804148871
+    },
+    {
+      "arm": "D",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5303746882943075
+    },
+    {
+      "arm": "V",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "V",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 55
+    },
+    {
+      "arm": "V",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "V",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "V",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.33636363636363636
+    },
+    {
+      "arm": "V",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.06152125279642058
+    },
+    {
+      "arm": "V",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7837705918242831
+    },
+    {
+      "arm": "V",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.35131459568076484
+    },
+    {
+      "arm": "AN",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "AN",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "AN",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "AN",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "AN",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "AN",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0436241610738255
+    },
+    {
+      "arm": "AN",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8054352247305268
+    },
+    {
+      "arm": "AN",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4862230953945297
+    },
+    {
+      "arm": "ST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "ST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 42
+    },
+    {
+      "arm": "ST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "ST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "ST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4
+    },
+    {
+      "arm": "ST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04697986577181208
+    },
+    {
+      "arm": "ST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8021761236526337
+    },
+    {
+      "arm": "ST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4688827185169517
+    },
+    {
+      "arm": "DY",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "DY",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "DY",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "DY",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "DY",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.35454545454545455
+    },
+    {
+      "arm": "DY",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0447427293064877
+    },
+    {
+      "arm": "DY",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7839383770591825
+    },
+    {
+      "arm": "DY",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4259699510575158
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "AN16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "AN16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "AN16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "AN16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.33636363636363636
+    },
+    {
+      "arm": "AN16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "AN16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8048962782184259
+    },
+    {
+      "arm": "AN16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4454492871509547
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 1
+    },
+    {
+      "arm": "AP192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 38
+    },
+    {
+      "arm": "AP192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "AP192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.125
+    },
+    {
+      "arm": "AP192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "AP192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.042505592841163314
+    },
+    {
+      "arm": "AP192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8087248322147651
+    },
+    {
+      "arm": "AP192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4551250727092323
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 42
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04697986577181208
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8021761236526337
+    },
+    {
+      "arm": "MMR_A_FIRST",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4688827185169517
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 42
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04697986577181208
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8107941834451902
+    },
+    {
+      "arm": "MMR_A_NORM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4771640350067823
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 1
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 54
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.125
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.41818181818181815
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.06040268456375839
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8173988204189546
+    },
+    {
+      "arm": "SETS_VLM",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46594907386562084
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.37272727272727274
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.05704697986577181
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7844264795607078
+    },
+    {
+      "arm": "ADORE_SINGLE",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.3950664657681324
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 33
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.3
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04138702460850112
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7842383567215782
+    },
+    {
+      "arm": "ADORE_RANK",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.38173607834654405
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 38
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.042505592841163314
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8049013626194834
+    },
+    {
+      "arm": "KEEP_GRID",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46892420435996607
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0447427293064877
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.803121822249339
+    },
+    {
+      "arm": "D1_neighbors_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46913667708941786
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 38
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 48
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43636363636363634
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.042505592841163314
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8056030099654261
+    },
+    {
+      "arm": "D1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.48384253484241857
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 48
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43636363636363634
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.040268456375838924
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8104382753711613
+    },
+    {
+      "arm": "D1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4861708631279208
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8106060606060606
+    },
+    {
+      "arm": "D1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.49243879074924335
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04138702460850112
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.807662192393736
+    },
+    {
+      "arm": "D2_slope_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4808798531384225
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04809843400447427
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8052471018913971
+    },
+    {
+      "arm": "D2_slope_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.48395188933445166
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.41818181818181815
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04138702460850112
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8048962782184259
+    },
+    {
+      "arm": "D2_slope_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.493280305843884
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 29
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03243847874720358
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8031319910514542
+    },
+    {
+      "arm": "D2_slope_1p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4845967669131544
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 49
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.05480984340044743
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8072249339027863
+    },
+    {
+      "arm": "D3_high_count_96",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4690420568299299
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 33
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03691275167785235
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8102145617246288
+    },
+    {
+      "arm": "D3_high_count_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4754668094987881
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04586129753914989
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8050132194427496
+    },
+    {
+      "arm": "D3_high_count_144",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4658860036592552
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8045200325401668
+    },
+    {
+      "arm": "D3_high_count_160",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4778186333940151
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 42
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04697986577181208
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.805821639210901
+    },
+    {
+      "arm": "D3_high_count_176",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4932841332292716
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.41818181818181815
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04809843400447427
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8020693512304251
+    },
+    {
+      "arm": "A1_neighbors_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4725640913800299
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.049217002237136466
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8037319503762457
+    },
+    {
+      "arm": "A1_neighbors_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4690540803947292
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.050335570469798654
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7963341468375026
+    },
+    {
+      "arm": "A1_neighbors_10",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.47009096954491636
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.050335570469798654
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7974577994712223
+    },
+    {
+      "arm": "A1_neighbors_20",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4648318356856285
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 30
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.32727272727272727
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03355704697986577
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8123042505592841
+    },
+    {
+      "arm": "A2_block_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4309550866756567
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8008643481797845
+    },
+    {
+      "arm": "A2_block_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42738715027922486
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.42727272727272725
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8021405328452308
+    },
+    {
+      "arm": "A2_block_24",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46858620345585017
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 34
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.3181818181818182
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03803131991051454
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8077842180191174
+    },
+    {
+      "arm": "A2_block_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43805212166159363
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0447427293064877
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8052115110839944
+    },
+    {
+      "arm": "A3_mid_weight_0p25",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46585924438410026
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 29
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.32727272727272727
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03243847874720358
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.801886312792353
+    },
+    {
+      "arm": "A3_mid_weight_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4437134349155481
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04586129753914989
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7988204189546472
+    },
+    {
+      "arm": "A3_mid_weight_0p75",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43522212544606603
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.35454545454545455
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0447427293064877
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.793619076672768
+    },
+    {
+      "arm": "A4_rank_16",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4140896816466324
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.36363636363636365
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04586129753914989
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7980628431970714
+    },
+    {
+      "arm": "A4_rank_32",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4424112831076375
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 40
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.36363636363636365
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04809843400447427
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7979560707748627
+    },
+    {
+      "arm": "A4_rank_64",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.44840036034156616
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.37272727272727274
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0436241610738255
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8013778726865975
+    },
+    {
+      "arm": "A4_rank_128",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.44934495436053135
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 30
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.35454545454545455
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03355704697986577
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8098586536506
+    },
+    {
+      "arm": "A4_rank_256",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.48007224797608755
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 39
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.35454545454545455
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8023845840959934
+    },
+    {
+      "arm": "A5_side_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4435796013649239
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 48
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43636363636363634
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.052572706935123045
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8044793573317063
+    },
+    {
+      "arm": "A5_side_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4639845132290883
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 42
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 48
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43636363636363634
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04697986577181208
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.805547081553793
+    },
+    {
+      "arm": "A5_side_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4779455171509934
+    },
+    {
+      "arm": "B1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "B1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 48
+    },
+    {
+      "arm": "B1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.43636363636363634
+    },
+    {
+      "arm": "B1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04586129753914989
+    },
+    {
+      "arm": "B1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8053335367093757
+    },
+    {
+      "arm": "B1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4835810721229692
+    },
+    {
+      "arm": "B2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 34
+    },
+    {
+      "arm": "B2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "B2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.41818181818181815
+    },
+    {
+      "arm": "B2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03803131991051454
+    },
+    {
+      "arm": "B2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8020642668293675
+    },
+    {
+      "arm": "B2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4762675868764742
+    },
+    {
+      "arm": "B3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 34
+    },
+    {
+      "arm": "B3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "B3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4
+    },
+    {
+      "arm": "B3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03803131991051454
+    },
+    {
+      "arm": "B3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8028676021964612
+    },
+    {
+      "arm": "B3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.46692275440906916
+    },
+    {
+      "arm": "B5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 29
+    },
+    {
+      "arm": "B5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "B5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.32727272727272727
+    },
+    {
+      "arm": "B5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03243847874720358
+    },
+    {
+      "arm": "B5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8013524506813098
+    },
+    {
+      "arm": "B5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.45016774841061125
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.41818181818181815
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.040268456375838924
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8074588163514338
+    },
+    {
+      "arm": "B_progress_linear_max_0p2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4802998069312451
+    },
+    {
+      "arm": "B4",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B4",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "B4",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "B4",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B4",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "B4",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.040268456375838924
+    },
+    {
+      "arm": "B4",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8052318486882245
+    },
+    {
+      "arm": "B4",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.48598955602031974
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.05145413870246085
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.793207240187106
+    },
+    {
+      "arm": "B_progress_linear_max_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.44516521955877697
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 32
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 45
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4090909090909091
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.035794183445190156
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8023083180801301
+    },
+    {
+      "arm": "B_progress_power_mean025_0p5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4809596397884866
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 33
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.03691275167785235
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7980018303843808
+    },
+    {
+      "arm": "B_progress_power_mean025_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.45796154162210606
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 30
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.2727272727272727
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04809843400447427
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7866839536302623
+    },
+    {
+      "arm": "B_local_count_scale_2",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39645883285845435
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 36
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.32727272727272727
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04138702460850112
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7747406955460647
+    },
+    {
+      "arm": "B_local_count_scale_3",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.38575825505170985
+    },
+    {
+      "arm": "B6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 47
+    },
+    {
+      "arm": "B6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "B6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.33636363636363636
+    },
+    {
+      "arm": "B6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.052572706935123045
+    },
+    {
+      "arm": "B6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7804403091315844
+    },
+    {
+      "arm": "B6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4019355300266549
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 44
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 43
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.39090909090909093
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.049217002237136466
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.7833994305470815
+    },
+    {
+      "arm": "B_local_count_scale_6",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4285260606906312
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 25
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 37
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.33636363636363636
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.02796420581655481
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.78899735611145
+    },
+    {
+      "arm": "B_local_count_scale_8",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.45161999778040546
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 5
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 35
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 95
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.625
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8636363636363636
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.039149888143176735
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.9582214765100671
+    },
+    {
+      "arm": "PatchCore224",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8749664402284586
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 3
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 38
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 94
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.375
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8545454545454545
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.042505592841163314
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.9656396176530405
+    },
+    {
+      "arm": "AnomalyDINO672",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8805567575743442
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 1
+    },
+    {
+      "arm": "DINO192",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 41
+    },
+    {
+      "arm": "DINO192",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 52
+    },
+    {
+      "arm": "DINO192",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.125
+    },
+    {
+      "arm": "DINO192",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.4727272727272727
+    },
+    {
+      "arm": "DINO192",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.04586129753914989
+    },
+    {
+      "arm": "DINO192",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8206274150905023
+    },
+    {
+      "arm": "DINO192",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5013553571432824
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 46
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5363636363636364
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.05145413870246085
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8231543624161074
+    },
+    {
+      "arm": "PC_MAP_1",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5241587006506533
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 0
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 51
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "tp",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "images",
+      "value": 59
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "micro_recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.0
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "recall",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.5363636363636364
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "fpr",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.05704697986577181
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "auroc",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.8087502542200529
+    },
+    {
+      "arm": "PC_MAP_5",
+      "name": "ap",
+      "source": "results/quality.csv",
+      "split": "test",
+      "task": "KSDD2",
+      "unit": "proportion",
+      "value": 0.499859675830711
+    }
+  ],
+  "model_revision": {
+    "external_assets_sha256": "f128640bc7332faea7153675bfae8658c7ac8aba1bd48c03cbf8c0cf2bd20675",
+    "external_protocol": "853bee7d4fb2e22b546519180c51dedf8368e0bd091b003e5f0e63a04920e4a9",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [
+    "20261217T023251Z-gpu41-c9e07297cd5c44118e8aae9c0984126e",
+    "20261216T225705Z-gpu41-f70b29c216754a69b7111b7b2ade30ed",
+    "20261217T022324Z-gpu41-4339ce462ce848968579532021c7a873",
+    "20261216T212628Z-gpu41-1fc4f81f68e94ab4afb7819b2ff5adc9",
+    "20261216T204634Z-gpu41-8f4544eeeb964431b5aa60cd7e37c935",
+    "20261216T223411Z-gpu41-d28286785e1a48e389a216360a01d143",
+    "20261217T030003Z-gpu41-47318e4c28fc439396021a00c3b70afe"
+  ],
+  "receipt_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223/accepted.json",
+  "run_id": "20261217T034511Z-gpu41-90212a543c8f4d978bdba88303a3c223",
+  "science_snapshot": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "science_stamp": "7a0002edb7524cdd6554b8ee4c8841e630c15904ed5ff7d94d44a4e2c51fe59b",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E006/.tmp/e006/code/analysis-d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523",
+  "split": "cal-test",
+  "status": "passed",
+  "working_tree_hash": "d6c32b860f84d85253af932514f4c7f6d8f19ca625ef141dadd8ab5d8b70b523"
+}
