@@ -1,0 +1,991 @@
+{
+  "host": "gpu41",
+  "gpu_model": "RTX 3090",
+  "evidence_class": "local-measurement",
+  "recorded_at_utc": "2026-12-18T14:10:33.624371+00:00",
+  "partial": false,
+  "status": "complete",
+  "method": {
+    "gpu_hours": "Sum of closed GPU-assigned process receipt windows, divided by 3600.",
+    "gpu_hours_union": "Per-physical-card union of closed windows. Overlap is assigned to the earlier-starting interval.",
+    "overlap": "Launch and reap timestamps bound process windows. Timestamp overlap alone does not establish simultaneous CUDA execution.",
+    "scope": "Includes startup, model loading, waits inside receipted windows, exit, and failed GPU process attempts. Idle gaps, CPU-only work and predecessor E005 are outside the GPU ledger.",
+    "auxiliary": "Independent model readbacks and the P19 complement handoff have their own receipt windows. Auxiliary receipts identify the GPU UUID and physical card and omit worker PIDs.",
+    "open": "Without an end receipt, hours are unset. Totals in an incomplete ledger cover closed receipts. The last watcher sample includes its own live booking estimate."
+  },
+  "original_summary": {
+    "source": "topics/projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/results/gpu_summary.csv",
+    "hours": 38.068504312502014,
+    "sha256": "fb9e4c1859b84f7ee56bd5ca6b98f3e372f28b2a1006a2379b69470bb0a190ff"
+  },
+  "inventory": {
+    "source": ".tmp/e006/fleet/inventory.json",
+    "sha256": "099d988338290555717037e131dd440d46144957f2db22f4f3586aa6cf83327c"
+  },
+  "historical_scheduled_through_p19": {
+    "computed_gpu_hours": 250.01571696692042,
+    "recorded_gpu_hours": 250.01571696692042
+  },
+  "totals": {
+    "processes": 221,
+    "closed": 221,
+    "open": 0,
+    "failed": 2,
+    "gpu_hours": 308.60417158212925,
+    "gpu_hours_union": 308.6018043749862,
+    "overlap_seconds": 8.521945714950562,
+    "failed_process_gpu_hours": 0.0021390327480104235,
+    "completed_readback_rows": 215
+  },
+  "categories": {
+    "scheduled": {
+      "processes": 189,
+      "closed": 189,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 306.7536883074707,
+      "gpu_hours_union": 306.7521902615494,
+      "overlap_seconds": 5.392965316772461,
+      "failed_process_gpu_hours": 0.0012454897827572293,
+      "completed_readback_rows": 0
+    },
+    "readback": {
+      "processes": 24,
+      "closed": 24,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 0.6833961906035741,
+      "gpu_hours_union": 0.6833961906035741,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0008935429652531942,
+      "completed_readback_rows": 215
+    },
+    "handoff": {
+      "processes": 8,
+      "closed": 8,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 1.167087084054947,
+      "gpu_hours_union": 1.1662179228332308,
+      "overlap_seconds": 3.1289803981781006,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    }
+  },
+  "physical_cards": {
+    "0": {
+      "processes": 27,
+      "closed": 27,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 39.04529658701685,
+      "gpu_hours_union": 39.04456930067804,
+      "overlap_seconds": 2.6182308197021484,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 21
+    },
+    "1": {
+      "processes": 28,
+      "closed": 28,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 39.07224324815803,
+      "gpu_hours_union": 39.07193008455965,
+      "overlap_seconds": 1.1273889541625977,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 24
+    },
+    "2": {
+      "processes": 29,
+      "closed": 29,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 38.97204916821586,
+      "gpu_hours_union": 38.97163899759452,
+      "overlap_seconds": 1.476614236831665,
+      "failed_process_gpu_hours": 0.0012454897827572293,
+      "completed_readback_rows": 26
+    },
+    "3": {
+      "processes": 29,
+      "closed": 29,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 38.946807099382085,
+      "gpu_hours_union": 38.94668463793066,
+      "overlap_seconds": 0.44086122512817383,
+      "failed_process_gpu_hours": 0.0008935429652531942,
+      "completed_readback_rows": 24
+    },
+    "4": {
+      "processes": 25,
+      "closed": 25,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.18066712233755,
+      "gpu_hours_union": 38.18042815479967,
+      "overlap_seconds": 0.8602831363677979,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 29
+    },
+    "5": {
+      "processes": 29,
+      "closed": 29,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.141135543849735,
+      "gpu_hours_union": 38.14102331293954,
+      "overlap_seconds": 0.40403127670288086,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 29
+    },
+    "6": {
+      "processes": 27,
+      "closed": 27,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.132688541147445,
+      "gpu_hours_union": 38.132650575306684,
+      "overlap_seconds": 0.13667702674865723,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 31
+    },
+    "7": {
+      "processes": 27,
+      "closed": 27,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.113284272021716,
+      "gpu_hours_union": 38.112879311177466,
+      "overlap_seconds": 1.4578590393066406,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 31
+    }
+  },
+  "segments": [
+    {
+      "study": "original64",
+      "segment": "original64",
+      "category": "scheduled",
+      "processes": 12,
+      "closed": 12,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.068504312502014,
+      "gpu_hours_union": 38.068504312502014,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "preparation",
+      "segment": "replay",
+      "category": "scheduled",
+      "processes": 8,
+      "closed": 8,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 1.43027356074916,
+      "gpu_hours_union": 1.43027356074916,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "preparation",
+      "segment": "cal_support",
+      "category": "scheduled",
+      "processes": 8,
+      "closed": 8,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 4.652717710004913,
+      "gpu_hours_union": 4.65262546453211,
+      "overlap_seconds": 0.33208370208740234,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "F155",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 40,
+      "closed": 40,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 103.6105338733726,
+      "gpu_hours_union": 103.60983140296406,
+      "overlap_seconds": 2.52889347076416,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "F155",
+      "segment": "adaptive_normal",
+      "category": "scheduled",
+      "processes": 8,
+      "closed": 8,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 0.9202703605757819,
+      "gpu_hours_union": 0.9199642784727944,
+      "overlap_seconds": 1.1018955707550049,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P5",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 17,
+      "closed": 17,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 10.193777581254642,
+      "gpu_hours_union": 10.19338033331765,
+      "overlap_seconds": 1.4300925731658936,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P10",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 14,
+      "closed": 14,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 1.33327277024587,
+      "gpu_hours_union": 1.33327277024587,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P16",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 9,
+      "closed": 9,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 8.608869518770112,
+      "gpu_hours_union": 8.608869518770112,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P17",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 24,
+      "closed": 24,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 38.43657529393832,
+      "gpu_hours_union": 38.43657529393832,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P19",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 24,
+      "closed": 24,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 42.76092198550701,
+      "gpu_hours_union": 42.76092198550701,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P25",
+      "segment": "main",
+      "category": "scheduled",
+      "processes": 25,
+      "closed": 25,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 56.73797134055032,
+      "gpu_hours_union": 56.73797134055032,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0012454897827572293,
+      "completed_readback_rows": 0
+    },
+    {
+      "study": "P17",
+      "segment": "dev_readback",
+      "category": "readback",
+      "processes": 7,
+      "closed": 7,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 0.19900165908866457,
+      "gpu_hours_union": 0.19900165908866457,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 48
+    },
+    {
+      "study": "P19",
+      "segment": "coverage_readback",
+      "category": "readback",
+      "processes": 17,
+      "closed": 17,
+      "open": 0,
+      "failed": 1,
+      "gpu_hours": 0.4843945315149095,
+      "gpu_hours_union": 0.4843945315149095,
+      "overlap_seconds": 0.0,
+      "failed_process_gpu_hours": 0.0008935429652531942,
+      "completed_readback_rows": 167
+    },
+    {
+      "study": "P19",
+      "segment": "coverage_complement",
+      "category": "handoff",
+      "processes": 8,
+      "closed": 8,
+      "open": 0,
+      "failed": 0,
+      "gpu_hours": 1.167087084054947,
+      "gpu_hours_union": 1.1662179228332308,
+      "overlap_seconds": 3.1289803981781006,
+      "failed_process_gpu_hours": 0.0,
+      "completed_readback_rows": 0
+    }
+  ],
+  "overlap_windows": [
+    {
+      "physical": 7,
+      "begin_utc": "2026-12-17T04:12:09.036644+00:00",
+      "end_utc": "2026-12-17T04:12:09.078481+00:00",
+      "seconds": 0.04183673858642578,
+      "earlier": ".tmp/e006/extension/replay/7/start.json",
+      "later": ".tmp/e006/extension/support/7/start.json"
+    },
+    {
+      "physical": 0,
+      "begin_utc": "2026-12-17T04:12:14.119478+00:00",
+      "end_utc": "2026-12-17T04:12:14.164644+00:00",
+      "seconds": 0.0451657772064209,
+      "earlier": ".tmp/e006/extension/replay/0/start.json",
+      "later": ".tmp/e006/extension/support/0/start.json"
+    },
+    {
+      "physical": 3,
+      "begin_utc": "2026-12-17T04:12:15.348013+00:00",
+      "end_utc": "2026-12-17T04:12:15.403286+00:00",
+      "seconds": 0.055272817611694336,
+      "earlier": ".tmp/e006/extension/replay/3/start.json",
+      "later": ".tmp/e006/extension/support/3/start.json"
+    },
+    {
+      "physical": 1,
+      "begin_utc": "2026-12-17T04:12:24.110989+00:00",
+      "end_utc": "2026-12-17T04:12:24.188164+00:00",
+      "seconds": 0.07717442512512207,
+      "earlier": ".tmp/e006/extension/replay/1/start.json",
+      "later": ".tmp/e006/extension/support/1/start.json"
+    },
+    {
+      "physical": 2,
+      "begin_utc": "2026-12-17T04:12:24.115223+00:00",
+      "end_utc": "2026-12-17T04:12:24.198538+00:00",
+      "seconds": 0.08331441879272461,
+      "earlier": ".tmp/e006/extension/replay/2/start.json",
+      "later": ".tmp/e006/extension/support/2/start.json"
+    },
+    {
+      "physical": 5,
+      "begin_utc": "2026-12-17T04:12:26.734031+00:00",
+      "end_utc": "2026-12-17T04:12:26.763351+00:00",
+      "seconds": 0.02931952476501465,
+      "earlier": ".tmp/e006/extension/replay/5/start.json",
+      "later": ".tmp/e006/extension/support/5/start.json"
+    },
+    {
+      "physical": 7,
+      "begin_utc": "2026-12-17T04:46:39.648682+00:00",
+      "end_utc": "2026-12-17T04:46:39.664368+00:00",
+      "seconds": 0.015686511993408203,
+      "earlier": ".tmp/e006/extension/support/7/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g7-1797482799648050703/start.json"
+    },
+    {
+      "physical": 1,
+      "begin_utc": "2026-12-17T04:47:19.517809+00:00",
+      "end_utc": "2026-12-17T04:47:19.626472+00:00",
+      "seconds": 0.10866332054138184,
+      "earlier": ".tmp/e006/extension/support/1/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g1-1797482839517184587/start.json"
+    },
+    {
+      "physical": 4,
+      "begin_utc": "2026-12-17T04:47:44.577566+00:00",
+      "end_utc": "2026-12-17T04:47:44.729780+00:00",
+      "seconds": 0.15221476554870605,
+      "earlier": ".tmp/e006/extension/support/4/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g4-1797482864577129583/start.json"
+    },
+    {
+      "physical": 4,
+      "begin_utc": "2026-12-17T05:15:49.943494+00:00",
+      "end_utc": "2026-12-17T05:15:50.410778+00:00",
+      "seconds": 0.4672834873199463,
+      "earlier": ".tmp/e006/extension/fleet/slots/g4-1797482864577129583/start.json",
+      "later": ".tmp/e006/extension/adaptive/response-fleet/slots/g4-1797484549943083691/start.json"
+    },
+    {
+      "physical": 7,
+      "begin_utc": "2026-12-17T05:16:27.429110+00:00",
+      "end_utc": "2026-12-17T05:16:27.617030+00:00",
+      "seconds": 0.18792057037353516,
+      "earlier": ".tmp/e006/extension/fleet/slots/g7-1797482926514485165/start.json",
+      "later": ".tmp/e006/extension/adaptive/response-fleet/slots/g7-1797484587428623158/start.json"
+    },
+    {
+      "physical": 3,
+      "begin_utc": "2026-12-17T05:16:56.358551+00:00",
+      "end_utc": "2026-12-17T05:16:56.477989+00:00",
+      "seconds": 0.11943817138671875,
+      "earlier": ".tmp/e006/extension/fleet/slots/g3-1797482925586602312/start.json",
+      "later": ".tmp/e006/extension/adaptive/response-fleet/slots/g3-1797484616358100134/start.json"
+    },
+    {
+      "physical": 2,
+      "begin_utc": "2026-12-17T05:17:55.996540+00:00",
+      "end_utc": "2026-12-17T05:17:56.323793+00:00",
+      "seconds": 0.3272533416748047,
+      "earlier": ".tmp/e006/extension/fleet/slots/g2-1797482925286736739/start.json",
+      "later": ".tmp/e006/extension/adaptive/response-fleet/slots/g2-1797484675996122450/start.json"
+    },
+    {
+      "physical": 1,
+      "begin_utc": "2026-12-17T05:23:34.356422+00:00",
+      "end_utc": "2026-12-17T05:23:34.836524+00:00",
+      "seconds": 0.4801015853881836,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g1-1797484616117974925/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g1-1797485014355963181/start.json"
+    },
+    {
+      "physical": 3,
+      "begin_utc": "2026-12-17T05:23:34.646482+00:00",
+      "end_utc": "2026-12-17T05:23:34.838655+00:00",
+      "seconds": 0.19217276573181152,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g3-1797484616358100134/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g3-1797485014646045510/start.json"
+    },
+    {
+      "physical": 7,
+      "begin_utc": "2026-12-17T05:23:53.393097+00:00",
+      "end_utc": "2026-12-17T05:23:53.948186+00:00",
+      "seconds": 0.5550885200500488,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g7-1797484587428623158/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g7-1797485033392638253/start.json"
+    },
+    {
+      "physical": 2,
+      "begin_utc": "2026-12-17T05:23:54.723129+00:00",
+      "end_utc": "2026-12-17T05:23:55.223830+00:00",
+      "seconds": 0.5007009506225586,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g2-1797484675996122450/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g2-1797485034722672903/start.json"
+    },
+    {
+      "physical": 5,
+      "begin_utc": "2026-12-17T05:23:54.974811+00:00",
+      "end_utc": "2026-12-17T05:23:55.220831+00:00",
+      "seconds": 0.24602031707763672,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g5-1797484647609493888/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g5-1797485034974399510/start.json"
+    },
+    {
+      "physical": 0,
+      "begin_utc": "2026-12-17T05:23:56.197394+00:00",
+      "end_utc": "2026-12-17T05:23:56.233304+00:00",
+      "seconds": 0.035910606384277344,
+      "earlier": ".tmp/e006/extension/adaptive/response-fleet/slots/g0-1797484609098651588/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g0-1797485036196944616/start.json"
+    },
+    {
+      "physical": 3,
+      "begin_utc": "2026-12-17T07:31:57.598621+00:00",
+      "end_utc": "2026-12-17T07:31:57.672599+00:00",
+      "seconds": 0.07397747039794922,
+      "earlier": ".tmp/e006/extension/fleet/slots/g3-1797485014646045510/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g3-1797492717598165085/start.json"
+    },
+    {
+      "physical": 0,
+      "begin_utc": "2026-12-17T07:32:19.701754+00:00",
+      "end_utc": "2026-12-17T07:32:20.003704+00:00",
+      "seconds": 0.30194973945617676,
+      "earlier": ".tmp/e006/extension/fleet/slots/g0-1797485036196944616/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g0-1797492739701348261/start.json"
+    },
+    {
+      "physical": 4,
+      "begin_utc": "2026-12-17T07:32:44.716661+00:00",
+      "end_utc": "2026-12-17T07:32:44.927248+00:00",
+      "seconds": 0.2105875015258789,
+      "earlier": ".tmp/e006/extension/fleet/slots/g4-1797485014926211761/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g4-1797492764716281245/start.json"
+    },
+    {
+      "physical": 2,
+      "begin_utc": "2026-12-17T07:33:20.220018+00:00",
+      "end_utc": "2026-12-17T07:33:20.785364+00:00",
+      "seconds": 0.5653455257415771,
+      "earlier": ".tmp/e006/extension/fleet/slots/g2-1797485034722672903/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g2-1797492800219600066/start.json"
+    },
+    {
+      "physical": 6,
+      "begin_utc": "2026-12-17T07:34:07.388401+00:00",
+      "end_utc": "2026-12-17T07:34:07.412865+00:00",
+      "seconds": 0.02446460723876953,
+      "earlier": ".tmp/e006/extension/fleet/slots/g6-1797485026791045340/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g6-1797492847387992403/start.json"
+    },
+    {
+      "physical": 5,
+      "begin_utc": "2026-12-17T07:36:41.214067+00:00",
+      "end_utc": "2026-12-17T07:36:41.342758+00:00",
+      "seconds": 0.1286914348602295,
+      "earlier": ".tmp/e006/extension/fleet/slots/g5-1797492659705724448/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g5-1797493001213662382/start.json"
+    },
+    {
+      "physical": 1,
+      "begin_utc": "2026-12-17T07:39:55.888057+00:00",
+      "end_utc": "2026-12-17T07:39:56.130391+00:00",
+      "seconds": 0.24233412742614746,
+      "earlier": ".tmp/e006/extension/challengers/fleet/slots/g1-1797492727617302107/start.json",
+      "later": ".tmp/e006/extension/fleet/slots/g1-1797493195887469509/start.json"
+    },
+    {
+      "physical": 0,
+      "begin_utc": "2026-12-17T17:59:08.353817+00:00",
+      "end_utc": "2026-12-17T17:59:08.478893+00:00",
+      "seconds": 0.1250762939453125,
+      "earlier": ".tmp/e006/extension/fleet/slots/g0-1797509166855743670/start.json",
+      "later": ".tmp/e006/extension/challengers/fleet/slots/g0-1797530348353183896/start.json"
+    },
+    {
+      "physical": 0,
+      "begin_utc": "2026-12-18T06:48:37.958202+00:00",
+      "end_utc": "2026-12-18T06:48:40.068331+00:00",
+      "seconds": 2.110128402709961,
+      "earlier": ".tmp/e006/extension/spatial_coverage/fleet/slots/g0-1797559028350976307/start.json",
+      "later": ".tmp/e006/extension/operations/replay-p19tail/0/start.json"
+    },
+    {
+      "physical": 1,
+      "begin_utc": "2026-12-18T06:49:35.080757+00:00",
+      "end_utc": "2026-12-18T06:49:35.299872+00:00",
+      "seconds": 0.2191154956817627,
+      "earlier": ".tmp/e006/extension/spatial_coverage/fleet/slots/g1-1797559029566482563/start.json",
+      "later": ".tmp/e006/extension/operations/replay-p19tail/1/start.json"
+    },
+    {
+      "physical": 4,
+      "begin_utc": "2026-12-18T06:49:36.556275+00:00",
+      "end_utc": "2026-12-18T06:49:36.586472+00:00",
+      "seconds": 0.0301973819732666,
+      "earlier": ".tmp/e006/extension/spatial_coverage/fleet/slots/g4-1797559032232891721/start.json",
+      "later": ".tmp/e006/extension/operations/replay-p19tail/4/start.json"
+    },
+    {
+      "physical": 6,
+      "begin_utc": "2026-12-18T06:50:09.469161+00:00",
+      "end_utc": "2026-12-18T06:50:09.581373+00:00",
+      "seconds": 0.1122124195098877,
+      "earlier": ".tmp/e006/extension/spatial_coverage/fleet/slots/g6-1797559029795748646/start.json",
+      "later": ".tmp/e006/extension/operations/replay-p19tail/6/start.json"
+    },
+    {
+      "physical": 7,
+      "begin_utc": "2026-12-18T06:50:22.688620+00:00",
+      "end_utc": "2026-12-18T06:50:23.345946+00:00",
+      "seconds": 0.6573266983032227,
+      "earlier": ".tmp/e006/extension/spatial_coverage/fleet/slots/g7-1797559032854835189/start.json",
+      "later": ".tmp/e006/extension/operations/replay-p19tail/7/start.json"
+    }
+  ],
+  "open_receipts": [],
+  "unmeasured_or_unreconciled": [],
+  "fleet_evidence": {
+    "original64": {
+      "study": "original64",
+      "source": ".tmp/e006/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797479113.1727138,
+        "stamp": "2026-12-17T11:45:13+08:00",
+        "event": "shutdown",
+        "hours": 38.068504312502014,
+        "remaining": 0
+      },
+      "resources_source": ".tmp/e006/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797479106.3765576,
+        "hours": 38.068504312502014,
+        "wall": 5.216771452162001,
+        "used": 32676233216,
+        "free": 838719229952,
+        "queue": 0,
+        "active": {},
+        "pause": false,
+        "stop": false
+      }
+    },
+    "F155": {
+      "study": "F155",
+      "source": ".tmp/e006/extension/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [
+        {
+          "time": 1797508914.8552558,
+          "stamp": "2026-12-17T20:01:54+08:00",
+          "event": "start_handoff",
+          "running": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "enabled": true,
+          "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839"
+        },
+        {
+          "time": 1797509205.4630425,
+          "stamp": "2026-12-17T20:06:45+08:00",
+          "event": "handoff_complete",
+          "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839"
+        }
+      ],
+      "last_shutdown": {
+        "time": 1797530439.2785459,
+        "stamp": "2026-12-18T02:00:39+08:00",
+        "event": "shutdown",
+        "hours": 148.68229981720447,
+        "remaining": 0,
+        "free": 781787295744
+      },
+      "resources_source": ".tmp/e006/extension/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797530432.5154757,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 148.68229981720447,
+        "wall": 19.47403226276239,
+        "used": 88590278656,
+        "free": 781790494720,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": true,
+        "stop": false
+      }
+    },
+    "P5": {
+      "study": "P5",
+      "source": ".tmp/e006/extension/challengers/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [
+        {
+          "time": 1797508809.4589446,
+          "stamp": "2026-12-17T20:00:09+08:00",
+          "event": "start_handoff",
+          "running": [],
+          "enabled": false,
+          "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839"
+        }
+      ],
+      "last_shutdown": {
+        "time": 1797534521.4784932,
+        "stamp": "2026-12-18T03:08:41+08:00",
+        "event": "shutdown",
+        "hours": 158.8760773984591,
+        "remaining": 0,
+        "free": 776506679296
+      },
+      "resources_source": ".tmp/e006/extension/challengers/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797534514.695596,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 158.8760773984591,
+        "wall": 20.60797118504842,
+        "used": 93747335168,
+        "free": 776507727872,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": true,
+        "stop": false
+      }
+    },
+    "P10": {
+      "study": "P10",
+      "source": ".tmp/e006/extension/wide/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797535152.6562097,
+        "stamp": "2026-12-18T03:19:12+08:00",
+        "event": "shutdown",
+        "hours": 160.209350168705,
+        "remaining": 0,
+        "free": 776457527296
+      },
+      "resources_source": ".tmp/e006/extension/wide/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797535141.568771,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 160.2060780836476,
+        "wall": 20.78210262252225,
+        "used": 93796356096,
+        "free": 776457580544,
+        "queue": 0,
+        "draining": [],
+        "active": {
+          "5": null,
+          "7": "wide-dev-0039.json"
+        },
+        "pause": false,
+        "stop": false
+      }
+    },
+    "P16": {
+      "study": "P16",
+      "source": ".tmp/e006/extension/expanded_normal/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797539349.2424428,
+        "stamp": "2026-12-18T04:29:09+08:00",
+        "event": "shutdown",
+        "hours": 168.8182196874751,
+        "remaining": 0,
+        "free": 761574973440
+      },
+      "resources_source": ".tmp/e006/extension/expanded_normal/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797539344.6288028,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 168.8182196874751,
+        "wall": 21.94961929804749,
+        "used": 108598468608,
+        "free": 761575010304,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": false,
+        "stop": false
+      }
+    },
+    "P17": {
+      "study": "P17",
+      "source": ".tmp/e006/extension/site_intervention/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797556976.3782582,
+        "stamp": "2026-12-18T09:22:56+08:00",
+        "event": "shutdown",
+        "hours": 207.25479498141343,
+        "remaining": 0,
+        "free": 606852235264
+      },
+      "resources_source": ".tmp/e006/extension/site_intervention/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797556974.117848,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 207.25479498141343,
+        "wall": 26.846699588365023,
+        "used": 262951219200,
+        "free": 606852243456,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": false,
+        "stop": false
+      }
+    },
+    "P19": {
+      "study": "P19",
+      "source": ".tmp/e006/extension/spatial_coverage/fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797576993.4573224,
+        "stamp": "2026-12-18T14:56:33+08:00",
+        "event": "shutdown",
+        "hours": 250.01571696692042,
+        "remaining": 0,
+        "free": 289825996800
+      },
+      "resources_source": ".tmp/e006/extension/spatial_coverage/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797576980.515514,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 250.01571696692042,
+        "wall": 32.404032273358766,
+        "used": 565479710720,
+        "free": 291410870272,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": false,
+        "stop": false
+      }
+    },
+    "P25": {
+      "study": "P25",
+      "source": ".tmp/e006/extension/residual_scale/fleet/events.jsonl",
+      "retries": [
+        {
+          "key": "03-residual-scale-cal-VisA-0002.json",
+          "attempt": "attempt-002",
+          "slot": "g2-1797579775340642402",
+          "gpu": 2,
+          "time": 1797579775.3655481,
+          "later_completion_time": 1797580460.8833408
+        }
+      ],
+      "failed_attempts": [
+        {
+          "key": "03-residual-scale-cal-VisA-0002.json",
+          "attempt": "/home/zengzx/VTC-Research-routing-E006/.tmp/e006/runs/20261218T074157Z-gpu41-aab4d141820c4a84933da9ead96bb571/jobs/03-residual-scale-cal-VisA-0002/attempt-001",
+          "rc": 1,
+          "gpu": 2,
+          "time": 1797579723.571529
+        }
+      ],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797603026.8349156,
+        "stamp": "2026-12-18T22:10:26+08:00",
+        "event": "shutdown",
+        "hours": 306.7536883074707,
+        "remaining": 0,
+        "free": 29574963200
+      },
+      "resources_source": ".tmp/e006/extension/residual_scale/fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797603022.2860444,
+        "authorization": "d5f8d762c6d6c0ebe53d5f9d11a8e126b9a1e11bf813eff533f43fa44a141839",
+        "hours": 306.7536883074707,
+        "wall": 39.637857420709395,
+        "used": 822203777024,
+        "free": 29574983680,
+        "queue": 0,
+        "draining": [],
+        "active": {},
+        "pause": false,
+        "stop": false
+      }
+    },
+    "adaptive_normal": {
+      "study": "adaptive_normal",
+      "source": ".tmp/e006/extension/adaptive/response-fleet/events.jsonl",
+      "retries": [],
+      "failed_attempts": [],
+      "handoff_events": [],
+      "last_shutdown": {
+        "time": 1797485038.469944,
+        "stamp": "2026-12-17T13:23:58+08:00",
+        "event": "shutdown",
+        "hours": 0.9202703605757819,
+        "remaining": 0
+      },
+      "resources_source": ".tmp/e006/extension/adaptive/response-fleet/resources.jsonl",
+      "last_resource_sample": {
+        "time": 1797485038.469575,
+        "hours": 0.9202703605757819,
+        "wall": 0.13570168912410735,
+        "used": 33346793472,
+        "free": 837999964160,
+        "queue": 0,
+        "active": {},
+        "pause": false,
+        "stop": true
+      }
+    }
+  },
+  "prelaunch_handoff_attempts": [
+    {
+      "physical": 0,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-0.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-0.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 1,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-1.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-1.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 2,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-2.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-2.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 3,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-3.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-3.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 4,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-4.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-4.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 5,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-5.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-5.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 6,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-6.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-6.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    },
+    {
+      "physical": 7,
+      "source": ".tmp/e006/extension/operations/wc-readback-p19tail-7.log",
+      "rc_source": ".tmp/e006/extension/operations/wc-readback-p19tail-7.rc",
+      "rc": 0,
+      "outcome": "yielded_before_gpu_load"
+    }
+  ]
+}

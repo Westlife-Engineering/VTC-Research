@@ -2,12 +2,18 @@
 experiment_id: E006
 topic_id: industrial-visual-routing
 title: 固定预算下的多样性、异常度与抑制强度
-stage: Tier 3 三库 64 项验收完成
-finding: VisA 代表值 0/11 双过，完整网格 5/46 双过，只有 D1 近邻 5、10 相邻通过，两档微小检出都低于 AP192
-next_step: 在独立批次复验 D1 两档及 AN16、AP192，另核对热图利用与报警校准
+stage: Tier 3 三库 64 项及 100 项追加研究已验收，GPU 已释放
+finding: 固定压缩 0/415 三库同胜 AP192。P61 按图选格在已见样本同胜 24+6 对照，逐库配对重抽最低胜率 62.25%
+next_step: 本轮结束。若有独立批次，优先复核 P61 160510 与简化规则的检出、误报、排序和额外成本
 ---
 
 # 固定预算下的多样性、异常度与抑制强度
+
+**追加研究已收尾，先看[成果与路线图](extension/README.md)。** 北京时间 2026-12-18 21:27 提前停止启动新实验。已启动的 P25、P62、P63 全部完成。三库同一规则 P61 160510 在 VisA、MVTec AD 分别检出 337、87 张微小图，误报 33、7 张。KSDD2 全异常 AP 53.85%，与最强固定压缩近乎持平。限已见测试数据。
+
+[100 项索引](extension/INDEX.md) · [五项公式与交互](extension/REPORT.md) · [基线差与区间](extension/COMPARISON.md) · [复验](extension/RUNBOOK.md) · [资源与释放](extension/RESOURCES.md)
+
+## 原计划 64 项
 
 **[实验报告](REPORT.md) · [64 项并排表](results/MATRIX.md) · [含区间的 CSV](results/comparison.csv) · [结果字典](results/README.md) · [复验入口](RUNBOOK.md)**
 

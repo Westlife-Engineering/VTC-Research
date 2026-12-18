@@ -9,7 +9,7 @@
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
-| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-17 | bounded-repro-verified | 优先用独立批次复验 D1 近邻 5 和 10，保留 AN16、AP192 和直接检测器，分开核对定位与报警。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
+| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-18 | bounded-repro-verified | 本轮结束。若有独立批次，冻结 P61 160510、36231 与简化规则，复验检出、误报、排序和额外计算代价。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 
 ## 候选方向（5）
 

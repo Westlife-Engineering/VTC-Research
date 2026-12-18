@@ -8,7 +8,9 @@
 
 **研究思路**　[从一条划痕看懂 11 种选点方法](IDEAS.md) · [历次实验发现](FINDINGS.md)
 
-**最近完成**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/REPORT.md) · [三库 64 项对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [机制与曲线](experiments/E006-diversity-anomaly-suppression/results/README.md) · [实机证据与复验](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md)。VisA 的 11 个预设代表值均未同时超过两项内部参照并满足约束。46 个参数配置有 5 项通过，只有 D1 近邻 5 和 10 相邻通过，微小检出均低于新增对照 AP192。
+**最近完成**　[E006 追加研究 · 成果与路线图](experiments/E006-diversity-anomaly-suppression/extension/README.md) · [100 项实验索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [公式与参数范围](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [压缩对照和视觉专家](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md)。P61 按图选择多样性、异常度和覆盖方式，保留 192/576 行。三库在已见样本上同时超过 30 个本地压缩对照，独立批次尚待验证。
+
+**原 64 项**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/REPORT.md) · [三库 64 项对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [机制与曲线](experiments/E006-diversity-anomaly-suppression/results/README.md) · [实机证据与复验](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md)。VisA 的 11 个预设代表值均未同时超过两项内部参照并满足约束。46 个参数配置有 5 项通过，只有 D1 近邻 5 和 10 相邻通过，微小检出均低于新增对照 AP192。
 
 **前一轮**　[E005 · 动态抑制与静态加权](experiments/E005-divprune-anomaly-routing/REPORT.md) · [公式与对照](experiments/E005-divprune-anomaly-routing/PLAN.md) · [实机证据与复验](experiments/E005-divprune-anomaly-routing/README.md)。在 VisA 微小组，动态抑制比同权静态加权净少检出 25 张，少误报 5 张。以下导引和原归档对应 E001–E004。
 

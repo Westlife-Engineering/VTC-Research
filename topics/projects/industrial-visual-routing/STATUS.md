@@ -5,11 +5,19 @@ category: project
 status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-14'
-updated: '2026-12-17'
-next_step: 优先用独立批次复验 D1 近邻 5 和 10，保留 AN16、AP192 和直接检测器，分开核对定位与报警。
+updated: '2026-12-18'
+next_step: 本轮结束。若有独立批次，冻结 P61 160510、36231 与简化规则，复验检出、误报、排序和额外计算代价。
 ---
 
 # 当前状态
+
+**2026-12-18 · [E006 追加研究收尾](experiments/E006-diversity-anomaly-suppression/extension/README.md)**　原 64 项和追加 100 项均已复核。北京时间 21:27 提前结束新实验调度，P25、P62、P63 正常收尾，P36、P38、P41、P64 未启动正式评估。gpu41 的 8 张卡全部释放。[资源账](experiments/E006-diversity-anomaly-suppression/extension/RESOURCES.md)含原 64 项，累计 308.604 GPU 小时。
+
+415 个固定压缩配置无一在三库同时胜 AP192。[P61 160510](experiments/E006-diversity-anomaly-suppression/extension/peak_prefix/RESULTS.md) 以同一组门限按图选择五种动作，保留 192/576 个原格，一次语言回答。VisA 微小检出 / 误报 337/33，MVTec AD 87/7，KSDD2 全异常 AP 53.85%。按预定主指标同时胜本地 24 个压缩对照与新增 6 个固定动作，逐库重抽全胜比例最低为 62.25%。对最强固定压缩的 KSDD2 AP 差仅约 0.00091 点，微小检出仍为 1/8。多轮使用同一测试反馈，仍缺独立泛化、在线代价及整体超过视觉专家的证据。
+
+优先保留按图选路、低侧固定与简化集中支这三类候选。早期单项和其他组合保留已测区间及失败条件。本轮不继续调参。[全轮索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [机制](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [基线与不确定性](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md) · [复验](experiments/E006-diversity-anomaly-suppression/extension/RUNBOOK.md)
+
+## E005 与 E006 决策沿革
 
 **2026-12-17 · [E006 实机报告](experiments/E006-diversity-anomaly-suppression/REPORT.md)**　gpu41 已完成 Tier 3 单轮的 64 项三库评估和复用核验。VisA 的 46 个参数配置有 5 个同时通过 ST 和 AN 的筛查。11 个预设代表值无一双过。D1 近邻 5、10 两档相邻通过，分别检出 286、288 张微小图，低于 AP192 的 299 张。D1 对两项内部参照的检出增量区间均含零，移除个别产品后不再双过。MVTec AD 上只有近邻 10 在这两档中同时超过两项参照的微小检出。保留 D1 为优先复验线索，暂不组合参数或扩大网格。独立批次、改提示或读出均需另行设计和授权。[完整对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [复验](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md)
 
