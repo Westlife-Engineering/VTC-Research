@@ -8,6 +8,8 @@
 
 **研究思路**　[从一条划痕看懂 11 种选点方法](IDEAS.md) · [历次实验发现](FINDINGS.md)
 
+**[E008 原始分辨率下不同压缩比](experiments/E008-native-compression-ratios/README.md) · [E007 原始分辨率重跑](experiments/E007-native-resolution-routing/README.md)**　输入用原图分辨率（此前各轮缩到 672²），每图保留 round(N/d) 行。VisA 上首选路由 P61_160510 在 1/2–1/12 各档微小检出 350–369（全量输入 309），每一档都高于全量输入和全部论文基线；MVTec AD 上 72–82，与全量输入（73）相当，1/8、1/12 才高于最强的论文基线。读数都来自已见测试图，论文基线为本机移植，原始分辨率下没有量端到端时延。详见 [E008 报告](experiments/E008-native-compression-ratios/results/REPORT.md)。
+
 **[E006 在线视觉路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/REPORT.md)**　7B、672²、单图同卡配对。P61-160510 将视觉行数从 576 压到 192，判分中位数却从 423.2 增至 473.1 ms。正常库检索是主要瓶颈。详见[分段成本和质量对照](experiments/E006-diversity-anomaly-suppression/efficiency/results/README.md)。
 
 **前期质量研究**　[E006 追加研究 · 成果与路线图](experiments/E006-diversity-anomaly-suppression/extension/README.md) · [100 项实验索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [公式与参数范围](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [压缩对照和视觉专家](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md)。P61 按图选择多样性、异常度和覆盖方式，保留 192/576 行。三库在已见样本上同时超过 30 个本地压缩对照，独立批次尚待验证。

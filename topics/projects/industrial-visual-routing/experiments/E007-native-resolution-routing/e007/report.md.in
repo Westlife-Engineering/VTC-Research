@@ -1,0 +1,240 @@
+# E007 原始分辨率下重跑 E006 的首选选格方案 · 结果报告
+
+2026-12-19 · local-measurement（gpu41）· worktree 分支 `claude/industrial-routing-e007`，基于 main `f223ad9`
+
+[计划](../PLAN.md) · [搬法表](../configs/mapping.md) · [冻结项](../configs/frozen.md) · [资源账](../runs/ledger.md) · [逐分片索引](../runs/index.csv)
+
+本轮只重跑和梳理：没有调参，没有按测试结果改任何参数，下面也不下机制上的结论。表里的数字都出自本目录的 CSV，正文的每个数字都在渲染时从表里读出，并能在 `results/`、`runs/`、`configs/` 里找到（`python -m e007.report --verify`）。
+
+## 摘要
+
+{{summary}}
+
+## 1. 分辨率与预算
+
+- **分辨率取原始分辨率，没有降档。** 不缩小图像，只保留处理器对齐到 28 像素倍数的取整，不设 `max_pixels`。
+  - VisA：{{grids:VisA}}
+  - MVTec AD：{{grids:MVTec}}
+- **预算按压缩比走：每图保留 round(N/3) 行。** N 是该图对齐后的视觉行数，四舍五入、半数向上；672² 时 N 是 576，保留的正好是 192 行。取整方式是执行者定的。各配置在各库实际保留的行数写在表一的表头和 `grids.csv` 里。
+- **为什么没降档。** 小试时原始分辨率在显存里放得下，正式运行的已分配显存峰值是 {{resource:peak}} GiB，容量 23.58 GiB，用 `expandable_segments` 防碎片，全程没有出现显存不足。
+- **视觉塔的注意力原样调用库路径。** {{parity}}
+- {{chunked}}
+- **怎么理解这件事。** 库路径、分块的数学内核、分组的 flash 内核在数学上应当等价，输出却相差这么大，差别只能来自浮点舍入。一个与观察相符的解释是：BF16 下注意力分数的舍入误差在视觉塔的 32 层里被放大（workspace-inference，没有单独验证）。所以原始分辨率下也原样调用库路径，不用分块也不用融合内核；它的显存开销最大，这是峰值逼近容量的原因。
+
+## 2. 跑了什么，花了多少
+
+- **配置。** 默认清单 {{count:configs}} 个配置，一个不少：按图选路 {{count:routes}} 个（P61 的 160510、36231、160690、36096，P58 的 95916、15776，P53 的 72463），固定动作 {{count:arms}} 个（X_RO_2_LR、X_RO_2_FO、X_OO_8_FR、X_OO_8_FO、A5_side_3、A5_side_5），固定压缩 AP192、ST、AN，以及全量输入 D。按图选路的配置不新增语言回答，由固定动作的端点回放得到。
+- **规模。** {{resource:banks}} 个产品正常库，{{resource:shards}} 个判分分片（每片至多 {{resource:shard}} 张），{{resource:images}} 张图，每图 10 个语言回答，共 {{resource:answers}} 次回答。重试过的分片 {{resource:retried}} 个，未完成的 {{resource:unfinished}} 个。
+- **资源。** 正式运行 {{resource:windows}} 个 worker 进程，用 {{resource:cards}} 张卡，共 {{resource:gpu_hours3}} GPU 小时（平均每卡 {{resource:hours_per_card}} 小时），挂钟 {{resource:wall}} 小时。小试与 672² 对账另用 {{resource:prep_hours3}} GPU 小时，正式运行结束后的注意力实现诊断用 {{resource:diag_hours3}} GPU 小时。合计 {{resource:total_hours3}} GPU 小时。逐项见[资源账](../runs/ledger.md)。
+- **小试预计与实际。** {{estimate}}
+- **单图耗时。** 正式运行实测，单位为秒，按图平均；特征含正常库检索，选格含 D1 残差，读出合计是 10 个回答之和。
+
+{{cost}}
+
+- **顺序与校准闸。** 正常库、校准图、测试图依次进行。校准闸把测试分片扣住，等校准分片全部完成并通过检查后再放行。校准分片全部完成后，闸门第一次运行在写检查报告时因一处笔误崩溃，没有放行；改正后重跑，被一条前提写反的检查拦住；执行者查过数据后手工放行。{{gate_gap}}检查结果：{{gate_summary}}
+  闸门 {{gate_started}} 启动。启动前已经被领走的测试分片：{{early_test}}。这些分片的结果照常保留，但没有经过闸门。
+- **运行中的两处故障，都不影响结果。** 调度器第一次启动时 worker 的一处导入写错，随即改正重启，没有产生结果分片；所有分片跑完后调度器没有自行退出（它把僵尸子进程算作存活），执行者手工结束并改正了判断函数。经过记在 `runs/PROGRESS.md`。
+- **收尾检查。** {{checks}}
+
+## 3. 表一：同一配置在 672² 与原始分辨率下
+
+读法：672² 的数字由 E006 归档重算，并与 E006 已发表的数值逐项核对相同，出处的文件和行在 `table1_same_config.csv` 的 `ref672_source_*` 两列。Δ 是原始分辨率减 672²。方括号是配对重抽 2,000 次、seed 42 的 95% 区间：产品内按标签分层整组重抽，校准组另抽并重定阈值，两种分辨率用同一组重抽。区间没有做多重比较校正。
+
+### VisA
+
+{{table1:VisA}}
+
+### MVTec AD
+
+{{table1:MVTec}}
+
+差值背后是同一批图上的报警变化。下表把每个配置的差值拆成两头：672² 下没报警、原始分辨率下报警的图（新增），和反过来消失的报警。差值等于“新增 − 消失”。
+
+### VisA
+
+{{transitions:VisA}}
+
+### MVTec AD
+
+{{transitions:MVTec}}
+
+区间整体离开 0 的配置，VisA：
+
+{{table1_moved:VisA}}
+
+区间整体离开 0 的配置，MVTec AD：
+
+{{table1_moved:MVTec}}
+
+## 4. 表二：原始分辨率下各配置互比
+
+同一批图、同一分辨率、同一校准规则下并排。方括号的含义同表一，比较的两方都在原始分辨率下，用同一组重抽。完整数字在 `table2_native_internal.csv` 和 `intervals_table2.csv`（后者的 `comparator` 列是 AP192、D 或 P61_160510）。
+
+### VisA
+
+{{table2:VisA}}
+
+### MVTec AD
+
+{{table2:MVTec}}
+
+各指标的头尾，VisA：
+
+{{leaders:VisA}}
+
+各指标的头尾，MVTec AD：
+
+{{leaders:MVTec}}
+
+按微小检出从多到少的位次（配置名后是张数；张数相同的按误报从少到多，再按配置名原有的先后），两种分辨率对照：
+
+{{ranking:VisA}}
+
+{{ranking:MVTec}}
+
+对 AP192 和 D 的差，区间整体离开 0 的配置，VisA：
+
+{{table2_moved:VisA}}
+
+对 AP192 和 D 的差，区间整体离开 0 的配置，MVTec AD：
+
+{{table2_moved:MVTec}}
+
+### 路由之间
+
+其余 6 条路由对首选路由 P61_160510 的差，都在原始分辨率下。前两列是两种分辨率下的读数，便于对照。
+
+VisA：
+
+{{lead_table:VisA}}
+
+MVTec AD：
+
+{{lead_table:MVTec}}
+
+{{lead_moved:VisA}}
+
+{{lead_moved:MVTec}}
+
+## 5. 另一种搬法
+
+每个变体相对默认搬法只改一处，见[搬法表](../configs/mapping.md)。差值是变体减默认，方括号是同一组重抽下的配对区间。完整数字在 `table2_mapping_variants.csv` 和 `intervals_variants.csv`。
+
+### VisA
+
+{{variants:VisA}}
+
+### MVTec AD
+
+{{variants:MVTec}}
+
+每种搬法里，7 条路由中区间不含 0 的条数，VisA：
+
+{{variants_moved:VisA}}
+
+MVTec AD：
+
+{{variants_moved:MVTec}}
+
+每条路由在各种搬法下的头尾，VisA：
+
+{{variants_best:VisA}}
+
+MVTec AD：
+
+{{variants_best:MVTec}}
+
+## 6. 各分支分到多少图
+
+默认搬法下，每条路由把校准图和测试图分到各个分支的情况。分支名：`L_LR`、`L_FO` 是低风险侧取 X_RO_2_LR、X_RO_2_FO；`U_FR`、`U_FO` 是高风险且集中的一侧取 X_OO_8_FR、X_OO_8_FO；`B_A5_3` 是其余图，取 A5_side_3。完整数字在 `branches.csv`。与 672² 的对照见第 8 节。
+
+### VisA
+
+{{branches:VisA}}
+
+### MVTec AD
+
+{{branches:MVTec}}
+
+### 信号与搬过去的门限
+
+路由的门限是按产品正常图标准化的量，数值原样搬过来。下表是校准正常图里高于各门限的比例，672² 在左、原始分辨率在右。比例变了，说明同一个门限在新分辨率下切到的图不一样，各分支分到的图也就跟着变。测试图的同一张表在 `signal_distribution.csv`。
+
+VisA：
+
+{{signals:VisA}}
+
+MVTec AD：
+
+{{signals:MVTec}}
+
+## 7. 逐产品
+
+首选路由 P61_160510 和固定压缩对照 AP192 在每个产品上的读数。Δ 是原始分辨率减 672²。全部 17 个配置的逐产品读数在 `products.csv`。
+
+### VisA · P61_160510
+
+{{products_lead:VisA}}
+
+### VisA · AP192
+
+{{products_ap192:VisA}}
+
+### MVTec AD · P61_160510
+
+{{products_lead:MVTec}}
+
+### MVTec AD · AP192
+
+{{products_ap192:MVTec}}
+
+### 明显失败的产品
+
+按三条固定的规则标出：微小缺陷不少于 10 张却一张没检出；正常图不少于 20 张且误报率达到一成；AUROC 低于 60%。只看 7 条路由、AP192 和 D。
+
+原始分辨率，VisA：
+
+{{flags:VisA}}
+
+原始分辨率，MVTec AD：
+
+{{flags:MVTec}}
+
+672²，VisA：
+
+{{flags672:VisA}}
+
+672²，MVTec AD：
+
+{{flags672:MVTec}}
+
+## 8. 梳理
+
+{{observations}}
+
+## 9. 限制与没解决的问题
+
+- **测试图已反复参与过方案挑选。** 沿用 E006 的说明。路由规则是 E006 在同一批测试图上挑出来的。本轮的阈值只来自校准图，但规则本身不是，所以这里的数字不能当作独立批次上的表现。第 8 节列的搬法差别和路由先后，也是在这同一批图上读出来的。
+- **两个测试分片早于校准闸。** 见第 2 节。
+- **数值口径绑定一种实现。** 结果以“库路径的数学内核”为准。换一种注意力实现，即使数学上等价，BF16 下也会得到另一组特征和另一组选格（第 1 节）。原始分辨率的峰值显存逼近容量，更大的图在不改注意力调用的前提下放不下，而改了调用就不再是这里的结果。诊断只看了两张图（每库一张）。
+- **区间是逐项的。** 没有做多重比较校正，“区间不含 0”不等于显著。路由之间、变体与默认之间的差，除第 8 节列出的几处外，区间都含 0。
+- **没跑的。** 固定 192 行预算；覆盖的八邻域放大；P61 低侧 16 的两组各 18 点窗。原因见[搬法表](../configs/mapping.md)末尾。
+- **执行者定的量。** 预算的取整方式，以及 `physical_a5` 的界线 N = 1296，都是在看到任何测试结果之前定的，但它们确实是选择。
+- **样本量。** MVTec AD 的测试集只有 123 张微小缺陷，分到 15 个类上；正常库每个产品至多 32 张，toothbrush 只有 12 张，标准化统计量的样本小。
+- **执行中的故障。** 校准闸的一条检查前提写反、一处笔误，调度器收尾时不退出，小试的结构化结果文件因父目录不存在而没有写出（计时从日志恢复）。都不改变任何读数，经过记在 `runs/calibration_gate.json` 和 `runs/PROGRESS.md`。
+
+## 10. 复现与证据
+
+- **代码。** `e007/` 包。决定显卡结果的 10 个文件的 sha256 在 `configs/native_run.json` 的 `code` 里；测试在 `tests/`。
+- **证据链。** 每个分片在 `runs/index.csv` 里有一行：卡号、起止时间、worker 日志的文件名、逐图记录和选格顺序文件的 sha256、所用正常库的 sha256。逐图分数、信号、路由读到的三个前缀位置和默认路由决策在 `results/scores_VisA.csv`、`results/scores_MVTec.csv`（这两份逐图表不进 Git，留在 gpu41 的本目录，字节数和 SHA-256 记在推理运行记录的 evidence 里）；阈值和校准报警数在 `results/thresholds.csv`。原始日志和逐图记录的原件随运行目录删除（第 11 节）。
+- **逐图重算。** `e007.replay.load_scores` 从 `results/scores_*.csv` 重建回放所需的全部逐图量，`tests/test_scores.py` 用它把表二、变体表、分支表、逐产品表和阈值表整个重算一遍并与 CSV 逐项比对。运行目录删除后这个测试照样能跑；逐图表不在 Git 里，所以它只在 gpu41 上（或取回这两份表之后）能跑，别处会跳过。
+- **672² 的逐图分数**来自 E006 的运行目录，不在这里重复保存；仓库里留的是由它们算出的汇总（`reference672.csv`、表一的 `ref672_*` 各列、`products.csv` 的 `ref672_*` 各列）。要重算表一的 672² 一侧或重做配对重抽，需要那个目录还在（`python -m e007.ref672` 读它）。
+- **运行目录删除后还能做的。** 在本目录下：
+  - `python -m e007.report` 重新渲染本报告；`python -m e007.report --verify` 核对数字。
+  - `PYTHONPATH=. python -B -m unittest discover -s tests`，含上面那个重算测试（逐图表不在时跳过）。
+- **运行目录还在时的出表流程。** `PYTHONPATH=. ~/vtc-envs/block-local-official/s2prune/bin/python -B -m e007.tables`（约一分钟，含 2,000 次重抽）→ `python -m e007.closeout`（采集 `runs/` 与 `configs/`）→ `python -m e007.report`。`python -m e007.tables --dry` 把 672² 的归档当作原始分辨率空跑一遍，所有差值必须恰好为 0。
+- **从头重跑。** 需要先有 672² 的参考包（`python -m e007.ref672`，读 E006 运行目录）。然后 `python -m e007.fleet plan` 建队列，`python -m e007.fleet run` 在 gpu41 上逐卡派发，`python -m e007.gate` 守校准闸，最后 `python -m e007.tables`。小试是 `python -m e007.pilot`，672² 对账是 `python -m e007.parity672`，注意力实现的诊断是 `python -m e007.attention_diag`。
+
+## 11. 运行目录清理
+
+{{cleanup}}

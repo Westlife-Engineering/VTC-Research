@@ -1,0 +1,119 @@
+{
+  "acceptance": {
+    "answers_per_image": 10,
+    "banks": 27,
+    "cards": 8,
+    "end_utc": "2026-12-18T21:01:52+00:00",
+    "failed_checks": [],
+    "gpu_hours_pilot_parity_and_attention_diagnostic": 0.375,
+    "gpu_hours_workers": 16.5382,
+    "images": 13727,
+    "retried_shards": 0,
+    "run_id_allocated": "2026-12-18T20:03:56Z, after dispatch: the E007 plan did not call for registration before the first job",
+    "score_shards": 141,
+    "shards": 168,
+    "start_utc": "2026-12-18T18:19:25+00:00",
+    "tag": "native-resolution default list",
+    "unfinished_shards": 0,
+    "wall_hours": 2.7077,
+    "worker_processes": 16
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/.tmp/e007",
+  "command": "cd /home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing && PYTHONPATH=/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m e007.fleet run",
+  "config_hash": "7f29d6779ca7d5ef95b9912d0e36e7e07919100129090efbaa62c10767821076",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/configs/native_run.json",
+  "dataset_revision": {
+    "MVTec": {
+      "manifest_sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+    },
+    "VisA": {
+      "manifest_sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+    }
+  },
+  "dispatch_note": "One worker per free card; e007.gate holds the test shards until the calibration shards have passed.",
+  "environment": {
+    "attention": "SDPA; the vision tower stays on the library call (math kernel)",
+    "cuda_alloc_conf": "expandable_segments:True",
+    "numpy": "1.24.4",
+    "python": "3.10.18",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "c57540048eb54a7a7e6cf7ba51703aa9afa663b99ac0147da0d808bfb9851e75",
+  "evidence": [
+    {
+      "note": "shard records, pick orders, libraries, logs and worker states; deleted at closeout",
+      "retention": "temporary",
+      "state": "cleaned",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/.tmp/e007"
+    },
+    {
+      "note": "per shard: card, window, worker log, hashes of its record and order files",
+      "retention": "key",
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/index.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "2bb553d4d473c3031e86725bf50cd4da9700804f88c2c27bdf4b9c5c9debc004",
+      "size_bytes": 4841703,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/results/scores_VisA.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "9152086462276edc6f37cbf06ca49e0dec1b0ff652b56d0c0ad91f75c3341e97",
+      "size_bytes": 2342804,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/results/scores_MVTec.csv"
+    },
+    {
+      "note": "a separate one-card diagnostic after the run: the library attention call against the chunked math kernel",
+      "retention": "key",
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/attention_variants.json"
+    }
+  ],
+  "experiment_id": "E007",
+  "git_commit": "f223ad9d2430ef4d6be8172a25ce22963d31f01d",
+  "gpu_hours": 16.9132,
+  "hardware": {
+    "cpu": "AMD EPYC 7742 64-Core Processor",
+    "device": "RTX 3090 24 GiB",
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "host": "gpu41",
+    "mode": "one process per card"
+  },
+  "kind": "inference",
+  "metrics": [],
+  "model_revision": {
+    "assets_lock_sha256": "bff4c6217e488ce30c491f58a0f8d4233f4acc5d863db6be9bb84c0ca38d7589",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [],
+  "run_id": "20261218T200356Z-gpu41-97c1762999074e80b8b9bb483d6af4c8",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/e007",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/index.csv",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/gpu_windows.csv",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/jobs.csv",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/cost.csv",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/ledger.md",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/runs/checks.csv",
+    "topics/projects/industrial-visual-routing/experiments/E007-native-resolution-routing/configs/native_run.json"
+  ],
+  "split": "cal-test",
+  "status": "passed",
+  "working_tree_hash": "43519460b9dfe5e279311e79abed9744592abac9204d882ba31576cc14d796aa"
+}

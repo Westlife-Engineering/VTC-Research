@@ -62,6 +62,9 @@ topics/**/experiments/**/*.jsonl
 topics/**/experiments/**/*.jsonl.gz
 topics/**/experiments/**/*.bin
 
+# Per-image score tables: kept on the execution host; the Run records give their path, size and SHA-256.
+topics/**/experiments/*/results/scores_*.csv
+
 # Local SSH, Git, package and Hugging Face credentials
 .ssh/
 .netrc
@@ -84,8 +87,10 @@ credentials.json
 service-account*.json
 !/knowledge/venue-analysis/neurips-2026/data/schedule-2026.jsonl.gz
 
-# Active portfolio: curated compact run index; raw server products stay ignored.
+# Active portfolio: curated compact run index, wave plan and decision records; raw server products stay ignored.
 !/topics/projects/*/experiments/*/results/runs.jsonl
+!/topics/projects/*/experiments/*/runs/waves.jsonl
+!/topics/projects/*/experiments/*/runs/cancelled.jsonl
 /topics/projects/*/reports/presentations/assets/preview*/
 /topics/projects/*/reports/presentations/assets/*_inspection.png
 /topics/projects/*/reports/presentations/assets/early_qa.jpg

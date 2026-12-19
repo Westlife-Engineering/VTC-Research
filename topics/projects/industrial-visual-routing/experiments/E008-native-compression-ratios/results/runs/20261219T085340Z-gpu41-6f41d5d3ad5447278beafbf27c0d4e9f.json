@@ -1,0 +1,154 @@
+{
+  "acceptance": {
+    "answers": 1112275,
+    "answers_by_wave": {
+      "baselines": 411810,
+      "core": 686350,
+      "sixteen": 14115
+    },
+    "banks": 27,
+    "cards": 8,
+    "cards_set_free_for_the_user": [
+      2,
+      3,
+      7
+    ],
+    "check_shards": 4,
+    "end_utc": "2026-12-19T15:23:50+00:00",
+    "failed_checks": [],
+    "fractions_partial_without_a_pending_or_cancelled_shard": [],
+    "fractions_read_for_some_products_only": [
+      "MVTec 1/16"
+    ],
+    "gpu_hours_pilot": 0.19,
+    "gpu_hours_real_load_hold_before_the_run": 3.639,
+    "gpu_hours_workers": 59.279,
+    "images": 13727,
+    "images_cancelled_on_the_users_decision": {
+      "sixteen": 12786
+    },
+    "images_never_started": 0,
+    "launches_without_a_log": 136,
+    "run_id_allocated": "at closeout: the plan did not call for registration before the first job",
+    "shards": 335,
+    "shards_cancelled_on_the_users_decision": {
+      "sixteen": 143
+    },
+    "shards_never_started": 0,
+    "start_utc": "2026-12-19T05:43:22+00:00",
+    "superseded_work": {
+      "hours": 2.83,
+      "images": 768,
+      "sweep": "e3a032c3b70b",
+      "windows": 14
+    },
+    "tag": "native resolution; kept fractions 1/2, 1/3, 1/4, 1/5, 1/8, 1/12; sixteen planned, cancelled on the user's decision at 12-19 18:17",
+    "wall_hours": 9.6744,
+    "windows_without_an_exit_record": 9,
+    "worker_processes": 51
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/.tmp/e008",
+  "command": "cd /home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios && PYTHONPATH=/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m e008.fleet run",
+  "config_hash": "6812e38c4081257fe2196915c2bdbb5855acda82d73c16fac3e0f919fefb01ff",
+  "config_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/configs/compression_run.json",
+  "dataset_revision": {
+    "MVTec": {
+      "manifest_sha256": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d"
+    },
+    "VisA": {
+      "manifest_sha256": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+    }
+  },
+  "dispatch_note": "One worker per free card; e008.gate holds the test shards until the calibration shards have passed; later waves join the same queue and run in key order. Cards [2, 3, 7] were set free for the user at 2026-12-19 18:17:27: no worker was started there afterwards.",
+  "environment": {
+    "attention": "SDPA; the vision tower stays on the library call (math kernel)",
+    "cuda_alloc_conf": "expandable_segments:True",
+    "numpy": "1.24.4",
+    "python": "3.10.18",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "e8a7597fc93248afc32cc4d52020b526d7c3e1d97d97a2383c4c79034bc2126b",
+  "evidence": [
+    {
+      "note": "shard records, product libraries, logs and worker states; deleted at closeout",
+      "retention": "temporary",
+      "state": "cleaned",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/.tmp/e008"
+    },
+    {
+      "note": "per shard: card, window, hash of its record file",
+      "retention": "key",
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/index.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "7091c900de5574db325d450fc7fe745aeed34df3fb4bebd19b66989463a9bd47",
+      "size_bytes": 19368724,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/results/scores_VisA.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "eb42c5eb372fac931d9512efe086a695ae8ba026f6b925bc3c81ad4f82e88f5c",
+      "size_bytes": 9602366,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/results/scores_MVTec.csv"
+    },
+    {
+      "retention": "key",
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/results/curve.csv"
+    }
+  ],
+  "experiment_id": "E008",
+  "git_commit": "f223ad9d2430ef4d6be8172a25ce22963d31f01d",
+  "gpu_hours": 59.469,
+  "hardware": {
+    "cpu": "AMD EPYC 7742 64-Core Processor",
+    "device": "RTX 3090 24 GiB",
+    "gpus": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "host": "gpu41",
+    "mode": "one process per card"
+  },
+  "kind": "inference",
+  "metrics": [],
+  "model_revision": {
+    "assets_lock_sha256": "bff4c6217e488ce30c491f58a0f8d4233f4acc5d863db6be9bb84c0ca38d7589",
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+  },
+  "parent_run_ids": [],
+  "run_id": "20261219T085340Z-gpu41-6f41d5d3ad5447278beafbf27c0d4e9f",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/VTC-Research-routing-E007/topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/e008",
+  "source_records": [
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/index.csv",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/gpu_windows.csv",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/scale.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/ledger.md",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/checks.csv",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/waves.jsonl",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/hold.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/hold_after.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/gate.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/cancelled.jsonl",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/all_path.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/runs/fastv.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/configs/compression_run.json",
+    "topics/projects/industrial-visual-routing/experiments/E008-native-compression-ratios/configs/grids.csv"
+  ],
+  "split": "cal-test",
+  "status": "passed",
+  "working_tree_hash": "99b6fdd2c7975a384e386aea5d3f71e2e2010a1aed1c2d6decd9feb71a122d57"
+}
