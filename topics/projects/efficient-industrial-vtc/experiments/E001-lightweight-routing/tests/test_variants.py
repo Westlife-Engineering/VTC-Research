@@ -66,3 +66,25 @@ class Identity(unittest.TestCase):
             todo = retry_request(["legacy"], "again")
             self.assertEqual(todo, {"t~again":["timing", "legacy", "vs-3", "last", "wall", "8"]})
             self.assertEqual(write.call_args.args[1], {"t~again":{"8":["fail"]}})
+
+    def test_failed_process_is_in_parent_chain(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from ivt.spec import put, read
+        tasks = {"t": ("legacy", ["timing", "legacy", "vs-3", "last", "wall", "1", "8"])}
+        with TemporaryDirectory() as tmp, patch("ivt.evidence.index", return_value=tasks), patch(
+                "ivt.evidence.RUNS", Path(tmp)):
+            folder = Path(tmp) / "jobs" / "failed_1"
+            put(folder/"request.json", dict(mode="timing",tag="t",args=tasks["t"][1][1:],
+                                            run_id=folder.name,index=1,start=300))
+            with self.assertRaises(AssertionError):
+                retry_request(["legacy"],"retry")
+            put(folder/"exit.json", dict(rc=1, run_id=folder.name))
+            kept, attempts, missing, exc = coverage(["legacy"])
+            self.assertFalse(kept)
+            self.assertEqual([r["rc"] for r in attempts], [1,1])
+            self.assertTrue(all(not row["accepted"] for row in attempts))
+            self.assertEqual(exc[0]["status"], "failed")
+            self.assertEqual(retry_request(["legacy"],"retry")["t~retry"], tasks["t"][1])
+            self.assertEqual(read(Path(tmp)/"matrix/retry.parents.json"),
+                             {"t~retry":{"1":["failed_1"],"8":["failed_1"]}})

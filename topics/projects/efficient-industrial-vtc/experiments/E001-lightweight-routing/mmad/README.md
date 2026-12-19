@@ -40,4 +40,4 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$mmad_code" python3 -m mmad.score \
   --baseline Full --resamples 2000 --seed 42 --output "$mmad_run/scores.json"
 ```
 
-已在系统 Python 3.8 与 NumPy 1.17.4 验证完整清单和消息构造，并用合成记录核查解析、固定分母、官方旧过滤差异、分片对齐和成对区间。评分脚本等待正式预测产物。
+已在系统 Python 3.8 与 NumPy 1.17.4 验证完整清单和消息构造，并用合成记录核查解析、固定分母、官方旧过滤差异、分片对齐和成对区间。上例仅给独立评分器的参数形式，示例预测路径未用于生产。实际作业按 [复验入口](../RUNBOOK.md) 从 96 个已核验作业读取。

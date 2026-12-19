@@ -1,0 +1,62 @@
+# E001 · gpu41 复验入口
+
+[执行锁](FALLBACK.md) · [补测](SENSITIVITY.md) · [口径](SCORING.md) · [历史有库资产](bank/README.md) · [冻结学习头](visionselector/README.md) · [题单](mmad/README.md)
+
+## 已核实的依赖与目录
+
+在 gpu41 使用独立分支 `codex/efficient-industrial-vtc-gpu41` 的 E001 目录。原计划为 `e134d5a36eb3094c20bc043b3af45f14cab5c408`，质量路径冻结于 `e0c1b84deb7a3384f6ef77e41cd5f5de7ef47dcf`，计时于 `24ad5d7e65a52ee235d3001682ae0c3bb0e5ffff`，补测方法于 `0b7fd06b87b8e0012f50263e1d24391fe01c3880`。运行时的 HEAD、实际文件摘要和未提交补丁分别保留。各分片核对关键程序与冻结版一致。不同批次允许新增分析代码和文档。
+
+- RTX 3090 24 GiB，驱动 620.70.06，Linux 5.4.0-216-generic。Python 3.10.18 与 PyTorch 2.4.1+cu121、Transformers 4.49.0、Pillow 10.4.0、NumPy 1.24.4、SciPy 1.14.1、nvidia-ml-py 12.570.86。实际包清单在运行根 `provenance/pip.freeze`，SHA-256 `d511562e71f7e0f84c709ca9b16314d810f9db537ad2271ea80f5630de92770e`。首次检查尚未包含旧环境的额外包目录，保留 `pip.before-extra.freeze`。
+- [旧宿主及数据锁](../../../industrial-visual-routing/experiments/E003-industrial-quality/results/assets.lock.json)的 7B、S²Prune 与旧测试清单。宿主 `~/vtc-assets/block-local-official/Qwen2.5-VL-7B-Instruct`，修订 `cc594898137f460bfe9f0759e9844b3ce807cfb5`。S²Prune 目录 `~/vtc-assets/baseline-sources/gpu41-official/S2Prune`，源码 `de3e6d497bc03e286c29fd79a3e443d76864a140`，工作树补丁 `provenance/s2prune.diff`，SHA-256 `a5dae6389d3247afbf6a6e9e4ef283976c888ff4702723f8bc271f88323bbd12`。复用 E007 的 [masked_forward](../../../industrial-visual-routing/experiments/E007-native-resolution-routing/e007/vision.py)、[坐标与哈希](../../../industrial-visual-routing/experiments/E007-native-resolution-routing/e007/features.py)及[选点内核](../../../industrial-visual-routing/experiments/E007-native-resolution-routing/e007/kernel.cpp)。
+- 运行根 `~/vtc-runs/efficient-industrial-vtc/`，不进入 Git。`mmad/` 保存题单及审计，`visionselector/` 保存头，`provenance/` 保存资产、环境及历史图清单，`matrix/` 保存调度规格与重试父链。主清单含本机绝对路径，按原目录复验可得到同一摘要。使用其他目录时先单独核对所有文件、ID 和内容哈希，不能把移植后的路径清单假定为同一份原件。
+
+## 命令与重放
+
+在 E001 目录执行。命令给出原环境的调用方式。新复验须准备独立输出目录，沿用既有工作树和原件的只读访问。已有独占创建的产物不会被覆盖。
+下列 `IVT_RUNS` 指向已经有上列原件的运行根。首次准备 MMAD 时，按固定修订验 ZIP、对应图像文件和消息，不能把下载作为评分。
+
+```bash
+source ./env.sh
+r="$IVT_RUNS"
+dataset="$IVT_ASSETS/datasets/industrial/MMAD"
+mkdir -p "$r/mmad"
+set -o noclobber
+sha256sum "$dataset"/{DS-MVTec,GoodsAD,MVTec-AD,MVTec-LOCO,VisA}.zip > "$r/mmad/archives.sha256"
+"$PY" -B -m ivt.spec
+"$PY" -B -m mmad.manifest --root "$dataset" --audit-dir "$r/mmad/audit" audit --archive-checksums "$r/mmad/archives.sha256"
+"$PY" -B -m mmad.manifest --root "$dataset" --audit-dir "$r/mmad/audit" build --output "$r/mmad/manifest.jsonl"
+"$PY" -B -m ivt.quality --lock
+"$PY" -B -m ivt.matrix
+"$PY" -B -c 'from ivt.ablate import save; save()'
+"$PY" -B -m ivt.regions
+CUDA_VISIBLE_DEVICES="" "$PY" -B -m unittest discover -s tests -v
+```
+
+在原 gpu41 运行中先用 `ivt.job <空闲卡号> smoke` 入口检查 KSDD2，再确认独立设备是否空闲。下列命令只示意首次调度。逐卡在启动时重新查 PID、显存和利用率。每次设备退出到新进程启动前留 2 秒让驱动更新利用率，再做完整空闲检查。旧版队列遇到空闲检查失败会立即退卡。发生这种情况时，等该队列结束再用相同名称续跑，它只跳过已有成功进程。禁止同时启动含相同标签的两个队列。
+
+```bash
+"$PY" -B -u -m ivt.queue --name mmad --gpus 0,1,2,4,5,6
+"$PY" -B -u -m ivt.queue --name cal --gpus 3 --tasks "$r/matrix/cal.json" --retries 0
+"$PY" -B -u -m ivt.queue --name pub-primary --gpus 7 --tasks "$r/matrix/primary.json" --retries 0
+"$PY" -B -u -m ivt.queue --name pub-historical --gpus 1,2 --tasks "$r/matrix/historical.json" --retries 0
+```
+
+每个计时组按 `ivt.evidence 组名 --audit` 核查。完成全部名义请求后，如仍有故障块，使用唯一的批次名。例如 `"$PY" -B -m ivt.evidence cal --retry cal2` 后，仍按 `ivt.queue --name cal2 --gpus 3 --tasks "$r/matrix/cal2.json" --retries 0` 重测。重试清单只包含首个合格记录仍为空的完整长度，保留各自父作业。若因硬件中断而根本未派发，先续完原队列。退出码 0 与健康合格分开核对。
+
+- `cal` 先跑同卡。用 `ivt.tables 输出目录 cal` 锁定 `matrix/scales.json`。之后 `legacy` 按投影分卡，`segments` 是同步分解，`high` 是 1024 来源的开发图诊断。每次均由 `--tasks` 读取固定规格或其按投影分出的不交子集。
+- `preindex` 使用预置 GPU 索引。`causal` 仅作开发图 SDPA 敏感性。公开双图计时组的 `soft` 为 VisionSelector 变体，`aspect` 为缩图，`parts` 为分段。独立诊断 `kernel` 与 `bridge` 使用单项任务字典，键为 `kernel.audit` 或 `bridge.audit`，值为相应模块名单元素数组。后者仅用无标签噪声张量检查宿主接口，未训练头。
+- 各作业只在 `jobs/<id>/` 内保留原始记录。`request.json` 有完整子进程命令、CPU 绑定、物理卡 UUID、配置和父链。`snapshot.json` 与 `code/` 保存启动时源码。`exit.json` 记录进程时长、退出码及原件摘要。`waves/<id>/requests.json`、`events.jsonl`、`result.json` 记队列任务、退出和重试。`timing.jsonl.gz`、`raw.jsonl.gz` 与逐臂分片均仅保存在服务器。使用 `time.perf_counter`，每条在线记录含同步边界与首 ID。CPU 后处理、逐 ID 核验、哈希和答案解析不占用所报在线时间。
+
+## 计分
+
+仅当全部 96 个质量分片已完成且唯一才可进入正式汇总。运行根、原件及代码修订保持不变。下列输出路径必须全新。汇总量与原始证据分开筛选。逐题的 `timed-join.json` 只用于同输入复验，严禁随汇总表推送。
+
+```bash
+out="$r/recheck/$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$out"
+export CUDA_VISIBLE_DEVICES=""
+"$PY" -B -m ivt.downstream "$out/qa"
+"$PY" -B -m ivt.tables "$out/times" primary historical soft aspect parts legacy segments high preindex causal
+"$PY" -B -m ivt.alarms "$out/legacy"
+"$PY" -B -m ivt.agreement "$out/qa" "$out/timed"
+```

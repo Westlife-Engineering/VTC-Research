@@ -1,0 +1,45 @@
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from mmad import SOURCES, TASKS
+from ivt.downstream import Outcomes
+from ivt.stratify import area_ratio
+
+
+class Tables(unittest.TestCase):
+    def test_table_roundtrip(self):
+        names = [(c, name) for c in ("last","all") for name in ("full","uniform-3","balanced-3")]
+        images = []
+        for src in SOURCES:
+            for n in range(10):
+                qs = [dict(id=str(len(images))+"-"+t,task=t,answer="A",
+                           options=["Yes.","No."] if t==TASKS[0] else ["first","second"])
+                      for t in ([TASKS[0],TASKS[5],TASKS[6]] if n%2 else TASKS[:6])]
+                images.append(dict(id=str(len(images)), reference_sha256=src + str(n//2),
+                                   source=src,category="one",questions=qs,status="normal" if n%2 else "abnormal"))
+        data = Outcomes(names,images)
+        for im in images:
+            for q in im["questions"]:
+                for col,arm in names:
+                    pred = "A" if arm == "full" else ("B" if col=="last" else "invalid")
+                    data.add((col,arm),dict(projection=col,arm=arm,raw_response=pred,option_logits=[0.,1.],
+                                           id=q["id"],image_id=im["id"],nt=2,stop="eos",selected=None,route={}))
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            data.score(out, repeats=151)
+            with (out/"quality.csv").open() as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows),len(names))
+            self.assertEqual(float(rows[0]["mean"]),100.)
+            self.assertEqual(int(rows[-1]["invalid"]),180)
+            self.assertEqual(int(rows[-1]["normal_other"]),20)
+            with (out/"joint.csv").open() as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertTrue(all(not r["pct"] for r in rows if r["n"]=="0"))
+
+    def test_zero_mass_and_hit(self):
+        r = dict(mass=[3,6],cells=[0,1])
+        self.assertEqual(area_ratio([1,3],r),(2/3, .5))
+        self.assertEqual(area_ratio([2,3],r),(0.,0.))

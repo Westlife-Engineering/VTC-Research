@@ -45,8 +45,17 @@ def catalogue():
         args = req["args"]
         assert req["mode"] == expected[0] and args[:4] == expected[1:5] and set(args[4:]) <= set(expected[5:])
         target = folder / "exit.json"
-        if not target.exists() or read(target)["rc"] != 0:
-            incomplete.append(dict(tag=tag, job=folder.name, status="active" if not target.exists() else "failed"))
+        if not target.exists():
+            incomplete.append(dict(tag=tag, job=folder.name, status="active"))
+            continue
+        outcome = read(target)
+        assert outcome["run_id"] == req["run_id"] == folder.name
+        if outcome["rc"] != 0:
+            incomplete.append(dict(tag=tag, job=folder.name, status="failed"))
+            for length in args[4:]:
+                by_key[tag, length].append(dict(tag=tag, family=family, job=folder.name, length=int(length),
+                                                gpu=req["index"], clean=False, alerts=None, thermal_us=None,
+                                                phase=req["tag"], start=req["start"], rc=outcome["rc"]))
             continue
         summary = read(folder / "summary.json")
         assert summary["gpu"] == req["device"]
@@ -60,7 +69,7 @@ def catalogue():
             by_key[tag, length].append(dict(tag=tag, family=family, job=folder.name, length=int(length),
                                             gpu=req["index"], clean=clean, alerts=len(health["warnings"]),
                                             thermal_us=sum(health["delta"][key] for key in THERMAL),
-                                            phase=req["tag"], start=req["start"]))
+                                            phase=req["tag"], start=req["start"], rc=0))
     for recs in by_key.values():
         recs.sort(key=lambda r: (r["start"], r["job"]))
     return by_key, incomplete
@@ -179,7 +188,7 @@ if __name__ == "__main__":
           "by GPU", Counter((r["gpu"], r["clean"]) for r in recs))
     if a.audit:
         print("verified requests", sum(audit_timing(RUNS / "jobs" / x)
-                                       for x in sorted({r["job"] for r in recs})))
+                                       for x in sorted({r["job"] for r in recs if r["rc"] == 0})))
     if a.retry:
         jobs = retry_request(selected, a.retry, not a.include_incomplete)
         print("retry", len(jobs))

@@ -11,6 +11,6 @@ next_step: 完成 MMAD 双投影、两档压缩与历史工程回看。
 
 完成 MMAD 双投影、两档压缩与历史工程回看。
 
-[执行锁](FALLBACK.md) · [敏感性补测](SENSITIVITY.md) · [MMAD 评测](mmad/README.md) · [有库对照](bank/README.md) · [VisionSelector](visionselector/README.md)
+[复验入口](RUNBOOK.md) · [评分口径](SCORING.md) · [执行锁](FALLBACK.md) · [敏感性补测](SENSITIVITY.md) · [MMAD 评测](mmad/README.md) · [有库对照](bank/README.md) · [VisionSelector](visionselector/README.md)
 
 [原始先导计划](PLAN.md) · [共用问答评测](../MLLM-EVALUATION.md) · [实验索引](../README.md) · [当前决定](../../STATUS.md)
