@@ -28,6 +28,7 @@ sha256sum "$dataset"/{DS-MVTec,GoodsAD,MVTec-AD,MVTec-LOCO,VisA}.zip > "$r/mmad/
 "$PY" -B -m ivt.quality --lock
 "$PY" -B -m ivt.matrix
 "$PY" -B -c 'from ivt.ablate import save; save()'
+"$PY" -B -c 'from ivt.implicit import save; save()'
 "$PY" -B -m ivt.regions
 CUDA_VISIBLE_DEVICES="" "$PY" -B -m unittest discover -s tests -v
 ```
@@ -45,6 +46,7 @@ CUDA_VISIBLE_DEVICES="" "$PY" -B -m unittest discover -s tests -v
 
 - `cal` 先跑同卡。用 `ivt.tables 输出目录 cal` 锁定 `matrix/scales.json`。之后 `legacy` 按投影分卡，`segments` 是同步分解，`high` 是 1024 来源的开发图诊断。每次均由 `--tasks` 读取固定规格或其按投影分出的不交子集。
 - `preindex` 使用预置 GPU 索引。`causal` 仅作开发图 SDPA 敏感性。公开双图计时组的 `soft` 为 VisionSelector 变体，`aspect` 为缩图，`parts` 为分段。独立诊断 `kernel` 与 `bridge` 使用单项任务字典，键为 `kernel.audit` 或 `bridge.audit`，值为相应模块名单元素数组。后者仅用无标签噪声张量检查宿主接口，未训练头。
+- `implicit` 补测只在[开发图内核检查](CHECKS.md)通过后启动。新进程内用局部工厂创建宿主，预填充掩码由已经过核对的 `CausalMask` 提供。复用原始计时函数，Full 与候选均走同一路径，每对单独保存 `attention.json`。40 个区块的矩阵 SHA-256 为 `44d2689756c15f43a13fa89b8390064ac5c9ae1aa92a0e872364d9ec6471f417`。
 - 各作业只在 `jobs/<id>/` 内保留原始记录。`request.json` 有完整子进程命令、CPU 绑定、物理卡 UUID、配置和父链。`snapshot.json` 与 `code/` 保存启动时源码。`exit.json` 记录进程时长、退出码及原件摘要。`waves/<id>/requests.json`、`events.jsonl`、`result.json` 记队列任务、退出和重试。`timing.jsonl.gz`、`raw.jsonl.gz` 与逐臂分片均仅保存在服务器。使用 `time.perf_counter`，每条在线记录含同步边界与首 ID。CPU 后处理、逐 ID 核验、哈希和答案解析不占用所报在线时间。
 
 ## 计分
@@ -69,4 +71,9 @@ export CUDA_VISIBLE_DEVICES=""
 "$PY" -B -m ivt.derive alarms
 "$PY" -B -m ivt.derive downstream
 "$PY" -B -m ivt.derive agreement "$downstream_run_id"
+"$PY" -B -m ivt.derive attention "$downstream_run_id"
+"$PY" -B -m ivt.derive ledger
+"$PY" -B -m ivt.records "$r/recheck/$ledger_run_id" "$ledger_run_id"
 ```
+
+`ledger_run_id` 取自最后一项 `derive` 作业，须等所有派发结束。[ledger.py](ivt/ledger.py)逐项回读退出文件与原始文件、源码快照和设备时间区间，核对队列与作业一一对应。[records.py](ivt/records.py)只向新目录复制显式列出的汇总表，再按队列、独立诊断与 CPU 汇总分别生成 Run。GPU 时间按各单卡进程启动至退出累计，含加载、预热及输出；磁盘量为作业退出时保留文件合计，不含共享权重和旧库，未连续采样瞬时峰值。物理卡退出后再启动的子队列关联前序成功任务。CPU 读出只复用首个健康配对，健康重试另有完整父链。摘要中 `available` 表示在 gpu41 上回读可用，未做异地备份。

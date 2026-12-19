@@ -16,7 +16,7 @@ def run(name, inputs, parent):
     base = RUNS / "analysis"
     if parent:
         assert (base / parent / "exit.json").is_file()
-    if name == "agreement":
+    if name in ("agreement", "attention"):
         assert len(inputs) == 1
         path = base / inputs[0]
         assert read(path / "request.json")["module"] == "downstream"
@@ -56,7 +56,7 @@ def run(name, inputs, parent):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--parent")
-    p.add_argument("name", choices=("tables","alarms","downstream","agreement","ledger"))
+    p.add_argument("name", choices=("tables","alarms","downstream","agreement","ledger","attention"))
     p.add_argument("inputs", nargs="*")
     args = p.parse_args()
     sys.exit(run(args.name, args.inputs, args.parent))

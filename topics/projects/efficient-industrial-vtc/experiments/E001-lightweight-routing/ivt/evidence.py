@@ -13,7 +13,7 @@ from .audit import check_result, verify_job
 from .spec import RUNS, digest, put, read
 from .timing import ALL, REJECT, THERMAL, groups, pairs
 
-FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions())
+FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions(), "implicit")
 
 
 @lru_cache(None)
@@ -38,7 +38,7 @@ def catalogue():
         if not (folder / "request.json").exists():
             continue
         req = read(folder / "request.json")
-        if req["mode"] not in ("timing", "ablate") or roots(req.get("tag") or "") not in index():
+        if req["mode"] not in ("timing", "ablate", "implicit") or roots(req.get("tag") or "") not in index():
             continue
         tag = roots(req["tag"])
         family, expected = index()[tag]

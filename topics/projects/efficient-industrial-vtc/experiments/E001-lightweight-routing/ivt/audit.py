@@ -38,7 +38,7 @@ def verify_job(folder, mode):
     mandatory = list(GENERATION)
     if mode == "quality":
         mandatory.append("ivt/quality.py")
-    elif mode in ("timing", "ablate"):
+    elif mode in ("timing", "ablate", "implicit"):
         mandatory.extend(["ivt/quality.py", "ivt/timing.py"])
         if request["args"][1].startswith(("AP192-", "P61-", "merger-only-")):
             mandatory.extend(f"bank/{k}.py" for k in ("__init__", "assets", "policy", "router", "native"))
@@ -52,10 +52,16 @@ def verify_job(folder, mode):
         expected = revision_sha(QA_TREE if mode == "quality" else TIME_TREE, E1 / f)
         assert snap[name] == sha(folder / "code" / name) == expected, (folder, f)
         assert revision_sha(request["git"], E1 / f) == expected, (folder, request["git"], f)
-    if mode == "ablate":
-        name = str((E1 / "ivt/ablate.py").relative_to(ROOT))
-        assert snap[name] == sha(folder / "code" / name) == revision_sha(request["git"], E1 / "ivt/ablate.py")
-        assert snap[name] == sha(E1 / "ivt/ablate.py")
+    if mode in ("ablate", "implicit"):
+        for file in (["ivt/ablate.py", "ivt/implicit.py"] if mode == "implicit" else ["ivt/ablate.py"]):
+            name = str((E1 / file).relative_to(ROOT))
+            assert snap[name] == sha(folder / "code" / name) == revision_sha(request["git"], E1 / file)
+            assert snap[name] == sha(E1 / file)
+        if mode == "implicit":
+            control = read(folder / "attention.json")
+            assert control["spec"] == [mode, *request["args"]]
+            assert control["backend"] == "sdpa" and control["initialized"] == "s2prune.qwen"
+            assert control["full"] and control["candidate"] and control["torch"] == "2.4.1+cu121"
     for f in UPSTREAM:
         src = OLD / "E007-native-resolution-routing/e007" / f
         assert sha(src) == revision_sha(OLD_TREE, src) == revision_sha(request["git"], src)

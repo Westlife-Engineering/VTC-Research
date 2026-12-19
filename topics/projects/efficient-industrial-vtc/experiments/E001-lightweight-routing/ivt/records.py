@@ -23,6 +23,7 @@ DEV = "KSDD2 dev subset in " + sha(RUNS / "provenance/historical.json")
 PREFIX = "source ./env.sh && "
 CHANNELS = {
     "downstream": "qa", "agreement": "subset", "alarms": "alarms", "ledger": "evidence",
+    "attention": "attention",
 }
 # Explicit allowlist. JSON files with individual answers and raw diagnostic rows never leave gpu41.
 FILES = {
@@ -33,6 +34,7 @@ FILES = {
     "timing": ("timing", "segments", "directions", "projections", "matched-resize", "health"),
     "cal": ("timing", "directions", "projections", "health"),
     "evidence": ("attempts", "waves"),
+    "attention": ("health", "timing", "directions", "switches", "differences"),
 }
 
 
@@ -191,6 +193,9 @@ def inputs_for(req, label, buckets):
         keys = ("legacy",)
     elif label == "qa":
         keys = ("mmad",)
+    elif label == "attention":
+        keys = ("primary", "implicit", "kernel")
+        parents.update(req["inputs"])
     else:
         keys = tuple(buckets)
     for key in keys:
@@ -220,7 +225,8 @@ def analysis(out, path, buckets, calibration, selected):
             copy(locked, out/label/locked.name, sha(locked))
             evidence.append(locked)
             sources.append("results/cal/" + locked.name)
-    data = {"qa": PUBLIC, "subset": PUBLIC, "alarms": HIST, "cal": DEV}.get(label, [PUBLIC,HIST,DEV])
+    data = {"qa": PUBLIC, "subset": PUBLIC, "alarms": HIST, "cal": DEV,
+            "attention": PUBLIC}.get(label, [PUBLIC,HIST,DEV])
     return emit(out, path, "analysis" if label == "evidence" else "score-only",
                 "failed" if state["rc"] else "passed", PREFIX + "CUDA_VISIBLE_DEVICES= " +
                 commandline(req["cmd"]), parents, path/"request.json", req["git"], data,
@@ -259,7 +265,7 @@ def registry(out, ledger):
             continue
         per_wave[key].append(row)
         mode, tag = row["mode"], roots(row["tag"])
-        family = index()[tag][0] if mode in ("timing", "ablate") else (
+        family = index()[tag][0] if mode in ("timing", "ablate", "implicit") else (
             "mmad" if mode == "quality" else mode)
         buckets[family].add(key)
     for key, info in sorted(waves.items()):

@@ -29,6 +29,8 @@ class Pair:
 
 def admit(families, validate=True):
     """One complete, healthy block per locked key. No substitution of individual trials."""
+    if "implicit" in families and set(families) != {"implicit"}:
+        raise ValueError("Keep the alternate prefill in its own family and table")
     kept, ledger, missing, active = coverage(families)
     if missing:
         raise ValueError(f"{len(missing)} uncovered pairs, including {next(iter(missing))}")
