@@ -56,7 +56,7 @@ def run(name, inputs, parent):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--parent")
-    p.add_argument("name", choices=("tables","alarms","downstream","agreement"))
+    p.add_argument("name", choices=("tables","alarms","downstream","agreement","ledger"))
     p.add_argument("inputs", nargs="*")
     args = p.parse_args()
     sys.exit(run(args.name, args.inputs, args.parent))

@@ -3,7 +3,7 @@ experiment_id: E003
 topic_id: efficient-industrial-vtc
 title: 只看待检图的轻量打分器能否迁移到未见品类
 stage: S0 接口已核验 · 训练搁置
-finding: 38 项 CPU 测试通过，采样与缓存反例已复验。迁移能力未知。
+finding: 38 项 CPU 测试和三种未训练头的宿主接口检查通过。迁移能力未知。
 next_step: 取得原件后再做 128 图冒烟，随后比较三个头。S1–S3 依 E002 证据决定。
 ---
 

@@ -3,7 +3,7 @@ experiment_id: E002
 topic_id: efficient-industrial-vtc
 title: 缺陷、参照和干扰分别怎样改变 MLLM 的答案
 stage: 算子已核验 · 真实干预搁置
-finding: 31 项 CPU 测试及独立反例复验通过。真实因果效应缺测。
+finding: 31 项 CPU 测试和 7B 宿主合成输入检查通过。真实干预效应缺测。
 next_step: 取得可核验的 Real-IAD 原件后，按实物隔离设计组与封存复核组。
 ---
 

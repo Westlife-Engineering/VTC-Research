@@ -1,4 +1,4 @@
-# E002 · 缺陷、参照和干扰的 CPU 实现核验
+# E002 · 缺陷、参照和干扰的实现核验
 
 2026-12-20（UTC+8）· Tier 3 已授权工程范围 · gpu41。按本轮决定搁置 Real-IAD 获取。E002 真实数据资源为 `blocked`，执行里程碑为 `not-run`，最近实验运行结果为 `n/a`。CPU 合成夹具检验为 `passed`（`local-measurement`）。设计组、精标组、封存复核组，及 Uniform、VisionSelector、S0 上的真实干预均未运行。没有使用 MMAD、母库或历史测试图充当开发集。报告无答题质量、干预效应、模型鲁棒性与时延结论。参见 [E002 计划](PLAN.md)、[共同问答评测](../MLLM-EVALUATION.md)和 [Real-IAD 访问记录](../../assets/REAL-IAD.md)。
 
@@ -44,7 +44,7 @@
     rows = tuple(range(budget(prepared.grid.n, 8)))
     record = prepared.answer("short", rows, limit=1).to_dict()
 
-CPU 检验以同签名夹具和合成张量覆盖 prepare→answer→result、Full、原序选行、JSON 往返和误配拦截。Real-IAD 清单和带标注的干预执行仍待数据恢复。
+CPU 检验以同签名夹具和合成张量覆盖 prepare→answer→result、Full、原序选行、JSON 往返和误配拦截。另做了[真实 7B 宿主的无标签接口冒烟](../E001-lightweight-routing/CHECKS.md#e002-与-e003-的共同接口)。对同张合成噪声图的两种提示，18 组经冻结请求回读的记录与 E003 入口逐项一致，跨题重挂均被拒绝。Real-IAD 清单和带标注的干预执行仍待数据恢复。
 
 ## 本轮证据与复核
 

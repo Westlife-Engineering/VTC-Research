@@ -9,7 +9,7 @@ next_step: 完成 MMAD 双投影、两档压缩与历史工程回看。
 
 # E001 · 轻量路由能否在答对工业问题的同时省时
 
-完成 MMAD 双投影、两档压缩与历史工程回看。
+[开发图检查与单图校准](CHECKS.md)记录已验证的生成路径、SDPA 差异、跨实验接口与冻结缩图尺度。公开问答与历史计时仍在执行。
 
 [复验入口](RUNBOOK.md) · [评分口径](SCORING.md) · [执行锁](FALLBACK.md) · [敏感性补测](SENSITIVITY.md) · [MMAD 评测](mmad/README.md) · [有库对照](bank/README.md) · [VisionSelector](visionselector/README.md)
 
