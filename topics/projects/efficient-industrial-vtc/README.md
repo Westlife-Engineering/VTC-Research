@@ -15,7 +15,7 @@
 | P0 | [E002 缺陷与上下文替换](experiments/E002-defect-context/PLAN.md) | 移除或补入缺陷格、正常参照和疑似干扰，检查哪类题变好、哪类题受损 |
 | S0 并行 | [E003 Real-IAD 轻量打分器](experiments/E003-real-iad-scorer/PLAN.md) | 三种掩码头与 E001 并行准备，S1–S3 看 E002，先分析条件贡献再决定是否做 S3 |
 
-[E004 共享前缀](experiments/E004-shared-prefix/PLAN.md)列为待做。[E005 换验收条款](experiments/E005-inspection-criteria/PLAN.md)和 ViT 中层剪枝暂缓。以上均未执行。
+[E004 共享前缀](experiments/E004-shared-prefix/PLAN.md)列为待做。[E005 换验收条款](experiments/E005-inspection-criteria/PLAN.md)和 ViT 中层剪枝暂缓。Tier 3 执行范围及缺项见 [E001 执行锁](experiments/E001-lightweight-routing/FALLBACK.md)和[数据访问记录](assets/REAL-IAD.md)。
 
 **数据约定**　新实验默认从 `~/vtc-assets/datasets/` 只读访问评测原件，允许显式配置根目录。工业与通用基准分别使用 `industrial/` 和 `general/` 子目录。运行目录只保存清单、衍生缓存与结果。历史路径仅用于复验。新任务先核对现有文件与版本，避免重复下载。
 

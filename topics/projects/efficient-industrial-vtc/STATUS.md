@@ -3,21 +3,23 @@ topic_id: efficient-industrial-vtc
 title: 工业多任务质检的高效视觉压缩
 category: project
 status: active
-execution_milestone: not-run
+execution_milestone: smoke-passed
 started: '2026-12-19'
 updated: '2026-12-20'
-next_step: E001 双档与 E003 S0 并行准备，E002 在均匀与学习式选格上复验。S1–S3 依结果再定。E004 待做，E005 暂缓。
+next_step: 完成 E001 独立下游评测和同卡计时。Real-IAD 搁置，E002 与 E003 做接口和单元核验。
 ---
 
 # 当前决定
 
-**2026-12-20 · Tier 2 计划修订。** 本次只更新计划，不执行实验。后续按[数据获取约定](experiments/README.md#数据获取)复用已有数据，能直接获取的按需下载，拿不到就跳过相关部分，继续其余工作。优先尝试 Real-IAD 1024²。先做自动题，32 件精标并行准备，正式样本量另行确定。以[下游问答](experiments/MLLM-EVALUATION.md)与完整回答时间共同验收。
+**2026-12-20 · Tier 3，gpu41。** 按[数据约定](experiments/README.md#数据获取)与本轮授权运行。[Real-IAD](assets/REAL-IAD.md)未取得可验证的原件，已搁置。跳过相应自动题、精标、正式干预和训练。MMAD 与母库限原有评测，不能借作开发、建库或训练。历史工程回看沿用旧库与旧清单。
 
-[E001](experiments/E001-lightweight-routing/PLAN.md)在 672² 测 1/3 和 1/8，原分辨率仅补入围方法。与 [E003](experiments/E003-real-iad-scorer/PLAN.md) 的掩码监督 S0 三个小头并行准备，7B 冻结。[E002](experiments/E002-defect-context/PLAN.md)在 Uniform、VisionSelector 和 S0 上复验，再决定后续训练目标。E004 待做，E005 与中层剪枝暂缓。
+[E001 执行锁](experiments/E001-lightweight-routing/FALLBACK.md)记录两图预算、分母、选格和时间边界。[补充对照](experiments/E001-lightweight-routing/SENSITIVITY.md)处理独立审查发现的成本差异。[VisionSelector](experiments/E001-lightweight-routing/visionselector/README.md)与[历史有库动作](experiments/E001-lightweight-routing/bank/README.md)已核对。可用评测资源 ready，开发输入冒烟 passed。公开评测和配对计时正在执行，首批计时包含待重跑的设备告警。尚未汇总正式成绩。
 
-目标 gpu41 RTX 3090。按[排程](experiments/README.md)记录实际用量，GPU 小时、墙钟与磁盘不设固定上限。本项目资源 requirements-listed，执行 not-run，最近运行 n/a。运行前仍需落实数据权限、协议、运行授权与共享基线。
+[E002](experiments/E002-defect-context/PLAN.md) 与 [E003](experiments/E003-real-iad-scorer/PLAN.md) 的真实数据资源 blocked，真实实验 not-run，最近真实运行 n/a。算法与拆分检查单列，不能推断机制或迁移。S1–S3 未满足前置条件。E004 待做，E005 与中层剪枝暂缓。
 
 ## 历史
+
+**2026-12-20 · Tier 2 计划修订。** 两档优先，先查 Real-IAD，再按可用数据分工。现已获得 Tier 3 执行授权。
 
 **2026-12-20 · 初版实验安排。** 原先打算按 E001、E002、E003 顺序进行，1/8 为备选。此次将 S0 提前，以便 E002 在学习式选格上检验机制。两档压缩强度均正式比较，原分辨率固定 192 行仍不安排。
 

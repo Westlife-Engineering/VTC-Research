@@ -62,6 +62,9 @@ def run(gpus, tasks, prior, name, retries=1):
                             break
                 if rc and not completed:
                     break
+                # Let the last process leave the driver's activity sampling window.
+                # A new job must still pass the full NVML admission test.
+                time.sleep(2.0)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(gpus)) as pool:
         list(pool.map(worker, gpus))

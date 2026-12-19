@@ -1,0 +1,185 @@
+"""Recover paired timing blocks; adjudicate health without ranking answer quality or speed."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from functools import lru_cache
+import gzip
+import json
+import math
+import os
+from pathlib import Path
+
+from .audit import check_result, verify_job
+from .spec import RUNS, digest, put, read, stable
+from .timing import ALL, REJECT, THERMAL, groups, pairs
+
+FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high")
+
+
+@lru_cache(None)
+def index():
+    entries = {}
+    for group in FAMILIES:
+        for key, args in read(RUNS / "matrix" / (group + ".json")).items():
+            assert key not in entries
+            entries[key] = (group, args)
+    return entries
+
+
+def roots(tag):
+    # Retries preserve the exact arm, device-independent protocol and the root tag.
+    return tag.split("~")[0]
+
+
+def catalogue():
+    by_key = defaultdict(list)
+    incomplete = []
+    for folder in sorted((RUNS / "jobs").iterdir()):
+        if not (folder / "request.json").exists():
+            continue
+        req = read(folder / "request.json")
+        if req["mode"] != "timing" or roots(req.get("tag") or "") not in index():
+            continue
+        tag = roots(req["tag"])
+        family, expected = index()[tag]
+        args = req["args"]
+        assert args[:4] == expected[1:5] and set(args[4:]) <= set(expected[5:])
+        target = folder / "exit.json"
+        if not target.exists() or read(target)["rc"] != 0:
+            incomplete.append(dict(tag=tag, job=folder.name, status="active" if not target.exists() else "failed"))
+            continue
+        summary = read(folder / "summary.json")
+        assert summary["gpu"] == req["device"]
+        for length in args[4:]:
+            health = read(folder / ("health-" + length + ".json"))
+            assert summary["status"][length] == health
+            assert all(v >= 0 and v == health["end"][k] - health["begin"][k]
+                       for k, v in health["delta"].items())
+            clean = not health["warnings"] and not any(health["delta"][key] for key in THERMAL)
+            assert bool(clean) == health["clean"]
+            by_key[tag, length].append(dict(tag=tag, family=family, job=folder.name, length=int(length),
+                                            gpu=req["index"], clean=clean, alerts=len(health["warnings"]),
+                                            thermal_us=sum(health["delta"][key] for key in THERMAL),
+                                            phase=req["tag"], start=req["start"]))
+    for recs in by_key.values():
+        recs.sort(key=lambda r: (r["start"], r["job"]))
+    return by_key, incomplete
+
+
+def coverage(families=FAMILIES):
+    records, incomplete = catalogue()
+    ledger, missing, chosen = [], {}, {}
+    for tag, (family, args) in index().items():
+        if family not in families:
+            continue
+        for length in args[5:]:
+            bucket = records.get((tag, length), [])
+            qualified = next((x for x in bucket if x["clean"]), None)
+            for rec in bucket:
+                ledger.append(dict(**rec, accepted=rec is qualified))
+            if qualified:
+                chosen[tag, int(length)] = qualified["job"]
+            else:
+                missing[tag, int(length)] = bucket
+    return chosen, ledger, missing, incomplete
+
+
+def retry_request(families, label, require_finished=True):
+    """Retry exactly the unaccepted lengths after an earlier wave is complete."""
+    chosen, ledger, missing, incomplete = coverage(families)
+    assert not [r for r in incomplete if index()[r["tag"]][0] in families and r["status"] == "active"]
+    todo, parents = {}, {}
+    for (tag, length), old in missing.items():
+        if not old and require_finished:
+            raise ValueError(f"missing completed attempt for {tag} {length}")
+        key = f"{tag}~{label}"
+        todo.setdefault(key, index()[tag][1][:5]).append(str(length))
+        parents.setdefault(key, {})[str(length)] = [r["job"] for r in old]
+    put(RUNS / "matrix" / (label + ".json"), todo)
+    put(RUNS / "matrix" / (label + ".parents.json"), parents)
+    return todo
+
+
+@lru_cache(maxsize=10)
+def samples(dataset):
+    return groups(dataset)
+
+
+def audit_timing(folder):
+    """Rebuild all expected positions, paired directions, lengths, and the rejection decision."""
+    req = verify_job(folder, "timing")
+    dataset, candidate, projection, suite, *lengths = req["args"]
+    protocol = read(folder / "protocol.json")
+    assert [protocol[k] for k in ("dataset", "candidate", "projection", "suite")] == req["args"][:4]
+    assert protocol["lengths"] == list(map(int, lengths))
+    sample_groups = samples(dataset)
+    assert protocol["groups_hash"] == digest(sample_groups)
+    state = read(folder / "summary.json")
+    count, previous = 0, 0.0
+    expected_arms, identity = {}, {}
+    population = {}
+    for sample in sum(sample_groups, []):
+        population[sample["id"]] = sample
+    with gzip.open(folder / "timing.jsonl.gz", "rt") as raw:
+        for length in protocol["lengths"]:
+            warnings = []
+            for phase in range(1 if suite == "segments" else 2):
+                for expected, arm, item in pairs(ALL[candidate], length, phase, sample_groups):
+                    r = json.loads(next(raw))
+                    img, qid, text, options = item
+                    assert r["image_id"] == img["id"] and r["id"] == qid
+                    assert r["arm"] == arm.name and r["projection"] == projection
+                    assert all(r[k] == v for k, v in expected.items())
+                    assert r["before"]["pid"] == r["after"]["pid"] == state["pid"]
+                    assert r["before"]["utc"] <= r["after"]["utc"]
+                    stamps = r["stamp"]
+                    assert previous < stamps["begin"] < stamps["first"] <= stamps["end"]
+                    previous = stamps["end"]
+                    assert r["ttft"] == 1000 * (stamps["first"] - stamps["begin"])
+                    assert r["e2e"] == 1000 * (stamps["end"] - stamps["begin"])
+                    assert 0 < r["start_alloc"] <= r["peak"] <= r["reserved"]
+                    assert r["peak"] - r["start_alloc"] == r["transient"]
+                    flags = (r["before"]["reasons"] | r["after"]["reasons"]) & REJECT
+                    if flags:
+                        warnings.append([count, flags])
+                    if suite == "segments":
+                        assert abs(sum(r["parts"].values()) - r["e2e"]) < 1e-5
+                        assert all(math.isfinite(x) and x >= -1e-5 for x in r["parts"].values())
+                    else:
+                        assert "parts" not in r
+                    if arm.method != "resize":
+                        assert r["n"] == (1369 if dataset == "high" else 576)
+                    check_result(r, text, options, arm.count(r["n"]),
+                                 public=dataset.startswith("public"), fixed=length)
+                    vis_key = (r["image_id"], arm.name)
+                    fingerprint = r["visual_hash"], r["selected_sha"]
+                    assert expected_arms.setdefault(vis_key, fingerprint) == fingerprint
+                    key = (qid, arm.name)
+                    same = (r["input_hash"], r["position_hash"], r["pre_position_hash"])
+                    assert identity.setdefault(key, same) == same
+                    count += 1
+            assert state["status"][str(length)]["warnings"] == warnings
+        assert next(raw, None) is None
+    assert count == state["rows"]
+    return count
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("families", nargs="*", choices=FAMILIES)
+    p.add_argument("--retry")
+    p.add_argument("--include-incomplete", action="store_true")
+    p.add_argument("--audit", action="store_true")
+    a = p.parse_args()
+    selected = a.families or FAMILIES
+    ok, recs, gaps, incomplete = coverage(selected)
+    print("accepted", len(ok), "unmeasured", sum(not v for v in gaps.values()),
+          "failed health", sum(bool(v) for v in gaps.values()),
+          "by GPU", Counter((r["gpu"], r["clean"]) for r in recs))
+    if a.audit:
+        print("verified requests", sum(audit_timing(RUNS / "jobs" / x)
+                                       for x in sorted({r["job"] for r in recs})))
+    if a.retry:
+        jobs = retry_request(selected, a.retry, not a.include_incomplete)
+        print("retry", len(jobs))
