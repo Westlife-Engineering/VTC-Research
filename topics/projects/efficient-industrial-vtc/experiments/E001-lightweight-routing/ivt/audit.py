@@ -38,7 +38,7 @@ def verify_job(folder, mode):
     mandatory = list(GENERATION)
     if mode == "quality":
         mandatory.append("ivt/quality.py")
-    elif mode == "timing":
+    elif mode in ("timing", "ablate"):
         mandatory.extend(["ivt/quality.py", "ivt/timing.py"])
         if request["args"][1].startswith(("AP192-", "P61-", "merger-only-")):
             mandatory.extend(f"bank/{k}.py" for k in ("__init__", "assets", "policy", "router", "native"))
@@ -49,9 +49,13 @@ def verify_job(folder, mode):
         raise ValueError(mode)
     for f in mandatory:
         name = str((E1 / f).relative_to(ROOT))
-        expected = revision_sha(TIME_TREE if mode == "timing" else QA_TREE, E1 / f)
+        expected = revision_sha(QA_TREE if mode == "quality" else TIME_TREE, E1 / f)
         assert snap[name] == sha(folder / "code" / name) == expected, (folder, f)
         assert revision_sha(request["git"], E1 / f) == expected, (folder, request["git"], f)
+    if mode == "ablate":
+        name = str((E1 / "ivt/ablate.py").relative_to(ROOT))
+        assert snap[name] == sha(folder / "code" / name) == revision_sha(request["git"], E1 / "ivt/ablate.py")
+        assert snap[name] == sha(E1 / "ivt/ablate.py")
     for f in UPSTREAM:
         src = OLD / "E007-native-resolution-routing/e007" / f
         assert sha(src) == revision_sha(OLD_TREE, src) == revision_sha(request["git"], src)
@@ -114,7 +118,7 @@ def reconstruct(text, grids):
     return tensor_sha(expanded), pos, qstart
 
 
-def check_result(r, prompt, options, k, *, public, fixed=0, place=None):
+def check_result(r, prompt, options, k, *, public, fixed=0, place=None, resize=False):
     """All questions must align including samples with invalid answers and ties."""
     n = r["n"]
     grids = tuple(map(tuple, r["grid"]))
@@ -122,7 +126,7 @@ def check_result(r, prompt, options, k, *, public, fixed=0, place=None):
     assert r["reference_n"] == (576 if public else 0)
     assert n == math.prod(grids[-1]) // 4 and r["k"] == k
     if public:
-        assert grids == ((1, 48, 48),) * 2
+        assert grids[0] == (1, 48, 48) and (resize or grids[1] == grids[0])
     inp, pos, start = reconstruct(prompt, grids)
     assert inp == r["input_hash"] and r["length"] == r["text_n"] + k + r["reference_n"]
     assert r["length"] == pos.shape[1] - n + k

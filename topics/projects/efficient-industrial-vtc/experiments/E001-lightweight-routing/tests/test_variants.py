@@ -1,0 +1,68 @@
+"""CPU-only contract checks. Never load evaluation predictions."""
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import torch
+from PIL import Image
+
+from ivt.ablate import FixedSubset, CausalMask, matrix
+from ivt.evidence import coverage, retry_request
+from ivt.route import Arm, reshape, uniform
+
+
+class Identity(unittest.TestCase):
+    def test_methods_and_budgets(self):
+        for n, short, shorter in [(576, 192, 72), (1369, 456, 171)]:
+            for div, target in ((3, short), (8, shorter)):
+                arm = Arm("prefix", div)
+                prompt = SimpleNamespace(query=range(n))
+                route = FixedSubset(arm, n, "cpu")
+                k, _ = route.pick(arm, prompt)
+                self.assertEqual(k.tolist(), list(range(target)))
+                self.assertIs(k, route.pick(arm, prompt)[0])
+                self.assertIsNone(route.pick(Arm("full"), prompt)[0])
+        for k, h in [(192, 8), (72, 3)]:
+            y = np.arange(h) * (24//h) + 12//h
+            np.testing.assert_array_equal(uniform(24, 24, k), np.where(np.isin(np.arange(576)//24, y))[0])
+
+    def test_pairing(self):
+        tasks = matrix()
+        self.assertEqual({k:len(v) for k,v in tasks.items()},
+                         {"soft":32, "aspect":40, "parts":152, "preindex":16, "causal":8})
+        requests = [tuple(x) for group in tasks.values() for x in group.values()]
+        self.assertEqual(len(set(requests)), len(requests))
+        for x in requests:
+            if x[1].startswith("public"):
+                self.assertEqual(x[5:], ("0",))
+        for size in [(545, 185), (1741, 1902), (672, 672)]:
+            im = Image.new("RGB", size)
+            sizes = [reshape(im, Arm("resize", scale=s)).size for s in [.5, .67, .8, .9, 1.]]
+            self.assertTrue(all(h % 28 == w % 28 == 0 for w, h in sizes))
+            areas = [h*w for w, h in sizes]
+            self.assertEqual(areas, sorted(set(areas)))
+
+    def test_no_unmasked_padding(self):
+        model = SimpleNamespace(config=SimpleNamespace(use_sliding_window=False, _attn_implementation="sdpa"))
+        x = torch.ones(1, 3, 16)
+        self.assertIsNone(CausalMask._make_mask(model, x, torch.ones(1, 3))["full_attention"])
+        with self.assertRaises(AssertionError):
+            CausalMask._make_mask(model, x, torch.tensor([[1, 1, 0]]))
+        with self.assertRaises(AssertionError):
+            CausalMask._make_mask(model, x, torch.ones(2, 3))
+
+    def test_first_healthy_length(self):
+        tasks = {"t": ("legacy", ["timing", "legacy", "vs-3", "last", "wall", "1", "8"])}
+        attempts = {("t", "1"): [dict(job="fail", clean=False), dict(job="a", clean=True),
+                                 dict(job="b", clean=True)],
+                    ("t", "8"): [dict(job="fail", clean=False)]}
+        with patch("ivt.evidence.index", return_value=tasks), patch(
+                "ivt.evidence.catalogue", return_value=(attempts, [])), patch("ivt.evidence.put") as write:
+            kept, ledger, gaps, _ = coverage(["legacy"])
+            self.assertEqual(kept, {("t", 1):"a"})
+            self.assertEqual([r["accepted"] for r in ledger], [False,True,False,False])
+            self.assertEqual(set(gaps), {("t", 8)})
+            todo = retry_request(["legacy"], "again")
+            self.assertEqual(todo, {"t~again":["timing", "legacy", "vs-3", "last", "wall", "8"]})
+            self.assertEqual(write.call_args.args[1], {"t~again":{"8":["fail"]}})

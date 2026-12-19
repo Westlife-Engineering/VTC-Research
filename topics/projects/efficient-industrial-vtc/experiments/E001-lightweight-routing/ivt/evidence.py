@@ -7,14 +7,13 @@ from functools import lru_cache
 import gzip
 import json
 import math
-import os
-from pathlib import Path
 
+from .ablate import data_name, matrix as extensions
 from .audit import check_result, verify_job
-from .spec import RUNS, digest, put, read, stable
+from .spec import RUNS, digest, put, read
 from .timing import ALL, REJECT, THERMAL, groups, pairs
 
-FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high")
+FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions())
 
 
 @lru_cache(None)
@@ -39,12 +38,12 @@ def catalogue():
         if not (folder / "request.json").exists():
             continue
         req = read(folder / "request.json")
-        if req["mode"] != "timing" or roots(req.get("tag") or "") not in index():
+        if req["mode"] not in ("timing", "ablate") or roots(req.get("tag") or "") not in index():
             continue
         tag = roots(req["tag"])
         family, expected = index()[tag]
         args = req["args"]
-        assert args[:4] == expected[1:5] and set(args[4:]) <= set(expected[5:])
+        assert req["mode"] == expected[0] and args[:4] == expected[1:5] and set(args[4:]) <= set(expected[5:])
         target = folder / "exit.json"
         if not target.exists() or read(target)["rc"] != 0:
             incomplete.append(dict(tag=tag, job=folder.name, status="active" if not target.exists() else "failed"))
@@ -103,12 +102,12 @@ def retry_request(families, label, require_finished=True):
 
 @lru_cache(maxsize=10)
 def samples(dataset):
-    return groups(dataset)
+    return groups(data_name(dataset))
 
 
 def audit_timing(folder):
     """Rebuild all expected positions, paired directions, lengths, and the rejection decision."""
-    req = verify_job(folder, "timing")
+    req = verify_job(folder, read(folder / "request.json")["mode"])
     dataset, candidate, projection, suite, *lengths = req["args"]
     protocol = read(folder / "protocol.json")
     assert [protocol[k] for k in ("dataset", "candidate", "projection", "suite")] == req["args"][:4]
@@ -118,9 +117,6 @@ def audit_timing(folder):
     state = read(folder / "summary.json")
     count, previous = 0, 0.0
     expected_arms, identity = {}, {}
-    population = {}
-    for sample in sum(sample_groups, []):
-        population[sample["id"]] = sample
     with gzip.open(folder / "timing.jsonl.gz", "rt") as raw:
         for length in protocol["lengths"]:
             warnings = []
@@ -151,7 +147,9 @@ def audit_timing(folder):
                     if arm.method != "resize":
                         assert r["n"] == (1369 if dataset == "high" else 576)
                     check_result(r, text, options, arm.count(r["n"]),
-                                 public=dataset.startswith("public"), fixed=length)
+                                 public=dataset.startswith("public"), fixed=length,
+                                 resize=arm.method == "resize",
+                                 place=range(r["k"]) if arm.method == "prefix" else None)
                     vis_key = (r["image_id"], arm.name)
                     fingerprint = r["visual_hash"], r["selected_sha"]
                     assert expected_arms.setdefault(vis_key, fingerprint) == fingerprint
@@ -167,12 +165,14 @@ def audit_timing(folder):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("families", nargs="*", choices=FAMILIES)
+    p.add_argument("families", nargs="*")
     p.add_argument("--retry")
     p.add_argument("--include-incomplete", action="store_true")
     p.add_argument("--audit", action="store_true")
     a = p.parse_args()
     selected = a.families or FAMILIES
+    if not set(selected) <= set(FAMILIES):
+        p.error("Unknown family")
     ok, recs, gaps, incomplete = coverage(selected)
     print("accepted", len(ok), "unmeasured", sum(not v for v in gaps.values()),
           "failed health", sum(bool(v) for v in gaps.values()),

@@ -24,6 +24,7 @@ class Pair:
     projection: str
     mode: str
     fixed: int
+    preindex: bool = False
 
 
 def admit(families, validate=True):
@@ -37,7 +38,7 @@ def admit(families, validate=True):
         _, args = index()[tag]
         dataset, candidate, projection, suite = args[1:5]
         kind = "public" if dataset.startswith("public") else dataset
-        groups[Pair(kind, candidate, projection, suite, length)].append(job)
+        groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."))].append(job)
     if validate:
         jobs = sorted(set(kept.values()))
         n = sum(audit_timing(RUNS / "jobs" / j) for j in jobs)
@@ -117,7 +118,8 @@ def describe(rows, prefix):
 def context(pair, owners, jobs):
     names = sorted(set(jobs))
     gpu = [read(RUNS / "jobs" / n / "request.json")["index"] for n in names]
-    return dict(dataset=pair.dataset, projection=pair.projection, arm=pair.candidate,
+    return dict(dataset=pair.dataset, projection=pair.projection,
+                arm=pair.candidate.replace("prefix-", "preindex-") if pair.preindex else pair.candidate,
                 fixed=pair.fixed, mode=pair.mode, images=len(set(owners)),
                 requests_per_arm=len(owners), blocks=len(names), gpus="|".join(map(str, gpu)))
 
@@ -163,6 +165,7 @@ def freeze_scales(rows, ledger):
         matched = f"resize-{k:g}"
         choice[projection + "." + name] = dict(arm=matched, target=latency, resized=pool[projection, matched])
     assert len(choice) == (len(ALL) - len(SIZES)) * 2
+    assert len({r["gpus"] for r in rows}) == 1, "recheck calibration on one card"
     token = dict(method="nearest p50 fixed 8, ties smaller", dev=digest(samples("cal")),
                  choices=choice, jobs=sorted(r["job"] for r in ledger if r["accepted"]))
     path = RUNS / "matrix/scales.json"
@@ -182,7 +185,7 @@ def derive(rows):
             paired.append(dict(dataset=dataset, arm=arm, fixed=fixed, last_ratio=r["ratio"],
                                all_ratio=ref["ratio"], last_saving=1-r["ratio"],
                                all_saving=1-ref["ratio"], saving_delta_pp=100*(ref["ratio"]-r["ratio"])))
-        if dataset == "legacy" and not arm.startswith("resize"):
+        if dataset == "legacy" and not arm.startswith(("resize", "preindex")):
             lock = read(RUNS / "matrix/scales.json")["choices"][column + "." + arm]
             scaled = data[dataset, column, lock["arm"], fixed]
             distance = scaled["cand_p50"]/r["cand_p50"] - 1
@@ -190,7 +193,8 @@ def derive(rows):
                                calibration_target=lock["target"], calibration_resized=lock["resized"],
                                resize=lock["arm"], target_p50=r["cand_p50"], resized_p50=scaled["cand_p50"],
                                full_target=r["full_p50"], full_resized=scaled["full_p50"],
-                               discrepancy=distance, within_5pct=int(abs(distance) <= .05),
+                               discrepancy=distance, same_gpu=int(r["gpus"] == scaled["gpus"]),
+                               within_5pct=int(r["gpus"] == scaled["gpus"] and abs(distance) <= .05),
                                target_gpus=r["gpus"], resize_gpus=scaled["gpus"]))
     return paired, scales
 
