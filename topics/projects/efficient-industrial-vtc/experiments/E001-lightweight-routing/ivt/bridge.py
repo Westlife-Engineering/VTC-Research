@@ -33,6 +33,8 @@ def run(folder):
     sources(folder)
     from diagnostics.geometry import Grid as EditGrid
     from diagnostics.operators import host_keep
+    from diagnostics.host_records import HostRecord, freeze_request, prepare_query
+    from s0.e001 import Question, answers_for_view
     from s0.geometry import Grid, validate_restore
     from s0.head import HEADS, S0Head, budget_count, rank_rows, select_rows
 
@@ -42,10 +44,14 @@ def run(folder):
     # Deterministic tensor fixture. No photographed product or question labels.
     rgb = np.random.default_rng(SEED).integers(0, 256, (371, 553, 3), dtype=np.uint8)
     image = Image.fromarray(rgb)
+    qa = (Question("binary", "synthetic", PROMPT, ()),
+          Question("appearance", "synthetic", "How does the image appear?", ("Uniform", "Varied")))
+    requests = [freeze_request(q.view_id, q.question_id, image, q.prompt) for q in qa]
     taps = []
     token = h.vi.merger.register_forward_hook(lambda module, args, out: taps.append(out.detach()))
     try:
-        first = h.prepare(image, PROMPT, check=True)
+        q0 = prepare_query(h, requests[0], image, qa[0].prompt)
+        first = q0.prompt
     finally:
         token.remove()
     assert len(taps) == 1
@@ -55,7 +61,8 @@ def run(folder):
     assert first.query.dtype == torch.bfloat16
     order = h.vi.get_window_index(torch.tensor(first.grid))[0]
     validate_restore(grid, taps[0], first.query, order)
-    second = h.prepare(image, "Give a one word description.", check=True)
+    q1 = prepare_query(h, requests[1], image, qa[1].prompt)
+    second = q1.prompt
     assert torch.equal(first.query, second.query) and not torch.equal(first.inputs, second.inputs)
     assert host_keep(first, edits, tuple(range(grid.n))) is None
     checks = []
@@ -68,22 +75,36 @@ def run(folder):
         assert scores.shape == (grid.n,) and torch.isfinite(scores).all()
         ranking = rank_rows(scores)
         assert torch.equal(rank_rows(head(second.query, grid)), ranking)
-        prev = None
-        for divisor in (3, 8):
-            idx = select_rows(ranking, budget_count(grid.n, divisor))
-            assert (idx.diff() > 0).all()
-            if prev is not None:
-                assert torch.isin(idx, prev).all()
-            prev = idx
-            for j, p in enumerate((first, second)):
-                keep = host_keep(p, edits, tuple(idx.tolist()))
-                assert torch.equal(keep, idx)
-                generated = h.answer(p, keep, "last", limit=1, check=True)
-                assert len(generated[0]) == 1
-                checks.append(dict(kind=kind, d=divisor, prompt=j, n=grid.n, k=len(idx), selected=tensor_hash(idx),
-                                   position=tensor_hash(generated[2]), sequence=generated[2].shape[2]))
+        selections = {d:select_rows(ranking, budget_count(grid.n,d)) for d in (3,8)}
+        assert torch.isin(selections[8], selections[3]).all()
+        independent = list(answers_for_view(h, head, image, qa))
+        assert len(independent) == 6
+        for j, q in enumerate((q0, q1)):
+            for column, divisor in enumerate((1, 3, 8)):
+                idx = selections.get(divisor)
+                rows = tuple(idx.tolist()) if divisor != 1 else None
+                if rows is not None:
+                    keep = host_keep(q.prompt, edits, rows)
+                    assert torch.equal(keep, idx) and (idx.diff() > 0).all()
+                record = q.answer(f"{kind}-{divisor}", rows, options=qa[j].labels,
+                                  limit=8 if qa[j].options else 32)
+                restored = HostRecord.from_dict(record.to_dict())
+                value = restored.result_for(requests[j], record.arm)
+                try:
+                    restored.result_for(requests[1-j], record.arm)
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("a record matched a different question")
+                other = independent[3*j+column]
+                assert other["divisor"] == divisor and other["question_id"] == qa[j].question_id
+                assert all(other[k] == v for k, v in value.items())
+                checks.append(dict(kind=kind, d=divisor, prompt=j, n=grid.n, k=value["k"],
+                                   selected=value["selected_sha"], position=value["position_hash"],
+                                   sequence=value["length"], envelope=record.sha256, nt=value["nt"]))
+                put(folder / f"{kind}-{j}-{divisor}.json", dict(e002=record.to_dict(), e003=other))
         watch.read()
-    assert len(checks) == 12
+    assert len(checks) == 18
     put(folder / "summary.json", dict(source="synthetic noise only", seed=SEED, fixture=list(rgb.shape),
                                       trained=False, labeled_examples=0, grid=first.grid,
                                       visual=tensor_hash(first.query), checks=checks,

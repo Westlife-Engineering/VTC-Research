@@ -2,13 +2,13 @@
 experiment_id: E003
 topic_id: efficient-industrial-vtc
 title: 只看待检图的轻量打分器能否迁移到未见品类
-stage: S0 并行准备 · 未执行
-finding: 待验证
-next_step: 三种掩码小头并列，S1–S3 由 E002 决定。S3 前先测贡献方向翻转。
+stage: S0 接口已核验 · 训练搁置
+finding: 38 项 CPU 测试通过，采样与缓存反例已复验。迁移能力未知。
+next_step: 取得原件后再做 128 图冒烟，随后比较三个头。S1–S3 依 E002 证据决定。
 ---
 
 # E003 · 只看待检图的轻量打分器能否迁移到未见品类
 
-三种掩码小头并列，S1–S3 由 E002 决定。S3 前先测贡献方向翻转。
+取得原件后再做 128 图冒烟，随后比较三个头。S1–S3 依 E002 证据决定。
 
-[先导草案](PLAN.md) · [共用问答评测](../MLLM-EVALUATION.md) · [实验索引](../README.md) · [当前决定](../../STATUS.md)
+[实现、审查与缺项](REPORT.md) · [先导计划](PLAN.md) · [共用问答评测](../MLLM-EVALUATION.md) · [实验索引](../README.md) · [当前决定](../../STATUS.md)
