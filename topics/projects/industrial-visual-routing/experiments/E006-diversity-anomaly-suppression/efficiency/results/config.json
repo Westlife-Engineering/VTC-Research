@@ -1,0 +1,624 @@
+{
+  "actions": {
+    "A5_side_3": {
+      "a": "window3",
+      "b": "off",
+      "c": "base",
+      "d": "base",
+      "lam": 4.0,
+      "strength": 0.0
+    },
+    "X_OO_8_FO": {
+      "a": "base",
+      "b": "fixed",
+      "c": "base",
+      "d": "base",
+      "lam": 8.0,
+      "strength": 0.1
+    },
+    "X_OO_8_FR": {
+      "a": "base",
+      "b": "fixed",
+      "c": "rank",
+      "d": "base",
+      "lam": 8.0,
+      "strength": 0.1
+    },
+    "X_RO_2_FO": {
+      "a": "base",
+      "b": "fixed",
+      "c": "base",
+      "d": "res",
+      "lam": 2.0,
+      "strength": 0.1
+    },
+    "X_RO_2_LR": {
+      "a": "base",
+      "b": "linear",
+      "c": "rank",
+      "d": "res",
+      "lam": 2.0,
+      "strength": 0.2
+    },
+    "X_RO_8_FO": {
+      "a": "base",
+      "b": "fixed",
+      "c": "base",
+      "d": "res",
+      "lam": 8.0,
+      "strength": 0.1
+    }
+  },
+  "answer": [
+    9454,
+    2753
+  ],
+  "backend": "sdpa",
+  "base": "f223ad9d2430ef4d6be8172a25ce22963d31f01d",
+  "batch": 1,
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 42,
+    "strata": "dataset x label",
+    "unit": "image, both rounds and arms"
+  },
+  "cache": "per-PID pinned raw reference, request-local single-stream chunked H2D, FP32 on device",
+  "compressed": 192,
+  "criterion": "P61-160510 pooled median decision, lower percentile > 1 and both phases > 1",
+  "device": "RTX 3090",
+  "dtype": "bfloat16",
+  "engine": "e23032709d8bfe96d19b90c5337d96b9a5578123aabd62bbd9de16df1388856b",
+  "eos": "natural only",
+  "experiment_id": "E006",
+  "grid": [
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P24b"
+      ],
+      "lengths": [
+        0,
+        1,
+        16,
+        64
+      ],
+      "name": "main-P24b",
+      "predictions": 1880,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 1,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 1,
+          "warm": 20
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P53-72463"
+      ],
+      "lengths": [
+        0,
+        1,
+        16,
+        64
+      ],
+      "name": "main-P53-72463",
+      "predictions": 1880,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 1,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 1,
+          "warm": 20
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P61-36231"
+      ],
+      "lengths": [
+        0,
+        1,
+        16,
+        64
+      ],
+      "name": "main-P61-36231",
+      "predictions": 1880,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 1,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 1,
+          "warm": 20
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P61-160510"
+      ],
+      "lengths": [
+        0,
+        1,
+        16,
+        64
+      ],
+      "name": "main-P61-160510",
+      "predictions": 1880,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 1,
+          "warm": 10
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 1,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 16,
+          "phase": 1,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 0,
+          "warm": 20
+        },
+        {
+          "count": 100,
+          "fixed": 64,
+          "phase": 1,
+          "warm": 20
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P24b"
+      ],
+      "lengths": [
+        0
+      ],
+      "name": "segments-P24b",
+      "predictions": 220,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P53-72463"
+      ],
+      "lengths": [
+        0
+      ],
+      "name": "segments-P53-72463",
+      "predictions": 220,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P61-36231"
+      ],
+      "lengths": [
+        0
+      ],
+      "name": "segments-P61-36231",
+      "predictions": 220,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        }
+      ],
+      "task": "defect"
+    },
+    {
+      "cohort": "real",
+      "labels": [
+        "D",
+        "P61-160510"
+      ],
+      "lengths": [
+        0
+      ],
+      "name": "segments-P61-160510",
+      "predictions": 220,
+      "protocols": [
+        {
+          "count": 100,
+          "fixed": 0,
+          "phase": 0,
+          "warm": 10
+        }
+      ],
+      "task": "defect"
+    }
+  ],
+  "host": "gpu41",
+  "host_cpu": {
+    "2": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "3": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "7": [
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ]
+  },
+  "kv_layers": 28,
+  "layer_taps": [
+    8,
+    16,
+    24
+  ],
+  "limit": 32,
+  "limits": {
+    "GPU_h": 72,
+    "begin": "2026-12-19T10:24:02+00:00",
+    "cards": [
+      2,
+      3,
+      7
+    ],
+    "disk_bytes": 32212254720,
+    "extra_attempts": 2,
+    "hard_stop": "2026-12-20T10:24:02+00:00",
+    "wall_hours": 24,
+    "warning_fraction": 0.8
+  },
+  "numa": {
+    "2": 0,
+    "3": 0,
+    "7": 1
+  },
+  "original": [
+    576,
+    3584
+  ],
+  "phase": "efficiency",
+  "phase_order": [
+    "smoke",
+    "accept",
+    "main",
+    "segments",
+    "flops"
+  ],
+  "plan": "e94e38cb565087ef537c687cf0d1b6981691bf89",
+  "policy": {
+    "D": {
+      "actions": [
+        "D"
+      ],
+      "layers": 28,
+      "sequence": 613,
+      "visual": 576
+    },
+    "P24b": {
+      "actions": [
+        "X_RO_2_FO",
+        "X_RO_8_FO"
+      ],
+      "layers": 28,
+      "risk": "mean4",
+      "sequence": 229,
+      "source": "CA0212/11798/left",
+      "terms": [
+        "MS1339",
+        "MS0025",
+        "MS0924",
+        "MS1266"
+      ],
+      "threshold": 1.2,
+      "visual": 192
+    },
+    "P53-72463": {
+      "actions": [
+        "X_RO_2_FO",
+        "X_RO_2_LR",
+        "X_OO_8_FR",
+        "A5_side_3"
+      ],
+      "cp": 0.435696935861624,
+      "layers": 28,
+      "risk": "TM0190",
+      "sequence": 229,
+      "source": "normal_switch/72463",
+      "threshold": 1.32,
+      "visual": 192
+    },
+    "P61-160510": {
+      "actions": [
+        "X_RO_2_FO",
+        "X_RO_2_LR",
+        "X_OO_8_FR",
+        "X_OO_8_FO",
+        "A5_side_3"
+      ],
+      "choose_fo": "x >= 4",
+      "cp": 0.435696935861624,
+      "layers": 28,
+      "low_switch": "MS0297 >= 0.75",
+      "prefix": 178,
+      "risk": "PKB0131",
+      "sequence": 229,
+      "source": "peak_prefix/160510",
+      "threshold": 1.255,
+      "visual": 192
+    },
+    "P61-36231": {
+      "actions": [
+        "X_RO_2_LR",
+        "X_OO_8_FR",
+        "X_OO_8_FO",
+        "A5_side_3"
+      ],
+      "choose_fo": "x < 1",
+      "cp": 0.435696935861624,
+      "layers": 28,
+      "prefix": 41,
+      "risk": "PKB0131",
+      "sequence": 229,
+      "source": "peak_prefix/36231",
+      "threshold": 1.255,
+      "visual": 192
+    }
+  },
+  "poll_seconds": 3,
+  "prompt": "Does this image show a defective product or surface? Answer yes or no only.",
+  "reference": "f789557a895dcb890323e91ca114c6b486b152f0",
+  "reject": 232,
+  "resize": [
+    672,
+    672
+  ],
+  "restore_minutes": 240,
+  "retrieval": [
+    2048,
+    4608
+  ],
+  "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "risk": "float64",
+  "run_id": "20261219T102510Z-gpu41-38cc2040e3424603922029a4fa7b4865",
+  "s2": "de3e6d497bc03e286c29fd79a3e443d76864a140",
+  "score": "full projection, first ID, fp32 log-softmax, Python float subtraction",
+  "scoring": "per product ceil(.95*n), strict >",
+  "search": "float32",
+  "seed": 42,
+  "segments": [
+    "P61-160510",
+    "P61-36231",
+    "P53-72463",
+    "P24b"
+  ],
+  "selection": "before LM, original positions, ascending row IDs",
+  "tf32": false,
+  "thermal": [
+    "sw_thermal_slowdown",
+    "hw_thermal_slowdown",
+    "hw_power_brake_slowdown"
+  ],
+  "threads": {
+    "mkl": 2,
+    "omp": 2,
+    "openblas": 1
+  },
+  "timing": "85da7cd86aa84018bddedf1f34cadcd057c244defe4e66743db69c1101519dd5",
+  "waves": [
+    {
+      "2": "P61-160510",
+      "3": "P53-72463"
+    },
+    {
+      "2": "P61-36231",
+      "3": "P24b"
+    }
+  ]
+}

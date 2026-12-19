@@ -6,16 +6,16 @@ status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-14'
 updated: '2026-12-19'
-next_step: E006 已登记在线路由效率补测计划。待确认执行预算与授权后，在原工作树核对四种策略并同卡配对测速。
+next_step: E006 效率补测已收尾，保留两项缺测。独立批次质量复验与正常库检索优化待另行评估。
 ---
 
 # 当前状态
 
-**2026-12-19 · [E006 在线路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/PLAN.md)**　Tier 2，仅制定计划，未运行。后续在原 E006 工作树中沿用 E004 多卡并行、同卡配对，主看 P61-160510 相对完整输入的判分加速，另测 P24b、P53-72463 和 P61-36231。独立批次的质量复验仍待安排。
+**2026-12-19 · [E006 在线路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/REPORT.md)**　Tier 3 已执行。gpu41 单卡 B1 计时，20 个配对中 18 个合格。P61-160510 判分中位数增加 11.8%。独立分段实测中，平均额外路由 128.6 ms，语言侧仅节省 68.0 ms。速度优先选完整输入。短前缀 P61-36231 可作为已见样本上的质量折中。P53-72463 自然主测和 P24b 固定 1 ID 均已用尽两次额外重试，[对应结果留空](experiments/E006-diversity-anomaly-suppression/efficiency/results/coverage.csv)。
 
 **2026-12-18 · [E006 追加研究收尾](experiments/E006-diversity-anomaly-suppression/extension/README.md)**　原 64 项和追加 100 项均已复核。北京时间 21:27 提前结束新实验调度，P25、P62、P63 正常收尾，P36、P38、P41、P64 未启动正式评估。gpu41 的 8 张卡全部释放。[资源账](experiments/E006-diversity-anomaly-suppression/extension/RESOURCES.md)含原 64 项，累计 308.604 GPU 小时。
 
-415 个固定压缩配置无一在三库同时胜 AP192。[P61 160510](experiments/E006-diversity-anomaly-suppression/extension/peak_prefix/RESULTS.md) 以同一组门限按图选择五种动作，保留 192/576 个原格，一次语言回答。VisA 微小检出 / 误报 337/33，MVTec AD 87/7，KSDD2 全异常 AP 53.85%。按预定主指标同时胜本地 24 个压缩对照与新增 6 个固定动作，逐库重抽全胜比例最低为 62.25%。对最强固定压缩的 KSDD2 AP 差仅约 0.00091 点，微小检出仍为 1/8。多轮使用同一测试反馈，仍缺独立泛化、在线代价及整体超过视觉专家的证据。
+415 个固定压缩配置无一在三库同时胜 AP192。[P61 160510](experiments/E006-diversity-anomaly-suppression/extension/peak_prefix/RESULTS.md) 以同一组门限按图选择五种动作，保留 192/576 个原格，一次语言回答。VisA 微小检出 / 误报 337/33，MVTec AD 87/7，KSDD2 全异常 AP 53.85%。按预定主指标同时胜本地 24 个压缩对照与新增 6 个固定动作，逐库重抽全胜比例最低为 62.25%。对最强固定压缩的 KSDD2 AP 差仅约 0.00091 点，微小检出仍为 1/8。多轮使用同一测试反馈，当时尚缺独立泛化、在线代价及整体超过视觉专家的证据。
 
 优先保留按图选路、低侧固定与简化集中支这三类候选。早期单项和其他组合保留已测区间及失败条件。本轮不继续调参。[全轮索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [机制](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [基线与不确定性](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md) · [复验](experiments/E006-diversity-anomaly-suppression/extension/RUNBOOK.md)
 

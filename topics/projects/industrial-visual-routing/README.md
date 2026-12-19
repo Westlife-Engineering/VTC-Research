@@ -8,9 +8,9 @@
 
 **研究思路**　[从一条划痕看懂 11 种选点方法](IDEAS.md) · [历次实验发现](FINDINGS.md)
 
-**已规划 · [E006 在线视觉路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/PLAN.md)**　固定 672²、7B 和 192 行，比较四种在线策略与各自的完整输入。沿用 E004 多卡并行、同卡配对，分别测量判分加速、检索与选点开销。尚未执行。
+**[E006 在线视觉路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/REPORT.md)**　7B、672²、单图同卡配对。P61-160510 将视觉行数从 576 压到 192，判分中位数却从 423.2 增至 473.1 ms。正常库检索是主要瓶颈。详见[分段成本和质量对照](experiments/E006-diversity-anomaly-suppression/efficiency/results/README.md)。
 
-**最近完成**　[E006 追加研究 · 成果与路线图](experiments/E006-diversity-anomaly-suppression/extension/README.md) · [100 项实验索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [公式与参数范围](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [压缩对照和视觉专家](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md)。P61 按图选择多样性、异常度和覆盖方式，保留 192/576 行。三库在已见样本上同时超过 30 个本地压缩对照，独立批次尚待验证。
+**前期质量研究**　[E006 追加研究 · 成果与路线图](experiments/E006-diversity-anomaly-suppression/extension/README.md) · [100 项实验索引](experiments/E006-diversity-anomaly-suppression/extension/INDEX.md) · [公式与参数范围](experiments/E006-diversity-anomaly-suppression/extension/REPORT.md) · [压缩对照和视觉专家](experiments/E006-diversity-anomaly-suppression/extension/COMPARISON.md)。P61 按图选择多样性、异常度和覆盖方式，保留 192/576 行。三库在已见样本上同时超过 30 个本地压缩对照，独立批次尚待验证。
 
 **原 64 项**　[E006 · 多样性、异常度与抑制强度](experiments/E006-diversity-anomaly-suppression/REPORT.md) · [三库 64 项对照](experiments/E006-diversity-anomaly-suppression/results/MATRIX.md) · [机制与曲线](experiments/E006-diversity-anomaly-suppression/results/README.md) · [实机证据与复验](experiments/E006-diversity-anomaly-suppression/RUNBOOK.md)。VisA 的 11 个预设代表值均未同时超过两项内部参照并满足约束。46 个参数配置有 5 项通过，只有 D1 近邻 5 和 10 相邻通过，微小检出均低于新增对照 AP192。
 

@@ -9,7 +9,7 @@
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
-| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-19 | bounded-repro-verified | E006 已登记在线路由效率补测计划。待确认执行预算与授权后，在原工作树核对四种策略并同卡配对测速。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
+| [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-19 | bounded-repro-verified | E006 效率补测已收尾，保留两项缺测。独立批次质量复验与正常库检索优化待另行评估。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 
 ## 候选方向（5）
 
