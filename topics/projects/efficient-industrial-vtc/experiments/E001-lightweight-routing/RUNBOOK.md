@@ -60,3 +60,13 @@ export CUDA_VISIBLE_DEVICES=""
 "$PY" -B -m ivt.alarms "$out/legacy"
 "$PY" -B -m ivt.agreement "$out/qa" "$out/timed"
 ```
+
+本轮正式汇总用 [derive.py](ivt/derive.py) 在新目录下调用同一入口。以下命令自动登记 CPU 配置、源码、时间和文件哈希。具体 CPU 作业在 `analysis/<id>/`，标准输出为 `output.log`，结果为 `output/`。较早的独立单测与诊断日志另有原始定位。
+
+```bash
+"$PY" -B -m ivt.derive tables cal
+"$PY" -B -m ivt.derive tables primary historical soft aspect parts legacy segments high preindex causal
+"$PY" -B -m ivt.derive alarms
+"$PY" -B -m ivt.derive downstream
+"$PY" -B -m ivt.derive agreement "$downstream_run_id"
+```
