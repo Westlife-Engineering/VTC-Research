@@ -5,11 +5,13 @@ category: project
 status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-14'
-updated: '2026-12-18'
-next_step: 本轮结束。若有独立批次，冻结 P61 160510、36231 与简化规则，复验检出、误报、排序和额外计算代价。
+updated: '2026-12-19'
+next_step: E006 已登记在线路由效率补测计划。待确认执行预算与授权后，在原工作树核对四种策略并同卡配对测速。
 ---
 
 # 当前状态
+
+**2026-12-19 · [E006 在线路由效率补测](experiments/E006-diversity-anomaly-suppression/efficiency/PLAN.md)**　Tier 2，仅制定计划，未运行。后续在原 E006 工作树中沿用 E004 多卡并行、同卡配对，主看 P61-160510 相对完整输入的判分加速，另测 P24b、P53-72463 和 P61-36231。独立批次的质量复验仍待安排。
 
 **2026-12-18 · [E006 追加研究收尾](experiments/E006-diversity-anomaly-suppression/extension/README.md)**　原 64 项和追加 100 项均已复核。北京时间 21:27 提前结束新实验调度，P25、P62、P63 正常收尾，P36、P38、P41、P64 未启动正式评估。gpu41 的 8 张卡全部释放。[资源账](experiments/E006-diversity-anomaly-suppression/extension/RESOURCES.md)含原 64 项，累计 308.604 GPU 小时。
 
