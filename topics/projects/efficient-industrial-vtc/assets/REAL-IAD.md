@@ -12,4 +12,4 @@
 | [ADOPD-6K 固定修订](https://huggingface.co/datasets/withstaticTai/ADOPD-Dataset-6K/tree/aba89dde8ce22ab68c65867b7038b9ff101d4b03) | 发布卡展示衍生问答、图像、局部配对和框；未核实原始 Real-IAD 像素掩码、完整类别清单及全部实物对应。gpu41 的目录 API 在 8 秒超时。 |
 | [Real-IAD-MVN 发布卡](https://huggingface.co/datasets/ggbond-sing/Real-IAD-MVN) | 发布卡列的是另一套 20 类、多视角法向量数据。gpu41 的目录 API 在 8 秒超时。 |
 
-按本轮数据获取约定和用户指示，访问检查后搁置 Real-IAD。下载、图像与掩码核验、实物划分和诊断题单均未执行。E001 缺 Real-IAD 诊断题，E002 缺对应干预和封存复核样本，E003 缺 S0 训练与留出评测数据。资源状态为 `blocked`，上述 Real-IAD 环节的执行里程碑为 `not-run`。 [数据获取约定](../README.md#数据获取) · [共用评测协议](../MLLM-EVALUATION.md#2数据分工和隔离)
+按本轮数据获取约定和用户指示，访问检查后搁置 Real-IAD。下载、图像与掩码核验、实物划分和诊断题单均未执行。E001 缺 Real-IAD 诊断题，E002 缺对应干预和封存复核样本，E003 缺 S0 训练与留出评测数据。资源状态为 `blocked`，上述 Real-IAD 环节的执行里程碑为 `not-run`。 [数据获取约定](../experiments/README.md#数据获取) · [共用评测协议](../experiments/MLLM-EVALUATION.md#2数据分工和隔离)
