@@ -11,7 +11,7 @@ next_step: E001 双档与 E003 S0 并行准备，E002 在均匀与学习式选�
 
 # 当前决定
 
-**2026-12-20 · Tier 2 计划修订。** 本次只提交计划到独立分支，不执行实验。优先核 Real-IAD 1024² 访问与掩码、VisionSelector 首分片和冻结宿主。先做自动题，32 件精标并行准备，正式样本量另行确定。以[下游问答](experiments/MLLM-EVALUATION.md)与完整回答时间共同验收。
+**2026-12-20 · Tier 2 计划修订。** 本次只更新计划，不执行实验。后续按[数据获取约定](experiments/README.md#数据获取)复用已有数据，能直接获取的按需下载，拿不到就跳过相关部分，继续其余工作。优先尝试 Real-IAD 1024²。先做自动题，32 件精标并行准备，正式样本量另行确定。以[下游问答](experiments/MLLM-EVALUATION.md)与完整回答时间共同验收。
 
 [E001](experiments/E001-lightweight-routing/PLAN.md)在 672² 测 1/3 和 1/8，原分辨率仅补入围方法。与 [E003](experiments/E003-real-iad-scorer/PLAN.md) 的掩码监督 S0 三个小头并行准备，7B 冻结。[E002](experiments/E002-defect-context/PLAN.md)在 Uniform、VisionSelector 和 S0 上复验，再决定后续训练目标。E004 待做，E005 与中层剪枝暂缓。
 

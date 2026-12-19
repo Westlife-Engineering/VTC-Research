@@ -8,7 +8,7 @@ S0 与 E001 并行，S1–S3 按证据启用 · Tier 2 草案 · 未执行 · [�
 
 Real-IAD 是工业异常检测图像数据集。Wang 等的 [CVPR 2024 正式论文](https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_Real-IAD_A_Real-World_Multi-View_Dataset_for_Benchmarking_Versatile_Industrial_Anomaly_CVPR_2024_paper.pdf#page=4)（PDF pp.3–5，印刷 22885–22887，§3、图 1、表 1）报告 30 类产品、每件 5 个视角，正常 99,721 张、异常 51,329 张，合计 151,050 张图，带像素级缺陷标注。每个视角可单独取特征，同件视角留在同一划分。拟利用异常掩码做有监督外域训练，单独说明使用的标注和切分。
 
-[官方数据说明](https://realiad4ad.github.io/Real-IAD/)列出 1024² 版约 53 GB、原始版约 507 GB 和划分文件。[发布页](https://huggingface.co/datasets/Real-IAD/Real-IAD)需要接受访问条件（2026-12-20 核对）。先查已有授权和文件，首轮考虑 1024² 来源的小子集，模型实际输入与 E001 对齐。按品类预留最终测试，再按实物分训练与开发，隔离同件视角、配对与衍生产物。
+[官方数据说明](https://realiad4ad.github.io/Real-IAD/)列出 1024² 版约 53 GB、原始版约 507 GB 和划分文件。[发布页](https://huggingface.co/datasets/Real-IAD/Real-IAD)需要接受访问条件（2026-12-20 核对）。按[数据获取约定](../README.md#数据获取)优先获取 1024² 版所需子集与标注，模型实际输入与 E001 对齐。若无法取得可用图像与掩码，本轮跳过对应训练及其下游复验，继续 E001 可做项。若只有配对数据不可得，照常做掩码监督。按品类预留最终测试，再按实物分训练与开发，隔离同件视角、配对与衍生产物。
 
 [ADOPD-6K](https://huggingface.co/datasets/withstaticTai/ADOPD-Dataset-6K/tree/aba89dde8ce22ab68c65867b7038b9ff101d4b03)是从 Real-IAD 构建的教学配对记录。用 [ADOPD v2 附录 B](https://arxiv.org/pdf/2608.09789v2#page=11)核实同件同视角关系。正常图也可能带对应区域框。正例按原图状态与掩码确认，未核实配对时仅做掩码组，不依据文件序号推定对应。
 
