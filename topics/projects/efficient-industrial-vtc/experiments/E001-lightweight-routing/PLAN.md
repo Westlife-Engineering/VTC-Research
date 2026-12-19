@@ -55,3 +55,7 @@ AP192 依据 [E007 patch_scores](../../../industrial-visual-routing/experiments/
 ## 3　输出与交接
 
 先输出自动题质量、双投影时间和等时缩图曲线，再补人工题和同图联合正确率。每图至多三道自动题。8 图 × 3 题 ×（1 个 Full + 7 个选格方法 × 2 档）× 2 种投影至多 720 个基础质量请求。按 [E006](../../../industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/efficiency/REPORT.md) 672² 短答约 0.5 秒/次粗估约 6 分钟，未含缩图、预热、重复、加载、额外分辨率与测速复跑。按首批在线实测修正，不把此值当总工时。E002 接收均匀、VisionSelector 的逐图选集与真实问答，另接 E003 S0。
+
+## 2026-12-20 授权执行补充
+
+已获得 gpu41 执行授权。Real-IAD 访问受阻后，按[降级执行锁](FALLBACK.md)运行历史工程回看和独立公开下游评测。前文草案保留为原始计划。
