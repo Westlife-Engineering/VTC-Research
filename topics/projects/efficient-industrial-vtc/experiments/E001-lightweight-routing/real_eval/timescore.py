@@ -14,15 +14,17 @@ from pathlib import Path
 
 import numpy as np
 
-from ivt.spec import SEED, SIZES, put, read, sha
+from ivt.spec import BANKS, BASELINE, SEED, SIZES, put, read, sha
 from ivt.timing import REJECT, THERMAL
 from real_eval.stimuli import Cohort
-from real_eval.timing import ARMS, DIRECTIONS, PROJECTIONS, SCHEMA, SHARDS, input_record, requests
+from real_eval.timing import ARMS, DIRECTIONS, LENGTHS, PROJECTIONS, SCHEMA, SHARDS, input_record, requests
 
 BOOTSTRAPS = 2000
 DIMENSIONS = ("scope", "edge", "candidate", "projection", "suite", "shard")
+INFERENCE_FIELDS = ("model", "dtype", "attention", "tf32", "batch")
 FROZEN_PROJECTION_FIELDS = ("n", "k", "text_n", "grid", "input_hash", "visual_hash", "selected_sha",
                             "position_hash", "pre_position_hash", "option_ids", "reference_n")
+BANK_FIELDS = ("bank_sha", "bank_manifest_sha256")
 
 
 @dataclass(frozen=True)
@@ -53,6 +55,15 @@ class Pair:
     @property
     def observations(self):
         return zip(self.full.rows, self.candidate.rows, strict=True)
+
+
+def timing_schedule(protocol):
+    lengths = tuple(protocol["lengths"])
+    pauses = protocol.get("rest_ms", [0] * len(LENGTHS))
+    if (not isinstance(pauses, list) or len(pauses) != len(LENGTHS)
+            or not all(isinstance(n, (int, float)) and math.isfinite(n) and n >= 0 for n in pauses)):
+        raise ValueError("invalid inter-request timing pauses")
+    return tuple((n, pauses[LENGTHS.index(n)]) for n in lengths)
 
 
 def candidate_output(source):
@@ -102,11 +113,20 @@ def read_run(directory, cohort):
     if (data["schema"] != SCHEMA or summary["schema"] != SCHEMA or data["design_sha256"] != cohort.sha
             or sha(directory / "protocol.json") != summary["protocol_sha256"]):
         raise ValueError("wrong Real-IAD timing schema, inputs, or protocol file hash")
+    if (tuple(data[key] for key in INFERENCE_FIELDS) != (BASELINE, "bfloat16", "sdpa", False, 1)
+            or not data["lengths"] or data["lengths"] != [n for n in LENGTHS if n in data["lengths"]]
+            or data["projection"] not in PROJECTIONS or data["direction"] not in DIRECTIONS
+            or data["role"] not in ("full", "candidate") or data["candidate"] not in ARMS
+            or data["suite"] not in ("wall", "segments")):
+        raise ValueError("unexpected Real-IAD inference or timing protocol")
+    timing_schedule(data)
     launched = directory.parent / "request.json"
     if launched.is_file():
         request = read(launched)
         result = read(directory.parent / "exit.json")
+        same_job = request["run_id"] == result["run_id"] == directory.parent.name
         if (result["rc"] or result["conflict"] or request["module"] != "real_eval.timing"
+                or not same_job or request["experiment"] != "E001"
                 or request["device"] != summary["gpu"]):
             raise ValueError("launcher reported a failed, conflicting or mismatched attempt")
     timed, warm = requests(cohort, data["scope"], data["shard"], data["direction"])
@@ -121,6 +141,7 @@ def read_run(directory, cohort):
             or any(sha(directory / file) != fp for file, fp in summary["files"].items())):
         raise ValueError("timing or first-logit evidence digest differs")
     arm = "full" if data["role"] == "full" else data["candidate"]
+    banked = ARMS[arm].method in BANKS
     count = 0
     stamp = 0
     slices = []
@@ -141,9 +162,12 @@ def read_run(directory, cohort):
                     count += 1
                     if not is_warm:
                         key = row["image_id"]
-                        state = row["selected_sha"], row["visual_hash"], row["route"].get("bank_sha")
+                        bank = tuple(row["route"].get(field) for field in BANK_FIELDS)
+                        if banked and not all(isinstance(value, str) and len(value) == 64 for value in bank):
+                            raise ValueError("banked request is missing its reference fingerprints")
+                        state = (row["selected_sha"], row["visual_hash"], *bank)
                         if by_image.setdefault(key, state) != state:
-                            raise ValueError("an image changed selection or visual rows across its questions")
+                            raise ValueError("an image changed selection, visual rows or bank across its questions")
                         rows.append(row)
             health = read(directory / f"health-{fixed}.json")
             delta = {name: health["end"][name] - value for name, value in health["begin"].items()}
@@ -162,9 +186,11 @@ def make_pair(full, candidate, jobs):
         raise ValueError("paired arms ran on different physical GPUs or CPU affinities")
     if full.key[:-1] != candidate.key[:-1] or full.key[-1] != "full" or candidate.key[-1] != "candidate":
         raise ValueError("Full and candidate run identities do not pair")
-    for field in ("model", "dtype", "attention", "tf32", "batch", "lengths", "timed", "warm"):
+    for field in (*INFERENCE_FIELDS, "timed", "warm"):
         if full.protocol[field] != candidate.protocol[field]:
             raise ValueError(f"paired arms disagree on {field}")
+    if timing_schedule(full.protocol) != timing_schedule(candidate.protocol):
+        raise ValueError("paired arms used different length or inter-request timing schedules")
     full_device = full.summary.get("device_name", full.summary.get("driver"))
     candidate_device = candidate.summary.get("device_name", candidate.summary.get("driver"))
     if full_device != candidate_device or full.summary["torch"] != candidate.summary["torch"]:
@@ -180,6 +206,26 @@ def make_pair(full, candidate, jobs):
            and job.summary["started"] < begin and job.summary["finished"] > end for job in jobs):
         raise ValueError("another timing attempt intervened between paired arms on this GPU")
     return Pair(full, candidate, begin - end)
+
+
+def same_inputs(left, right):
+    fields = ("id", "prompt_sha256", "rgb_sha256", "kind", *FROZEN_PROJECTION_FIELDS)
+    return (all(left[field] == right[field] for field in fields)
+            and all(left["route"].get(key) == right["route"].get(key) for key in BANK_FIELDS))
+
+
+def check_directions(forward, reverse):
+    for first, second in ((forward.full, reverse.full), (forward.candidate, reverse.candidate)):
+        if first.gpu != second.gpu:
+            raise ValueError("the two directions ran on different physical GPUs")
+        settings = ("affinity", "torch", "device_name", "driver_version")
+        if (any(first.summary.get(key) != second.summary.get(key) for key in settings)
+                or any(first.protocol[key] != second.protocol[key] for key in INFERENCE_FIELDS)
+                or timing_schedule(first.protocol) != timing_schedule(second.protocol)):
+            raise ValueError("the two directions used different timing settings or runtimes")
+        for left, right in zip(first.rows, reversed(second.rows), strict=True):
+            if not same_inputs(left, right):
+                raise ValueError(f"the two directions used different inputs, selections or banks for {left['id']}")
 
 
 def paired_runs(runs):
@@ -203,10 +249,13 @@ def paired_runs(runs):
             issues.append(dict(key=key, error=str(exc)))
     for common, group in itertools.groupby(sorted(pairs), key=lambda key: key[:-1]):
         keys = list(group)
-        if len(keys) == 2 and pairs[keys[0]].full.gpu != pairs[keys[1]].full.gpu:
-            issues.append(dict(key=common, error="the two directions ran on different physical GPUs"))
-            for key in keys:
-                del pairs[key]
+        if len(keys) == 2:
+            try:
+                check_directions(pairs[keys[0]], pairs[keys[1]])
+            except (KeyError, ValueError) as exc:
+                issues.append(dict(key=common, error=str(exc)))
+                for key in keys:
+                    del pairs[key]
     return pairs, issues
 
 
@@ -300,7 +349,8 @@ def summarize(pairs):
         scope, edge, candidate, projection, suite, fixed = key
         expected_shards = range(SHARDS) if scope == "main" else (0,)
         expected_slots = set(itertools.product(expected_shards, DIRECTIONS))
-        complete = items.keys() == expected_slots
+        schedules = sorted({timing_schedule(p.full.protocol) for p in items.values()})
+        complete = items.keys() == expected_slots and len(schedules) == 1
         partitions = {"both": list(itertools.chain.from_iterable(p.observations for p in items.values()))}
         partitions.update({direction: list(itertools.chain.from_iterable(
             p.observations for (_, d), p in items.items() if d == direction)) for direction in DIRECTIONS})
@@ -312,7 +362,8 @@ def summarize(pairs):
                 subsets[direction] = {task: paired_stats(subset) for task, subset in per_task.items()}
                 subsets[direction]["all"] = paired_stats(rows)
         result = dict(scope=scope, edge=edge, candidate=candidate, projection=projection, suite=suite,
-                      fixed=fixed, complete=complete, subsets=subsets, pairs=[dict(shard=shard,
+                      fixed=fixed, complete=complete, timing_schedules=schedules, subsets=subsets,
+                      pairs=[dict(shard=shard,
                           direction=direction, gpu=pair.full.gpu, full=str(pair.full.directory),
                           candidate=str(pair.candidate.directory), gap_seconds=pair.gap_seconds)
                            for (shard, direction), pair in sorted(items.items())],
@@ -354,7 +405,8 @@ def calibration(summary):
         if ARMS[name].method in ("resize", "full", "prefix"):
             continue
         scales = [by_key.get((edge, projection, f"resize-{scale:g}")) for scale in SIZES]
-        eligible = [r for r in scales if r and device_plan(r) == device_plan(target)]
+        eligible = [r for r in scales if r and device_plan(r) == device_plan(target)
+                    and r.get("timing_schedules") == target.get("timing_schedules")]
         result = dict(candidate=name, edge=edge, projection=projection, target_ms=median(target, "candidate"),
                       target_runs=target["pairs"], available=[r["candidate"] for r in eligible])
         if len(eligible) == len(SIZES):
@@ -387,10 +439,17 @@ def check_equal_time(summary, frozen):
                 control_ms, target_ms = median(control, "candidate"), median(target, "candidate")
                 ratio = control_ms / target_ms - 1
                 same_cards = device_plan(target) == device_plan(control)
-                check.update(status="equal-time" if same_cards and abs(ratio) <= .05 else (
-                             "different-time" if same_cards else "cross-card-retest"),
+                same_schedule = target.get("timing_schedules") == control.get("timing_schedules")
+                if not same_cards:
+                    status = "cross-card-retest"
+                elif not same_schedule:
+                    status = "different-timing-schedule"
+                else:
+                    status = "equal-time" if abs(ratio) <= .05 else "different-time"
+                check.update(status=status,
                              target_ms=target_ms, resize_ms=control_ms, delta_ratio=ratio,
-                             same_shard_cards=same_cards, target_runs=target["pairs"], resize_runs=control["pairs"])
+                             same_shard_cards=same_cards, same_timing_schedule=same_schedule,
+                             target_runs=target["pairs"], resize_runs=control["pairs"])
             checks.append(check)
     return checks
 
@@ -427,6 +486,7 @@ def projection_latency(summary):
             result.append(dict(scope=scope, edge=edge, candidate=candidate, suite=suite, fixed=fixed,
                                last_saving=saving(last), all_saving=saving(all_),
                                all_minus_last_saving=saving(all_) - saving(last),
+                               same_timing_schedule=last.get("timing_schedules") == all_.get("timing_schedules"),
                                same_cards=device_plan(last) == device_plan(all_)))
     return result
 
@@ -452,9 +512,8 @@ def projection_rows(last, all_, stream):
             gzip.open(all_.directory / "natural-first-bf16.bin.gz", "rb") if all_.fixed == 0 else nullcontext()) as b:
         total = defaultdict(int)
         for lr, ar in zip(last.rows, all_.rows, strict=True):
-            if any(lr[field] != ar[field] for field in ("id", "prompt_sha256", "rgb_sha256", "kind",
-                                                       *FROZEN_PROJECTION_FIELDS)):
-                raise ValueError(f"projection paths received different prompts, vision rows or positions for {lr['id']}")
+            if not same_inputs(lr, ar):
+                raise ValueError(f"projection paths received different prompts, vision rows, positions or banks for {lr['id']}")
             ld = lr["option_logits"]
             ad = ar["option_logits"]
             diff = np.asarray(ad, dtype=np.float64) - ld
@@ -494,10 +553,12 @@ def projection_rows(last, all_, stream):
     return dict(total)
 
 
-def projection_audit(runs, stream):
+def projection_audit(pairs, stream):
     sets = defaultdict(lambda: defaultdict(list))
-    for row in runs:
-        if row.clean and row.protocol["suite"] == "wall":
+    for pair in pairs.values():
+        for row in (pair.full, pair.candidate):
+            if row.protocol["suite"] != "wall":
+                continue
             key = row.key
             sets[key[:3] + key[4:]][key[3]].append(row)
     accepted, issues = [], []
@@ -559,7 +620,7 @@ def main():
     projections = []
     if not args.skip_projection_audit:
         with gzip.open(args.output / "projection-requests.jsonl.gz", "xt", compresslevel=1) as stream:
-            projections, defects = projection_audit(loaded, stream)
+            projections, defects = projection_audit(pairs, stream)
         issues.extend(defects)
     put(args.output / "summary.json", dict(schema=SCHEMA, design_sha256=cohort.sha,
         runs_loaded=len({r.directory for r in loaded}), lengths_loaded=len(loaded), pair_groups=summary,

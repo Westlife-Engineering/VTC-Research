@@ -1,15 +1,18 @@
 from contextlib import redirect_stderr
+from dataclasses import replace
 import hashlib
 from io import BytesIO, StringIO
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from real_eval.stimuli import Cohort
 from real_eval.timing import ARMS, SHARDS, main_pairs, parse_args, requests
-from real_eval.timescore import (Run, calibration, check_equal_time, cluster_draws, first_logits,
-                                 paired_runs, paired_stats, sample_quantiles)
+from real_eval.timescore import (FROZEN_PROJECTION_FIELDS, Run, calibration, check_equal_time,
+                                 cluster_draws, first_logits, paired_runs, paired_stats, projection_audit,
+                                 projection_latency, sample_quantiles, summarize)
 
 
 class TimingInputTest(unittest.TestCase):
@@ -69,6 +72,27 @@ def run(direction, role, gpu, start, end, *, clean=True):
     return Run(Path(f"{direction}-{role}"), protocol, info, 8, (), clean)
 
 
+def observations(direction, role, projection, fixed, *, suite="wall", clean=True):
+    order = (("forward", "full"), ("forward", "candidate"),
+             ("reverse", "candidate"), ("reverse", "full"))
+    start = 100 * fixed + 3 * order.index((direction, role))
+    base = run(direction, role, f"GPU-{projection}", start, start + 1, clean=clean)
+    protocol = dict(base.protocol, projection=projection, lengths=[fixed], suite=suite)
+    inputs = dict.fromkeys(FROZEN_PROJECTION_FIELDS, "frozen")
+    inputs.update(prompt_sha256="prompt", rgb_sha256="rgb", kind="binary", route={},
+                  processor_px=[672, 672], n=576, k=192)
+    rows = []
+    for q in (range(2) if direction == "forward" else reversed(range(2))):
+        ms = 100 + q if role == "full" else 90 + q
+        row = dict(request(q, f"unit-{q}", "category", direction, ms), **inputs)
+        row["nt"] = fixed or 3
+        if suite == "segments":
+            row["parts"] = dict(vision=20, projection=5 if role == "full" else 2)
+        rows.append(row)
+    return replace(base, protocol=protocol, rows=tuple(rows), fixed=fixed,
+                   directory=Path(f"{suite}-{projection}-{fixed}-{direction}-{role}"))
+
+
 class TimingStatsTest(unittest.TestCase):
     def test_physical_object_resampling_keeps_every_question_and_direction(self):
         groups = [("A", "x", 2), ("A", "y", 1), ("B", "z", 2)]
@@ -110,6 +134,59 @@ class TimingStatsTest(unittest.TestCase):
         late = run("forward", "full", "GPU-0", 4, 5)
         self.assertIn("out of order", paired_runs([late, fc])[1][0]["error"])
 
+    def test_directions_match_selection_and_bank_after_reversing_questions(self):
+        runs = [observations(d, r, "last", 8) for d in ("forward", "reverse")
+                for r in ("full", "candidate")]
+        self.assertEqual(len(paired_runs(runs)[0]), 2)
+        reverse = runs.pop()
+        row = reverse.rows[0]
+        for mismatch in (dict(selected_sha="another-selection"),
+                         dict(route={"bank_manifest_sha256": "another-bank"})):
+            changed = replace(reverse, rows=(dict(row, **mismatch), reverse.rows[1]))
+            pairs, issues = paired_runs([*runs, changed])
+            self.assertFalse(pairs)
+            self.assertIn("different inputs, selections or banks", issues[0]["error"])
+
+    def test_pacing_is_matched_within_and_across_directions(self):
+        runs = [observations(d, r, "last", 8) for d in ("forward", "reverse")
+                for r in ("full", "candidate")]
+        explicit_zero = replace(runs[0], protocol=dict(runs[0].protocol, rest_ms=[0, 0, 0]))
+        self.assertEqual(len(paired_runs([explicit_zero, *runs[1:]])[0]), 2)
+        changed_schedule = replace(runs[0], protocol=dict(runs[0].protocol, rest_ms=[0, 50, 0]))
+        pairs, issues = paired_runs([changed_schedule, *runs[1:]])
+        self.assertEqual(len(pairs), 1)
+        self.assertIn("different length or inter-request timing schedules", issues[0]["error"])
+        reverse = [replace(run, protocol=dict(run.protocol, lengths=[1, 8])) for run in runs[2:]]
+        pairs, issues = paired_runs([*runs[:2], *reverse])
+        self.assertFalse(pairs)
+        self.assertIn("different timing settings", issues[0]["error"])
+
+    def test_fixed_and_natural_projections_use_only_healthy_pairs(self):
+        runs = [observations(d, r, p, n, clean=(p, n, d, r) != ("all", 1, "reverse", "candidate"))
+                for p in ("last", "all") for n in (1, 8, 0) for d in ("forward", "reverse")
+                for r in ("full", "candidate")]
+        pairs, issues = paired_runs(runs)
+        self.assertEqual(len(pairs), 11)
+        self.assertEqual(len(issues), 1)
+        rows = summarize(pairs)
+        self.assertEqual({(r["projection"], r["fixed"]) for r in rows if not r["complete"]}, {("all", 1)})
+        self.assertEqual({r["fixed"] for r in projection_latency(rows)}, {8, 0})
+        with patch("real_eval.timescore.projection_rows", return_value={"requests": 2}):
+            projections, defects = projection_audit(pairs, None)
+        self.assertFalse(defects)
+        self.assertEqual(len(projections), 10)
+        self.assertEqual({r["key"][5] for r in projections}, {1, 8, 0})
+        self.assertFalse(any(r["key"][5:7] == (1, "reverse") for r in projections))
+
+    def test_segment_statistics_stay_with_the_instrumented_suite(self):
+        runs = [observations("forward", role, "last", 8, suite=suite)
+                for suite in ("wall", "segments") for role in ("full", "candidate")]
+        rows = {r["suite"]: r for r in summarize(paired_runs(runs)[0])}
+        stats = rows["segments"]["subsets"]["both"]["all"]
+        self.assertEqual(stats["full"]["segments"]["projection"], {"p50": 5.0, "p95": 5.0})
+        self.assertEqual(stats["candidate"]["segments"]["projection"], {"p50": 2.0, "p95": 2.0})
+        self.assertEqual(rows["wall"]["subsets"]["both"]["all"]["candidate"]["segments"], {})
+
     def test_full_logits_exact_bf16_and_digest(self):
         raw = np.array([0x3F80, 0xC000, 0x0000], dtype="<u2").tobytes()
         row = dict(first_offset=0, first_bytes=len(raw), first_hash=hashlib.sha256(raw).hexdigest())
@@ -135,6 +212,8 @@ class TimingStatsTest(unittest.TestCase):
                 summary("uniform-3", 610, scope="main", fixed=0),
                 summary("resize-0.67", 650, scope="main", fixed=0)]
         self.assertEqual([x["status"] for x in check_equal_time(main, frozen)], ["equal-time", "different-time"])
+        main[1]["timing_schedules"] = [((8, 50),)]
+        self.assertEqual(check_equal_time(main, frozen)[0]["status"], "different-timing-schedule")
 
 
 if __name__ == "__main__":
