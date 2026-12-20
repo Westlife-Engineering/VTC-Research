@@ -66,3 +66,9 @@ done
 ```
 
 [较严匹配](MATCHCHECK.md)重算固定子集效果。[功效推算](POWER.md)只允许使用原设计样本。复核只执行 effects 和 matchcheck，换成复核作业清单与新目录，移除 `--e001-runs` 并追加 `--panel "$review_root" --panel-sha256 "$review_sha" --prelock-sha256 "$prelock_sha"`。复核先核对[预登记](REVIEW.md)及其代码与证据摘要。Uniform 快检用 `--scope quick --selectors uniform`，省略 S0 终点参数。快检只查流程。
+
+### S0 选模重叠的敏感性分析
+
+`local-measurement`　原设计组 96 对共 192 件，其中 1 件正常实物也属于选取 S0 检查点的 512 个设计视角。此项交集位于开发侧，详见[冻结题单](QUESTIONS.md)。在三起点正式读出之前，另登记一项敏感性分析，去掉该实物与固定的同品类、同机位配对伙伴。主表仍用所有 96 对。
+
+[收据复算](diagnostics/receipts.py) 在开发组的完整命令上将 `--analysis effects` 换成 `--analysis disjoint`，指定新目录。全量逐题校验及 E001 回读仍覆盖 192 件，统计只用其余 95 对、190 件。所有臂、种子、提示、匹配规则与判据不变。按原设计锁计算的覆盖分母仍是每侧 96 件。可比列用同一视角条件的配对估计，位置题另标无真值数。该输出不能代替揭封前规定的全量证据。

@@ -181,6 +181,27 @@ def collect(jobs, panel, methods, threshold, band, cal_sha, final_sha, reference
         raise ValueError("missing or extra views for this frozen cohort")
 
 
+def independent_pairs(rows, panel):
+    """After verification, remove the whole design pair touching S0 checkpoint selection."""
+    if panel.sealed or panel.sha != DESIGN_SHA:
+        raise ValueError("This sensitivity is defined on the development design only")
+    overlap = set(panel.lock["overlap_groups"]["design_s0"])
+    if not overlap or {row["group_id"] for row in panel.images.values()
+                       if row["overlaps_s0_design"]} != overlap:
+        raise ValueError("S0 intersection does not match the original design receipt")
+    omitted = {panel.pairs[name]["pair_id"] for name, row in panel.images.items()
+               if row["group_id"] in overlap}
+    skipped = Counter()
+    for row in rows:
+        pair = row["plan"]["pair_id"]
+        if pair in omitted:
+            skipped[pair] += 1
+        else:
+            yield row
+    if skipped != Counter({pair:2 for pair in omitted}):
+        raise ValueError("Incomplete verification of the excluded S0 design pair")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", type=Path, required=True)
@@ -195,7 +216,7 @@ def main():
     p.add_argument("--selectors", choices=SELECTORS, nargs="+", default=list(SELECTORS))
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--verify-only", action="store_true")
-    modes.add_argument("--analysis", choices=("effects", "matchcheck", "power"), default="effects")
+    modes.add_argument("--analysis", choices=("effects", "matchcheck", "power", "disjoint"), default="effects")
     args = p.parse_args()
     methods = tuple(args.selectors)
     assert __debug__ and ("s0" in methods) == bool(args.final_sha256)
@@ -207,6 +228,8 @@ def main():
     panel, threshold, band = reviewed_panel(args.panel, args.panel_sha256, methods, args.final_sha256,
                                            args.calibration_sha256, args.prelock_sha256)
     assert (args.e001_runs is None) == panel.sealed
+    if args.analysis == "disjoint" and (panel.sealed or args.scope != "all" or "s0" not in methods):
+        p.error("disjoint requires complete S0 development receipts")
     ref, original_runs = originals(args.e001_runs) if not panel.sealed else (None, [])
     names = panel.selected(args.scope, 0, 1)
     evidence, ledger = [], {}
@@ -225,6 +248,8 @@ def main():
             from .power import analyze
         else:
             from .effects import analyze
+        if args.analysis == "disjoint":
+            rows = independent_pairs(rows, panel)
         analyze(rows, threshold, band, output)
         summary = sha(output/"summary.json")
     put(output/"evidence.json", dict(scope=args.scope, cohort=panel.sha, images=len(names), jobs=evidence,
