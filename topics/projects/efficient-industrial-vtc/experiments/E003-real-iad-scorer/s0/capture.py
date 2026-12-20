@@ -81,7 +81,7 @@ def load_original_rgb(path: Path, view: View) -> Image.Image:
 
 
 def load_rasters(
-    view: View, image_path: Path, mask_path: Path | None, grid: Grid
+    view: View, image_path: Path, mask_path: Path | None, grid: Grid, *, release_png=False
 ) -> tuple[Image.Image, torch.Tensor]:
     """Apply the E001 bicubic RGB resize; project mask footprints in the same geometry."""
     if view.visibility == "excluded":
@@ -95,11 +95,16 @@ def load_rasters(
     else:
         source = _original(mask_path, view.mask_sha256)
         raw = np.asarray(source)
-        if source.mode not in {"1", "L"} or not (
-            np.isin(raw, [0, 1]).all() or np.isin(raw, [0, 255]).all()
-        ):
+        if source.mode not in {"1", "L"}:
+            raise ValueError("expected a single-channel source mask")
+        if release_png:
+            # Tencent/AnomalyDetection_Real-IAD 98c28ff, EvalPixelAUC. The released
+            # 1024px masks have interpolated edges, including values 1 through 254.
+            if mask_path.suffix.lower() != ".png" or raw.shape != (1024, 1024):
+                raise ValueError("expected the original 1024px Real-IAD PNG")
+        elif not (np.isin(raw, [0, 1]).all() or np.isin(raw, [0, 255]).all()):
             raise ValueError("expected a single-channel binary source mask")
-        mask = raw != 0
+        mask = raw > 0
     if bool(mask.any()) != (view.visibility == "visible"):
         raise ValueError("original mask does not support the reviewed visibility label")
     ph, pw = grid.pixels
@@ -119,6 +124,7 @@ def capture_view(
     model_revision: str,
     device: torch.device,
     grid: Grid = TRAIN_GRID,
+    release_png: bool = False,
 ) -> CachedView:
     """Cache full image-only vision output with a transient order check at the merger."""
     view = manifest.require(view_id, role)
@@ -133,7 +139,7 @@ def capture_view(
     ):
         raise ValueError("expected the pinned frozen Qwen2.5-VL BF16 vision tower")
 
-    image, coverage = load_rasters(view, image_path, mask_path, grid)
+    image, coverage = load_rasters(view, image_path, mask_path, grid, release_png=release_png)
     inputs = image_processor(images=[image], return_tensors="pt")
     thw = inputs["image_grid_thw"]
     if Grid.from_processor(thw, (image.height, image.width)) != grid:
