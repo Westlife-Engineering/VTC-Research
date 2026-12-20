@@ -5,10 +5,28 @@ import numpy as np
 from mmad import SOURCES, TASKS
 from mmad.score import evaluate, parse_fixed
 from ivt.endpoints import (against_evaluator, alarm_pairs, assemble, bootstrap, contrast_rows, detection, question_metadata,
-                           strata_for)
+                           comparisons, strata_for)
 
 
 class PairedQA(unittest.TestCase):
+    def test_paired_budgets_within_method_and_projection(self):
+        names = [(p,arm) for p in ("last","all") for arm in
+                 ("full","uniform-3","uniform-8","balanced-3","balanced-8","vs-3","vs-8",
+                  "vs_fast-3","vs_fast-8","div-8","resize-0.8")]
+        pairs = [(names[i], names[j]) for i,j in comparisons(names)]
+        self.assertEqual(len(pairs), len(set(pairs)))
+        cross = [(a,b) for a,b in pairs if a[1].endswith("-3") and b[1].endswith("-8")]
+        self.assertEqual(cross, [((p,m+"-3"),(p,m+"-8")) for p in ("last","all")
+                                 for m in ("uniform","balanced","vs","vs_fast")])
+        images = [dict(id=str(i),source="a",category="b",status="normal",
+                       questions=[dict(id=str(i),task=TASKS[0],options=["Yes.","No."],answer="B")])
+                  for i in range(4)]
+        changed = alarm_pairs(images, [("last","norm-8"),("last","norm-3")],
+                              np.array([[0,1],[0,1],[1,0],[1,1]]),question_metadata(images),100)
+        row, = changed
+        self.assertEqual((row["ref"],row["arm"],row["new_yes"],row["removed_yes"],row["delta_pp"]),
+                         ("norm-3","norm-8",2,1,25.0))
+
     def test_changing_yes_position_and_unasked(self):
         images = [dict(id=str(i),source="a",category="b",status="normal",
                        questions=[dict(id=str(i),task=TASKS[0],options=menu,answer="A")] if menu else [])

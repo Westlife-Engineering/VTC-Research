@@ -214,6 +214,9 @@ def comparisons(names):
                 refs += ["uniform-"+suffix, "balanced-"+suffix]
                 if method.startswith(("vs_fast-", "vs_mean-")):
                     refs.append("vs-"+suffix)
+                # Direct paired budget contrast, within a single method and readout.
+                if method.endswith("-8"):
+                    refs.append(method[:-2] + "-3")
             for other in refs:
                 if other != method and (col, other) in names:
                     yield names.index((col, other)), j
