@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>S0 训练轨迹 · Real-IAD</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4f3ee;
+  --white: #fffefa;
+  --ink: #192925;
+  --quiet: #52655e;
+  --line: #d5ded5;
+  --strong: #173f35;
+  --accent: #28664f;
+  --point: #1267B6;
+  --local: #C14C05;
+  --global: #007B68;
+  --sans: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.6 var(--sans); }
+button, select { color: inherit; font: inherit; }
+button, select, summary { cursor: pointer; }
+button:focus-visible, select:focus-visible, summary:focus-visible, svg:focus-visible, a:focus-visible,
+.table-frame:focus-visible { outline: 3px solid #baa251; outline-offset: 3px; }
+.shell { width: min(100% - 64px, 1240px); margin-inline: auto; }
+.hero { background: #153831; color: #f8f7ee; padding-block: 21px 32px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #ffffff33; }
+.masthead strong { letter-spacing: .09em; font: 650 14px var(--mono); }
+.masthead span { color: #d3e1cb; font-size: 13px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px; margin-top: 27px; }
+h1 { margin: 0; font-size: clamp(34px, 5.8vw, 66px); font-weight: 740; line-height: 1.09; letter-spacing: -.052em; }
+.hero p { margin: 11px 0 0; color: #e1eadc; max-width: 56ch; }
+.hero-counts { display: flex; gap: 24px; margin: 0; }
+.hero-counts div { display: grid; padding-left: 18px; border-left: 1px solid #ffffff55; }
+.hero-counts dt { color: #d3e1cb; font-size: 13px; }
+.hero-counts dd { order: -1; margin: 0; font: 500 25px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+main { padding-block: 20px 45px; }
+.views { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+.views button { padding: 7px 13px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--quiet); font-weight: 650; }
+.views button:hover { background: #e7ece4; }
+.views button[aria-pressed="true"] { border-color: #b3c9bb; background: #dfe9dd; color: #1a493c; }
+.toolbar, .range-actions, .toolbar-label, .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.toolbar { justify-content: space-between; gap: 12px 20px; }
+.toolbar-label { color: var(--quiet); font-size: 13px; font-weight: 600; }
+.toolbar select, .range-actions button, .epoch-picker button { min-height: 34px; background: var(--white); border: 1px solid #c2cec4; border-radius: 6px; padding: 4px 9px; color: var(--ink); }
+.range-actions { gap: 4px; }
+.range-actions button:hover, .epoch-picker button:hover { background: #ebf1e7; }
+.range-actions button[aria-pressed="true"] { border-color: var(--strong); background: var(--strong); color: #fffefa; }
+.epoch-picker button:disabled { opacity: .44; cursor: default; }
+.controls { display: flex; align-items: end; flex-wrap: wrap; gap: 9px 22px; }
+.checkpoint { white-space: nowrap; }
+.legend { margin: 12px 0; color: var(--quiet); font-size: 13px; column-gap: 20px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-block; width: 9px; height: 9px; background: var(--point); border-radius: 50%; }
+.key.local { background: var(--local); border-radius: 1px; }
+.key.global { background: var(--global); border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.key.selection { width: 14px; height: 0; border-radius: 0; border-top: 2px dashed #50665a; background: transparent; }
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.charts.single { grid-template-columns: minmax(0, 1fr); }
+.chart { margin: 0; padding: 13px 13px 8px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 9px; }
+.chart-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-inline: 5px; margin-bottom: 4px; }
+.chart-heading p { margin: 0; color: var(--quiet); font-size: 11px; text-align: right; }
+.chart h2 { margin: 0; font-size: 17px; font-weight: 720; letter-spacing: -.02em; }
+.chart svg { display: block; width: 100%; height: 205px; cursor: crosshair; overflow: hidden; }
+.charts.single svg { height: 320px; }
+.chart-foot { min-height: 21px; margin: 2px 5px 0; color: var(--quiet); font-size: 12px; }
+.chart .gridline { stroke: #e3e9df; }
+.chart .axisline { stroke: #aebdaf; }
+.chart .tick { fill: #4e6257; font: 11px var(--mono); }
+.chart .guide { stroke: #597066; stroke-dasharray: 4 4; }
+.chart .baseline { stroke: #56685d; stroke-width: 1.3; stroke-dasharray: 2 3; }
+.chart .curve { fill: none; stroke-width: 1.45; }
+.chart .pick-label { fill: #294b40; font: 700 11px var(--mono); }
+.snapshot { margin-top: 22px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 18px; }
+.section-heading h2 { margin: 0; font-size: 26px; font-weight: 720; }
+.section-heading p { margin: 0; color: var(--quiet); font-size: 13px; }
+.table-frame { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 8px; margin-top: 9px; }
+table { border-collapse: collapse; width: 100%; text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { padding: 9px 13px; border-bottom: 1px solid #e1e7df; white-space: nowrap; }
+thead th { background: #e9eee5; font-size: 13px; }
+thead th:first-child, tbody th { text-align: left; }
+tbody th { font-weight: 550; }
+tbody td { font-family: var(--mono); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr.active > * { background: #eef4e9; }
+.hint { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.notes { margin-top: 23px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.note { padding-top: 10px; border-top: 1px solid var(--line); }
+.note h3 { margin: 0; font-size: 15px; }
+.note p { margin: 4px 0 0; color: var(--quiet); font-size: 13px; }
+details { margin-top: 18px; padding: 9px 0; border-block: 1px solid var(--line); }
+summary { font-weight: 650; }
+.proof-list { display: grid; gap: 5px 14px; grid-template-columns: max-content minmax(0, 1fr); }
+.proof-list dt { color: var(--quiet); }
+.proof-list dd { margin: 0; overflow-wrap: anywhere; font: 12px/1.7 var(--mono); }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-counts { gap: 20px; }
+  .hero-counts dd { font-size: 21px; }
+  .hero { padding-bottom: 22px; }
+  .charts { grid-template-columns: minmax(0, 1fr); }
+  .charts.single svg { height: 255px; }
+  .notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .proof-list { grid-template-columns: minmax(0, 1fr); }
+  .masthead span { font-size: 11px; }
+  .range-actions, .toolbar-label { gap: 4px; }
+  .range-actions button { padding-inline: 6px; }
+  .chart { padding-inline: 6px; }
+}
+@media print {
+  body, .hero { background: white; color: black; }
+  .hero p, .hero-counts dt, .masthead span { color: black; }
+  .hero, main { padding-block: 10px; }
+  .views, .toolbar { display: none; }
+  .chart, .snapshot, .note { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shell">
+    <div class="masthead"><strong>E003 / S0</strong><span>Real-IAD · 冻结 merger 特征</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>训练轨迹与验证表现</h1>
+        <p>同一训练协议下的逐格、局部残差与全图残差打分头。三头均按最低设计集验证 BCE 选中第 4 轮。</p>
+      </div>
+      <dl class="hero-counts">
+        <div><dt>训练轮次</dt><dd>140</dd></div>
+        <div><dt>实测检查点</dt><dd>32</dd></div>
+        <div><dt>设计集图像</dt><dd>512</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <noscript><p>此离线页面需启用浏览器 JavaScript 才能显示曲线和数据表。</p></noscript>
+  <nav id="views" class="views" aria-label="指标分组"></nav>
+  <div class="toolbar">
+    <div class="controls">
+      <div id="ranges" class="toolbar-label" role="group" aria-label="轮次范围">
+        <span>轮次范围</span>
+        <div class="range-actions">
+          <button type="button" data-range="full" aria-pressed="true">1–140</button>
+          <button type="button" data-range="early" aria-pressed="false">1–20</button>
+          <button type="button" data-range="late" aria-pressed="false">20–140</button>
+        </div>
+      </div>
+      <label class="toolbar-label">纵轴
+        <select id="scale"><option value="fit">适配当前范围</option><option value="full">完整尺度</option></select>
+      </label>
+      <label id="metric-label" class="toolbar-label" hidden>指标 <select id="metric"></select></label>
+    </div>
+    <div class="toolbar-label epoch-picker" role="group" aria-label="选择轮次">
+      <label for="epoch">当前轮次</label>
+      <button id="previous" type="button" aria-label="上一轮">←</button>
+      <select id="epoch" class="checkpoint" aria-describedby="interaction-hint"></select>
+      <button id="next" type="button" aria-label="下一轮">→</button>
+      <button id="selected" type="button" title="跳转到 S0 验证 BCE 最低轮次">回到第 4 轮</button>
+    </div>
+  </div>
+  <div class="legend" aria-label="图例">
+    <span><i class="key" aria-hidden="true"></i>逐格头</span>
+    <span><i class="key local" aria-hidden="true"></i>局部残差头</span>
+    <span><i class="key global" aria-hidden="true"></i>全图残差头</span>
+    <span><i class="key selection" aria-hidden="true"></i>当前轮次</span>
+  </div>
+  <section id="charts" class="charts" aria-label="训练与验证曲线"></section>
+  <p id="interaction-hint" class="hint">轮次按实际间隔排列。点击图内或将焦点移入图后按 ← / → 键，可跳转到该图的实测轮次。训练线连接逐轮日志，验证点只画复评过的检查点。</p>
+  <section class="snapshot" aria-labelledby="snapshot-title">
+    <div class="section-heading">
+      <h2 id="snapshot-title" aria-live="polite"></h2>
+      <p id="snapshot-status"></p>
+    </div>
+    <div class="table-frame" tabindex="0" role="region" aria-label="同轮指标比较表">
+      <table>
+        <thead><tr><th scope="col">指标</th><th scope="col">逐格头</th><th scope="col">局部残差头</th><th scope="col">全图残差头</th></tr></thead>
+        <tbody id="snapshot"></tbody>
+      </table>
+    </div>
+    <p id="table-hint" class="hint"></p>
+  </section>
+  <section class="notes" aria-label="指标口径">
+    <div class="note">
+      <h3>格级分类</h3>
+      <p>固定以 logit &gt; 0 判为缺陷。294,912 格中，掩码相交的正格仅 1,778 格（0.60%），全判阴性也有 99.397% 准确率。平衡准确率取灵敏度与特异度的均值。AUROC 与 AP 使用排序分数。</p>
+    </div>
+    <div class="note">
+      <h3>图级检测</h3>
+      <p>每图得分取 576 格 logits 的最大值，同样使用 logit &gt; 0 作为分类阈值。设计集 512 图包含 256 张可见缺陷图。图级检测指标衡量缺陷可见性，与下游 MLLM 问答属于不同任务。</p>
+    </div>
+    <div class="note">
+      <h3>损失与选模</h3>
+      <p>训练与验证均为正权重 20 的 BCE，纵轴为 BCE 数值。正负格的损失贡献均除以设计集总格数，两项之和为验证 BCE。S0 汇报以第 4 轮作为验证损失选模点。</p>
+    </div>
+    <div class="note">
+      <h3>Token 保留</h3>
+      <p>每图保留 72 或 192 格。命中率是至少保留一格缺陷的比例，按类别宏平均。缺陷格召回率以每图实际缺陷格为分母，先在每类内对图取均值，再对类别取均值。全可见组 256 图、24 类，小缺陷组 163 图、23 类（原始掩码面积占比低于 0.25%）。</p>
+    </div>
+  </section>
+  <details>
+    <summary>数据来源与所选轮次的 logits 校验值</summary>
+    <p class="hint">本页内嵌训练源表、验证复评表中的指标及校验信息。校验值对应生成页面时所用的冻结源记录。</p>
+    <dl id="proof" class="proof-list"></dl>
+    <dl id="logits" class="proof-list"></dl>
+  </details>
+</main>
+<script id="s0-data" type="application/json">__S0_DATA__</script>
+<script>
+"use strict";
+
+const $ = (selector) => document.querySelector(selector);
+const data = JSON.parse($("#s0-data").textContent);
+const style = {
+  pointwise: {label: "逐格头", color: "#1267B6", dash: "", shape: "circle"},
+  local: {label: "局部残差头", color: "#C14C05", dash: "6 3", shape: "square"},
+  global: {label: "全图残差头", color: "#007B68", dash: "2 3", shape: "triangle"},
+};
+const metricInfo = {
+  train_loss: ["训练 BCE", "BCE"],
+  validation_bce: ["验证 BCE", "BCE"],
+  normal_bce: ["无可见缺陷图 BCE", "BCE"],
+  visible_bce: ["可见缺陷图 BCE", "BCE"],
+  positive_bce_contribution: ["缺陷格对验证 BCE 的贡献", "BCE"],
+  negative_bce_contribution: ["背景格对验证 BCE 的贡献", "BCE"],
+  mean_weighted_positive_bce: ["缺陷格加权平均 BCE", "BCE"],
+  mean_negative_bce: ["背景格平均 BCE", "BCE"],
+  learning_rate: ["学习率", "学习率"],
+  train_images_per_second: ["训练吞吐", "图/秒"],
+  train_seconds: ["单轮训练时长", "秒"],
+};
+const classNames = {
+  accuracy: "准确率", auroc: "AUROC", ap: "AP", balanced_accuracy: "平衡准确率",
+  sensitivity: "灵敏度", specificity: "特异度",
+};
+for (const [prefix, name] of [["grid", "格级"], ["max", "图级"]]) {
+  for (const [key, label] of Object.entries(classNames)) {
+    metricInfo[prefix + "_" + key] = [name + " " + label, "%"];
+  }
+}
+const retention = [];
+for (const [scope, name] of [["", "全可见"], ["tiny_", "小缺陷"]]) {
+  for (const budget of [72, 192]) {
+    for (const [key, label] of [["hit", "命中率"], ["recall", "缺陷格召回率"]]) {
+      const id = scope + key + "_" + budget;
+      metricInfo[id] = [name + " · " + budget + " 格 " + label, "%"];
+      retention.push(id);
+    }
+  }
+}
+
+const overview = ["train_loss", "validation_bce", "grid_accuracy", "grid_auroc"];
+const views = {
+  overview: {
+    label: "概览", metrics: [...overview, "grid_balanced_accuracy", "grid_ap", "max_auroc"],
+    hint: "格级准确率可与图中的全判阴性基线对照。表内百分比为实测比例乘以 100。",
+  },
+  loss: {
+    label: "损失",
+    metrics: ["validation_bce", "train_loss", "normal_bce", "visible_bce",
+      "positive_bce_contribution", "negative_bce_contribution", "mean_weighted_positive_bce", "mean_negative_bce"],
+    hint: "缺陷格加权平均 BCE 只在正格上取均值。背景格平均 BCE 只在负格上取均值。",
+  },
+  grid: {
+    label: "格级验证", metrics: Object.keys(classNames).map((key) => "grid_" + key), counts: "grid",
+    hint: "分母为 294,912 格（1,778 正格）。全判阴性准确率为 99.397%。分类使用固定零阈值。",
+  },
+  max: {
+    label: "图级验证", metrics: Object.keys(classNames).map((key) => "max_" + key), counts: "max",
+    hint: "分母为 512 图（256 张可见缺陷图）。全判阴性准确率为 50.000%。分类使用固定零阈值。",
+  },
+  retention: {
+    label: "Token 保留", metrics: retention,
+    hint: "全可见组和小缺陷组分别按对应类别宏平均。两个保留预算均使用同一检查点的得分排序。",
+  },
+  optimization: {
+    label: "训练过程", metrics: ["learning_rate", "train_images_per_second", "train_seconds"],
+    hint: "训练时长与吞吐取逐轮训练日志所记数值。",
+  },
+};
+const limits = {full: [1, 140], early: [1, 20], late: [20, 140]};
+const state = {view: "overview", range: "full", epoch: data.selectedEpoch, byView: {}, fullY: false};
+const svgNamespace = "http://www.w3.org/2000/svg";
+const percent = (value, precision = 3) => (100 * value).toFixed(precision) + "%";
+const isTrain = (metric) => Object.hasOwn(data.train, metric);
+const measuredIndex = (epoch) => data.validationEpochs.indexOf(epoch);
+
+function create(tag, text, attributes = {}) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  return node;
+}
+
+function valuesFor(metric, epoch) {
+  const index = isTrain(metric) ? epoch - 1 : measuredIndex(epoch);
+  return (data.train[metric] || data.validation[metric]).map((head) => head[index]);
+}
+
+function format(metric, value) {
+  if (value === undefined) return "—";
+  switch (metricInfo[metric][1]) {
+    case "%": return percent(value);
+    case "BCE": return value.toFixed(5);
+    case "学习率": return value.toExponential(6);
+    case "图/秒": return value.toFixed(2) + " 图/秒";
+    case "秒": return value.toFixed(2) + " 秒";
+  }
+}
+
+function plotEpochs(metric) {
+  const [start, end] = limits[state.range];
+  const epochs = isTrain(metric) ? data.trainEpochs : data.validationEpochs;
+  return epochs.filter((epoch) => epoch >= start && epoch <= end);
+}
+
+function tickStep(value) {
+  const exponent = 10 ** Math.floor(Math.log10(value));
+  const step = [1, 2, 2.5, 5].find((candidate) => candidate >= value / exponent) || 10;
+  return step * exponent;
+}
+
+function verticalAxis(points, isRate) {
+  if (isRate && state.fullY) return [0, 1, .25];
+  const lowest = Math.min(...points);
+  const highest = Math.max(...points);
+  const spread = highest - lowest;
+  const pad = spread > 0 ? spread * .09 : Math.max(highest * .05, .00001);
+  const bottom = state.fullY ? 0 : Math.max(0, lowest - pad);
+  const top = isRate ? Math.min(1, highest + pad) : highest + pad;
+  const step = tickStep((top - bottom) / 4);
+  return [Math.floor(bottom / step) * step,
+    isRate ? Math.min(1, Math.ceil(top / step) * step) : Math.ceil(top / step) * step, step];
+}
+
+function axisLabel(metric, value, step) {
+  const unit = metricInfo[metric][1];
+  if (unit === "学习率" && value !== 0) return value.toExponential(1);
+  const scale = unit === "%" ? 100 : 1;
+  const scaledStep = Number((step * scale).toPrecision(8));
+  let precision = 0;
+  while (precision < 8 && Number(scaledStep.toFixed(precision)) !== scaledStep) precision++;
+  return (value * scale).toFixed(precision) + (unit === "%" ? "%" : "");
+}
+
+function line(x1, y1, x2, y2, css) {
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${css}"/>`;
+}
+
+function label(x, y, text, css, align = "middle") {
+  return `<text x="${x}" y="${y}" text-anchor="${align}" class="${css}">${text}</text>`;
+}
+
+function mark(x, y, head, selected) {
+  const {color, shape} = style[head];
+  const r = selected ? 4.3 : 2.65;
+  const halo = selected
+    ? `<circle cx="${x}" cy="${y}" r="6.4" fill="#fffefa" stroke="${color}" stroke-width="1.1"/>`
+    : "";
+  const fill = `fill="${color}" stroke="#fffefa" stroke-width=".5"`;
+  if (shape === "circle") return halo + `<circle cx="${x}" cy="${y}" r="${r}" ${fill}/>`;
+  if (shape === "triangle") {
+    return halo + `<path d="M ${x} ${y-r*1.1} L ${x+r} ${y+r*.87} ${x-r} ${y+r*.87} Z" ${fill}/>`;
+  }
+  return halo + `<rect x="${x-r*.85}" y="${y-r*.85}" width="${r*1.7}" height="${r*1.7}" ${fill}/>`;
+}
+
+function tickEpochs(small) {
+  if (state.range === "early") return small ? [1, 5, 10, 15, 20] : [1, 4, 8, 12, 16, 20];
+  if (state.range === "late") return small ? [20, 50, 80, 110, 140] : [20, 40, 60, 80, 100, 120, 140];
+  return small ? [1, 40, 70, 100, 140] : [1, 20, 40, 60, 80, 100, 120, 140];
+}
+
+function drawChart(svg, metric) {
+  const width = svg.clientWidth, height = svg.clientHeight;
+  const left = 60, right = width - 11, top = 20, bottom = height - 28;
+  const [start, end] = limits[state.range];
+  const epochs = plotEpochs(metric), observed = epochs.map((epoch) => valuesFor(metric, epoch));
+  const baseline = metric === "grid_accuracy" ? data.baselines.grid
+    : metric === "max_accuracy" ? data.baselines.max : null;
+  const points = observed.flat();
+  if (baseline !== null) points.push(baseline);
+  const [low, high, step] = verticalAxis(points, metricInfo[metric][1] === "%");
+  const x = (epoch) => left + (epoch - start) * (right - left) / (end - start);
+  const y = (value) => bottom - (value - low) * (bottom - top) / (high - low);
+  const graphics = [];
+
+  for (let value = low; value <= high + step * .000001; value += step) {
+    const py = y(value);
+    graphics.push(line(left, py, right, py, "gridline"),
+      label(left - 7, py + 4, axisLabel(metric, value, step), "tick", "end"));
+  }
+  for (const epoch of tickEpochs(width < 400)) {
+    const px = x(epoch);
+    graphics.push(line(px, top, px, bottom, "gridline"),
+      label(px, bottom + 17, epoch, "tick", epoch === end ? "end" : "middle"));
+  }
+  graphics.push(line(left, bottom, right, bottom, "axisline"));
+  if (!isTrain(metric)) {
+    for (const epoch of epochs) {
+      graphics.push(line(x(epoch), bottom + 1, x(epoch), bottom + 4, "axisline"));
+    }
+  }
+  if (baseline !== null) graphics.push(line(left, y(baseline), right, y(baseline), "baseline"));
+  const px = x(state.epoch);
+  graphics.push(line(px, top, px, bottom, "guide"),
+    label(Math.min(right - 7, Math.max(left + 6, px)), 13, state.epoch, "pick-label"));
+
+  for (const [i, head] of data.heads.entries()) {
+    if (isTrain(metric)) {
+      const path = epochs.map((epoch, j) => [x(epoch), y(observed[j][i])].join(",")).join(" ");
+      graphics.push(`<polyline points="${path}" stroke="${style[head].color}" stroke-dasharray="${style[head].dash}" class="curve"/>`);
+    } else {
+      for (const [j, epoch] of epochs.entries()) {
+        if (epoch !== state.epoch) graphics.push(mark(x(epoch), y(observed[j][i]), head, false));
+      }
+    }
+  }
+  const selected = epochs.indexOf(state.epoch);
+  if (selected >= 0) {
+    for (const [i, head] of data.heads.entries()) {
+      graphics.push(mark(px, y(observed[selected][i]), head, true));
+    }
+  }
+  svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+  svg.innerHTML = graphics.join("");
+  svg.plot = {left, right, top, bottom, width, height};
+}
+
+function setEpoch(epoch) {
+  state.epoch = epoch;
+  $("#epoch").value = String(epoch);
+  const [start, end] = limits[state.range];
+  $("#previous").disabled = epoch === start;
+  $("#next").disabled = epoch === end;
+  drawCharts();
+  drawSnapshot();
+}
+
+function chartNavigation(svg, metric) {
+  svg.addEventListener("click", (event) => {
+    const bounds = svg.getBoundingClientRect();
+    const {left, right, top, bottom, width, height} = svg.plot;
+    const x = (event.clientX - bounds.left) / bounds.width * width;
+    const y = (event.clientY - bounds.top) / bounds.height * height;
+    if (x < left - 6 || x > right + 6 || y < top - 6 || y > bottom + 6) return;
+    const [start, end] = limits[state.range];
+    const target = start + (end - start) * (x - left) / (right - left);
+    const nearest = plotEpochs(metric).reduce((best, epoch) =>
+      Math.abs(epoch - target) < Math.abs(best - target) ? epoch : best);
+    setEpoch(nearest);
+  });
+  svg.addEventListener("keydown", (event) => {
+    const epochs = plotEpochs(metric);
+    let next;
+    if (event.key === "ArrowLeft") next = epochs.filter((epoch) => epoch < state.epoch).pop();
+    else if (event.key === "ArrowRight") next = epochs.find((epoch) => epoch > state.epoch);
+    else if (event.key === "Home") next = epochs[0];
+    else if (event.key === "End") next = epochs.at(-1);
+    else return;
+    event.preventDefault();
+    if (next !== undefined) setEpoch(next);
+  });
+}
+
+function addChart(metric) {
+  const figure = create("figure", "", {class: "chart"});
+  const header = create("div", "", {class: "chart-heading"});
+  header.append(create("h2", metricInfo[metric][0]),
+    create("p", (isTrain(metric) ? "训练日志" : "设计验证") + " · " + metricInfo[metric][1]));
+  const svg = document.createElementNS(svgNamespace, "svg");
+  svg.setAttribute("tabindex", "0");
+  svg.setAttribute("role", "group");
+  svg.setAttribute("aria-label", metricInfo[metric][0] + "曲线");
+  svg.setAttribute("aria-describedby", "interaction-hint");
+  svg.dataset.metric = metric;
+  chartNavigation(svg, metric);
+  const unit = metric === "grid_accuracy" ? "grid" : metric === "max_accuracy" ? "max" : null;
+  let description = isTrain(metric) ? "逐轮日志" : "实测检查点";
+  if (unit) description += " · 点线为全判阴性 " + percent(data.baselines[unit]);
+  figure.append(header, svg, create("figcaption", description, {class: "chart-foot"}));
+  $("#charts").append(figure);
+}
+
+function drawCharts() {
+  for (const svg of document.querySelectorAll("#charts svg")) drawChart(svg, svg.dataset.metric);
+}
+
+function tableRow(labelText, values, active = false) {
+  const row = create("tr", "", active ? {class: "active"} : {});
+  row.append(create("th", labelText, {scope: "row"}));
+  for (const value of values) row.append(create("td", value));
+  return row;
+}
+
+function drawSnapshot() {
+  const epoch = state.epoch;
+  const observed = measuredIndex(epoch);
+  const isSelected = epoch === data.selectedEpoch;
+  $("#snapshot-title").textContent = "第 " + epoch + " 轮" + (isSelected ? " · S0 选模点" : "");
+  $("#snapshot-status").textContent = observed >= 0 ? "该轮有设计验证记录" : "该轮仅有训练日志";
+  const view = views[state.view];
+  const body = $("#snapshot");
+  body.replaceChildren();
+  for (const metric of view.metrics) {
+    const row = tableRow(metricInfo[metric][0],
+      valuesFor(metric, epoch).map((value) => format(metric, value)), state.byView[state.view] === metric);
+    body.append(row);
+  }
+  if (view.counts) {
+    const unit = view.counts;
+    const values = data.heads.map((_, i) => observed < 0 ? "—" :
+      ["tp", "fp", "tn", "fn"].map((key) =>
+        data.counts[unit + "_" + key][i][observed].toLocaleString("zh-CN")).join(" / "));
+    body.append(tableRow("TP / FP / TN / FN", values));
+  }
+  $("#table-hint").textContent = view.hint + (observed < 0 ? " “—”表示本轮未做验证复评。" : "");
+  const hashes = $("#logits");
+  hashes.replaceChildren();
+  if (observed >= 0) {
+    for (const [i, head] of data.heads.entries()) {
+      hashes.append(create("dt", style[head].label + " logits"), create("dd", data.logits[i][observed]));
+    }
+  }
+}
+
+function buildView() {
+  const view = views[state.view];
+  const overviewMode = state.view === "overview";
+  for (const button of $("#views").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.view === state.view);
+  }
+  $("#metric-label").hidden = overviewMode;
+  if (!overviewMode) {
+    $("#metric").replaceChildren(...view.metrics.map((metric) =>
+      create("option", metricInfo[metric][0], {value: metric})));
+    $("#metric").value = state.byView[state.view];
+  }
+  const metrics = overviewMode ? overview : [state.byView[state.view]];
+  $("#charts").replaceChildren();
+  $("#charts").classList.toggle("single", !overviewMode);
+  metrics.forEach(addChart);
+  drawCharts();
+  drawSnapshot();
+}
+
+function setRange(range, wantedEpoch = state.epoch) {
+  state.range = range;
+  for (const button of $("#ranges").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.range === range);
+  }
+  const [start, end] = limits[range];
+  $("#epoch").replaceChildren(...data.trainEpochs.filter((epoch) => epoch >= start && epoch <= end)
+    .map((epoch) => create("option",
+      epoch + (epoch === data.selectedEpoch ? " · 选模" : measuredIndex(epoch) >= 0 ? " · 实测" : ""),
+      {value: epoch})));
+  setEpoch(Math.max(start, Math.min(end, wantedEpoch)));
+}
+
+for (const [key, view] of Object.entries(views)) {
+  state.byView[key] = key === "overview" ? null : view.metrics[0];
+  const button = create("button", view.label, {type: "button", "data-view": key, "aria-pressed": key === state.view});
+  button.addEventListener("click", () => {
+    state.view = key;
+    buildView();
+  });
+  $("#views").append(button);
+}
+for (const button of $("#ranges").querySelectorAll("button")) {
+  button.addEventListener("click", () => setRange(button.dataset.range));
+}
+for (const [key, value] of Object.entries(data.proof)) {
+  $("#proof").append(create("dt", key), create("dd", value));
+}
+$("#scale").addEventListener("change", (event) => {
+  state.fullY = event.target.value === "full";
+  drawCharts();
+});
+$("#metric").addEventListener("change", (event) => {
+  state.byView[state.view] = event.target.value;
+  buildView();
+  $("#metric").focus();
+});
+$("#epoch").addEventListener("change", (event) => setEpoch(Number(event.target.value)));
+$("#previous").addEventListener("click", () => setEpoch(state.epoch - 1));
+$("#next").addEventListener("click", () => setEpoch(state.epoch + 1));
+$("#selected").addEventListener("click", () => {
+  setRange(state.range === "late" ? "early" : state.range, data.selectedEpoch);
+});
+window.addEventListener("resize", drawCharts);
+buildView();
+setRange(state.range);
+</script>
+</body>
+</html>
