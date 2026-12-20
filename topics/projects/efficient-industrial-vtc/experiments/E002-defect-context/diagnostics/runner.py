@@ -106,12 +106,13 @@ def write_gzip(folder, name, value):
     return dict(name=path.name, sha256=sha(path), bytes=path.stat().st_size)
 
 
-def reviewed_panel(root, expected, methods, final_sha, calibration_sha):
+def reviewed_panel(root, expected, methods, final_sha, calibration_sha, prelock_sha=None):
     panel = Panel(root, expected)
     if panel.sealed:
         assert methods == SELECTORS and final_sha
         from .review import _protocol
-        prelock = read_json(root/"prelock.json", panel.lock["prelock_sha256"])
+        assert prelock_sha and prelock_sha == panel.lock["prelock_sha256"]
+        prelock = read_json(root/"prelock.json", prelock_sha)
         assert prelock["protocol"] == _protocol()
         assert list(methods) == panel.lock["selectors"] == prelock["spec"]["selectors"]
         artifacts = prelock["spec"]["artifacts"]
@@ -120,7 +121,7 @@ def reviewed_panel(root, expected, methods, final_sha, calibration_sha):
         assert artifacts["design"]["sha256"] == DESIGN_SHA
         assert all(sha(v["path"]) == v["sha256"] for v in artifacts.values())
     else:
-        assert expected == DESIGN_SHA and root.resolve() == DESIGN.resolve()
+        assert expected == DESIGN_SHA and root.resolve() == DESIGN.resolve() and prelock_sha is None
     assert sha(CALIBRATION) == calibration_sha
     threshold, band = read_calibration(CALIBRATION, Cohort())
     return panel, threshold, band
@@ -195,7 +196,7 @@ def run(args, folder):
     assert methods and tuple(k for k in SELECTORS if k in methods) == methods
     assert ("s0" in methods) == bool(args.final_sha256)
     panel, threshold, band = reviewed_panel(args.panel, args.panel_sha256, methods, args.final_sha256,
-                                           args.calibration_sha256)
+                                           args.calibration_sha256, args.prelock_sha256)
     names = panel.selected(args.scope, args.index, args.total)
     Host, host_sha = host_components()
     assert host_sha == HOST_SHA
@@ -205,7 +206,7 @@ def run(args, folder):
     protocol = dict(schema=SCHEMA, host_sha256=host_sha, cohort_sha256=panel.sha, scope=args.scope,
                     sealed=panel.sealed, index=args.index, total=args.total, names=names, selectors=methods,
                     threshold=threshold, band=band, calibration_sha256=args.calibration_sha256,
-                    projection="last", s0=record)
+                    projection="last", s0=record, prelock_sha256=args.prelock_sha256)
     put(folder / "protocol.json", protocol)
     results = []
     for n, name in enumerate(names):
@@ -223,6 +224,7 @@ def main():
     p.add_argument("--panel-sha256", default=DESIGN_SHA)
     p.add_argument("--calibration-sha256", required=True)
     p.add_argument("--final-sha256")
+    p.add_argument("--prelock-sha256")
     p.add_argument("--scope", choices=("quick", "rest", "all"), required=True)
     p.add_argument("--index", type=int, default=0)
     p.add_argument("--total", type=int, default=1)
