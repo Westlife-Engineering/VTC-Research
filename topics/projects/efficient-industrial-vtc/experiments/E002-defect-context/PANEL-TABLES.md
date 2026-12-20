@@ -50,3 +50,20 @@ taskset -c 110-112 "$PY" -B decision_tables.py \
 - `secondary` 固定 66 格，没有可比读数时留缺。各列合取均是解释性方向检查，未做额外择优。`background` 取精确范围键的并集，既无共同范围也无同题交集时结合两批 `background-coverage` 阅读。只有同范围且家族全成员通过才记录重复。稳定复算见各批涉及的 `background-groups`。
 - `alarms` 列全部 24 个分层。阈值适用所有臂，正常图误报界限不用于可见图。`controls` 列可见原题与纯文本、两方向换图、原答对的重排三个筛查。`control-detail` 保留各侧失效与转移。E001 没有在该控制表另记原答无效数，原答另查[质量表](../E001-lightweight-routing/results/real-quality/quality.csv)。用原题正确数乘条件比例还原整数计数，误差超过 1e−5 则报错。
 - `local-measurement`。设计组类型与定位在可见实物上分别由 Full 的 11/96、24/86 降至纯文本 0/96、0/86。换图后命中新目标和原目标的次数分别为 104 对 72、105 对 50。换入可见图时只命中 12/96 和 26/86。原答对的题重排后选新正确字母与继续选原字母分别为 10 对 1 和 18 对 1。即使三项筛查都通过，也只能说明有视觉依赖迹象。换图结果受正常选项偏好显著影响，不能据此确认模型会识别特定缺陷。
+
+## 图表复算
+
+[图表程序](panel_figures.py)在同一批内对照[选格复算](SELECTION.md)与干预的独立生成计数，包括两臂所有可见侧读出和正常阈值报警的 Full 一致性。图一保留不同题型各自分母。图二对比删除 D 和删除普通格后的严格定位差及稳定、严匹配点估计。图三列定长可见侧各类操作，两项交互是差中差，补 C 行在 D 在场时计算，B 行只比较自动代理。每格下方列可比件数。颜色表示净差，不表示置信度。不同起点的编辑资格不相同。
+
+```bash
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+export IVT_FONTS="$IVT_RUNS/provenance/plot-fonts"
+export MPLCONFIGDIR="$IVT_RUNS/tmp/plot-env"
+taskset -c 101-103 "$PY" -B panel_figures.py \
+  --panel "$p/design-tables" "$design_tables_sha" \
+  --primary "$p/design-maincheck" "$design_primary_sha" \
+  --geometry "$p/design-geom" "$geometry_evidence_sha" \
+  --fonts "$IVT_FONTS" --output "$p/design-figures"
+```
+
+`--geometry` 取 `evidence.json` 的 SHA-256，前两项取各自 `summary.json`。复核组同样以本批三份摘要重新生成。各图的输入和输出摘要、渲染与字体版本登记在 `sources.json`。先导用 `quick3-pr-v2`、`quick3-maincheck-v4`、`quick3-geom-v1` 核查，图证摘要为 `a8edbf1c50c69dee6deffd2c5b54508fcb465532713dfb0bf17ef47aa0f36c84`。
