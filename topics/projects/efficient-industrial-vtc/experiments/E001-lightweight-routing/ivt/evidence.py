@@ -14,7 +14,7 @@ from .interruption import receipt
 from .spec import BANKS, RUNS, digest, put, read
 from .timing import ALL, REJECT, THERMAL, groups, pairs, prompts
 
-FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions(), "implicit")
+FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions(), "implicit", "bisection")
 MATCH = "causal-match.implicit.all.8"
 MATCH_SPEC = ["ablate", "cal-implicit", "uniform-8", "all", "wall", "1"]
 
@@ -48,7 +48,7 @@ def catalogue():
         if not (folder / "request.json").exists():
             continue
         req = read(folder / "request.json")
-        if req["mode"] not in ("timing", "ablate", "implicit") or roots(req.get("tag") or "") not in index():
+        if req["mode"] not in ("timing", "ablate", "implicit", "bisection") or roots(req.get("tag") or "") not in index():
             continue
         tag = roots(req["tag"])
         family, expected = index()[tag]
@@ -172,6 +172,8 @@ def audit_timing(folder):
             warnings = []
             for phase in range(1 if suite == "segments" else 2):
                 for expected, arm, item in pairs(ALL[candidate], length, phase, sample_groups):
+                    if req["mode"] == "bisection" and arm.method == "full":
+                        arm = ALL[candidate.replace("vs-", "vs_fast-")]
                     r = json.loads(next(raw))
                     img, qid, text, options = item
                     assert r["image_id"] == img["id"] and r["id"] == qid

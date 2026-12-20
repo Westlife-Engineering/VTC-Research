@@ -26,6 +26,7 @@ class Pair:
     fixed: int
     preindex: bool = False
     companion: bool = False
+    control: str = "full"
 
 
 def check_causal_cards(kept):
@@ -57,6 +58,8 @@ def admit(families, validate=True):
     """One complete, healthy block per locked key. No substitution of individual trials."""
     if "implicit" in families and set(families) != {"implicit"}:
         raise ValueError("Keep the alternate prefill in its own family and table")
+    if "bisection" in families and set(families) != {"bisection"}:
+        raise ValueError("The direct VisionSelector pair has no Full arm")
     kept, ledger, missing, active = coverage(families)
     if missing:
         raise ValueError(f"{len(missing)} uncovered pairs, including {next(iter(missing))}")
@@ -66,7 +69,9 @@ def admit(families, validate=True):
         _, args = index()[tag]
         dataset, candidate, projection, suite = args[1:5]
         kind = "public" if dataset.startswith("public") else dataset
-        groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."), tag == MATCH)].append(job)
+        control = candidate.replace("vs-", "vs_fast-") if args[0] == "bisection" else "full"
+        groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."), tag == MATCH,
+                    control)].append(job)
     if validate:
         check_causal_cards(kept)
         check_devices(ledger)
@@ -155,7 +160,7 @@ def pair_rows(pair, jobs):
     owners, full, short, sources = [], [], [], []
     for image, name, *_ in prompts(inputs, False):
         for phase in range(nphases):
-            a, fa = slots.pop(("full", name, phase))
+            a, fa = slots.pop((pair.control, name, phase))
             b, fb = slots.pop((pair.candidate, name, phase))
             assert fa == fb and a["image_id"] == b["image_id"] == image["id"]
             assert a["ordinal"] == b["ordinal"] and {a["slot"], b["slot"]} == {0, 1}
@@ -304,6 +309,8 @@ def derive(rows):
 
 
 def compile_tables(families, out):
+    if "bisection" in families:
+        raise ValueError("Report the direct no-Full pairs separately with ivt.soft_cost")
     groups, ledger = admit(families)
     walls, segments, diagnostics, by_task = [], [], [], []
     first = first_completed(ledger)

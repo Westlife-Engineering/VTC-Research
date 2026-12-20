@@ -29,3 +29,13 @@
 仅此项换卡。对同一张替代卡，先补对应隐式对照 `causal-match.implicit.all.8`，再复测显式 `causal.explicit.all.8~causal7`。各自独立预热，配自己的 Full，保持 24 图、正反轮、同一 Uniform-8 选集和全投影。原有合格隐式记录保留为独立观察。补充隐式行在表中称 `cal-implicit-match`。比较掩码时仅此项用补充隐式行。逐长度核对物理卡 UUID，任一失败只复测该失败长度，继续保留首个合格配对。[设备配对核验](ivt/tables.py) · [回归测试](tests/test_reports.py)
 
 已冻结 `matrix/causal-card.json`，SHA-256 为 `04e22b0a3506d9e8d9d04726b3b7b2ac044de91e09d09fbb903a463f4fce3aa5`。显式尝试父链 `matrix/causal7.parents.json` 为 `1a0b59f57789c90aea8e537974acc7690490d69e6d149f4736881e777e605220`。独立隐式规格 `matrix/causal-match.json` 为 `08509810a441df51c89e4b95ff0b67f710ab343b341d8bafe6de829981a7ea20`。
+
+## VisionSelector 的相邻实现对照
+
+2026-12-20 16:08（UTC+8）。登记时已核对原版和去二分版本的计时组选择及两者相对各自 Full 的用时，尚未计分。两版的末位投影分处不同物理卡，按各自 Full 测出的时间节省率相差约 1.7 个百分点（初步 `local-measurement`）。这个差额混有运行批次和设备差异。因此追加一次直接同卡的实现复测，限已冻结的 152 图 736 题，不能据此重新选择主表方法或预算。
+
+- 在[同一计时函数](ivt/timing.py)的独立进程内交替运行硬选后继续做 64 次二分的 `vs` 与去掉二分的 `vs_fast`。两个版本使用相同头、两两矩阵积、原位置、固定 K、解码与读出。每次从 RGB 重新运行视觉塔。该对照不含 Full，原两组对各自 Full 的结果继续单列。
+- 仍为 192 和 72 行、两列投影、四个图块。每个图块独立预热，题内相邻，正反轮互换顺序。按原设备条件整块重试，保留首个合格配对。核查输入与视觉特征、选集、位置、首位分数、选项和生成。对比所有合格问答及正反轮，另逐图核对[独立选序复放](ivt/cutoff_check.py)。没有各版的全量成绩时，结论仅限计时组。
+- 主要量是两侧 P50 之差（原版减去二分版，毫秒）。保留逐请求差的中位数供区别。另报去二分版除原版的 P50 与 P95 比值。沿用 76 层、每次携同图全部问题及两轮的 2,000 次配对重抽。复测用于估计这项实现的局部代价，不代替以 Full 为参照的时延或质量门槛。
+
+[16 项任务](ivt/bisection.py)为 `matrix/bisection.json`，SHA-256 `a608fee00f8bf3f7a5f572285cc6a5fcee790a41f7e3b1357b8391311d6bfbd4`。原 `protocol.json` 的 candidate 指原版，本次的 `bisection.json` 明确 control 为去二分版本。[汇总端](ivt/soft_cost.py)按上述方向报差。[合成 CPU 测试](tests/test_bisection.py)覆盖顺序、预热、异常恢复、分母、差值方向、输入与选格错配。

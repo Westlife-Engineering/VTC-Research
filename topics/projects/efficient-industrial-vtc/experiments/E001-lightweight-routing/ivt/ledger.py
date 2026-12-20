@@ -59,7 +59,7 @@ def commandline(argv):
 def metadata(folder, wave, label):
     req, state = verify(folder)
     assert req["model"] == BASELINE
-    if req["mode"] in ("timing", "ablate", "implicit") and state["rc"] == 0:
+    if req["mode"] in ("timing", "ablate", "implicit", "bisection") and state["rc"] == 0:
         health = read(folder / "summary.json")["status"]
         rejected = "|".join(k for k, v in health.items() if not v["clean"])
     else:

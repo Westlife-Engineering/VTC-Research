@@ -38,7 +38,7 @@ def verify_job(folder, mode):
     mandatory = list(GENERATION)
     if mode == "quality":
         mandatory.append("ivt/quality.py")
-    elif mode in ("timing", "ablate", "implicit"):
+    elif mode in ("timing", "ablate", "implicit", "bisection"):
         mandatory.extend(["ivt/quality.py", "ivt/timing.py"])
         if request["args"][1].startswith(("AP192-", "P61-", "merger-only-")):
             mandatory.extend(f"bank/{k}.py" for k in ("__init__", "assets", "policy", "router", "native"))
@@ -62,6 +62,12 @@ def verify_job(folder, mode):
                 expected = snap[name]
         assert snap[name] == sha(folder / "code" / name) == expected, (folder, f)
         assert revision_sha(request["git"], E1 / f) == expected, (folder, request["git"], f)
+    if mode == "bisection":
+        from .bisection import protocol
+        f = E1/"ivt/bisection.py"
+        name = str(f.relative_to(ROOT))
+        assert snap[name] == sha(folder / "code" / name) == revision_sha(request["git"],f) == sha(f)
+        assert read(folder/"bisection.json") == protocol([mode,*request["args"]])
     if mode in ("ablate", "implicit"):
         for file in (["ivt/ablate.py", "ivt/implicit.py"] if mode == "implicit" else ["ivt/ablate.py"]):
             name = str((E1 / file).relative_to(ROOT))
