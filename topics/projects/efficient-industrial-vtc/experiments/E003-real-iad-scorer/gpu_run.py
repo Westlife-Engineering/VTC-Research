@@ -46,7 +46,8 @@ def launch(index,stage,args):
     out = HOME/"jobs"/ident
     out.mkdir()
     cpu = f"{16*index}-{16*index+7}"
-    cmd = ["taskset","-c",cpu,sys.executable,"-B","-u","-m","s0."+stage,*args]
+    module = "supply" if stage=="supply" else "s0."+stage
+    cmd = ["taskset","-c",cpu,sys.executable,"-B","-u","-m",module,*args]
     env = dict(os.environ,CUDA_VISIBLE_DEVICES=uid,IVT_GPU=uid)
     head = subprocess.check_output(["git","rev-parse","HEAD"],text=True,cwd=ROOT).strip()
     source = snapshot(out)
@@ -93,11 +94,17 @@ def launch(index,stage,args):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("gpu",type=int,choices=range(8))
-    p.add_argument("stage",choices=("extract4096","fit4096"))
+    p.add_argument("gpu",type=int,choices=range(7))
+    p.add_argument("stage",choices=("extract4096","fit4096","supply"))
     p.add_argument("args",nargs=argparse.REMAINDER)
     a = p.parse_args()
-    with (RUNS/f"gpu-{a.gpu}.lock").open("a") as lock, (HOME/"single-gpu.lock").open("a") as one:
+    # Training stays single-GPU. Independent frozen design rows have no shared
+    # writers with the training rows and can be extracted on a second idle card.
+    design = a.stage=="extract4096" and "--role" in a.args and a.args[a.args.index("--role")+1]=="design"
+    lease = "design-extract.lock" if design else "single-gpu.lock"
+    if a.stage=="supply":
+        lease = "supply-"+str(int(a.args[a.args.index("--left")+1]))+".lock"
+    with (RUNS/f"gpu-{a.gpu}.lock").open("a") as lock, (HOME/lease).open("a") as one:
         for handle in (lock,one):
             fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
         sys.exit(launch(a.gpu,a.stage,a.args))
