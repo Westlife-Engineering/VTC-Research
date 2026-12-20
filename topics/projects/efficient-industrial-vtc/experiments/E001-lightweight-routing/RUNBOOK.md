@@ -83,6 +83,7 @@ export CUDA_VISIBLE_DEVICES=""
 "$PY" -B -m ivt.derive agreement "$downstream_run_id"
 "$PY" -B -m ivt.derive attention "$downstream_run_id"
 "$PY" -B -m ivt.derive explore "$downstream_run_id"
+"$PY" -B -m ivt.derive discrimination "$downstream_run_id"
 "$PY" -B -m ivt.derive soft_cost
 "$PY" -B -m ivt.derive ledger
 "$PY" -B -m ivt.records "$r/recheck/$ledger_run_id" "$ledger_run_id"

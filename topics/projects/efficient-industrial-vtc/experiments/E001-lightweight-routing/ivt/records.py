@@ -25,6 +25,7 @@ PREFIX = "source ./env.sh && "
 CHANNELS = {
     "downstream": "qa", "agreement": "subset", "alarms": "alarms", "ledger": "evidence",
     "attention": "attention", "soft_cost": "bisection", "explore": "explore",
+    "discrimination": "discrimination",
 }
 # Explicit allowlist. JSON files with individual answers and raw diagnostic rows never leave gpu41.
 FILES = {
@@ -39,6 +40,7 @@ FILES = {
     "evidence": ("attempts", "waves", "retries"),
     "bisection": ("health", "overhead", "blocks"),
     "explore": ("formats", "paired-family"),
+    "discrimination": ("ranking", "within-category", "auc-pairs"),
     "attention": ("health", "timing", "directions", "switches", "differences", "timing-by-task",
                   "health-sensitivity"),
 }
@@ -210,7 +212,7 @@ def inputs_for(req, label, buckets):
         keys = ("primary","historical","soft","aspect","cutoff")
     elif label == "alarms":
         keys = ("legacy",)
-    elif label == "explore":
+    elif label in ("explore","discrimination"):
         keys = ("mmad",)
         parents.update(req["inputs"])
     elif label == "qa":
@@ -235,7 +237,7 @@ def analysis(out, path, buckets, calibration, selected):
         parents.add(calibration)
     sources = []
     info = dict(table_group=label, rc=state["rc"], joint_qualification="unavailable")
-    if label == "explore":
+    if label in ("explore","discrimination"):
         info.update(role="post-score diagnostics", projection="last")
     evidence = [path/"exit.json"]
     if not state["rc"]:
@@ -252,7 +254,8 @@ def analysis(out, path, buckets, calibration, selected):
             evidence.append(locked)
             sources.append("results/cal/" + locked.name)
     data = {"qa": PUBLIC, "subset": PUBLIC, "alarms": HIST, "cal": DEV,
-            "attention": PUBLIC, "bisection": PUBLIC, "explore": PUBLIC}.get(label, [PUBLIC,HIST,DEV])
+            "attention": PUBLIC, "bisection": PUBLIC, "explore": PUBLIC,
+            "discrimination": PUBLIC}.get(label, [PUBLIC,HIST,DEV])
     return emit(out, path, "analysis" if label == "evidence" else "score-only",
                 "failed" if state["rc"] else "passed", PREFIX + "CUDA_VISIBLE_DEVICES= " +
                 commandline(req["cmd"]), parents, path/"request.json", req["git"], data,
