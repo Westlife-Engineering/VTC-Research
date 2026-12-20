@@ -18,6 +18,19 @@ def row():
 
 
 class PublicationTests(unittest.TestCase):
+    def test_absent_question_side_requires_matching_replay_roster(self):
+        questions = {(side, kind): 4 for side in ('normal', 'visible')
+                     for kind in ('binary', 'type', 'location') if (side, kind) != ('visible', 'location')}
+        source = dict(questions=20, pairs=4)
+        counts = {(h, k, side, task): n for (side, task), n in questions.items()
+                  for h in publish.ROSTER for k in ('192', '72')}
+        publish.check_roster(source, questions, counts)
+        with self.assertRaises(ValueError):
+            publish.check_roster(dict(source, questions=24), questions, counts)
+        counts.pop(('s0', '72', 'normal', 'location'))
+        with self.assertRaises(ValueError):
+            publish.check_roster(source, questions, counts)
+
     def test_two_arms(self):
         self.assertEqual(publish.contrast(dict(row(), arms_margin='[0.5,0.25]'))['direction'], 'supports')
         for broken in (dict(missing_initial='1'), dict(missing_replay='1'), dict(phase='stable'),

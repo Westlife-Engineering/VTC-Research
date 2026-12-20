@@ -35,3 +35,13 @@ class AlignmentTests(unittest.TestCase):
         self.joint[ORDER[-1]]['both_correct'] = '[0.75,0.75]'
         with self.assertRaisesRegex(ValueError, 'readouts disagree'):
             self.data()
+
+    def test_empty_task_requires_zero_independent_coverage(self):
+        self.joint.clear()
+        with self.assertRaisesRegex(ValueError, 'Missing baseline'):
+            self.data()
+        for key in ORDER:
+            self.qa.pop((*key, 'location'))
+            for task in ('both', 'location'):
+                self.outcomes[(*key, task)] = dict(n='0', original='0', full='0')
+        self.assertTrue(all(row[3:5] == [(None, '缺题')]*2 for row in self.data()))

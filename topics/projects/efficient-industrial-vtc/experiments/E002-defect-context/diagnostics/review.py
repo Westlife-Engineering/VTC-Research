@@ -74,6 +74,8 @@ def _protocol():
     e1 = here.parents[2] / 'E001-lightweight-routing'
     e3 = here.parents[2] / 'E003-real-iad-scorer'
     code = {name: _digest(here.with_name(name)) for name in CODE_FILES}
+    code.update({'E002/' + name: _digest(here.parent.parent / name) for name in
+                 ('decision_tables.py', 'panel_release.py', 'dose_summary.py', 'panel_figures.py')})
     code.update({'E001/' + name: _digest(e1 / name) for name in UPSTREAM})
     code.update({'E003/s0/' + path.name: _digest(path) for path in sorted((e3 / 's0').glob('*.py'))})
     code.update({'E003/' + name: _digest(e3 / name) for name in ('valgate.py', 'blocks.py')})

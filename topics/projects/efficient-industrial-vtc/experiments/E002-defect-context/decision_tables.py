@@ -9,8 +9,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from diagnostics.effects import DIRECTION_FAMILIES
+from diagnostics.exhibit import verify as verify_receipts
 from diagnostics.primary_summary import joint_status, interval_status
-from panel_release import (PINNED, ROSTER, Tables, check, check_files, pinned, put, rows,
+from panel_release import (PINNED, ROSTER, SHARED, Tables, check, check_files, pinned, put, rows,
                            sha, subset)
 
 
@@ -241,8 +242,33 @@ def decisions(out, design, review, clean):
     return joint_status(directions)
 
 
+def verify_programs(code):
+    for name in ('decision_tables.py', 'panel_release.py', 'dose_summary.py', 'panel_figures.py'):
+        check(code.get('E002/' + name) == sha(BASE/name), 'Changed prelocked E002 program ' + name)
+
+
+def omitted_pair(design, clean, measures, source, signature):
+    check(design['split'] == clean['split'] == 'design' and clean['disjoint']
+          and design['pairs'] == clean['frozen_pairs'] == design['frozen_pairs'] == clean['pairs']+1
+          and design['pieces'] == design['views'] == 2*design['pairs']
+          and clean['pieces'] == clean['views'] == 2*clean['pairs']
+          and 2 <= design['questions'] - clean['questions'] <= 6
+          and all(design[k] == clean[k] for k in ('cohort_sha256', 'calibration_sha256', 'runs_sha256')),
+          'Different design or incorrect one-pair omission')
+    check(source['method'] == 'disjoint' and clean['interventions'] == [source['evidence_sha256']]
+          and subset(source, SHARED) == subset(clean, SHARED)
+          and signature['calibration'] == clean['calibration_sha256']
+          and signature['runs_sha256'] == clean['runs_sha256']
+          and signature['images'] == design['views'] and signature['scope'] == 'all',
+          'Different disjoint receipts')
+    check(all(0 <= int(r['n']) <= int(r['eligible']) <= clean['pairs'] for r in measures.values()),
+          'Disjoint count exceeds roster')
+    return measures
+
+
 def main(args):
     prereg = pinned(Path(args.prelock[0]), args.prelock[1])
+    verify_programs(prereg['protocol']['code_sha256'])
     spec = prereg['spec']
     refs = spec['artifacts']
     hypotheses = pinned(BASE/'review_hypotheses.json', CRITERIA)
@@ -256,9 +282,10 @@ def main(args):
           and a['runs_sha256'] != b['runs_sha256'] and b['prelock_sha256'] == args.prelock[1]
           and a['calibration_sha256'] == b['calibration_sha256'] == refs['calibration']['sha256']
           and a['interventions'] == [refs[k]['sha256'] for k in ('selection', 'matchcheck')]
-          and refs['primary_summary']['sha256'] == args.design_primary[1]
-          and c['disjoint'] and c['pairs'] == a['pairs']-1 and c['cohort_sha256'] == a['cohort_sha256']
-          and c['runs_sha256'] == a['runs_sha256'], 'Comparison does not follow prelock or omission rule')
+          and refs['primary_summary']['sha256'] == args.design_primary[1],
+          'Comparison does not follow prelock')
+    source, signature = verify_receipts(Path(args.clean_receipts[0]), args.clean_receipts[1], 'disjoint')
+    clean = omitted_pair(a, c, view_effects(cr), source, signature)
     design_lock, controls = load_design_controls()
     check(all(design_lock[k] == a[k] for k in ('cohort_sha256', 'calibration_sha256')), 'Design controls changed')
     ctr = pinned(Path(args.controls[0]), args.controls[1])
@@ -273,7 +300,7 @@ def main(args):
         root = Path(tmp)/'output'
         out = Tables(root)
         try:
-            verdict = decisions(out, design, review, view_effects(cr))
+            verdict = decisions(out, design, review, clean)
         finally:
             out.finish()
         report = dict(schema='e002-two-panels-v1', provenance='local-measurement', primary_result=verdict,
@@ -287,7 +314,8 @@ def main(args):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    for name in ('prelock', 'design', 'review', 'clean', 'design-primary', 'review-primary', 'controls'):
+    for name in ('prelock', 'design', 'review', 'clean', 'clean-receipts',
+                 'design-primary', 'review-primary', 'controls'):
         cli.add_argument('--'+name, nargs=2, metavar=('PATH', 'SHA256'), required=True)
     cli.add_argument('--output', type=Path, required=True)
     main(cli.parse_args())

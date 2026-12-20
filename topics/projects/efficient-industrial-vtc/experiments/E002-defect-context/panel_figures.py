@@ -64,9 +64,15 @@ def baseline(panel, geo, outcomes, binary, answers, joint):
             elif m == 'tau':
                 r = binary[(*key, 'visible')]
             elif m == 'both':
-                r = joint[key]
+                r = joint.get(key)
             else:
-                r = answers[(*key, m)]
+                r = answers.get((*key, m))
+            if m in ('type', 'location', 'both') and int(outcomes[(*key, m)]['n']) == 0:
+                check(r is None or int(r['n']) == 0, 'Unexpected answer on a missing task')
+                for method in methods:
+                    method.append((None, '缺题'))
+                continue
+            check(r is not None, 'Missing baseline on an answerable task')
             n = int(r['n'])
             check(0 < n <= visible, 'Invalid question denominator')
             field = 'both_correct' if m == 'both' else 'arms_tau_alarm' if m in ('fp','tau') else 'arms_strict_correct'
@@ -104,6 +110,8 @@ def retention(batch, grid):
             col = (BLUE if i<2 else GREEN if i<5 else '#795091' if i==5 else ORANGE)
             x = i+.08
             ax.text(x+.36,j-.09,value,ha='center',va='center',color=col,weight='bold')
+            if fraction is None:
+                continue
             rect(ax,x,j+.24,.72,.072,GRID)
             rect(ax,x,j+.24,.72*fraction,.072,col)
     return fig

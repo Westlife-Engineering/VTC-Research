@@ -115,12 +115,29 @@ def alarm_check(low, high):
     return 'above' if float(low) > .02 + 1e-10 else 'undetermined'
 
 
+def check_roster(source, questions, counts):
+    # Replay headers count each question once, including kinds absent from one side.
+    kinds = {'binary', 'type', 'location'}
+    check(sum(questions.values()) == source['questions'] and all(
+        side in ('visible', 'normal') and kind in kinds and 0 < n <= source['pairs']
+        for (side, kind), n in questions.items()) and all(
+        questions.get((side, 'binary')) == source['pairs'] for side in ('visible', 'normal')),
+        'Incorrect baseline roster')
+    expected = {(h, k, side, task): n for (side, task), n in questions.items()
+                for h in ROSTER for k in ('192', '72')}
+    check(counts == expected, 'Baseline cells disagree with the replay question roster')
+
+
 def panel(out, directory, evidence, disjoint):
+    questions, counts = {}, {}
     for table in ('coverage', 'replays', 'balance', 'common-coverage'):
         for row in rows(directory, evidence, table):
             if table == 'replays':
                 check(int(row['planned_paths']) == int(row['initial_paths'])
                       and int(row['missing_required_paths']) == 0, 'Incomplete replay accounting')
+                key = row['visibility'], row['kind']
+                check(key not in questions, 'Duplicate replay stratum')
+                questions[key] = int(row['questions'])
             if table == 'coverage':
                 check(int(row['eligible']) == int(row['observed_all_questions'])
                       and int(row['planned']) == int(row['n']), 'Incomplete editing roster')
@@ -144,12 +161,15 @@ def panel(out, directory, evidence, disjoint):
             check(key not in seen, f'Duplicate contrast {key}')
             seen.add(key)
             name = 'baseline' if table == 'baseline' and main else 'effects' if main else 'sensitivity'
+            if name == 'baseline':
+                group = r['selector'], r['k'], r['visibility'], r['kind']
+                check(group not in counts, 'Duplicate baseline group')
+                counts[group] = int(r['n'])
             name += '-alarm' if r['kind'] == 'binary' else '-qa'
             data = contrast(r)
             data.update(subset(r, ('by_seed', 'factor_d', 'factor_c')))
             out.add(name, data)
-    check(out.rows['baseline-alarm'] == 12 and out.rows['baseline-qa'] == 24,
-          'Expected the six original budgets on both sides and three tasks')
+    check_roster(evidence['sources'][0], questions, counts)
 
 
 def joint_row(row, sample):

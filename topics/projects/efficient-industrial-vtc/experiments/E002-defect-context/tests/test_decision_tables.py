@@ -6,6 +6,31 @@ import decision_tables as dec
 
 
 class DecisionTests(unittest.TestCase):
+    def test_verify_programs(self):
+        from diagnostics import review
+        code = review._protocol()['code_sha256']
+        dec.verify_programs(code)
+        for name in ('decision_tables.py', 'panel_release.py', 'dose_summary.py', 'panel_figures.py'):
+            with self.assertRaisesRegex(ValueError, 'Changed prelocked'):
+                dec.verify_programs(code | {'E002/'+name: '1'*64})
+
+    def test_disjoint_checks_match_receipts_and_roster(self):
+        full = dict(dec.PINNED, split='design', pairs=4, frozen_pairs=4, pieces=8, views=8, questions=23,
+                    cohort_sha256='a', runs_sha256='b', calibration_sha256='c')
+        clean = dict(full, pairs=3, pieces=6, views=6, questions=17, disjoint=True, interventions=['d'])
+        sig = dict(calibration='c', runs_sha256='b', images=8, scope='all')
+        src = dict(clean, method='disjoint', evidence_sha256='d')
+        rows = {'deletion': dict(n='3', eligible='3')}
+        self.assertIs(dec.omitted_pair(full, clean, rows, src, sig), rows)
+        for changed in (dict(split='sealed-review'), dict(calibration_sha256='e'), dict(views=7),
+                        dict(pieces=5), dict(frozen_pairs=3), dict(questions=22), dict(interventions=['x'])):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                dec.omitted_pair(full, clean | changed, rows, src | changed, sig)
+        with self.assertRaisesRegex(ValueError, 'exceeds roster'):
+            dec.omitted_pair(full, clean, {'deletion': dict(n='4', eligible='4')}, src, sig)
+        with self.assertRaisesRegex(ValueError, 'Different disjoint'):
+            dec.omitted_pair(full, clean, rows, src, sig | {'runs_sha256': 'x'})
+
     @classmethod
     def setUpClass(cls):
         cls.proof, cls.rows = dec.load_design_controls()

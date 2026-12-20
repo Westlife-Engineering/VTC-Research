@@ -271,9 +271,10 @@ def process_tight(out, root):
             check(set(contrast['by_selector']) == set(r['selectors']), 'Missing selector')
             for sel, item in contrast['by_selector'].items():
                 row = common | dict(selector=sel) | subset(contrast, CONTRAST + ('terms',))
-                obj = subset(contrast, ('eligible', 'missing_initial', 'missing_truth', 'stable_n'))
-                obj.update(first=item['first'], stable=item['stable'])
-                obj.update(subset(item['replay_audit'], ('unstable_n', 'missing_replay_n')))
+                obj = subset(contrast, ('eligible', 'missing_initial', 'missing_truth'))
+                # Replay failures belong to each selector, but the sensitivity sample is shared.
+                obj.update(first=item['first'], stable=item['stable'], sensitivity_n=contrast['stable_n'])
+                obj.update(subset(item['replay_audit'], ('stable_n', 'unstable_n', 'missing_replay_n')))
                 check(obj['first']['n'] == contrast['first_n'], 'Shared sample sizes differ')
                 effect_table(out, 'tight-common', row, obj, 'tight-common')
 

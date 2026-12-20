@@ -111,7 +111,9 @@ class ReviewTests(unittest.TestCase):
         spec['selectors'] = ['uniform']
         self.assertEqual(review._spec(spec, self.root), spec)
         files = review._protocol()['code_sha256']
-        for source in ('analysis.py', 'matchcheck.py', 'power.py', 'E001/ivt/estimates.py'):
+        for source in ('analysis.py', 'matchcheck.py', 'power.py', 'E001/ivt/estimates.py',
+                       'E002/decision_tables.py', 'E002/panel_release.py', 'E002/dose_summary.py',
+                       'E002/panel_figures.py'):
             self.assertEqual(len(files[source]), 64)
 
     def test_evidence_gate_precedes_catalog_and_checks_full_analysis(self):

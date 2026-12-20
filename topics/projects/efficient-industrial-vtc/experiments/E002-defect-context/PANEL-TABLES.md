@@ -41,6 +41,7 @@ taskset -c 110-112 "$PY" -B panel_release.py \
 taskset -c 110-112 "$PY" -B decision_tables.py \
   --prelock "$IVT_RUNS/E002/review-prelock.json" "$prelock_sha" \
   --design "$p/design-tables" "$design_tables_sha" --clean "$p/design-clean-tables" "$clean_tables_sha" \
+  --clean-receipts "$p/design-disjoint" "$disjoint_sha" \
   --design-primary "$p/design-maincheck" "$design_primary_sha" \
   --review "$p/review-tables" "$review_tables_sha" --review-primary "$p/review-maincheck" "$review_primary_sha" \
   --controls "$control_file" "$control_sha" --output "$p/decisions"
@@ -67,3 +68,17 @@ taskset -c 101-103 "$PY" -B panel_figures.py \
 ```
 
 `--geometry` 取 `evidence.json` 的 SHA-256，前两项取各自 `summary.json`。复核组同样以本批三份摘要重新生成。各图的输入和输出摘要、渲染与字体版本登记在 `sources.json`。先导用 `quick3-pr-v2`、`quick3-maincheck-v4`、`quick3-geom-v1` 核查，图证摘要为 `a8edbf1c50c69dee6deffd2c5b54508fcb465532713dfb0bf17ef47aa0f36c84`。
+
+## 冻结前回归
+
+独立检查用合成表同时替换去重组的校准和批次，旧入口仍放行。现在要求单独的 `--clean-receipts`，其中 `disjoint_sha` 为 [去重复算](EFFECTS.md) 的 `evidence.json` 摘要。核对原作业、阈值、删整对后的视角和实物数、少去 2–6 题及表内可比上限。全组不变，单独复算仅用于敏感性。另一夹具的可见侧完全缺定位题，原来写死 24 格答题基线的校验误拒。现按重放清单的真值题数逐格核对，允许整侧无某种真值，有题缺答仍拒收。图中缺题不计零分。参见[去重核验](tests/test_decision_tables.py)、[重放清单核验](tests/test_panel_release.py)与[缺题绘图测试](tests/test_panel_figures.py)。
+
+2026-12-21 在 gpu41 用原四对先导收据复算。修正[共同严匹配分母](EXHIBIT.md)并补齐源码和输入核验后，主效果、完整导出、分批表和剂量表的 CSV 以及三幅判读图逐字节一致。原先导清单保留到 `061dd7af31c6a71f2b5bab183e486d6cdb5f11a3`，以下为更新后 `$IVT_RUNS/E002/analysis` 内的清单，均为 `local-measurement`。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `quick3-maincheck-v5/summary.json` | `aa88bc37f615ba8eedc6cdcec24b509a07084cd21a1e2c074a0684815674d30d` |
+| `quick3-export-v3/manifest.json` | `504ebe85cea393dfd78689bd94f4ff1a2ea970125e1613b1e264fcc452219568` |
+| `quick3-pr-v3/summary.json` | `a190d3b858d4e81e6901a9b0a8ef771d5334c62c7b9ecf288e0bb881345debc0` |
+| `quick3-dose-v2/manifest.json` | `ad130fdb3a44435229ba9be1f7b878617e6c640bf5575b6d4f7987392d51ab35` |
+| `quick3-panel-figs-v3/sources.json` | `253729fdbd8445032ce6dd060db6af0daeb840d82fb021a8ea88591995a21963` |

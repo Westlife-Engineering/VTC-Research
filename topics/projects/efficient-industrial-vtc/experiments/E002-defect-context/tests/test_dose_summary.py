@@ -118,6 +118,38 @@ def write_exhibit(root, label, *, match=True, missing_middle=False, omit_locatio
 
 
 class DoseTests(unittest.TestCase):
+    def test_common_tight_replay_uses_individual_and_joint_counts(self):
+        selectors = ["uniform", "visionselector", "s0"]
+        terms, first = signed_stats("type", "dose-0", "dose-3", 1, 2, 2)
+        _, stable = signed_stats("type", "dose-0", "dose-3", 0, 1, 1)
+        by_selector = {}
+        for selector in selectors:
+            gap = int(selector == "visionselector")
+            by_selector[selector] = dict(first=first, stable=stable,
+                replay_audit=dict(stable_n=2-gap, unstable_n=gap, missing_replay_n=0))
+        contrast = dict(kind="type", contrast="dose-3-vs-dose-0", contrast_role="dose-endpoint",
+                        eligible=2, missing_truth=0, missing_initial=0, first_n=2, stable_n=1,
+                        terms=terms, by_selector=by_selector)
+        counts = dict.fromkeys(selectors, 2)
+        common = dict(divisor=3, comparison=dose.ZONES[0], visibility="visible", area="all",
+                      scope=export_scope(3, 0), status="ok", eligible_by_selector=counts,
+                      tight_by_selector=counts, roster_views=2, common_eligible=2, common_tight=2,
+                      selectors=selectors, contrasts=[contrast])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "table"
+            out = exhibit.Tables(root)
+            with patch.object(exhibit, "records", side_effect=lambda p, t: [common] if t == "common-effects" else []):
+                exhibit.process_tight(out, root)
+            out.finish()
+            with next(root.glob("tight-common-*.csv")).open(newline="") as f:
+                records = list(csv.DictReader(f))
+            self.assertEqual(len(records), 6)
+            for r in records:
+                self.assertEqual(int(r["stable_n"]), 2 - int(r["selector"] == "visionselector"))
+                self.assertEqual(int(r["stable_n"]) + int(r["unstable"]), int(r["first_n"]))
+                self.assertEqual(r["sensitivity_n"], "1")
+                self.assertEqual(int(r["n"]), 2 if r["phase"] == "first" else 1)
+
     def keys(self, batch, side="visible", kind="type"):
         return next(key for key in batch.endpoints if key[0].visibility == side and key[3] == kind)
 
