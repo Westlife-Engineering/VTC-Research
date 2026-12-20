@@ -1,0 +1,306 @@
+"""Lock E002 review hypotheses and sample the separate Real-IAD confirmation role."""
+
+import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from .cohort import (CAMERAS, PAIR_LIMIT, REVISION, SEED, _area_bin, _digest, _images,
+                     _letter_counts, _pair_candidates, _pair_records, _pick_pairs,
+                     _record_native, _write_jsonl)
+from .editplan import DIVISORS, SELECTORS
+from .questions import DEFECT_LABELS, labels, make_controls, make_questions, model_request, order_key
+
+
+PRELOCK_SCHEMA = 'e002-review-prelock-v1'
+SOURCE_ROLE = 'confirmation'
+REVIEW_ROLE = 'sealed-review'
+CATEGORY_COUNT = 24
+REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration'}
+CATALOG_NAME = 'catalog.jsonl'
+CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py')
+
+
+def _canonical(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False) + '\n').encode()
+
+
+def _sha(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{64}', value):
+        raise ValueError('Require an independently recorded SHA-256')
+    return value
+
+
+def _locked_bytes(path, expected):
+    _sha(expected)
+    payload = path.read_bytes()
+    if sha256(payload).hexdigest() != expected:
+        raise ValueError(f'Frozen file changed: {path}')
+    return payload
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _reference(ref, base):
+    if not isinstance(ref, dict) or set(ref) != {'path', 'sha256'} or not _text(ref['path']):
+        raise ValueError('Require a file path and SHA-256 for every frozen evidence record')
+    return {'path': str((base / ref['path']).resolve()), 'sha256': _sha(ref['sha256'])}
+
+
+def _protocol():
+    return {'dataset_revision': REVISION, 'seed': SEED, 'source_role': SOURCE_ROLE,
+            'role': REVIEW_ROLE, 'category_count': CATEGORY_COUNT, 'pairs_per_category': PAIR_LIMIT,
+            'divisors': list(DIVISORS), 'code_sha256': {
+                name: _digest(Path(__file__).with_name(name)) for name in CODE_FILES}}
+
+
+def _spec(spec, base):
+    if not isinstance(spec, dict) or set(spec) != {'data_lock', 'artifacts', 'selectors', 'hypotheses'}:
+        raise ValueError('Require data_lock, artifacts, selectors, and hypotheses in the prelock specification')
+    artifacts = spec['artifacts']
+    if not isinstance(artifacts, dict) or not REQUIRED_ARTIFACTS <= artifacts.keys():
+        raise ValueError('Require locked design, selection, training, and calibration artifacts')
+    selectors = spec['selectors']
+    if (not isinstance(selectors, list) or selectors != [s for s in SELECTORS if s in selectors]
+            or 'uniform' not in selectors):
+        raise ValueError('List available selectors in protocol order, including uniform')
+    hypotheses = spec['hypotheses']
+    if not isinstance(hypotheses, list) or not hypotheses:
+        raise ValueError('Require at least one frozen hypothesis with subgroups and a criterion')
+    ids = set()
+    for row in hypotheses:
+        if (not isinstance(row, dict) or set(row) != {'id', 'contrast', 'direction', 'subgroups', 'criterion'}
+                or not all(_text(row[key]) for key in ('id', 'contrast', 'direction', 'criterion'))
+                or not isinstance(row['subgroups'], list) or not row['subgroups']
+                or not all(_text(subgroup) for subgroup in row['subgroups']) or row['id'] in ids):
+            raise ValueError('Each hypothesis requires a unique ID, contrast, direction, subgroups, and criterion')
+        ids.add(row['id'])
+    return {'data_lock': _reference(spec['data_lock'], base),
+            'artifacts': {name: _reference(ref, base) for name, ref in artifacts.items()},
+            'selectors': selectors, 'hypotheses': hypotheses}
+
+
+def _prerequisites(spec):
+    data_ref = spec['data_lock']
+    path = Path(data_ref['path'])
+    if path.name != 'lock.json':
+        raise ValueError('Require the frozen E003 data lock.json')
+    data = json.loads(_locked_bytes(path, data_ref['sha256']))
+    categories = data.get('training_categories')
+    if (data.get('schema') != 'realiad-s0-data-v1' or data.get('dataset_revision') != REVISION
+            or data.get('seed') != SEED or not isinstance(categories, list) or len(categories) != CATEGORY_COUNT
+            or not all(_text(cat) for cat in categories) or len(set(categories)) != CATEGORY_COUNT
+            or set(categories).intersection(data['held_out'])):
+        raise ValueError('Require the pinned Real-IAD data lock and its 24 trained categories')
+    _sha(data['files'][CATALOG_NAME])
+    release = Path(data['dataset_root']).resolve()
+    seen = set()
+    for ref in spec['artifacts'].values():
+        artifact = Path(ref['path'])
+        if (artifact in seen or artifact == release or release in artifact.parents
+                or artifact == path.parent or path.parent in artifact.parents):
+            raise ValueError('Evidence artifacts must be distinct files outside data and release directories')
+        seen.add(artifact)
+        if _digest(artifact) != ref['sha256']:
+            raise ValueError(f'Frozen evidence artifact changed: {artifact}')
+    return data
+
+
+def _new_path(path, spec, data):
+    path = path.resolve()
+    roots = (Path(spec['data_lock']['path']).parent, Path(data['dataset_root']).resolve())
+    if any(path == root or root in path.parents for root in roots):
+        raise ValueError('Output must be separate from the data and release directories')
+    if path.exists():
+        raise FileExistsError(f'A frozen output already exists: {path}')
+    return path
+
+
+def freeze_prelock(spec_path, output):
+    spec = _spec(json.loads(spec_path.read_bytes()), spec_path.resolve().parent)
+    data = _prerequisites(spec)
+    output = _new_path(output, spec, data)
+    payload = _canonical({'schema': PRELOCK_SCHEMA, 'protocol': _protocol(), 'spec': spec})
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix='.review-prelock-', dir=output.parent) as tmp:
+        staged = Path(tmp) / 'prelock.json'
+        staged.write_bytes(payload)
+        os.link(staged, output)
+    return sha256(payload).hexdigest()
+
+
+def _confirmation_views(path, catalog_sha, categories):
+    """Decode confirmation rows only, using E003's canonical JSONL encoding."""
+    digest = sha256()
+    views, owners = {}, {}
+    with path.open('rb') as stream:
+        for line in stream:
+            digest.update(line)
+            if b'"role": "confirmation"' not in line:
+                continue
+            row = json.loads(line)
+            if row['role'] != SOURCE_ROLE:
+                raise ValueError('Unexpected role in confirmation-catalog row')
+            group, category, view = row['group_id'], row['category'], row['view_id']
+            if (category not in categories or view in views or view != row['image_member']
+                    or row['camera'] not in CAMERAS or not all(_text(k) for k in (group, view, row['object_id']))):
+                raise ValueError(f'Invalid, out-of-scope, or repeated audited view: {view}')
+            for key in ('group_id', 'object_id', 'source_sha256', 'rgb_sha256'):
+                value = row[key]
+                if value is not None and owners.setdefault((key, value), (category, group)) != (category, group):
+                    raise ValueError(f'Incompatible audited membership for {key}: {view}')
+            views[view] = row
+    if digest.hexdigest() != catalog_sha:
+        raise ValueError(f'Catalog failed the frozen E003 SHA-256: {path}')
+    return views
+
+
+def _select(views, categories):
+    by_category = defaultdict(list)
+    for row in views.values():
+        by_category[row['category']].append(row)
+    selected, details = [], {}
+    for category in sorted(categories, key=lambda cat: order_key(SEED, 'category', cat)):
+        rows = by_category[category]
+        candidates, mixed = _pair_candidates(rows, seed=SEED)
+        pairs = _pick_pairs(candidates, PAIR_LIMIT, seed=SEED, s0_groups=())
+        selected.extend(pairs)
+        details[category] = {
+            'review_pairs': len(pairs), 'pair_target': PAIR_LIMIT, 'shortfall': PAIR_LIMIT - len(pairs),
+            'source_visibility_counts': dict(Counter(row['visibility'] for row in rows)),
+            'mixed_normal_anomaly_groups_excluded': len(mixed),
+            'available_matched_cameras': sorted({v['camera'] for v, _ in candidates}),
+            'available_matched_visible_area_bins': sorted({_area_bin(v) for v, _ in candidates}),
+            'camera_counts': dict(Counter(v['camera'] for v, _ in pairs)),
+            'visible_area_counts': dict(Counter(_area_bin(v) for v, _ in pairs)),
+        }
+    return selected, details
+
+
+def _code_conflicts(views):
+    codes, conflicts = defaultdict(set), set()
+    for row in views.values():
+        if row['object_defect_code'] in DEFECT_LABELS:
+            group = row['group_id']
+            codes[group].add(row['object_defect_code'])
+            if row['official_view_code'] in DEFECT_LABELS:
+                codes[group].add(row['official_view_code'])
+            if row.get('filename_code') is not None:
+                conflicts.add(group)
+    return conflicts | {group for group, values in codes.items() if len(values) > 1}
+
+
+def _materialize(root, views, categories, prelock, prelock_bytes, inputs):
+    pairs, details = _select(views, categories)
+    paired_rows = [row for pair in pairs for row in pair]
+    if len({r['group_id'] for r in paired_rows}) != len(paired_rows):
+        raise ValueError('Review must use distinct physical groups across all pairs')
+    by_archive = defaultdict(list)
+    for row in paired_rows:
+        by_archive[row['archive_path']].append(row)
+    mates = {v['view_id']: n['view_id'] for pair in pairs for v, n in (pair, pair[::-1])}
+    conflicts = _code_conflicts(views)
+    images, truth, gaps = {}, {}, []
+    (root / 'native').mkdir()
+    for path, rows in sorted(by_archive.items()):
+        with ZipFile(path) as archive:
+            for row in sorted(rows, key=lambda r: archive.getinfo(r['image_member']).header_offset):
+                view = row['view_id']
+                image, mask = _record_native(root, archive, row)
+                targets, missing, counts = labels(row, mask, conflicting_group=row['group_id'] in conflicts)
+                image.update(role=REVIEW_ROLE, source_role=SOURCE_ROLE, quadrant_mask_pixels=counts,
+                             area_bin=_area_bin(row) if row['visibility'] == 'visible' else None,
+                             overlaps_s0_design=False)
+                images[view], truth[view] = image, targets
+                gaps.extend({'view_id': view, 'kind': kind, 'reason': reason} for kind, reason in sorted(missing.items()))
+    questions = make_questions(truth, set(), seed=SEED)
+    native = {view: row['native_image'] for view, row in images.items()}
+    controls, control_gaps = make_controls(questions, mates, native, seed=SEED)
+    products = {
+        'design_images.jsonl': _images(images, paired_rows),
+        'design_pairs.jsonl': _pair_records(pairs),
+        'questions.jsonl': questions,
+        'question_gaps.jsonl': gaps,
+        'model_requests.jsonl': (model_request(q, native[q['view_id']]) for q in questions),
+        'controls.jsonl': controls,
+        'control_requests.jsonl': (model_request(q, q['native_image']) for q in controls),
+        'control_gaps.jsonl': control_gaps,
+    }
+    for name, rows in products.items():
+        _write_jsonl(root, name, rows)
+    (root / 'prelock.json').write_bytes(prelock_bytes)
+    count = len(pairs)
+    target = CATEGORY_COUNT * PAIR_LIMIT
+    summary = {
+        'schema': 'realiad-automatic-questions-v1', 'role': REVIEW_ROLE, 'source_role': SOURCE_ROLE,
+        'dataset_revision': REVISION, 'seed': SEED, 'inputs': inputs,
+        'selectors': prelock['spec']['selectors'], 'hypothesis_ids': [r['id'] for r in prelock['spec']['hypotheses']],
+        'prelock_sha256': sha256(prelock_bytes).hexdigest(), 'code_sha256': prelock['protocol']['code_sha256'],
+        'design_pairs': count, 'review_pairs': count, 'visible_images': count, 'normal_images': count,
+        'target_pairs': target, 'pair_shortfall': target - count, 'per_category': details,
+        'letter_counts': {REVIEW_ROLE: _letter_counts(questions, set())['design']},
+        'question_counts': dict(Counter(q['kind'] for q in questions)),
+        'question_gaps': dict(Counter(f"{q['kind']}:{q['reason']}" for q in gaps)),
+        'control_counts': dict(Counter(f"{q['variant']}:{q['kind']}" for q in controls)),
+        'control_gaps': dict(Counter(f"{q['variant']}:{q['kind']}:{q['reason']}" for q in control_gaps)),
+        'joint_metric_status': 'missing-structure-ground-truth',
+        'files': {name: _digest(root / name) for name in (*products, 'prelock.json')},
+    }
+    (root / 'summary.json').write_bytes(_canonical(summary))
+    return summary
+
+
+def sample(prelock_path, expected, output):
+    payload = _locked_bytes(prelock_path, expected)
+    prelock = json.loads(payload)
+    if (prelock.get('schema') != PRELOCK_SCHEMA or prelock.get('protocol') != _protocol()
+            or _canonical(prelock) != payload):
+        raise ValueError('Require the canonical prelock and unchanged review protocol')
+    spec = _spec(prelock['spec'], prelock_path.resolve().parent)
+    if spec != prelock['spec']:
+        raise ValueError('Prelock must contain resolved frozen evidence paths')
+    data = _prerequisites(spec)
+    output = _new_path(output, spec, data)
+    categories = data['training_categories']
+    catalog = Path(spec['data_lock']['path']).with_name(CATALOG_NAME)
+    catalog_sha = data['files'][CATALOG_NAME]
+    views = _confirmation_views(catalog, catalog_sha, set(categories))
+    inputs = {ref['path']: ref['sha256'] for ref in (spec['data_lock'], *spec['artifacts'].values())}
+    inputs[str(catalog)] = catalog_sha
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix='.realiad-review-', dir=output.parent) as tmp:
+        staging = Path(tmp) / 'cohort'
+        staging.mkdir()
+        summary = _materialize(staging, views, categories, prelock, payload, inputs)
+        staging.rename(output)
+    return {'summary_sha256': _digest(output / 'summary.json'),
+            **{key: summary[key] for key in ('review_pairs', 'visible_images', 'normal_images', 'pair_shortfall')}}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    lock = commands.add_parser('prelock', help='verify existing evidence and publish the preregistration')
+    lock.add_argument('--spec', type=Path, required=True)
+    lock.add_argument('--output', type=Path, required=True)
+    review = commands.add_parser('sample', help='sample using the independently recorded prelock SHA-256')
+    review.add_argument('--prelock', type=Path, required=True)
+    review.add_argument('--prelock-sha256', required=True)
+    review.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.command == 'prelock':
+        result = {'prelock_sha256': freeze_prelock(args.spec, args.output)}
+    else:
+        result = sample(args.prelock, args.prelock_sha256, args.output)
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

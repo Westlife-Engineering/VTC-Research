@@ -32,6 +32,9 @@ def _read_locked(path, expected):
 @lru_cache(maxsize=2)
 def _design(root, expected):
     summary = json.loads(_read_locked(root / "summary.json", expected))
+    role = "design" if expected == DESIGN_SHA256 else "sealed-review"
+    if role == "sealed-review" and (summary.get("role") != role or not summary.get("prelock_sha256")):
+        raise ValueError("Expected an independently locked review cohort")
     images = [json.loads(line) for line in _read_locked(
         root / "design_images.jsonl", summary["files"]["design_images.jsonl"]).splitlines()]
     pairs = [json.loads(line) for line in _read_locked(
@@ -48,7 +51,7 @@ def _design(root, expected):
         for visibility in ("visible", "normal"):
             view_id = pair[f"{visibility}_view_id"]
             row = by_view[view_id]
-            if (view_id in by_pair_member or row["visibility"] != visibility or row["role"] != "design"
+            if (view_id in by_pair_member or row["visibility"] != visibility or row["role"] != role
                     or row["dataset_revision"] != summary["dataset_revision"]
                     or (row["height"], row["width"]) != GRID.source_hw
                     or (row["category"], row["camera"], row["group_id"])
@@ -132,10 +135,11 @@ def _trace(comparison, regions, unique, original_path):
     return row
 
 
-def build(root: Path, image: dict, mate: dict, rows: np.ndarray, selections: dict) -> dict:
+def build(root: Path, image: dict, mate: dict, rows: np.ndarray, selections: dict, *, review_sha=None) -> dict:
     """Compile the supplied frozen raster-order selector starts, without model I/O."""
     root = Path(root).resolve()
-    by_view, by_pair_member, pair_count = _design(root, DESIGN_SHA256)
+    expected = DESIGN_SHA256 if review_sha is None else review_sha
+    by_view, by_pair_member, pair_count = _design(root, expected)
     view_id, mate_view_id = image["view_id"], mate["view_id"]
     pair = by_pair_member.get(view_id)
     if (by_view.get(view_id) != image or by_view.get(mate_view_id) != mate
@@ -172,7 +176,7 @@ def build(root: Path, image: dict, mate: dict, rows: np.ndarray, selections: dic
         del state[key]
     state["background_scores"] = sorted(state["background_scores"].items())
     result = {
-        "schema": SCHEMA, "cohort_sha256": DESIGN_SHA256, "design_pair_count": pair_count,
+        "schema": SCHEMA, "cohort_sha256": expected, "design_pair_count": pair_count,
         "code_sha256": {name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                         for name in ("editplan.py", "geometry.py", "operators.py")},
         "denominators": {"view": 1, "design_views": pair_count * 2, "design_pairs": pair_count,
