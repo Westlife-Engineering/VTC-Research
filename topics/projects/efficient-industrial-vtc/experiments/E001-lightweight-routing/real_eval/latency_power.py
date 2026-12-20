@@ -91,15 +91,23 @@ def trials(profiles, n, *, categories=24, outer=OUTER, inner=BOOTSTRAPS):
     return data, lower_speedup
 
 
-def evaluate(trial, original, factor):
+def evaluate(trial, original, factor, *, target=None):
     """Scale the whole candidate latency distribution together in each scenario."""
     points, lower_speedup = trial
-    point, lo, hi = (points[:, i] * factor for i in range(3))
+    point, lo, hi = (points[:, i] for i in range(3))
     truth = original * factor
+    if target is not None:
+        if factor != target / original[0]:
+            raise ValueError("Scenario scale differs from the intended population P50")
+        truth[0] = target
+    # With discrete resampling there are real ties.  The boundary experiment
+    # maps the pilot median ratio to exactly .90; multiplication after division
+    # can introduce an extra ulp.  Compare in the original coordinates there.
     usable = (hi > lo)
-    coverage = usable & (lo <= truth) & (truth <= hi)
-    p50 = usable[:, 0] & (point[:, 0] <= .90) & (lower_speedup / factor > 1)
-    p95 = usable[:, 1] & (hi[:, 1] <= 1.05)
+    coverage = usable & (lo <= original) & (original <= hi)
+    cutoff = original[0] if target == .90 else .90 / factor
+    p50 = usable[:, 0] & (point[:, 0] <= cutoff) & (lower_speedup > factor)
+    p95 = usable[:, 1] & (hi[:, 1] <= 1.05 / factor)
     joint = p50 & p95
     # A Wilson interval measures simulation error only.
     p, count, z = float(np.mean(joint)), len(joint), 1.959963984540054
@@ -163,7 +171,7 @@ def main():
             for case, target in SCENARIOS:
                 factor = 1. if target is None else target / original[0]
                 rows.append(dict(arm=group["candidate"], scenario=case, per_class=n, objects=24 * n,
-                                 rescale=factor, **evaluate(draws, original, factor)))
+                                 rescale=factor, **evaluate(draws, original, factor, target=target)))
         print(group["candidate"], original, flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent) as temp:

@@ -36,6 +36,22 @@ class TestTimingPlanning(unittest.TestCase):
             with self.assertRaises(ValueError):
                 profile(damaged, expected_classes=2)
 
+    def test_boundary_exact_ties_remain_inclusive(self):
+        pilot = np.array([.762, .81])
+        scale = .90 / pilot[0]
+        self.assertGreater(pilot[0] * scale, .90)
+        points = np.array([[[.762, .81], [.73, .8], [.78, .83]]] * 3)
+        points[1, 0, 0] = np.nextafter(.762, np.inf)
+        points[2, 0, 0] = np.nextafter(.762, 0.)
+        speed = np.array([1.21, 1.21, 1.21])
+        row = evaluate((points, speed), pilot, scale, target=.90)
+        self.assertEqual(row['population_p50_ratio'], .90)
+        self.assertEqual(row['timing_pass'], 2/3)
+        speed[0] = scale
+        self.assertEqual(evaluate((points, speed), pilot, scale, target=.90)['timing_pass'], 1/3)
+        with self.assertRaises(ValueError):
+            evaluate((points, speed), pilot, scale, target=.85)
+
     def test_draws_and_decisions(self):
         profiles = profile(paired(), expected_classes=2)
         run = lambda: trials(profiles, 4, categories=2, outer=3, inner=20)

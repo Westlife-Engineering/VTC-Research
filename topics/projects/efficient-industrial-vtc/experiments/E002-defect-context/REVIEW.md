@@ -15,7 +15,7 @@
     "matchcheck": {"path": "/run/E002/analysis/design-tight/evidence.json", "sha256": "<matching-evidence-sha256>"},
     "power": {"path": "/run/E002/analysis/design-power/evidence.json", "sha256": "<power-evidence-sha256>"},
     "timing_source": {"path": "/run/E001/scoring/wall-planning/summary.json", "sha256": "<design-timing-sha256>"},
-    "timing_power": {"path": "/run/E001/scoring/time-power/summary.json", "sha256": "<timing-power-sha256>"},
+    "timing_power": {"path": "/run/E001/scoring/time-power-v2/summary.json", "sha256": "<timing-power-sha256>"},
     "training": {"path": "/run/E003/real-s0/formal/final.json", "sha256": "<training-final-sha256>"},
     "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"},
     "criteria": {"path": "/src/E002-defect-context/review_hypotheses.json", "sha256": "<criteria-sha256>"},
