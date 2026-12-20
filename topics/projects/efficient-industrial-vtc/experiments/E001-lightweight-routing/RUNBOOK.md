@@ -44,6 +44,8 @@ CUDA_VISIBLE_DEVICES="" "$PY" -B -m unittest discover -s tests -v
 
 每个计时组按 `ivt.evidence 组名 --audit` 核查。完成全部名义请求后，如仍有故障块，使用唯一的批次名。例如 `"$PY" -B -m ivt.evidence cal --retry cal2` 后，仍按 `ivt.queue --name cal2 --gpus 3 --tasks "$r/matrix/cal2.json" --retries 0` 重测。重试清单只包含首个合格记录仍为空的完整长度，保留各自父作业。若因硬件中断而根本未派发，先续完原队列。退出码 0 与健康合格分开核对。
 
+单图历史回看两列分开调度，末位投影用 1 号卡，全投影用 2 号卡。某一投影的队列结束后，可以用 `"$PY" -B -m ivt.evidence legacy --retry legacy2-last --retry-projection last` 单独生成这列的重测清单。全投影同理，改用 `legacy2-all` 和 `all`。随后按清单在原卡执行。继续重测时逐次增加批次号。只允许对已经尝试、尚无合格配对、且该投影已无活跃任务的长度生成清单。
+
 - `cal` 先跑同卡。用 `ivt.tables 输出目录 cal` 锁定 `matrix/scales.json`。之后 `legacy` 按投影分卡，`segments` 是同步分解，`high` 是 1024 来源的开发图诊断。每次均由 `--tasks` 读取固定规格或其按投影分出的不交子集。
 - `preindex` 使用预置 GPU 索引。`causal` 仅作开发图 SDPA 敏感性。公开双图计时组的 `soft` 为 VisionSelector 变体，`aspect` 为缩图，`parts` 为分段。独立诊断 `kernel` 与 `bridge` 使用单项任务字典，键为 `kernel.audit` 或 `bridge.audit`，值为相应模块名单元素数组。后者仅用无标签噪声张量检查宿主接口，未训练头。
 - `implicit` 补测只在[开发图内核检查](CHECKS.md)通过后启动。新进程内用局部工厂创建宿主，预填充掩码由已经过核对的 `CausalMask` 提供。复用原始计时函数，Full 与候选均走同一路径，每对单独保存 `attention.json`。40 个区块的矩阵 SHA-256 为 `44d2689756c15f43a13fa89b8390064ac5c9ae1aa92a0e872364d9ec6471f417`。

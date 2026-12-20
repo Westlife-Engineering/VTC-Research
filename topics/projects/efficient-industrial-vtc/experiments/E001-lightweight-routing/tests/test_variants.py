@@ -100,6 +100,25 @@ class Identity(unittest.TestCase):
             self.assertEqual(todo, {"t~again":["timing", "legacy", "vs-3", "last", "wall", "8"]})
             self.assertEqual(write.call_args.args[1], {"t~again":{"8":["fail"]}})
 
+    def test_projection_specific_retry_preserves_other_worker(self):
+        tasks = {key:("legacy", ["timing","legacy","norm-3",key,"wall","1","8"])
+                 for key in ("last","all")}
+        completed = {("last","1"):[dict(job="failed",clean=False)],
+                     ("last","8"):[dict(job="passed",clean=True)]}
+        running = [dict(tag="all",status="active")]
+        with patch("ivt.evidence.index",return_value=tasks), patch(
+                "ivt.evidence.catalogue",return_value=(completed,running)), patch("ivt.evidence.put") as write:
+            with self.assertRaises(AssertionError):
+                retry_request(["legacy"],"both")
+            with self.assertRaises(AssertionError):
+                retry_request(["legacy"],"too-early",projection="all")
+            jobs = retry_request(["legacy"],"one",projection="last")
+            self.assertEqual(jobs,{"last~one":["timing","legacy","norm-3","last","wall","1"]})
+            self.assertEqual(write.call_args.args[1],{"last~one":{"1":["failed"]}})
+            running.clear()
+            with self.assertRaises(ValueError):
+                retry_request(["legacy"],"never-attempted",projection="all")
+
     def test_failed_process_is_in_parent_chain(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path

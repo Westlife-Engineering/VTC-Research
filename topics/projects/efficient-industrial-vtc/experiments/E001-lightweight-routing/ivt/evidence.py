@@ -104,12 +104,21 @@ def coverage(families=FAMILIES):
     return chosen, ledger, missing, incomplete
 
 
-def retry_request(families, label, require_finished=True):
+def retry_request(families, label, require_finished=True, projection=None):
     """Retry exactly the unaccepted lengths after an earlier wave is complete."""
+    if projection not in (None,"last","all"):
+        raise ValueError("unknown projection")
+
+    def selected(tag):
+        family, spec = index()[tag]
+        return family in families and (projection is None or spec[3] == projection)
+
     chosen, ledger, missing, incomplete = coverage(families)
-    assert not [r for r in incomplete if index()[r["tag"]][0] in families and r["status"] == "active"]
+    assert not [r for r in incomplete if selected(r["tag"]) and r["status"] == "active"]
     todo, parents = {}, {}
     for (tag, length), old in missing.items():
+        if not selected(tag):
+            continue
         if not old and require_finished:
             raise ValueError(f"missing completed attempt for {tag} {length}")
         key = f"{tag}~{label}"
@@ -187,12 +196,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("families", nargs="*")
     p.add_argument("--retry")
+    p.add_argument("--retry-projection", choices=("last","all"))
     p.add_argument("--include-incomplete", action="store_true")
     p.add_argument("--audit", action="store_true")
     a = p.parse_args()
     selected = a.families or FAMILIES
     if not set(selected) <= set(FAMILIES):
         p.error("Unknown family")
+    if a.retry_projection and not a.retry:
+        p.error("--retry-projection requires --retry")
     ok, recs, gaps, incomplete = coverage(selected)
     print("accepted", len(ok), "unmeasured", sum(not v for v in gaps.values()),
           "pending replacement", sum(bool(v) for v in gaps.values()),
@@ -201,5 +213,5 @@ if __name__ == "__main__":
         print("verified requests", sum(audit_timing(RUNS / "jobs" / x)
                                        for x in sorted({r["job"] for r in recs if r["rc"] == 0})))
     if a.retry:
-        jobs = retry_request(selected, a.retry, not a.include_incomplete)
+        jobs = retry_request(selected, a.retry, not a.include_incomplete, a.retry_projection)
         print("retry", len(jobs))
