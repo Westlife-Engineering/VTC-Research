@@ -106,12 +106,16 @@ def input_record(cohort, q):
 
 
 def protocol(cohort, args, timed, warm):
+    # A common inter-request gap keeps sustained load out of the shortest measurements.
+    # The initial 672 quick check retains its original cadence, including all retries.
+    pace = {} if args.scope == "quick" and args.edge == 672 else {
+        "rest_ms": [130, 0, 90] if args.edge == 672 else [240, 120, 200]}
     return dict(schema=SCHEMA, design_sha256=cohort.sha, scope=args.scope, shard=args.shard,
                 projection=args.projection, direction=args.direction, candidate=args.candidate,
                 role=args.role, edge=args.edge, suite=args.suite, lengths=args.lengths,
                 model=BASELINE, dtype="bfloat16", attention="sdpa", tf32=False, batch=1,
                 timed=[input_record(cohort, q) for q in timed],
-                warm=[input_record(cohort, q) for q in warm], deadline_unix=args.deadline_unix)
+                warm=[input_record(cohort, q) for q in warm], deadline_unix=args.deadline_unix, **pace)
 
 
 def require_time(deadline):
@@ -222,11 +226,14 @@ def run(args, folder, cohort, data, timed, warm):
                if 0 in args.lengths and args.suite == "wall" else None)
         for fixed in args.lengths:
             require_time(args.deadline_unix)
+            pause = data.get("rest_ms", [0, 0, 0])[LENGTHS.index(fixed)] / 1000
             begin = watch.counters()
             warnings = []
             start = time.time()
             for is_warm, items in ((True, warm), (False, timed)):
                 for ordinal, q in enumerate(items):
+                    if pause:
+                        time.sleep(pause)
                     require_time(args.deadline_unix)
                     rec, first = trial(host, watch, images[q.native_image], q, mapping[q.question_id],
                                        arm, selector, prefix, args=args, fixed=fixed,
