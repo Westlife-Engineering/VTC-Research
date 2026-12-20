@@ -81,6 +81,42 @@ def strata_for(images):
     return strata
 
 
+def alarm_pairs(images, names, pred, meta, repeats):
+    """Explicit Yes on path-normal and path-abnormal queries. Never impute missing questions."""
+    from .estimates import cluster_counts, ci
+    strata = [(r["source"], r["category"]) for r in images]
+    weights = cluster_counts(strata, repeats)
+    out = []
+    for status, slot in (("normal", 0), ("abnormal", 1)):
+        ids = np.flatnonzero(meta["slot"] == slot)
+        if not len(ids):
+            continue
+        owner = meta["owner"][ids]
+        assert len(set(owner)) == len(owner) and all(images[i]["status"] == status for i in owner)
+        idx = []
+        for i in ids:
+            opts = meta["questions"][i]["options"]
+            yes = [j for j,v in enumerate(opts) if v.strip().casefold().rstrip(".") == "yes"]
+            assert len(yes) == 1
+            idx.append(yes[0])
+        positive = pred[ids] == np.asarray(idx)[:,None]
+        w = weights[:,owner].astype(float)
+        den = w.sum(axis=1)
+        num = w @ positive
+        valid = den > 0
+        for ref, arm in comparisons(names):
+            a, b = positive[:,ref], positive[:,arm]
+            diff = 100*(num[valid,arm]-num[valid,ref])/den[valid]
+            lo, hi = ci(diff) if valid.any() else (None,None)
+            out.append(dict(status=status, projection=names[arm][0], arm=names[arm][1],
+                            ref_projection=names[ref][0], ref=names[ref][1], n=len(ids),
+                            ref_yes=int(a.sum()), cand_yes=int(b.sum()),
+                            new_yes=int((~a & b).sum()), removed_yes=int((a & ~b).sum()),
+                            delta_pp=100*(b.mean()-a.mean()), lo_pp=lo, hi_pp=hi,
+                            draws=int(valid.sum())))
+    return out
+
+
 def reduce_stratum(images, raw, indices, grouped):
     if not grouped:
         return raw[indices]

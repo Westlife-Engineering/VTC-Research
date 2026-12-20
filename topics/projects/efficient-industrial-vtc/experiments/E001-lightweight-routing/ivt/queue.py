@@ -13,17 +13,47 @@ from .job import launch, new_id
 from .spec import RUNS, put, read, stable
 
 
+def lineage(tasks):
+    """Resolve health retries even when a matrix is partitioned across physical devices."""
+    parents = {}
+    for tag, spec in tasks.items():
+        if "~" not in tag:
+            continue
+        root, label = tag.split("~")
+        old = read(RUNS/"matrix"/(label + ".parents.json"))[tag]
+        assert set(old) == set(spec[5:])
+        for length, jobs in old.items():
+            for job in jobs:
+                launch_request = read(RUNS/"jobs"/job/"request.json")
+                assert launch_request["tag"].split("~")[0] == root
+                assert [launch_request["mode"], *launch_request["args"][:4]] == spec[:5]
+                assert length in launch_request["args"][4:]
+                exit_status = read(RUNS/"jobs"/job/"exit.json")
+                if not exit_status["rc"]:
+                    health = read(RUNS/"jobs"/job/("health-"+length+".json"))
+                    assert not health["clean"], "refusing to replace a healthy observation"
+        parents[tag] = old
+    return parents
+
+
+def latest(history):
+    heads = {jobs[-1] for jobs in history.values() if jobs}
+    return next(iter(heads)) if len(heads) == 1 else None
+
+
 def run(gpus, tasks, prior, name, retries=1):
     """Consume a finite queue. Score-independent retry on a fresh process after a failed job."""
-    directory = RUNS / "waves" / new_id()
-    directory.mkdir(parents=True)
-    log = directory / "events.jsonl"
     for tag in prior:
         if tag in tasks:
             raise ValueError(f"refusing to duplicate prior success {tag}")
-    put(directory / "requests.json", dict(name=name, gpus=gpus, tasks=tasks, prior=prior))
+    history = lineage(tasks)
+    directory = RUNS / "waves" / new_id()
+    directory.mkdir(parents=True)
+    log = directory / "events.jsonl"
+    put(directory / "requests.json", dict(name=name, gpus=gpus, tasks=tasks, prior=prior,
+                                         health_ancestors=history))
     print("WAVE", name, directory.name, len(tasks), flush=True)
-    todo = deque((tag, None, 0) for tag in tasks)
+    todo = deque((tag, latest(history.get(tag, {})), 0) for tag in tasks)
     lock = threading.Lock()
     completed, failures = {}, {}
 

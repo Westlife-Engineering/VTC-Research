@@ -27,13 +27,13 @@ CHANNELS = {
 }
 # Explicit allowlist. JSON files with individual answers and raw diagnostic rows never leave gpu41.
 FILES = {
-    "qa": ("quality", "contrasts", "joint", "margins", "sources", "categories", "readout",
+    "qa": ("quality", "contrasts", "joint", "margins", "sources", "categories", "readout", "alarm-shifts",
            "footprint", "selection-overlap", "region-coverage", "region-answers", "region-conditioned", "shards"),
-    "subset": ("quality", "contrasts", "joint", "margins", "sources", "paired-quality", "agreement"),
+    "subset": ("quality", "contrasts", "joint", "margins", "sources", "paired-quality", "agreement", "alarm-shifts"),
     "alarms": ("binary", "binary-pairs", "binary-agreement"),
     "timing": ("timing", "segments", "directions", "projections", "matched-resize", "health"),
     "cal": ("timing", "directions", "projections", "health"),
-    "evidence": ("attempts", "waves"),
+    "evidence": ("attempts", "waves", "retries"),
     "attention": ("health", "timing", "directions", "switches", "differences"),
 }
 
@@ -89,7 +89,7 @@ def dataset(spec):
     mode, *args = spec
     if mode == "bridge":
         return "unlabeled synthetic RGB, seed 42"
-    if mode == "quality" or (args and args[0].startswith("public")):
+    if mode in ("quality", "cutoff") or (args and args[0].startswith("public")):
         return PUBLIC
     if args and args[0] == "legacy":
         return HIST
@@ -188,7 +188,7 @@ def inputs_for(req, label, buckets):
     if label in ("cal", "timing"):
         keys = req["inputs"]
     elif label == "subset":
-        keys = ("primary","historical","soft","aspect")
+        keys = ("primary","historical","soft","aspect","cutoff")
     elif label == "alarms":
         keys = ("legacy",)
     elif label == "qa":

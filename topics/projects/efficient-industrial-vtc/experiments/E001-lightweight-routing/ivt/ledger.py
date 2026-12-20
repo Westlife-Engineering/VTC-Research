@@ -88,6 +88,8 @@ def scan(partial=False):
             if "~" in tag:
                 root, label = tag.split("~")
                 parents = read(RUNS/"matrix"/(label+".parents.json"))[tag]
+                if "health_ancestors" in req:
+                    assert req["health_ancestors"][tag] == parents
                 assert set(parents) == set(detail["args"][4:])
                 for length, jobs in parents.items():
                     for ancestor in jobs:
@@ -134,6 +136,25 @@ def scan(partial=False):
     return sorted(items,key=lambda r:r["job"]), counters, registry
 
 
+def retries(items):
+    """One row per rejected predecessor and length. Never infer parents from outcomes."""
+    from .queue import lineage
+    for d in items:
+        tag = d["tag"]
+        if not tag or "~" not in tag:
+            continue
+        root, label = tag.split("~")
+        req = read(RUNS/"jobs"/d["job"]/"request.json")
+        ancestors = lineage({tag:[req["mode"], *req["args"]]})[tag]
+        sidecar = RUNS/"matrix"/(label+".parents.json")
+        for length, jobs in ancestors.items():
+            for i, old in enumerate(jobs):
+                previous = read(RUNS/"jobs"/old/"request.json")
+                yield dict(child=d["job"], tag=root, fixed=length, ancestor=old, order=i+1,
+                           immediate=i==len(jobs)-1, same_device=previous["device"]==req["device"],
+                           in_request=old==req["parent"], manifest=sidecar.name, sha256=sha(sidecar))
+
+
 def export(out, calibration_only=False):
     items, waves, owners = scan(partial=calibration_only)
     if calibration_only:
@@ -147,6 +168,7 @@ def export(out, calibration_only=False):
             rec[field] = datetime.fromtimestamp(row[field], timezone.utc).isoformat()
         rows.append(rec)
     csv_write(out/"attempts.csv", rows)
+    csv_write(out/"retries.csv", list(retries(items)))
     csv_write(out/"waves.csv", [dict(wave=key, **{k:v for k,v in d.items() if k not in ("prior","hashes")})
                                   for key,d in waves.items()])
     put(out/"evidence-map.json", dict(waves=waves, owners=owners, calibration_only=calibration_only))

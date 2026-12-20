@@ -13,6 +13,27 @@ from ivt.route import Arm, reshape, uniform
 
 
 class Identity(unittest.TestCase):
+    def test_one_job_multiple_length_parents(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from ivt.queue import latest, lineage
+        from ivt.spec import put
+        spec = ["timing", "legacy", "vs-3", "last", "wall", "1", "8"]
+        with TemporaryDirectory() as tmp, patch("ivt.queue.RUNS",Path(tmp)):
+            d = Path(tmp)
+            prior = {"1":["a"],"8":["a","b"]}
+            put(d/"matrix/test.parents.json", {"job~test": prior})
+            for key in ("a","b"):
+                put(d/"jobs"/key/"request.json", dict(tag="job", mode="timing", args=spec[1:]))
+                put(d/"jobs"/key/"exit.json", dict(rc=0))
+                put(d/"jobs"/key/"health-1.json", dict(clean=False))
+                put(d/"jobs"/key/"health-8.json", dict(clean=False))
+            self.assertEqual(lineage({"job~test":spec}), {"job~test":prior})
+            self.assertIsNone(latest(prior))
+            self.assertEqual(latest({"1":["a"],"8":["a"]}),"a")
+            (d/"jobs"/"b"/"health-8.json").write_text('{"clean": true}')
+            self.assertRaises(AssertionError, lineage, {"job~test":spec})
+
     def test_methods_and_budgets(self):
         for n, short, shorter in [(576, 192, 72), (1369, 456, 171)]:
             for div, target in ((3, short), (8, shorter)):

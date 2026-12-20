@@ -10,7 +10,7 @@ import numpy as np
 from mmad import TASKS
 from mmad import score
 from .audit import public_check, public_jobs
-from .endpoints import (against_evaluator, assemble, bootstrap, code, contrast_rows, detection, question_metadata,
+from .endpoints import (against_evaluator, alarm_pairs, assemble, bootstrap, code, contrast_rows, detection, question_metadata,
                         strata_for, transitions)
 from .estimates import csv_write
 from .quality import ARMS, COLUMNS, MANIFEST, MANIFEST_SHA, public_timing
@@ -94,6 +94,7 @@ class Outcomes:
         sensitivity = bootstrap(images, raw, repeats, grouped=True)
         estimates = contrast_rows(names, meta, hits, raw, primary, sensitivity)
         csv_write(out / "contrasts.csv", estimates)
+        csv_write(out / "alarm-shifts.csv", alarm_pairs(images, names, self.pred, meta, repeats))
         reports, summary, details, groups, joint, margins = {}, [], [], [], [], []
         for col in COLUMNS:
             products = {name:self.text[col,name] for projection,name in names if projection == col}

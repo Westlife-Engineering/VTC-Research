@@ -4,11 +4,23 @@ import numpy as np
 
 from mmad import SOURCES, TASKS
 from mmad.score import evaluate, parse_fixed
-from ivt.endpoints import (against_evaluator, assemble, bootstrap, contrast_rows, detection, question_metadata,
+from ivt.endpoints import (against_evaluator, alarm_pairs, assemble, bootstrap, contrast_rows, detection, question_metadata,
                            strata_for)
 
 
 class PairedQA(unittest.TestCase):
+    def test_changing_yes_position_and_unasked(self):
+        images = [dict(id=str(i),source="a",category="b",status="normal",
+                       questions=[dict(id=str(i),task=TASKS[0],options=menu,answer="A")] if menu else [])
+                  for i,menu in enumerate((["Yes.","No."],["No.", "Yes.", "Unknown."],
+                                            ["No.", "Maybe.", "Yes."],[]))]
+        responses = np.array([[0,-1], [1,2], [-1,2]])
+        row, = alarm_pairs(images, [("last","full"),("last","div-8")], responses,
+                           question_metadata(images), 211)
+        self.assertEqual((row["n"],row["ref_yes"],row["cand_yes"]),(3,2,1))
+        self.assertEqual((row["new_yes"],row["removed_yes"]),(1,2))
+        self.assertAlmostEqual(row["delta_pp"], -100/3)
+
     def test_invalid_vs_uncertain(self):
         q = dict(options=["Yes.", "No.", "Unknown.", "Maybe."])
         meta = dict(slot=np.array([0]*6), questions=[q]*6)
