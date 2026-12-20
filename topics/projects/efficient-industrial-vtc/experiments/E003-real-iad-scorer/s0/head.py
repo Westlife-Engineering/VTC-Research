@@ -115,10 +115,10 @@ def select_rows(rank: torch.Tensor, k: int) -> torch.Tensor:
 
 
 def image_scores(scores: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-    """Raw max and top-ceil(1%) mean logits, with labels and thresholds external."""
+    """Shared by the host and detector. Accumulate the top-ceil(1%) mean in FP64."""
     _validate_scores(scores)
-    top = scores.topk((len(scores) + 99) // 100).values
-    return top[0], top.mean()
+    top = scores.topk((len(scores) + 99) // 100).values.double()
+    return top[0], top.mean().minimum(top[0])
 
 
 def peak_quadrant(scores: torch.Tensor, grid: Grid) -> str:
