@@ -25,3 +25,22 @@ taskset -c 102-104 "$PY" -B -m real_eval.quality_export export \
 | 逐类、语义与混淆细表 | 优先使用 672² Full 末位覆盖完整的设计组，其次是快检及其余设计组。覆盖都不完整时，按设计组、快检、其余设计组的顺序选首个已有质量表的组。逐产品质量保留严格生成的所有已有切片，逐产品配对保留 `slice=all` 的严格生成，逐产品二元格保留总体、微小可见和不可见切片的全部规则，排序保留总体和微小配对正常图。逐产品对照保留 `slice=all`。其余交叉切片可按 provenance 回读源表。 |
 
 每个 CSV 分片不超过 900,000 字节。自动题结果支持开发组对照和质量诊断。正式验收需要独立复核以及关系、结构和联合真值。[共用评测](../MLLM-EVALUATION.md) · [E001 计划](PLAN.md)
+
+## 开发组图表
+
+[生成器](real_quality_figures.py)只接受 [21 个分片的冻结导出](results/real-quality/provenance.json)中的设计组、672² 基准、末位投影。按图表实际所需核对各源表摘要、配置全集、实际输入行数、读出分母、错转对和对转错。可见图定位 86 题，其他五个分组计数各 96 题。共同阈值看报警率，正常图的正向变化代表更多误报。二元 AUROC 在每臂全部 192 图上计算。缩图行标签是实际边长。图中未合并高分辨率、不同投影或计时样本。
+
+从 E001 目录启动，复用 [S0 的画图依赖与两种锁定字体](../E003-real-iad-scorer/CURVES.md#复算与复核)。用 Git 中的轻量导出即可复画。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E1"
+export CUDA_VISIBLE_DEVICES='' MPLCONFIGDIR="$IVT_RUNS/tmp/plot-env"
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+out=$(mktemp -d "$IVT_RUNS/tmp/check-qa-XXXXXXXX")
+"$PY" -B real_quality_figures.py --fonts "$IVT_RUNS/provenance/plot-fonts" --out "$out/charts"
+for f in "$out"/charts/*.png
+do
+    cmp "$f" "results/figures/$(basename "$f")"
+done
+```

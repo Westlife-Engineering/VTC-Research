@@ -4,6 +4,8 @@
 
 ## Real-IAD 设计自动题
 
+[各预算的回答和报警数](figures/answer-counts.png) · [相对 Full 的变化及配对区间](figures/answer-deltas.png) · [画图命令](../QUALITY-EXPORT.md#开发组图表)
+
 [独立审核](../REAL-QUALITY-AUDIT.md) · [输入和运行](../REAL-RUN.md) · [评分](../REALSCORE.md) · [来源和导出摘要](real-quality/provenance.json)
 
 - [任务分母](real-quality/coverage.csv)和[人工题缺口](real-quality/manual-missing.csv)分开。设计组 24 类正常和可见各 96，单件一个视角。[严格准确率](real-quality/quality.csv)按题型、切片和投影分列。语义和品类见同目录相应表。分片文件依编号合并时只保留一个表头。
