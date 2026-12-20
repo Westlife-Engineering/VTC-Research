@@ -3,13 +3,15 @@ experiment_id: E001
 topic_id: efficient-industrial-vtc
 title: 轻量路由能否在答对工业问题的同时省时
 stage: P0 · gpu41 执行中
-finding: MMAD 七任务与 Real-IAD 自动题快检已评分，24 类正常库已核验。
-next_step: 完成双投影、同卡分段与等时缩图对照，分开报告两套数据。
+finding: MMAD 双图时 DIV 留 72 行节时 10.62%，全量定位降 8.74 点。Real-IAD 设计组 Full 仅答对 11/96 道可见类型题。
+next_step: 补齐 Real-IAD 单图同卡计时、分段与等时缩图复测，核对计时请求的同题质量。
 ---
 
 # E001 · 轻量路由能否在答对工业问题的同时省时
 
-[MMAD 冻结评测结果](PUBLIC.md) · [Real-IAD 执行](REAL-RUN.md) · [自动题评分](REALSCORE.md) · [正常库](REALBANK.md)
+[实验报告](REPORT.md) · [结果与复算](results/README.md) · [MMAD 全表](results/TABLES.md) · [历史工程对照](HISTORICAL.md)
+
+[MMAD 冻结评测结果](PUBLIC.md) · [Real-IAD 执行](REAL-RUN.md) · [自动题评分](REALSCORE.md) · [质量复核](REAL-QUALITY-AUDIT.md) · [正常库](REALBANK.md)
 
 [双投影配对计时](REALTIME.md) · [作业记录](TIMEWAVE.md) · [时延定容](LATENCY-POWER.md) · [时延结果导出](TIME-EXPORT.md) · [Run 登记](REAL-REGISTRY.md)
 

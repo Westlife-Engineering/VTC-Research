@@ -10,6 +10,15 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_p95_independent_nine_digit_rounding(self):
+        from ivt.report_tables import check_p95_change
+        check_p95_change("1123.65231", "1117.43957", "6.21273853")
+        check_p95_change("731.557094", "1120.98993", "-389.432838")
+        with self.assertRaises(AssertionError):
+            check_p95_change("1123.65231", "1117.43957", "6.21272")
+        with self.assertRaises(AssertionError):
+            check_p95_change("10.0000001", "10", "-0.0000001")
+
     def test_appendix_joins_and_savings_endpoints(self):
         from ivt.report_tables import ARM, MAIN, budget, index, saving, transition
         from ivt.timing import ALL, FREE_COMPARE

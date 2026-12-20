@@ -181,9 +181,9 @@ def sensitivity(root, out):
                               ("Last, implicit mask","last","attention")):
         table = records(root/group/"timing.csv",dataset="public",fixed="0",projection=col)
         specs.append((title,"Median time saved, percent",series(arms,table,("ratio","ratio_lo","ratio_hi"),True),10))
-    panels(out/"timing.png", "How the readout and causal mask affect median savings",
-           "MMAD timing subset  /  736 questions in two orders  /  All three settings use a matched Full and a complete visual encoder",
-           "Positive values indicate less time per answer. Dashed lines mark 10% savings. Each column uses its own paired runs. Bars show 95% paired intervals.",
+    panels(out/"timing.png", "Median time saved across readout and causal mask settings",
+           "MMAD timing subset  /  736 questions in two orders  /  Each candidate uses a same-GPU Full  /  GPUs can differ across columns",
+           "Positive values indicate less time per answer. Dashed lines mark 10% savings. Both arms run the full vision encoder. Bars show 95% paired intervals.",
            arms,specs)
 
 

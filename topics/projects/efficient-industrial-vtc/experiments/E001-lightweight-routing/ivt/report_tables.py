@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
+from decimal import Decimal
 from math import isclose
 from pathlib import Path
 from statistics import mean
@@ -35,6 +36,14 @@ def index(items, *keys):
 
 def close(lhs, rhs):
     assert isclose(float(lhs), float(rhs), rel_tol=2e-7, abs_tol=2e-6), (lhs,rhs)
+
+
+def check_p95_change(candidate, full, difference):
+    # estimates.csv_write rounds all three fields independently to nine significant digits.
+    values = [Decimal(str(x)) for x in (candidate, full, difference)]
+    assert all(x.is_finite() for x in values) and min(values[:2]) > 0
+    rounding = sum(Decimal(5).scaleb(x.adjusted() - 9) for x in values if x)
+    assert abs(values[0] - values[1] - values[2]) <= rounding, values
 
 
 def table(header, body):
@@ -142,7 +151,7 @@ def public(root):
             assert int(s["n"]) == 736 and int(r["c_ref_n"]) == int(r["f_ref_n"]) == 576
             assert int(r["f_k_min"]) == int(r["f_k_max"]) == 576
             close(float(r["cand_p50"])/float(r["full_p50"]),r["ratio"])
-            close(float(r["cand_p95"])-float(r["full_p95"]),r["tail_ms"])
+            check_p95_change(r["cand_p95"], r["full_p95"], r["tail_ms"])
             close(float(s["c_mean"])-float(s["f_mean"]),s["delta_pp"])
             k0,k1 = int(r["c_k_min"]),int(r["c_k_max"])
             if not a.startswith("resize-"):
