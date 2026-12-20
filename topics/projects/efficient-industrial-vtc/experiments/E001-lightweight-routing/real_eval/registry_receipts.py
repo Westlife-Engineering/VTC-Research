@@ -1,0 +1,396 @@
+"""Validate closed launcher receipts without loading models, images or predictions."""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+import json
+import math
+import re
+import shlex
+
+from ivt.spec import BASELINE, E1, ROOT, digest, sha
+
+
+E2 = E1.parent / "E002-defect-context"
+EXPERIMENTS = {"E001": E1, "E002": E2}
+MODULES = {
+    "real_eval.quality": ("E001", "inference", "REAL-RUN.md"),
+    "real_eval.timing": ("E001", "evaluation", "REALTIME.md"),
+    "realbank.build": ("E001", "evaluation", "REALBANK.md"),
+    "diagnostics.runner": ("E002", "inference", "PILOT.md"),
+    "diagnostics.controls": ("E002", "inference", "CONTROLS.md"),
+    "diagnostics.graph_b1": ("E002", "evaluation", "GRAPH.md"),
+}
+REPO_URL = "https://github.com/Westlife-Engineering/VTC-Research"
+REVISION = "6713deac4c5fb286c2139b2d674258a25af5ddde"
+DATASET = f"Real-IAD@{REVISION}"
+DESIGN_SHA = "23aef23296a2e2b0ec73b70846a14428c8dfc94c66ac2acdbcd7ab59b6cce256"
+LOCK_SHA = "3635c7f0c9255b3b1e0087c3b65d452e2e3b167b0387df11bfd7a6947b6a9abf"
+CATALOG_SHA = "f99d73e3b2cce6613627473c97d7a2068556b41db986c99571e7e56f773c40da"
+RUN_ID = re.compile(r"[0-9]{8}T[0-9]{6}Z-gpu41-[0-9a-f]{32}")
+HASH = re.compile(r"[0-9a-f]{64}")
+BANK_LINE = re.compile(
+    r"([a-z0-9_]+) (?:retained|[0-9]+ references, [0-9]+ normal probes, [0-9]+ bytes, manifest) ([0-9a-f]{64})"
+)
+TIMING_SCHEMA = "realiad-e001-timing-v1"
+GRAPH_COUNTS = dict(initial=2805, repeat=2256, uncached=24)
+ARCHIVE = "bank.safetensors"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def uri(path):
+    return "ssh://gpu41" + str(path)
+
+
+def number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def fingerprint(value):
+    return isinstance(value, str) and HASH.fullmatch(value) is not None
+
+
+def path_below(root, name):
+    rel = Path(name)
+    require(not rel.is_absolute() and ".." not in rel.parts, f"invalid evidence path {name}")
+    path = root / rel
+    require(path.resolve() == path, f"noncanonical evidence path {path}")
+    return path
+
+
+def read_object(path):
+    data = json.loads(path.read_bytes())
+    require(isinstance(data, dict), f"expected object at {path}")
+    return data
+
+
+def proof(path, expected=None):
+    size = path.stat().st_size
+    actual = sha(path)
+    require(expected is None or expected == actual, f"digest mismatch at {path}")
+    return dict(uri=uri(path), sha256=actual, size_bytes=size, retention="key", state="available")
+
+
+def args_after(cmd, key):
+    return [cmd[i + 1] for i, token in enumerate(cmd[:-1]) if token == key]
+
+
+def option(cmd, key, default=None):
+    values = args_after(cmd, key)
+    require(len(values) <= 1, f"duplicate option {key}")
+    return next(iter(values), default)
+
+
+@dataclass
+class Job:
+    folder: Path
+    request: dict
+    exit: dict
+    evidence: dict = field(default_factory=dict)
+    snapshot: dict = field(default_factory=dict)
+    pins: dict = field(default_factory=dict)
+    context: dict = field(default_factory=dict)
+    linked: dict = field(default_factory=dict)
+
+    @property
+    def files(self):
+        return self.exit["files"]
+
+    @property
+    def module(self):
+        return self.request["module"]
+
+    @property
+    def run_id(self):
+        return self.folder.name
+
+    def artifact(self, name, expected=None, *, readback=True):
+        size, recorded = self.files[name]
+        path = path_below(self.folder, name)
+        require(type(size) is int and size >= 0 and fingerprint(recorded)
+                and path.stat().st_size == size and (expected is None or expected == recorded),
+                f"launcher artifact mismatch at {path}")
+        if readback and name not in self.evidence:
+            self.evidence[name] = proof(path, recorded)
+        self.linked[name] = [size, recorded]
+        return path
+
+    def json(self, name, expected=None):
+        return read_object(self.artifact(name, expected))
+
+    @property
+    def source(self):
+        experiment = EXPERIMENTS[self.request["experiment"]]
+        return (experiment / (self.module.replace(".", "/") + ".py")).relative_to(ROOT).as_posix()
+
+    @property
+    def command(self):
+        q = self.request
+        env = [f"CUDA_VISIBLE_DEVICES={q['device']}", f"IVT_GPU={q['device']}",
+               f"REAL_OUTPUT={self.folder / 'output'}"]
+        return "cd " + shlex.quote(q["cwd"]) + " && env " + shlex.join([*env, *q["cmd"]])
+
+
+def load_job(root, experiment, run_id):
+    require(experiment in EXPERIMENTS and RUN_ID.fullmatch(run_id), f"invalid Real-IAD Run {run_id}")
+    folder = path_below(root, f"{experiment}/real-jobs/{run_id}")
+    request = read_object(path_below(folder, "request.json"))
+    exit_file = path_below(folder, "exit.json")
+    require(exit_file.is_file(), f"launcher exit receipt absent for {run_id}")
+    closed = read_object(exit_file)
+    module = request["module"]
+    require(module in MODULES and MODULES[module][0] == experiment, f"unsupported module {module}")
+    require(request["run_id"] == closed["run_id"] == run_id and request["experiment"] == experiment,
+            f"launcher identity mismatch for {run_id}")
+    cmd = request["cmd"]
+    require(isinstance(cmd, list) and all(isinstance(part, str) for part in cmd)
+            and "-m" in cmd and option(cmd, "-m") == module
+            and re.fullmatch(r"[a-zA-Z0-9_-]+", request["tag"])
+            and re.fullmatch(r"[0-9a-f]{40}", request["git"])
+            and re.fullmatch(r"GPU-[0-9a-f-]+", request["device"])
+            and type(request["index"]) is int and request["index"] in range(8),
+            f"unrecognized launcher request for {run_id}")
+    require(type(closed["rc"]) is int and type(closed["conflict"]) is bool
+            and all(number(v) for v in (closed["seconds"], closed["end"], request["start"]))
+            and closed["seconds"] == closed["end"] - request["start"] and closed["seconds"] > 0,
+            f"invalid launcher exit for {run_id}")
+    job = Job(folder, request, closed, evidence={"exit.json": proof(exit_file)})
+    job.artifact("request.json")
+    job.snapshot = job.json("snapshot.json")
+    require(digest(job.snapshot) == request["source"], f"snapshot identity mismatch for {run_id}")
+    for rel in (job.source, (E1 / "real_eval/job.py").relative_to(ROOT).as_posix()):
+        require(fingerprint(job.snapshot[rel]), f"invalid source digest for {rel}")
+        proof(path_below(folder / "source", rel), job.snapshot[rel])
+    for name in ("pip.freeze", "s2prune.diff", "assets.json"):
+        require(fingerprint(job.snapshot[name]), f"invalid provenance digest for {name}")
+        path = path_below(root / "provenance", name)
+        job.pins[name] = proof(path, job.snapshot[name])
+    require(read_object(root / "provenance/assets.json")["model"] == BASELINE,
+            "launcher model differs from frozen Qwen2.5-VL revision")
+    for name in ("tracked.diff", "output.log", "monitor.csv"):
+        job.artifact(name)
+    for name in ("--panel-sha256", "--calibration-sha256", "--prelock-sha256", "--final-sha256", "--pilot-run"):
+        value = option(job.request["cmd"], name)
+        if value is not None:
+            check = RUN_ID.fullmatch(value) if name == "--pilot-run" else fingerprint(value)
+            require(check, f"invalid requested {name} for {run_id}")
+            job.context[name[2:].replace("-", "_")] = value
+    return job
+
+
+def bind_protocol(job, summary, schema):
+    require(fingerprint(summary["protocol_sha256"]), "missing protocol digest")
+    data = job.json("output/protocol.json", summary["protocol_sha256"])
+    require(data["schema"] == schema, f"unexpected protocol schema for {job.run_id}")
+    for key in ("calibration_sha256", "prelock_sha256"):
+        if key in job.context:
+            require(data.get(key) == job.context[key], f"protocol differs from requested {key}")
+    if "cohort_sha256" in data:
+        expected = job.context.get("panel_sha256", DESIGN_SHA)
+        require(data["cohort_sha256"] == expected, f"unexpected cohort for {job.run_id}")
+    return data
+
+
+def output_count(summary, key, run_id):
+    count = summary[key]
+    require(type(count) is int and count > 0, f"empty or invalid {key} for {run_id}")
+    return count
+
+
+def check_quality(job, summary):
+    cmd = job.request["cmd"]
+    scope = option(cmd, "--scope")
+    proj = option(cmd, "--proj", "both")
+    group = "calibration" if scope == "calibration" else ("control" if "--controls" in cmd else "original")
+    arms = ["full"]
+    if "--arms" in cmd:
+        arms = []
+        for arg in cmd[cmd.index("--arms") + 1:]:
+            if arg.startswith("--"):
+                break
+            arms.append(arg)
+    require(summary["cohort_sha256"] == DESIGN_SHA
+            and summary["scope"] == scope and summary["group"] == group
+            and (summary["index"], summary["total"], summary["edge"])
+            == (int(option(cmd, "--index", "0")), int(option(cmd, "--total", "1")), int(option(cmd, "--edge", "672")))
+            and summary["projections"] == (["last", "all"] if proj == "both" else [proj])
+            and summary["arms"] == arms and summary["names"] and fingerprint(summary["outputs_sha256"]),
+            f"unexpected quality scope for {job.run_id}")
+    job.artifact("output/answers.jsonl.gz", summary["outputs_sha256"])
+    return {**{k: summary[k] for k in ("group", "scope", "cohort_sha256", "index", "total",
+                                       "edge", "arms", "projections")},
+            "images": len(summary["names"]), "requests": output_count(summary, "requests", job.run_id)}
+
+
+def check_timing(job, summary):
+    data = bind_protocol(job, summary, TIMING_SCHEMA)
+    keys = ("scope", "edge", "shard", "candidate", "projection", "suite", "lengths", "direction", "role")
+    require(summary["schema"] == TIMING_SCHEMA and summary["gpu"] == job.request["device"]
+            and data["design_sha256"] == DESIGN_SHA
+            and (data["model"], data["dtype"], data["attention"], data["tf32"], data["batch"])
+            == (BASELINE, "bfloat16", "sdpa", False, 1), f"timing protocol mismatch for {job.run_id}")
+    lengths = data["lengths"]
+    require(lengths and lengths == [n for n in (1, 8, 0) if n in lengths]
+            and output_count(summary, "rows", job.run_id)
+            == len(lengths) * (len(data["timed"]) + len(data["warm"])),
+            f"timing row counts differ from protocol for {job.run_id}")
+    expected = {"timing.jsonl.gz"}
+    if 0 in lengths and data["suite"] == "wall":
+        expected.add("natural-first-bf16.bin.gz")
+    if data.get("setup_full_requests"):
+        expected.add("setup.json")
+    require(set(summary["files"]) == expected, "unexpected timing artifact set")
+    for name, fp in summary["files"].items():
+        # The accepted pair checker already read the full first-logit stream.
+        require(fingerprint(fp), f"missing timing digest for {name}")
+        job.artifact("output/" + name, fp, readback=name != "natural-first-bf16.bin.gz")
+    require(set(summary["clean"]) == {str(n) for n in lengths}, "missing timing health results")
+    for n in lengths:
+        health = job.json(f"output/health-{n}.json")
+        require(type(health["clean"]) is bool and summary["clean"][str(n)] is health["clean"],
+                "timing health disagrees with summary")
+    return {**{k: data[k] for k in keys}, "cohort_sha256": data["design_sha256"],
+            "rows": summary["rows"], "clean": summary["clean"], "affinity": summary["affinity"],
+            "setup_full_requests": data.get("setup_full_requests", 0)}
+
+
+def check_runner(job, summary):
+    protocol = bind_protocol(job, summary, "real-iad-e002-interventions-v1")
+    cmd = job.request["cmd"]
+    require(protocol["scope"] == option(cmd, "--scope")
+            and (protocol["index"], protocol["total"]) == (int(option(cmd, "--index", "0")),
+                                                           int(option(cmd, "--total", "1")))
+            and protocol["sealed"] is ("prelock_sha256" in job.context)
+            and protocol["projection"] == "last" and fingerprint(protocol["host_sha256"]),
+            "intervention protocol does not match the launcher request")
+    if "final_sha256" in job.context:
+        require(protocol["s0"]["final_sha256"] == job.context["final_sha256"],
+                "intervention used another S0 checkpoint")
+    views = summary["images"]
+    require(views and [item["view_id"] for item in views] == protocol["names"]
+            and len(set(protocol["names"])) == len(views), f"incomplete diagnostic panel for {job.run_id}")
+    seen, counts = set(), Counter()
+    for i, view in enumerate(views):
+        require(job.json(f"output/view-{i:03d}.json") == view, "diagnostic view differs from summary")
+        require(len(view["artifacts"]) == output_count(view, "questions", job.run_id) + 1,
+                "diagnostic view missing artifacts")
+        output_count(view, "initial", job.run_id)
+        for item in view["artifacts"]:
+            name = item["name"]
+            require(Path(name).name == name and name.endswith(".json.gz") and name not in seen
+                    and fingerprint(item["sha256"]),
+                    f"invalid or repeated diagnostic artifact {name}")
+            seen.add(name)
+            path = job.artifact("output/" + name, item["sha256"])
+            require(path.stat().st_size == item["bytes"], f"diagnostic output size mismatch at {path}")
+        counts.update({k: view[k] for k in ("initial", "repeats", "uncached", "questions")})
+    return {**{k: protocol[k] for k in ("scope", "cohort_sha256", "sealed", "index", "total",
+                                      "selectors", "projection", "s0", "host_sha256")},
+            "views": len(views), "counts": dict(counts)}
+
+
+def check_controls(job, summary):
+    data = bind_protocol(job, summary, "e002-review-full-controls-v1")
+    cmd = job.request["cmd"]
+    require(data["controls_code_sha256"] == job.snapshot[job.source]
+            and (data["arm"], data["edge"], data["projection"]) == ("full", 672, "last")
+            and data["scope"] == "all"
+            and (data["index"], data["total"]) == (int(option(cmd, "--index", "0")),
+                                                   int(option(cmd, "--total", "1")))
+            and fingerprint(data["controls_sha256"]) and fingerprint(summary["outputs_sha256"]) and data["names"],
+            "unexpected Full control protocol")
+    job.artifact("output/answers.jsonl.gz", summary["outputs_sha256"])
+    return {**{k: data[k] for k in ("scope", "cohort_sha256", "index", "total", "controls_sha256",
+                                  "arm", "projection", "host_sha256")},
+            "views": len(data["names"]), "requests": output_count(summary, "requests", job.run_id)}
+
+
+def check_graph(job, summary):
+    mode = option(job.request["cmd"], "--mode", "graph")
+    pilot = summary["pilot"]
+    require(mode == summary["mode"] and pilot["run_id"] == job.context["pilot_run"]
+            and summary["calibration_sha256"] == job.context["calibration_sha256"]
+            and summary["code_sha256"] == job.snapshot[job.source]
+            and fingerprint(summary["host_sha256"])
+            and fingerprint(pilot["launcher_sha256"]) and fingerprint(pilot["summary"])
+            and summary["counts"] == GRAPH_COUNTS and summary["exact_rows"] == sum(GRAPH_COUNTS.values()),
+            "incomplete or mismatched B1 verifier receipt")
+    graph = summary["graph"]
+    if mode == "graph":
+        require(graph["routes"]["graph"] > 0 and graph["captures"] > 0
+                and sum(graph["routes"].values()) == summary["exact_rows"], "B1 graph route was unverified")
+    else:
+        require(mode == "eager" and graph is None, "invalid eager comparison receipt")
+    return dict(mode=mode, counts=summary["counts"], graph=graph, pilot_exit_sha256=pilot["launcher_sha256"],
+                pilot_summary_sha256=pilot["summary"], cohort_sha256=DESIGN_SHA,
+                host_sha256=summary["host_sha256"])
+
+
+def check_bank(job, root):
+    cmd = job.request["cmd"]
+    expected = args_after(cmd, "--category")
+    requested_methods = args_after(cmd, "--method") or ["AP192", "P61-160510", "merger-only"]
+    matches = [BANK_LINE.fullmatch(line) for line in (job.folder / "output.log").read_text().splitlines()]
+    pairs = [m.groups() for m in matches if m]
+    manifests = dict(pairs)
+    require(len(manifests) == len(pairs), "duplicate bank products in launcher log")
+    if job.exit["rc"] and not manifests:
+        return dict(complete=False, categories=[])
+    output = (Path(job.request["cwd"]) / option(cmd, "--output")).resolve()
+    allowed = root / "E001" / "realbank"
+    require(allowed in output.parents, "bank output outside Real-IAD builds")
+    complete = set(manifests) == set(expected) if expected else len(manifests) == 24
+    archive_map = {}
+    for category, expected in sorted(manifests.items()):
+        path = path_below(output, category + "/bank.json")
+        job.evidence["bank/" + category] = proof(path, expected)
+        record = read_object(path)
+        require((record["schema"], record["category"], record["partition"], record["revision"],
+                 record["dataset_revision"], record["file"])
+                == ("realiad-e001-bank-v1", category, "train-bank", BASELINE, REVISION, ARCHIVE)
+                and set(record["methods"]) == set(requested_methods)
+                and fingerprint(record["sha256"]) and record["source_catalog_sha256"] == CATALOG_SHA
+                and record["source_lock_sha256"] == LOCK_SHA
+                and record["host_assets_sha256"] == job.snapshot["assets.json"]
+                and path_below(path.parent, ARCHIVE).stat().st_size == record["bytes"],
+                f"unexpected bank manifest at {path}")
+        archive_map[category] = [record["bytes"], record["sha256"]]
+    return dict(output=uri(output), categories=sorted(manifests), methods=sorted(requested_methods),
+                manifest_map_sha256=digest(manifests), archive_map_sha256=digest(archive_map),
+                referenced_archive_bytes=sum(item[0] for item in archive_map.values()),
+                source_lock_sha256=LOCK_SHA, source_catalog_sha256=CATALOG_SHA, complete=complete)
+
+
+CHECKS = {
+    "real_eval.quality": check_quality,
+    "real_eval.timing": check_timing,
+    "diagnostics.runner": check_runner,
+    "diagnostics.controls": check_controls,
+    "diagnostics.graph_b1": check_graph,
+}
+
+
+def disposition(job, root):
+    """Return the individual receipt status, separate from scientific acceptance."""
+    if job.module == "realbank.build":
+        job.context.update(check_bank(job, root))
+    if job.exit["conflict"]:
+        return "failed", "GPU conflict"
+    for name in ("mismatch", "oom", "deadline"):
+        if f"output/{name}.json" in job.files:
+            job.artifact(f"output/{name}.json")
+            return ("incomplete" if name == "deadline" else "failed"), name
+    if job.exit["rc"]:
+        return "failed", "launcher failed"
+    if job.module == "realbank.build":
+        return ("passed", "bank manifests verified") if job.context["complete"] else (
+            "incomplete", "bank product manifests missing")
+    if "output/summary.json" not in job.files:
+        return "incomplete", "completion evidence absent"
+    job.context.update(CHECKS[job.module](job, job.json("output/summary.json")))
+    return "passed", "runner completion verified"
