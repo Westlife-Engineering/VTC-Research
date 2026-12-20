@@ -50,3 +50,19 @@ cd "$E2"
 CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 taskset -c 105-107 \
   "$PY" -B -m unittest discover -s tests -p 'test_effects.py' -v
 ```
+
+## 运行设计组与复核组分析
+
+在 E002 目录加载 `source ../E003-real-iad-scorer/env.sh` 并执行 `cd "$E2"`，使用 `diagnostics.receipts` 重读全部成功收据。每种统计独立核验所有输入，输出新目录和 `evidence.json`。设计组三种起点的主分析命令如下。SHA-256 从既有冻结记录读取，`design_runs` 与 `e001_runs` 为每行一个完整作业 ID 的清单。
+
+```bash
+for mode in effects matchcheck power
+do
+  CUDA_VISIBLE_DEVICES='' "$PY" -B -m diagnostics.receipts \
+    --runs "$design_runs" --e001-runs "$e001_runs" --scope all \
+    --calibration-sha256 "$calibration_sha" --final-sha256 "$s0_final_sha" \
+    --analysis "$mode" --output "$analysis/$mode"
+done
+```
+
+[较严匹配](MATCHCHECK.md)重算固定子集效果。[功效推算](POWER.md)只允许使用原设计样本。复核只执行 effects 和 matchcheck，换成复核作业清单与新目录，移除 `--e001-runs` 并追加 `--panel "$review_root" --panel-sha256 "$review_sha" --prelock-sha256 "$prelock_sha"`。复核先核对[预登记](REVIEW.md)及其代码与证据摘要。Uniform 快检用 `--scope quick --selectors uniform`，省略 S0 终点参数。快检只查流程。

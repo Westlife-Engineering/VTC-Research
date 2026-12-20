@@ -193,10 +193,15 @@ def main():
     p.add_argument("--prelock-sha256")
     p.add_argument("--scope", choices=("quick", "all"), required=True)
     p.add_argument("--selectors", choices=SELECTORS, nargs="+", default=list(SELECTORS))
-    p.add_argument("--verify-only", action="store_true")
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--verify-only", action="store_true")
+    modes.add_argument("--analysis", choices=("effects", "matchcheck", "power"), default="effects")
     args = p.parse_args()
     methods = tuple(args.selectors)
     assert __debug__ and ("s0" in methods) == bool(args.final_sha256)
+    if args.analysis == "power" and (args.panel_sha256 != DESIGN_SHA or
+                                    args.panel.resolve() != DESIGN.resolve() or args.prelock_sha256):
+        p.error("power requires the original development cohort")
     jobs = [s.strip() for s in args.runs.read_text().splitlines() if s.strip()]
     assert jobs and len(jobs) == len(set(jobs))
     panel, threshold, band = reviewed_panel(args.panel, args.panel_sha256, methods, args.final_sha256,
@@ -214,12 +219,19 @@ def main():
         output.mkdir(parents=True)
         summary = None
     else:
-        from .effects import analyze
+        if args.analysis == "matchcheck":
+            from .matchcheck import analyze
+        elif args.analysis == "power":
+            from .power import analyze
+        else:
+            from .effects import analyze
         analyze(rows, threshold, band, output)
         summary = sha(output/"summary.json")
     put(output/"evidence.json", dict(scope=args.scope, cohort=panel.sha, images=len(names), jobs=evidence,
         calibration=args.calibration_sha256, selectors=methods, e001=original_runs, comparisons=ledger,
-        effects=summary, wrapper=sha(Path(__file__)), runs_sha256=sha(args.runs)))
+        analysis="verification" if args.verify_only else args.analysis,
+        effects=summary if args.analysis == "effects" else None, summary_sha256=summary,
+        wrapper=sha(Path(__file__)), runs_sha256=sha(args.runs)))
     print("evidence", sha(output/"evidence.json"), ledger, flush=True)
 
 

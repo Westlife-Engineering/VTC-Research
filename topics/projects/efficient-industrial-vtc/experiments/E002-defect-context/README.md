@@ -11,4 +11,6 @@ next_step: 等 S0 同步停训并锁定逐格头后，对照三个起点，再�
 
 [冻结题单](QUESTIONS.md) · [8 图先导](PILOT.md) · [干预](EDITS.md) · [读出](EFFECTS.md) · [独立复核](REVIEW.md)
 
+[匹配敏感性](MATCHCHECK.md) · [设计组定容](POWER.md) · [B1 生成校验](GRAPH.md) · [封存组控制](CONTROLS.md)
+
 [实现、审查与缺项](REPORT.md) · [先导计划](PLAN.md) · [共用问答评测](../MLLM-EVALUATION.md) · [实验索引](../README.md) · [当前决定](../../STATUS.md)
