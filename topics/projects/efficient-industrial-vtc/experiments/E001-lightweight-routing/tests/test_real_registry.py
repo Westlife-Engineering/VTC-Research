@@ -335,6 +335,33 @@ class RealRegistryTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frozen local winner"):
                 registry.bind_auxiliary_s0(self.root, job, record, known, set())
 
+    def test_intervention_binds_pointwise_fit_and_replay(self):
+        formal = self.root / "E003/real-s0/formal"
+        path = formal / "epoch-020/pointwise/summary.json"
+        fit = save(path, dict(last=20, outcome="passed", run_sha256="a"*64))
+        winner = dict(epoch=4, loss=.17, model_sha256="b"*64, summary_sha256=fit,
+                      run_sha256="a"*64, directory=str(path.parent))
+        replay = dict(job="one-replay", exit_sha256="c"*64)
+        final = save(formal/"final.json", dict(schema="real-iad-s0-validation-v2", epoch=140, extend=False,
+                     next_epoch=None, replay=replay, heads={"pointwise": {"validation_best": winner}}))
+        known = {replay["job"]: dict(experiment_id="E003", kind="replay", status="passed",
+                    evidence=[dict(uri="ssh://gpu41/replay/exit.json", sha256=replay["exit_sha256"])]),
+                 "one-fit": dict(experiment_id="E003", kind="evaluation", status="passed",
+                    evidence=[dict(uri=uri(path), sha256=fit)])}
+        cp = dict(winner, head="pointwise", end=140, choice="validation_best", final_sha256=final, replay=replay)
+        record = dict(status="passed", acceptance=dict(selectors=["s0"], s0=cp, final_sha256=final),
+                      parent_run_ids=[], evidence=[])
+        with patch.object(registry, "S0_FINAL", final):
+            job = type("Run", (), dict(module="diagnostics.runner", request={"cmd": []}))()
+            registry.bind_inputs(self.root, [(job, record)], known)
+            self.assertEqual(record["parent_run_ids"], ["one-fit", "one-replay"])
+            cp["epoch"] = 7
+            with self.assertRaisesRegex(ValueError, "primary S0 winner"):
+                registry.bind_inputs(self.root, [(job, record)], known)
+            record["acceptance"]["selectors"] = ["uniform"]
+            with self.assertRaisesRegex(ValueError, "selection and evidence"):
+                registry.bind_inputs(self.root, [(job, record)], known)
+
     def timing_plan(self, name, ident):
         path = self.root / "E001/time" / name
         unit = dict(id="0000", scope="cal", edge=672, shard=0, candidate="norm-3",

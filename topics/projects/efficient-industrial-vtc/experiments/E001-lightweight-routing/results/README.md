@@ -8,6 +8,9 @@
 
 [独立审核](../REAL-QUALITY-AUDIT.md) · [输入和运行](../REAL-RUN.md) · [评分](../REALSCORE.md) · [来源和导出摘要](real-quality/provenance.json)
 
+- [路由覆盖与错误分析](../ROUTE-COVERAGE.md)按 17 个配置和 3 组可见实物复算[选格与掩码重合](route-coverage/coverage.csv)，再按缺陷格保齐、部分或未选分列[同题结果](route-coverage/outcomes.csv)。[覆盖图](route-coverage/row-coverage.png)与[回答图](route-coverage/coverage-and-outcomes.png)基于同一份[证据锁](route-coverage/evidence.json)。
+- [计时校准](real-time/cal/summary.json)覆盖 42 单元、正反两向，含[缩图五档](real-time/cal/calibration-curve.csv)及[冻结选择](real-time/cal/calibration.csv)。计时使用正常校准池前八类各一张，冻结尺度只依据时间，二元报警阈值另算。[作业与失败重试](../REAL-REGISTRY.md)可从 [Run 索引](runs.jsonl)追到各次回执。
+
 - [任务分母](real-quality/coverage.csv)和[人工题缺口](real-quality/manual-missing.csv)分开。设计组 24 类正常和可见各 96，单件一个视角。[严格准确率](real-quality/quality.csv)按题型、切片和投影分列。语义和品类见同目录相应表。分片文件依编号合并时只保留一个表头。
 - [二元计数](real-quality/binary.csv)、[连续分排序](real-quality/binary-rank.csv)、[报警转移](real-quality/paired-alerts.csv)按规则分列。严格解析要求无句点，允许一个句点时另报。共同阈值在独立的 240 个正常实物上冻结。零阈值与共同阈值都只看首位分数差。
 - [配对第一片](real-quality/paired.001.csv)与[第二片](real-quality/paired.002.csv)同时保留两种答题变化。[换图与重排](real-quality/controls.csv)仅测 Full。[投影核对](real-quality/projections.csv)与[视觉预算](real-quality/visual-budget.csv)逐臂列出，1024² 的来源用 1036² 实际网格。

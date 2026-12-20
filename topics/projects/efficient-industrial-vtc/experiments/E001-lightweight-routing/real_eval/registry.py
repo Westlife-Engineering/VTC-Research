@@ -12,7 +12,7 @@ from pathlib import Path
 import shlex
 import sys
 
-from ivt.spec import BASELINE, E1, ROOT, RUNS, digest, sha, put
+from ivt.spec import BANKS, BASELINE, E1, ROOT, RUNS, digest, sha, put
 
 from .registry_receipts import (
     AUX_NAMESPACES, DATASET, DESIGN_SHA, EPOCH_CHECKPOINTS, EXPERIMENTS, JOB_NAMESPACES,
@@ -446,11 +446,17 @@ def bind_auxiliary_s0(root, job, record, known, parents):
                 == (end, "passed", artifact["run_sha256"]), f"unexpected S0 fit summary for {head}/{end}")
         return summary
 
-    if job.module == RESIDUAL:
-        head, actual = context["head"], context["checkpoint"]
+    if job.module in (RESIDUAL, "diagnostics.runner"):
+        if job.module == RESIDUAL:
+            head, actual = context["head"], context["checkpoint"]
+        else:
+            head, actual = "pointwise", context["s0"]
+            require(context["final_sha256"] == actual["final_sha256"] == S0_FINAL and
+                    (actual["head"], actual["epoch"], actual["choice"], actual["end"]) ==
+                    (head, 4, "validation_best", 140), "unexpected primary S0 winner")
         winner = final["heads"][head]["validation_best"]
         require(all(actual[key] == winner[key] for key in ("epoch", "loss", "model_sha256", "summary_sha256"))
-                and actual["replay"] == replay, f"residual checkpoint differs from the frozen {head} winner")
+                and actual["replay"] == replay, f"checkpoint differs from the frozen {head} winner")
         fit(head, 20, winner)
         return
 
@@ -482,6 +488,12 @@ def bind_inputs(root, jobs, known):
         calibration = context.get("calibration_sha256")
         path = root / "E002/calibration.json"
         auxiliary = job.module in AUX_NAMESPACES and record["status"] == "passed"
+        if job.module == "diagnostics.runner" and record["status"] == "passed":
+            has_s0 = "s0" in context["selectors"]
+            require(has_s0 == bool(context["s0"]) == ("final_sha256" in context),
+                    "primary S0 selection and evidence disagree")
+            if has_s0:
+                bind_auxiliary_s0(root, job, record, known, parents)
         if auxiliary:
             calibration_record = read_object(path_below(root, "E002/calibration.json"))
             require(sha(path) == calibration
@@ -581,6 +593,17 @@ def preserve(root, out, specified, waves):
         job_records.append((job, record))
     require(added, "the selected sources contain no launched Real-IAD records")
     bind_inputs(root, job_records, {**known, **added})
+    for wave in waves.values():
+        # A timing ledger may also contain non-bank units. Only link a bank actually used.
+        if not any(s["attempts"] and s["unit"]["candidate"].rsplit("-", 1)[0] in BANKS
+                   for s in wave.states.values()):
+            continue
+        target = uri(Path(wave.plan["bank_root"]).resolve())
+        bank_ids = [k for k, r in {**known, **added}.items() if r["experiment_id"] == "E001"
+                    and r["status"] == "passed" and r.get("acceptance", {}).get("output") == target]
+        require(len(bank_ids) == 1, f"no unique registered timing bank {target}")
+        record = added[wave.run_id]
+        record["parent_run_ids"] = sorted(set(record["parent_run_ids"] + bank_ids))
     verify_parentage({**known, **added}, added)
     for record in added.values():
         run_id = record["run_id"]
