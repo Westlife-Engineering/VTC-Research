@@ -45,6 +45,8 @@ taskset -c 108-109 "$PY" -B -m real_eval.registry \
 
 本批清单在 gpu41 的 `$IVT_RUNS/registry/base-v1/{E001,E002}.runs`，登记命令与核对摘要在 `$IVT_RUNS/registry/base-v3/`。计时登记范围为 `cal672`、`cal672v2`、`quick1024`、`quick672`、`quick672-r2` 和 `quick672-r3`。其中 `cal672v2` 42 个校准单元全部通过，`quick672-r3` 含父链验收 7/8。剩余项另列补测。此处统计为该批快照。
 
+补测登记在 `$IVT_RUNS/registry/quick-shift-v1/`。[换卡清单](TIMEWAVE.md)用 `quick672-shift` 的单元 0000 替换 `quick672-r3` 链零接收的 0001。补测保留[全部 10 次进程](results/real-registry/timing-ef27e6d8bb6942e0895844292543d893-001.csv)，正向第 3 对、反向第 2 对各自首次通过，3 对健康拒收。两个分辨率合计接收 16 单元、32 对、64 个进程，[计时汇总](results/real-time/quick/summary.json)共 48 个配置，末位与全序列投影均含三个长度。该替换仅影响前缀计时对照。
+
 ## 合并到同一执行检出
 
 暂存根目录沿用仓库相对路径，包含现有 E001/E002 Run、已有计时 CSV 和本批新增记录。与现存 Run ID 或计时臂 ID 冲突时先回读原始证据。比对暂存目录和当前检出中的 `results/runs/`、`results/real-registry/`，把核准的新 JSON 和 CSV 按相同相对路径加入检出。现存文件相同时可直接保留。以下命令仅预览两边差异。
