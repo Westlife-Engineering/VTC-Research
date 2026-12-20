@@ -11,7 +11,7 @@
   "data_lock": {"path": "/run/E003/real-s0/data/lock.json", "sha256": "<data-lock-sha256>"},
   "artifacts": {
     "design": {"path": "/run/E002/real-design/summary.json", "sha256": "<design-summary-sha256>"},
-    "selection": {"path": "/run/E002/design-evidence.json", "sha256": "<design-evidence-sha256>"},
+    "selection": {"path": "/run/E002/analysis/design/evidence.json", "sha256": "<design-evidence-sha256>"},
     "training": {"path": "/run/E003/real-s0/formal/final.json", "sha256": "<training-final-sha256>"},
     "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"}
   },
@@ -29,6 +29,10 @@
 ```
 
 `artifacts` 可补入冻结选模和检查点登记文件。`selectors` 按 `uniform`、`visionselector`、`s0` 的相对顺序列出实际可运行的方法。所有已登记的方法均使用 1/3 和 1/8 两档。`prelock` 验证数据锁及每份证据文件的摘要，绑定题单和干预源码摘要，并发布 `prelock.json`。在揭封前将打印的 `prelock_sha256` 登记到独立运行记录。
+
+独立审查发现，原消费者写死三方法而登记接口允许按资源缺项。现改为干预与 Full 控制共用完整锁校验，严格照已登记的清单和顺序执行，仅当含 S0 时强制核验 `training` 中的共同终点。预登记代码摘要另覆盖 `analysis.py` 和 `ivt/estimates.py`，防止重放与重抽定义在揭封后变更。本次三路均纳入设计，必须等待逐格头最终锁定，不能为提前揭封而删去 S0。
+
+原来的文件摘要校验也无法排除用 8 张先导替代完整设计组的情况。`prelock` 和 `sample` 现在均在读封存目录前检查 `selection`。它必须是 [收据复算](diagnostics/receipts.py) 按 `--analysis effects --scope all` 输出的 `evidence.json`，与同目录分析摘要、训练共同终点重载结果、设计组数据锁、题数、逐臂 E001 比对数及校准一致。正常组和可见缺陷组共 192 件 566 题，缺题位置不补。逐题输出和提取后的源图留在执行端。
 
 ```bash
 source ../E003-real-iad-scorer/env.sh

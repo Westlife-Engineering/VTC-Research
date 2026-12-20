@@ -25,9 +25,9 @@ REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration'}
 CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
-              'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py')
+              'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py')
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
-            'real_eval/job.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
+            'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
 
 
 def _canonical(value):
@@ -76,12 +76,13 @@ def _spec(spec, base):
     if not isinstance(spec, dict) or set(spec) != {'data_lock', 'artifacts', 'selectors', 'hypotheses'}:
         raise ValueError('Require data_lock, artifacts, selectors, and hypotheses in the prelock specification')
     artifacts = spec['artifacts']
-    if not isinstance(artifacts, dict) or not REQUIRED_ARTIFACTS <= artifacts.keys():
-        raise ValueError('Require locked design, selection, training, and calibration artifacts')
     selectors = spec['selectors']
     if (not isinstance(selectors, list) or selectors != [s for s in SELECTORS if s in selectors]
             or 'uniform' not in selectors):
         raise ValueError('List available selectors in protocol order, including uniform')
+    required = REQUIRED_ARTIFACTS if 's0' in selectors else REQUIRED_ARTIFACTS - {'training'}
+    if not isinstance(artifacts, dict) or not required <= artifacts.keys():
+        raise ValueError('Require design, selection, calibration and any selected S0 training evidence')
     hypotheses = spec['hypotheses']
     if not isinstance(hypotheses, list) or not hypotheses:
         raise ValueError('Require at least one frozen hypothesis with subgroups and a criterion')
@@ -96,6 +97,61 @@ def _spec(spec, base):
     return {'data_lock': _reference(spec['data_lock'], base),
             'artifacts': {name: _reference(ref, base) for name, ref in artifacts.items()},
             'selectors': selectors, 'hypotheses': hypotheses}
+
+
+def _design_ready(spec):
+    """Bind an actual full development analysis before any confirmation scan."""
+    from .runner import CALIBRATION, DESIGN, DESIGN_SHA, HOST_SHA, S0, pointwise
+
+    refs, selectors = spec['artifacts'], spec['selectors']
+    design = json.loads(Path(refs['design']['path']).read_bytes())
+    cal = json.loads(Path(refs['calibration']['path']).read_bytes())
+    lock = spec['data_lock']
+    if (refs['design'] != {'path': str((DESIGN/'summary.json').resolve()), 'sha256': DESIGN_SHA}
+            or Path(refs['calibration']['path']) != CALIBRATION.resolve()
+            or design['inputs'].get(lock['path']) != lock['sha256']
+            or cal['cohort_sha256'] != DESIGN_SHA or cal['n'] != design['calibration_images']
+            or cal['projection'] != 'last' or cal['full'] != 'full' or cal['edge'] != 672):
+        raise ValueError('Design, calibration or data lock mismatch')
+    winner = None
+    if 's0' in selectors:
+        if Path(refs['training']['path']) != (S0/'formal/final.json').resolve():
+            raise ValueError('Require the actual S0 final decision')
+        _, winner = pointwise(refs['training']['sha256'], HOST_SHA, 'cpu')
+    path = Path(refs['selection']['path'])
+    proof = json.loads(path.read_bytes())
+    if (path.name != 'evidence.json' or proof.get('analysis') != 'effects' or proof.get('scope') != 'all'
+            or proof.get('cohort') != DESIGN_SHA or proof.get('selectors') != selectors
+            or proof.get('calibration') != refs['calibration']['sha256']
+            or proof.get('wrapper') != _digest(Path(__file__).with_name('receipts.py'))
+            or not proof.get('e001') or proof.get('effects') != proof.get('summary_sha256')):
+        raise ValueError('Require full design effects with matching selectors and calibration')
+    summary = json.loads(_locked_bytes(path.with_name('summary.json'), proof['effects']))
+    _check_selection(design, cal, summary, proof, winner)
+
+
+def _check_selection(design, cal, summary, proof, winner):
+    jobs = proof['jobs']
+    selectors = proof['selectors']
+    pairs = design['design_pairs']
+    questions = sum(design['question_counts'].values())
+    expected = {'full'} | {f'{tag}-{d}' for name, tag in [('uniform', 'uniform'), ('visionselector', 'vs')]
+                           if name in selectors for d in DIVISORS}
+    comparisons = proof['comparisons']
+    if (not jobs or len({r['run_id'] for r in jobs}) != len(jobs)
+            or any(r['s0'] != winner or r['images'] <= 0 for r in jobs)
+            or sum(r['images'] for r in jobs) != 2*pairs or proof['images'] != 2*pairs
+            or sum(r['counts']['questions'] for r in jobs) != questions
+            or set(comparisons) != expected or any(r['n'] != questions for r in comparisons.values())):
+        raise ValueError('Missing, duplicate or unmatched design receipts')
+    required = dict(schema='e002-effects-v1', split='design', cohort_sha256=proof['cohort'],
+                    selectors=selectors, divisors=list(DIVISORS), pairs=pairs, frozen_pairs=pairs,
+                    views=2*pairs, pieces=2*pairs, questions=questions,
+                    threshold=cal['threshold'], band=cal['noise_band'])
+    if any(summary.get(k) != value for k, value in required.items()):
+        raise ValueError('Incomplete design analysis or mismatched measurement protocol')
+    if any(_digest(Path(__file__).with_name(k)) != v for k, v in summary['analysis_code_sha256'].items()):
+        raise ValueError('Effects source changed since the design analysis')
 
 
 def _prerequisites(spec):
@@ -121,6 +177,7 @@ def _prerequisites(spec):
         seen.add(artifact)
         if _digest(artifact) != ref['sha256']:
             raise ValueError(f'Frozen evidence artifact changed: {artifact}')
+    _design_ready(spec)
     return data
 
 

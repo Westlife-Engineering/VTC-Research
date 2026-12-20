@@ -107,21 +107,21 @@ def write_gzip(folder, name, value):
 
 
 def reviewed_panel(root, expected, methods, final_sha, calibration_sha, prelock_sha=None):
+    if expected != DESIGN_SHA:
+        # Full controls and edits must share the same complete prelock verification.
+        from .controls import review_inputs
+        if not prelock_sha:
+            raise ValueError("A review run requires its independently registered prelock")
+        panel, spec, threshold, band = review_inputs(root, expected, prelock_sha, calibration_sha)
+        if tuple(spec["selectors"]) != methods:
+            raise ValueError("Frozen selector roster changed")
+        training = spec["artifacts"]["training"]["sha256"] if "s0" in methods else None
+        if final_sha != training:
+            raise ValueError("Frozen S0 endpoint changed")
+        return panel, threshold, band
+    assert root.resolve() == DESIGN.resolve() and prelock_sha is None
     panel = Panel(root, expected)
-    if panel.sealed:
-        assert methods == SELECTORS and final_sha
-        from .review import _protocol
-        assert prelock_sha and prelock_sha == panel.lock["prelock_sha256"]
-        prelock = read_json(root/"prelock.json", prelock_sha)
-        assert prelock["protocol"] == _protocol()
-        assert list(methods) == panel.lock["selectors"] == prelock["spec"]["selectors"]
-        artifacts = prelock["spec"]["artifacts"]
-        assert artifacts["training"]["sha256"] == final_sha
-        assert artifacts["calibration"]["sha256"] == calibration_sha
-        assert artifacts["design"]["sha256"] == DESIGN_SHA
-        assert all(sha(v["path"]) == v["sha256"] for v in artifacts.values())
-    else:
-        assert expected == DESIGN_SHA and root.resolve() == DESIGN.resolve() and prelock_sha is None
+    assert not panel.sealed
     assert sha(CALIBRATION) == calibration_sha
     threshold, band = read_calibration(CALIBRATION, Cohort())
     return panel, threshold, band

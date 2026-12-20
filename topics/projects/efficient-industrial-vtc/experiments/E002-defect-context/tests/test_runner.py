@@ -43,6 +43,26 @@ class MockHost:
 
 
 class RunnerTests(unittest.TestCase):
+    def test_review_consumes_only_the_exact_prelocked_methods_and_checkpoint(self):
+        spec = {"selectors": ["uniform", "visionselector"], "artifacts": {}}
+        panel = SimpleNamespace(sealed=True)
+        args = (Path("review"), "1" * 64)
+        locks = ("2" * 64, "3" * 64)
+        with patch("diagnostics.controls.review_inputs", return_value=(panel, spec, .2, .01)) as verify:
+            methods = tuple(spec["selectors"])
+            self.assertEqual(runner.reviewed_panel(*args, methods, None, *locks), (panel, .2, .01))
+            verify.assert_called_once_with(*args, locks[1], locks[0])
+            with self.assertRaisesRegex(ValueError, "roster"):
+                runner.reviewed_panel(*args, ("uniform",), None, *locks)
+            with self.assertRaisesRegex(ValueError, "endpoint"):
+                runner.reviewed_panel(*args, methods, "4" * 64, *locks)
+            spec["selectors"].append("s0")
+            spec["artifacts"]["training"] = {"sha256": "5" * 64}
+            with self.assertRaisesRegex(ValueError, "endpoint"):
+                runner.reviewed_panel(*args, runner.SELECTORS, "4" * 64, *locks)
+            self.assertEqual(runner.reviewed_panel(*args, runner.SELECTORS, "5" * 64, *locks),
+                             (panel, .2, .01))
+
     def test_manifest_and_replay_are_bound_to_the_actual_query(self):
         stim = Stimulus("r-test", "binary", PROMPT, "native/sample.png")
         panel = SimpleNamespace(by_view={"A": [stim]}, load=lambda name: Image.new("RGB", (1024, 1024)),

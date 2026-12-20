@@ -94,11 +94,47 @@ class ReviewTests(unittest.TestCase):
                             'subgroups': ['eligible-visible'], 'criterion': 'positive paired accuracy difference'}],
         }
         self.spec.write_bytes(review._canonical(self.content))
+        guard = patch.object(review, '_design_ready')
+        self.guard = guard.start()
+        self.addCleanup(guard.stop)
 
     def _sample(self):
         expected = review.freeze_prelock(self.spec, self.prelock)
         self.catalog.write_bytes(self.catalog_payload)
         return expected, review.sample(self.prelock, expected, self.output)
+
+    def test_roster_and_covered_sources(self):
+        spec = self.content
+        spec['artifacts'].pop('training')
+        with self.assertRaisesRegex(ValueError, 'training'):
+            review._spec(spec, self.root)
+        spec['selectors'] = ['uniform']
+        self.assertEqual(review._spec(spec, self.root), spec)
+        files = review._protocol()['code_sha256']
+        for source in ('analysis.py', 'matchcheck.py', 'power.py', 'E001/ivt/estimates.py'):
+            self.assertEqual(len(files[source]), 64)
+
+    def test_evidence_gate_precedes_catalog_and_checks_full_analysis(self):
+        expected = review.freeze_prelock(self.spec, self.prelock)
+        self.guard.side_effect = ValueError('incomplete development evidence')
+        with patch.object(review, '_confirmation_views') as opened:
+            with self.assertRaisesRegex(ValueError, 'incomplete development'):
+                review.sample(self.prelock, expected, self.output)
+            opened.assert_not_called()
+        design = dict(design_pairs=1, question_counts={'binary': 2})
+        cal = dict(threshold=-0.5, noise_band=0.)
+        winner = {'head': 'pointwise', 'final_sha256': 'b'*64}
+        proof = dict(cohort='c'*64, selectors=['uniform', 's0'], images=2,
+                     jobs=[dict(s0=winner, images=2, run_id='abc', counts={'questions': 2})],
+                     comparisons={k:{'n':2} for k in ('full', 'uniform-3', 'uniform-8')})
+        stats = dict(schema='e002-effects-v1', split='design', divisors=[3, 8], pairs=1,
+                     frozen_pairs=1, views=2, pieces=2, questions=2, analysis_code_sha256={},
+                     threshold=-.5, band=0., selectors=proof['selectors'], cohort_sha256=proof['cohort'])
+        review._check_selection(design, cal, stats, proof, winner)
+        with self.assertRaisesRegex(ValueError, 'unmatched'):
+            review._check_selection(design, cal, stats, proof, None)
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            review._check_selection(design, cal, dict(stats, pairs=0), proof, winner)
 
     def test_sampler_fails_closed_before_catalog_on_missing_hypotheses_or_evidence(self):
         broken = self.content | {'hypotheses': [self.content['hypotheses'][0] | {'subgroups': []}]}
