@@ -184,6 +184,13 @@ def _load_block(path, receipt, cohort, protocol, prior):
 def load_chain(runs, final_sha, data_sha):
     formal = runs / "formal"
     final = read_json(formal / "final.json", final_sha)
+    verifier = None
+    if "schema" in final:
+        import valgate
+
+        if final["schema"] != valgate.SCHEMA or final.get("next_epoch") is not None:
+            raise ValueError("unknown or non-terminal validation stopping record")
+        verifier = valgate
     protocol_path = formal / "protocol.json"
     protocol = read_json(protocol_path)
     if (
@@ -193,7 +200,7 @@ def load_chain(runs, final_sha, data_sha):
         or protocol["controller_sha256"] != sha_file(Path(blocks.__file__))
     ):
         raise ValueError("analysis source differs from the formal training/controller fingerprint")
-    if type(final["epoch"]) is not int or final["epoch"] < 20 or final["epoch"] % 10 or final["extend"]:
+    if type(final["epoch"]) is not int or final["epoch"] < 20 or final["epoch"] % 10 or final["extend"] is not False:
         raise ValueError("formal run has no certified common stopping endpoint")
     cohort = load_design(runs, data_sha, protocol["design"])
     chain = []
@@ -213,10 +220,7 @@ def load_chain(runs, final_sha, data_sha):
             for head, item in current.items()
         }
         expected = blocks.decision(end, observed, protocol["code_sha256"])
-        if (
-            raw != canonical(expected) or receipt["extend"] != (end < final["epoch"])
-            or (end == final["epoch"] and receipt != final)
-        ):
+        if raw != canonical(expected) or (end < final["epoch"] and not receipt["extend"]):
             raise ValueError("recorded continuation decision differs from certified loss trend")
         decision_hashes[str(end)] = sha_bytes(raw)
         chain.append((receipt, current))
@@ -230,6 +234,26 @@ def load_chain(runs, final_sha, data_sha):
         "design_identity": cohort.split.provenance,
         "model_revision": MODEL_REVISION, "dataset_revision": DATASET_REVISION,
     }
+    last_decision = chain[-1][0]
+    if verifier is None:
+        if last_decision != final:
+            raise ValueError("legacy final differs from its certified terminal decision")
+    else:
+        if final["legacy_sha256"] != decision_hashes[str(final["epoch"])]:
+            raise ValueError("validation stop does not match the archived training decision")
+        verifier.verify_final(formal, final, last_decision)
+        provenance["validation_final"] = {
+            "schema": final["schema"], "epoch": final["epoch"],
+            "legacy_sha256": final["legacy_sha256"], "legacy_extend": last_decision["extend"],
+            "validator_sha256": sha_file(Path(verifier.__file__)),
+            "first_retrospective_stop": final["first_retrospective_stop"],
+            "policy": final["policy"], "replay": final["replay"],
+            "heads": {
+                head: {key: final["heads"][head]["validation_best"][key]
+                       for key in ("epoch", "loss", "model_sha256", "logits_sha256", "summary_sha256")}
+                for head in blocks.HEADS
+            },
+        }
     return cohort, chain, provenance
 
 

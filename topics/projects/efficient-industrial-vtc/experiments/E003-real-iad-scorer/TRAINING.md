@@ -41,4 +41,4 @@ CUDA_VISIBLE_DEVICES="$S0_GPU" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_
 - `baselines.json` 保存设计组 Uniform 和 Token Norm。每个评估轮次的原始分数是 `logits-epoch-*.f32le`，按 `design-order.json` 的视角顺序、每图 576 个行序 FP32 值存放。损失、格级 AP/AUROC、正常图最高分分布及 72/192 行覆盖在 `summary.json` 的评估记录中。
 - `latest.json` 指向带哈希的训练状态。每个评估轮都有单独的 `epoch-*.pt` 权重。主试验输出完成前从磁盘重载第 8 轮、最优轮和第 20 轮，在设计组复算并核对分数哈希和指标。保留相同轮号时只复算一次。
 - 7B 接续使用 `s0.fit4096.load_evaluation_head`。传入运行目录、独立冻结的摘要与权重 SHA-256、`kind`、源与宿主 SHA-256 和设备。主试验的 `choice="reference"`、`choice="best"` 和 `choice="last"` 分别对应第 8 轮、20 轮内最佳与第 20 轮。已完成的续训块可用 `choice="last"` 直接重载块末权重。
-- E002 固定 `kind="pointwise"`。同步续训结束后，用最后一块目录、其完成摘要、`extended_best.model.sha256` 和 `choice="extended_best"` 恢复累计最佳。加载器沿经摘要锁定的前序块定位实际保存权重的目录，并核对权重与复算结果。三头均在第 20 轮结束时，使用逐格头主试验的 `choice="best"`。
+- E002 固定 `kind="pointwise"`。本次交接读取[新版验证损失凭据](VALGATE.md)，调用 `valgate.restore`，逐项核对三头共同终点、选中检查点、原验证分数和 GPU 重放。旧训练摘要的 `best` 与 `extended_best` 指按召回率选择的历史对照，继续保留。

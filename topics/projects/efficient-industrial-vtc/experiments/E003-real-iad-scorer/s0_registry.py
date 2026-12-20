@@ -25,6 +25,8 @@ from repository import RUN_ID, SHA256, run_records, verify_run
 HOST = "gpu41"
 HEADS = ("pointwise", "local", "global")
 ROLES = ("smoke", "train", "design")
+VALIDATION_SCHEMA = "real-iad-s0-validation-v2"
+REPLAY_SCHEMA = "real-iad-s0-validation-replay-v2"
 LAUNCH_FILES = ("request.json", "snapshot.json", "output.log", "monitor.csv", "pip.freeze", "tracked.diff")
 EXCLUDED_PATH = re.compile(r"held[-_]?out|hold[-_]?out|calibration|sealed", re.I)
 CHUNK = re.compile(r"^chunk (\d+) \S+ ([0-9a-f]{64}) ", re.M)
@@ -42,6 +44,7 @@ JOB_COLUMNS = (
     "selection_score", "recall_72", "recall_192", "cell_auroc", "cell_ap",
     "endpoint_model_sha256", "endpoint_logits_sha256", "primary_best_epoch",
     "best_epoch", "best_selection_score", "best_model_sha256", "best_model_uri",
+    "replay_epoch", "legacy_decision_sha256",
 )
 DECISION_COLUMNS = (
     "epoch", "extend", "next_epoch", "relative_threshold", "arm", "run_id",
@@ -93,6 +96,21 @@ def bounded(home, argument):
 
 def parse_options(stage, command):
     options = argparse.ArgumentParser(add_help=False, exit_on_error=False, allow_abbrev=False)
+    require(stage in {"fit4096", "extract4096", "supply", "validation"} and "-m" in command,
+            f"unrecognized S0 launcher stage: {stage}")
+    module = command.index("-m") + 1
+    expected = {"supply": "supply", "validation": "valgate"}.get(stage, f"s0.{stage}")
+    require(module < len(command) and command[module] == expected, f"unexpected launcher module: {command}")
+    arguments = command[module + 1:]
+    if stage == "validation":
+        require(arguments[:1] == ["replay"], f"unexpected validation command: {command}")
+        options.add_argument("--end", required=True, type=int)
+        options.add_argument("--decision-sha256", required=True)
+        values, unknown = options.parse_known_args(arguments[1:])
+        require(not unknown and values.end >= 20 and values.end % 10 == 0
+                and SHA256.fullmatch(values.decision_sha256), f"invalid validation command: {command}")
+        return values
+
     options.add_argument("--cache", required=True, type=Path)
     options.add_argument("--resume", action="store_true")
     if stage == "fit4096":
@@ -118,12 +136,7 @@ def parse_options(stage, command):
             options.add_argument("--left", type=int, required=True)
             options.add_argument("--right", type=int, required=True)
 
-    require(stage in {"fit4096", "extract4096", "supply"} and "-m" in command,
-            f"unrecognized S0 launcher stage: {stage}")
-    module = command.index("-m") + 1
-    require(command[module] == ("supply" if stage == "supply" else f"s0.{stage}"),
-            f"unexpected launcher module: {command}")
-    values, unknown = options.parse_known_args(command[module + 1:])
+    values, unknown = options.parse_known_args(arguments)
     require(not unknown, f"unknown {stage} options: {unknown}")
     for key, value in vars(values).items():
         if key.endswith("_sha256") and value is not None:
@@ -147,11 +160,12 @@ class Job:
     row: dict
     predecessor: tuple[Path, str | None] | None
     resume_target: Path | None
-    cache_target: Path
+    cache_target: Path | None
     parts: dict[int, str]
     train_losses: list[float]
     schedule: str | None = None
     fit_code: str | None = None
+    validation_receipt: dict | None = None
 
 
 def fit_result(home, opts, receipt, row, evidence, model, dataset):
@@ -239,10 +253,10 @@ def launcher(home, folder, exit_payload):
             and type(result["conflict"]) is bool, f"{folder}: invalid launcher identity")
     stage = request["stage"]
     opts = parse_options(stage, request["cmd"])
-    cache = bounded(home, opts.cache)
+    cache = bounded(home, opts.cache) if stage != "validation" else None
     out = bounded(home, opts.out) if stage == "fit4096" else None
     previous = None
-    losses, parts, plan = [], {}, {}
+    losses, parts, plan, replay = [], {}, {}, None
     device = request["device"]
     model = copied_revision(folder, snapshot, "geometry.py", "MODEL_REVISION")
     dataset = copied_revision(folder, snapshot, "manifest.py", "DATASET_REVISION")
@@ -256,7 +270,20 @@ def launcher(home, folder, exit_payload):
                device_conflict=result["conflict"], gpu_index=request["index"], wall_seconds=result["seconds"],
                peak_device_bytes=result["peak_bytes"], job_uri=uri(folder),
                request_sha256=digest(payloads["request.json"]), log_sha256=digest(payloads["output.log"]))
-    if stage == "fit4096":
+    if stage == "validation":
+        target, evaluator = None, "valgate.py"
+        row.update(stage="validation-replay", arm="all", replay_epoch=opts.end,
+                   legacy_decision_sha256=opts.decision_sha256)
+        if exit_code == 0:
+            require(receipt.get("schema") == REPLAY_SCHEMA and receipt.get("epoch") == opts.end
+                    and receipt.get("legacy_sha256") == opts.decision_sha256
+                    and isinstance(receipt.get("heads"), dict) and set(receipt["heads"]) == set(HEADS),
+                    f"{folder}: validation replay receipt differs from launch")
+            replay = receipt
+            item = proof(folder / "output.log", payloads["output.log"])
+            evidence.append(item)
+            row.update(product_uri=item["uri"], product_sha256=item["sha256"])
+    elif stage == "fit4096":
         phase = ("smoke-fit" if opts.smoke else "extension-fit" if opts.extend_from else
                  "control-fit" if opts.adjustment_reason else "main-fit")
         row.update(stage=phase, arm=opts.kind, train_index_sha256=opts.train_sha256,
@@ -316,7 +343,7 @@ def launcher(home, folder, exit_payload):
     cmd = shlex.join(["env", f"CUDA_VISIBLE_DEVICES={device}", f"IVT_GPU={device}", *request["cmd"]])
     record = dict(
         run_id=run_id, experiment_id="E003", status=status,
-        kind="evaluation" if stage == "fit4096" else "inference",
+        kind={"fit4096": "evaluation", "validation": "replay"}.get(stage, "inference"),
         git_commit=request["git"], working_tree_hash=request["source"],
         snapshot_uri=uri(folder / "snapshot.json"), config_hash=row["request_sha256"],
         command=f"cd {shlex.quote(request['cwd'])} && {cmd}", artifact_uri=uri(folder),
@@ -337,9 +364,9 @@ def launcher(home, folder, exit_payload):
             record["metrics"].append(dict(task="real-iad-s0", arm=row["arm"], split=split, name=name,
                                           value=row[name], unit=unit,
                                           source=uri(folder / "output.log")))
-    resume_target = target if opts.resume else None
+    resume_target = target if getattr(opts, "resume", False) else None
     return Job(record, row, previous, resume_target, target, parts, losses,
-               plan.get("schedule_sha256"), plan.get("code_sha256"))
+               plan.get("schedule_sha256"), plan.get("code_sha256"), replay)
 
 
 def scan(home):
@@ -392,7 +419,7 @@ def link(jobs):
             for item in supplies:
                 if item.cache_target == job.cache_target and item.parts.items() <= job.parts.items():
                     parents.append(item.row["run_id"])
-        if row["stage"] != "supply-cache":
+        if job.cache_target is not None and row["stage"] != "supply-cache":
             prior[job.cache_target] = job
         job.record["parent_run_ids"] = list(dict.fromkeys(parents))
         row["parent_run_ids"] = " ".join(job.record["parent_run_ids"])
@@ -460,7 +487,102 @@ def decisions(home, jobs):
     return rows
 
 
-def summary_md(jobs, rows, pending, known):
+def link_replays(jobs, controls):
+    parents = {}
+    for row in controls:
+        key = row["epoch"], row["decision_sha256"]
+        parents.setdefault(key, []).append(row["run_id"])
+    for job in jobs:
+        row = job.row
+        if row["stage"] != "validation-replay":
+            continue
+        runs = parents.get((row["replay_epoch"], row["legacy_decision_sha256"]), [])
+        require(runs or row["status"] == "failed", f"{row['run_id']}: replay lacks completed endpoint parents")
+        job.record["parent_run_ids"] = runs
+        row["parent_run_ids"] = " ".join(runs)
+
+
+def final_projection(home, jobs, controls):
+    formal = bounded(home, home / "formal")
+    final_path = bounded(home, formal / "final.json")
+    if not final_path.is_file():
+        return None
+    final_payload = final_path.read_bytes()
+    final = json_object(final_payload, final_path)
+    if "schema" not in final and "relative_threshold" in final:
+        # Legacy blocks.py final.json was a copy of its own stop decision.
+        return None
+
+    require(final.get("schema") == VALIDATION_SCHEMA and final.get("extend") is False
+            and "next_epoch" in final and final["next_epoch"] is None
+            and controls and final.get("epoch") == controls[-1]["epoch"]
+            and final.get("legacy_sha256") == controls[-1]["decision_sha256"],
+            f"{final_path}: validation final differs from the last verified decision")
+    epoch = final["epoch"]
+    legacy_path = bounded(home, formal / f"decision-{epoch:03d}.json")
+    legacy, legacy_proof = read_locked(legacy_path, final["legacy_sha256"])
+    require(legacy["extend"] is True, f"{legacy_path}: expected a superseded continuation decision")
+
+    replay = final["replay"]
+    replay_job = next((job for job in jobs if job.row["run_id"] == replay["job"]), None)
+    require(replay_job is not None and replay_job.validation_receipt is not None
+            and not replay_job.row["device_conflict"] and replay_job.row["exit_code"] == 0
+            and replay_job.record["evidence"][0]["sha256"] == replay["exit_sha256"]
+            and replay_job.row["replay_epoch"] == epoch
+            and replay_job.row["legacy_decision_sha256"] == legacy_proof["sha256"],
+            f"{final_path}: missing or inconsistent validation replay job")
+    require(isinstance(final.get("heads"), dict) and set(final["heads"]) == set(HEADS),
+            f"{final_path}: expected three validation selections")
+    for head in HEADS:
+        require(replay_job.validation_receipt["heads"][head] == final["heads"][head]["validation_best"],
+                f"{final_path}: {head} checkpoint differs from validation replay")
+
+    from valgate import verify_final
+
+    verify_final(formal, final, legacy)
+    completed = {
+        (job.row["arm"], job.row["product_uri"], job.row["product_sha256"]): job.row["run_id"]
+        for job in jobs if job.row.get("last_epoch") is not None
+    }
+    heads = {}
+    for head in HEADS:
+        selected = final["heads"][head]["validation_best"]
+        directory = bounded(home, selected["directory"])
+        summary_path = bounded(home, directory / "summary.json")
+        summary, fit_summary = read_locked(summary_path, selected["summary_sha256"])
+        run_id = completed.get((head, fit_summary["uri"], fit_summary["sha256"]))
+        row = next((row for row in summary["epochs"] if row["epoch"] == selected["epoch"]), None)
+        require(run_id is not None and row is not None and row["model"]["sha256"] == selected["model_sha256"]
+                and row["validation"]["logits_sha256"] == selected["logits_sha256"],
+                f"{summary_path}: selected checkpoint lacks a matching fit receipt")
+        model_path = bounded(home, directory / row["model"]["file"])
+        logits_path = bounded(home, directory / row["validation"]["logits_file"])
+        heads[head] = dict(
+            epoch=selected["epoch"], loss=selected["loss"], fit_run_id=run_id, fit_summary=fit_summary,
+            model_uri=uri(model_path), model_sha256=selected["model_sha256"],
+            logits_uri=uri(logits_path), logits_sha256=selected["logits_sha256"],
+        )
+
+    projected = dict(
+        schema="real-iad-s0-registry-final-v2", epoch=epoch, extend=False, next_epoch=None,
+        criterion="validation-loss", source=proof(final_path, final_payload), heads=heads,
+        legacy_decision=legacy_proof | dict(extend=True, next_epoch=legacy["next_epoch"],
+                                           disposition="superseded"),
+        replay=dict(run_id=replay["job"], exit=replay_job.record["evidence"][0],
+                    output=replay_job.record["evidence"][1]),
+    )
+    halt_path = bounded(home, home / "logs" / f"validation-halt-{epoch}.json")
+    if halt_path.is_file():
+        halt_payload = halt_path.read_bytes()
+        halt = json_object(halt_payload, halt_path)
+        require(halt.get("event") == "pause-scheduling-only-for-val-loss-revision"
+                and halt.get("endpoint") == epoch and halt.get("job") in replay_job.record["parent_run_ids"],
+                f"{halt_path}: controller halt differs from verified endpoint")
+        projected["controller_halt"] = proof(halt_path, halt_payload)
+    return projected
+
+
+def summary_md(jobs, rows, pending, known, final=None):
     counts = Counter((job.row["stage"], job.row["status"]) for job in jobs)
     stages = sorted({stage for stage, _ in counts})
     passed_smoke = {job.row["arm"] for job in jobs if job.row["stage"] == "smoke-fit" and
@@ -490,9 +612,13 @@ def summary_md(jobs, rows, pending, known):
     if rows:
         last = rows[-1]["epoch"]
         block = [row for row in rows if row["epoch"] == last]
-        lines.append(f"最新共同决策在第 {last} 轮。"
-                     + (f"控制器要求追加至第 {block[0]['next_epoch']} 轮。"
-                        if block[0]["extend"] else "控制器记录了共同停止条件。"))
+        if final:
+            lines.append(f"按原规则复算第 {last} 轮，原判定会追加至第 {block[0]['next_epoch']} 轮。"
+                         "下方保留该续训决策及原对照触发审查。")
+        else:
+            lines.append(f"最新共同决策在第 {last} 轮。"
+                         + (f"控制器要求追加至第 {block[0]['next_epoch']} 轮。"
+                            if block[0]["extend"] else "控制器记录了共同停止条件。"))
         lines.extend(["", "| 打分头 | 后五轮训练损失相对降幅 | 触发续训 |", "| --- | ---: | --- |"])
         for row in block:
             relative = row["relative_drop"]
@@ -509,11 +635,28 @@ def summary_md(jobs, rows, pending, known):
                           f"低学习率触发为{reduced}。"])
     else:
         lines.append("当前快照没有与三条已完成训练记录匹配的共同决策。")
+    if final:
+        lines.extend([
+            "",
+            "## 验证损失终止决策",
+            "",
+            f"三头在第 {final['epoch']} 轮均以退出码 0 完成训练，原控制器按新指令手动停止调度。"
+            "两个连续验证损失窗口确认趋势后停止，训练损失仅用于判断 10／5 轮间隔。",
+            "",
+            "| 打分头 | 选用轮次 | 验证损失 |",
+            "| --- | ---: | ---: |",
+        ])
+        for head in HEADS:
+            row = final["heads"][head]
+            lines.append(f"| {head} | {row['epoch']} | {row['loss']:.9g} |")
+        lines.extend(["", "三头的重放 Run、来源训练 Run、检查点和 logits 的位置及摘要见"
+                      "[终止与选模凭据](final.json)。"])
     lines.extend([
         "",
-        "完整定位、摘要、各头轮末指标与检查点见 [作业表](jobs.csv) 和 [共同决策表](decisions.csv)。"
-        "共同停止和 E002 交付条件见 [S0 执行约定](../../S0-LOCK.md)。",
+        "完整定位、摘要、各头轮末指标与历史检查点见 [作业表](jobs.csv) 和 [共同决策表](decisions.csv)。",
     ])
+    if not final:
+        lines.append("共同停止和 E002 交付条件见 [S0 执行约定](../../S0-LOCK.md)。")
     if pending:
         lines.extend(["", "以下作业尚无完整退出凭据", ""])
         lines.extend(f"- \x60{run_id}\x60" for run_id in pending)
@@ -535,6 +678,8 @@ def export(home, staging):
     jobs, pending = scan(home)
     link(jobs)
     controls = decisions(home, jobs)
+    link_replays(jobs, controls)
+    final = final_projection(home, jobs, controls)
     existing = {record["run_id"]: record for _, record in run_records(ROOT, HERE, "E003")}
     known, new = [], {}
     for job in jobs:
@@ -561,7 +706,10 @@ def export(home, staging):
                                        allow_nan=False) + "\n", encoding="utf-8")
         csv_write(ledger / "jobs.csv", JOB_COLUMNS, [item.row for item in jobs])
         csv_write(ledger / "decisions.csv", DECISION_COLUMNS, controls)
-        (ledger / "README.md").write_text(summary_md(jobs, controls, pending, known), encoding="utf-8")
+        (ledger / "README.md").write_text(summary_md(jobs, controls, pending, known, final), encoding="utf-8")
+        if final:
+            (ledger / "final.json").write_text(json.dumps(final, ensure_ascii=False, sort_keys=True, indent=2,
+                                                        allow_nan=False) + "\n", encoding="utf-8")
         (staging / "install-runs.txt").write_text(
             "".join(f"results/runs/{item}.json\n" for item in install_order), encoding="utf-8"
         )

@@ -20,6 +20,15 @@ from .sources import read_logits
 
 BASELINES = ("uniform", "token_norm")
 ROLES = ("epoch_8", "epoch_20", "primary_best", "cumulative_best", "common_last")
+VALIDATION_ROLE = "validation_best"
+SELECTION_BASIS = {
+    VALIDATION_ROLE: "minimum_design_bce",
+    "epoch_8": "fixed_epoch",
+    "epoch_20": "fixed_epoch",
+    "primary_best": "historical_max_recall",
+    "cumulative_best": "historical_max_recall",
+    "common_last": "last_completed_epoch",
+}
 
 
 def _check_metrics(actual, recorded, where, *, relative=1e-12, absolute=1e-12):
@@ -128,7 +137,7 @@ def _record_metrics(tables, method, epoch, metrics, block_end=None, validation=N
             })
 
 
-def _roles(chain):
+def _roles(chain, validation_final):
     roles = {}
     for head in HEADS:
         first = chain[0][1][head]
@@ -151,11 +160,24 @@ def _roles(chain):
             if extension.summary["primary_best"] != primary_best or extension.summary["extended_best"] != selection:
                 raise ValueError(f"{head} cumulative best disagrees with locked rules at {receipt['epoch']}")
         roles[head] = dict(zip(ROLES, (8, 20, primary["epoch"], selection["epoch"], chain[-1][0]["epoch"]), strict=True))
+        if validation_final is not None:
+            block, record = min(
+                ((heads[head], row) for _, heads in chain for row in heads[head].summary["epochs"]),
+                key=lambda pair: (pair[1]["validation"]["loss"], pair[1]["epoch"]),
+            )
+            best = {
+                "epoch": record["epoch"], "loss": record["validation"]["loss"],
+                "model_sha256": record["model"]["sha256"], "logits_sha256": record["validation"]["logits_sha256"],
+                "summary_sha256": block.hashes["summary"],
+            }
+            if validation_final["heads"][head] != best:
+                raise ValueError(f"{head} validation BCE selection disagrees with certified final record")
+            roles[head][VALIDATION_ROLE] = best["epoch"]
     return roles
 
 
-def _contrasts(roles):
-    for role in ROLES:
+def _contrasts(roles, role_names):
+    for role in role_names:
         chosen = [(head, roles[head][role]) for head in HEADS]
         for left, right in combinations(chosen, 2):
             yield role, left, right
@@ -163,9 +185,12 @@ def _contrasts(roles):
             for baseline in BASELINES:
                 yield role, left, (baseline, None)
     yield "fixed_baselines", ("token_norm", None), ("uniform", None)
+    changes = [("epoch_20", "epoch_8"), ("common_last", "epoch_20"),
+               ("cumulative_best", "primary_best"), ("cumulative_best", "common_last")]
+    if VALIDATION_ROLE in role_names:
+        changes.extend((VALIDATION_ROLE, historical) for historical in ROLES)
     for head in HEADS:
-        for left, right in (("epoch_20", "epoch_8"), ("common_last", "epoch_20"),
-                            ("cumulative_best", "primary_best"), ("cumulative_best", "common_last")):
+        for left, right in changes:
             yield f"{left}_vs_{right}", (head, roles[head][left]), (head, roles[head][right])
 
 
@@ -181,7 +206,7 @@ def _record_retention(tables, scopes, all_counts, total):
 
 
 @torch.no_grad()
-def analyse(cohort, chain):
+def analyse(cohort, chain, *, validation_final=None):
     tables = defaultdict(list)
     split = cohort.split
     positive = _targets(split.coverage, split.categories, split.visibility)
@@ -223,7 +248,7 @@ def analyse(cohort, chain):
         tables["total_resources"].append(_totals(head, [row for row in tables["block_resources"] if row["head"] == head]))
     all_counts = {key: {k: np.array(counts, dtype=np.int64) for k, counts in value.items()}
                   for key, value in all_counts.items()}
-    roles = _roles(chain)
+    roles = _roles(chain, validation_final)
     scopes = [
         draw_scope("visible", split.categories, cohort.objects, total > 0),
         draw_scope("tiny_visible", split.categories, cohort.objects, cohort.tiny),
@@ -231,7 +256,8 @@ def analyse(cohort, chain):
     _record_retention(tables, scopes, all_counts, total)
     validation = {(row["method"], row["epoch"]): row for row in tables["validation"]}
     retention = {(row["scope"], row["method"], row["epoch"], row["budget"]): row for row in tables["retention_macro"]}
-    for role in ROLES:
+    role_names = ROLES if validation_final is None else (VALIDATION_ROLE, *ROLES)
+    for role in role_names:
         for method in (*BASELINES, *HEADS):
             epoch = roles[method][role] if method in roles else None
             metric = validation.get((method, epoch), {})
@@ -239,11 +265,13 @@ def analyse(cohort, chain):
                 for k in BUDGETS:
                     tables["selections"].append({
                         "role": role, "method": method, "epoch": epoch, "scope": scope.name, "budget": k,
+                        **({"selection_basis": SELECTION_BASIS[role] if method in roles else "fixed_baseline"}
+                           if validation_final is not None else {}),
                         **{key: metric.get(key) for key in ("validation_bce", "average_precision", "auroc", "selection_score")},
                         **{key: retention[scope.name, method, epoch, k][key] for key in
                            ("visible_n", "object_n", "effective_categories", "hit_rate", "defect_cell_recall")},
                     })
-    for label, left, right in _contrasts(roles):
+    for label, left, right in _contrasts(roles, role_names):
         for scope in scopes:
             for k in BUDGETS:
                 for row in paired_rows(scope, all_counts[left][k], all_counts[right][k], total):

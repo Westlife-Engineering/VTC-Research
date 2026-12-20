@@ -6,7 +6,7 @@ status: active
 execution_milestone: small-scale-eval-done
 started: '2026-12-19'
 updated: '2026-12-21'
-next_step: 完成 Real-IAD 自动题与计时。S0 三头等轮续训结束后锁定逐格头，在设计组做 E002 三路对照，再按预注册方案独立复核。
+next_step: 完成 Real-IAD 同卡计时与三起点设计组干预。按设计组的功效估计与冻结假设独立复核。
 ---
 
 # 当前决定
@@ -15,9 +15,9 @@ next_step: 完成 Real-IAD 自动题与计时。S0 三头等轮续训结束后�
 
 | 工作 | 已验证的范围 | 后续条件 |
 |---|---|---|
-| [E001](experiments/E001-lightweight-routing/REAL-RUN.md) | [MMAD 下游](experiments/E001-lightweight-routing/results/qa/)与历史工程回看单列。Real-IAD 快检及 [24 类正常库](experiments/E001-lightweight-routing/REALBANK.md)已完成 | 全部自动题、双投影和同卡耗时。先冻结计时校准，再做等时缩图复测。拒收的计时保留原始作业 |
-| [E002](experiments/E002-defect-context/PILOT.md) | 8 图 Uniform 先导，验证路径、重放和 E001 接口 | 设计组在三种起点上比较。复核前冻结方法、假设与功效估计。自动题不足以确认背景干扰或结构保持 |
-| [E003](experiments/E003-real-iad-scorer/S0-LOCK.md) | 128 图冒烟，4,096 训练视角与 512 验证视角。三个头固定 20 轮均完成，按训练损失同步续训 | 保存原始 20 轮和续训分表。只交付最终锁定的逐格头累计最佳给 E002 |
+| [E001](experiments/E001-lightweight-routing/REAL-RUN.md) | [MMAD 下游](experiments/E001-lightweight-routing/results/qa/)与历史工程回看单列。Real-IAD 设计组 566 道自动题、[24 类正常库](experiments/E001-lightweight-routing/REALBANK.md)和缩图计时校准均已完成 | 补齐自然生成墙钟、固定长度及独立分段，检验等时缩图。拒收的计时保留原始作业 |
+| [E002](experiments/E002-defect-context/PILOT.md) | 8 图 Uniform 先导，[图执行等价核对](experiments/E002-defect-context/GRAPH.md)和 S0 检查点重放通过 | 设计组在三种起点上比较。复核前冻结方法、假设与功效估计。自动题不足以确认背景干扰或结构保持 |
+| [E003](experiments/E003-real-iad-scorer/VALGATE.md) | 4,096 训练视角和 512 验证视角。三个头各 140 轮均已完成。验证 BCE 在 3–5 轮附近达到早期低谷，后期在可见缺陷图上升 | 按研究者修订，以验证损失窗口判定停止，最低单点选权重。只交付已核验的逐格头第 4 轮给 E002，原召回率选模另列 |
 
 当前缺少双人独立精标，关系、结构、同图联合正确率和需人工确认的区域缺测。遵循 [S0 范围](experiments/E003-real-iad-scorer/PLAN.md#4小规模-s0-训练与停止条件)，本轮不启动 S1–S3、下游训练验收、中层特征或整类留出评测。E004、E005 保持原安排。
 

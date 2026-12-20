@@ -92,10 +92,11 @@ def main(argv=None):
     if output.exists() or output.is_symlink():
         parser.error("choose a new report directory")
     cohort, chain, evidence = load_chain(runs, args.final_sha256, args.data_lock_sha256)
-    tables, verified = analyse(cohort, chain)
+    validation_final = evidence.get("validation_final")
+    tables, verified = analyse(cohort, chain, validation_final=validation_final)
     files = Path(__file__).parent.glob("*.py")
     provenance = {
-        "schema": "e003-s0-analysis4096-v1",
+        "schema": "e003-s0-analysis4096-v2" if validation_final is not None else "e003-s0-analysis4096-v1",
         "claim_scope": "local-measurement on the frozen design cohort used for model selection",
         **evidence,
         **verified,

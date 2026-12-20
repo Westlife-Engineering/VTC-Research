@@ -2,9 +2,9 @@
 experiment_id: E002
 topic_id: efficient-industrial-vtc
 title: 缺陷、参照和干扰分别怎样改变 MLLM 的答案
-stage: P0 · Uniform 先导已完成
-finding: 8 图 24 问先导已核对首次生成、重放与 E001 原始短集。仍需扩样。
-next_step: 等 S0 同步停训并锁定逐格头后，对照三个起点，再冻结复核方案。
+stage: P0 · 三起点开发诊断
+finding: 8 图 Uniform 先导的 5,085 次读出核对一致。逐格头已按验证损失锁定并重放。
+next_step: 完成三起点的配对问答和匹配审查，冻结功效估计与复核假设。
 ---
 
 # E002 · 缺陷、参照和干扰分别怎样改变 MLLM 的答案

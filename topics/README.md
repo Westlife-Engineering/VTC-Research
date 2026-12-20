@@ -8,7 +8,7 @@
 
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| [工业多任务质检的高效视觉压缩](projects/efficient-industrial-vtc/README.md) | 进行中 | 2026-12-19 | 2026-12-21 | small-scale-eval-done | 完成 Real-IAD 自动题与计时。S0 三头等轮续训结束后锁定逐格头，在设计组做 E002 三路对照，再按预注册方案独立复核。 | [STATUS](projects/efficient-industrial-vtc/STATUS.md) |
+| [工业多任务质检的高效视觉压缩](projects/efficient-industrial-vtc/README.md) | 进行中 | 2026-12-19 | 2026-12-21 | small-scale-eval-done | 完成 Real-IAD 同卡计时与三起点设计组干预。按设计组的功效估计与冻结假设独立复核。 | [STATUS](projects/efficient-industrial-vtc/STATUS.md) |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 待拍板 | 2026-11-30 | 2026-12-12 | bounded-repro-verified | 审查 E008 完整训练卷、硬件与预算；论文提示校准和既有暂缓诊断仍待决定。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
 | [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-20 | bounded-repro-verified | E006 效率补测保留两项缺测。E007、E008 已收尾归档。待研究者定：独立批次（未参与挑选的图）的质量复验，原始分辨率下的第二轮可选对照（固定 192 行预算、覆盖邻域放大、P61 低侧 16 窗），以及正常库检索优化。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 

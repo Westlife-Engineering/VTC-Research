@@ -11,7 +11,7 @@ from matplotlib.lines import Line2D
 
 from blocks import MIN_DROP
 
-from .report import BASELINES, HEADS
+from .report import BASELINES, HEADS, VALIDATION_ROLE
 
 
 COLORS = {
@@ -34,7 +34,7 @@ def _style(ax, xlabel=None, ylabel=None):
         ax.set_ylabel(ylabel)
 
 
-def _legend(fig, baseline=()):
+def _legend(fig, baseline=(), *, extras=(), loc="outside upper center"):
     handles = [
         Line2D([], [], color=COLORS[head], marker=MARKERS[head], label=LABELS[head], linewidth=1.15, markersize=4)
         for head in HEADS
@@ -43,10 +43,11 @@ def _legend(fig, baseline=()):
         Line2D([], [], color=COLORS[name], label=LABELS[name], linestyle="--", linewidth=1)
         for name in baseline
     ]
-    fig.legend(handles=handles, loc="outside upper center", ncols=len(handles), frameon=False, fontsize=8)
+    handles.extend(extras)
+    fig.legend(handles=handles, loc=loc, ncols=len(handles), frameon=False, fontsize=8)
 
 
-def _series(ax, rows, field, *, sparse=False, linestyle="-"):
+def _series(ax, rows, field, *, sparse=False, linestyle="-", mark_dense=True):
     ends = []
     for head in HEADS:
         series = sorted((row["epoch"], row[field]) for row in rows
@@ -58,7 +59,8 @@ def _series(ax, rows, field, *, sparse=False, linestyle="-"):
         marker = MARKERS[head]
         primary = [pair for pair in series if not sparse or pair[0] <= 20]
         if primary:
-            ax.plot(*zip(*primary), color=color, marker=marker, markersize=3, linewidth=1.15, linestyle=linestyle)
+            ax.plot(*zip(*primary), color=color, marker=marker if mark_dense else None, markersize=3,
+                    linewidth=1.15, linestyle=linestyle)
         if sparse:
             extension = [pair for pair in series if pair[0] > 20]
             if extension:
@@ -96,6 +98,48 @@ def _optimization(folder, tables):
     _save(fig, folder, "optimization")
 
 
+def _loss_curves(folder, tables):
+    training = tables["training"]
+    design = tables["validation"]
+    selected = {
+        (row["method"], row["epoch"]): row["validation_bce"]
+        for row in tables["selections"] if row["role"] == VALIDATION_ROLE and row["method"] in HEADS
+    }
+    end = max(row["epoch"] for row in training)
+    fig, axes = plt.subplots(2, 2, figsize=(9.6, 5.2), layout="constrained", sharex="col")
+    for column, limit in enumerate((20, end)):
+        local_design = [row for row in design if row["epoch"] is not None and row["epoch"] <= limit]
+        local_training = [row for row in training if row["epoch"] <= limit]
+        design_ax, train_ax = axes[:, column]
+        _series(design_ax, local_design, "validation_bce", sparse=True)
+        _series(train_ax, local_training, "train_loss", mark_dense=False)
+        for (head, epoch), loss in selected.items():
+            if epoch <= limit:
+                design_ax.plot(epoch, loss, marker=MARKERS[head], color=COLORS[head], markerfacecolor="white",
+                               markeredgewidth=1.3, markersize=7, linestyle="none", zorder=5)
+        # A shared optimum can be labeled once without covering the three loss curves.
+        best_epochs = {epoch for _, epoch in selected}
+        if column == 0 and len(best_epochs) == 1:
+            epoch = next(iter(best_epochs))
+            if epoch <= limit:
+                design_ax.axvline(epoch, linestyle=":", linewidth=.75, color="#888888", zorder=0)
+                design_ax.annotate(f"Epoch {epoch}", (epoch, .96), xycoords=("data", "axes fraction"),
+                                   xytext=(5, 0), textcoords="offset points", va="top", color="#444444", fontsize=8)
+        _style(design_ax, ylabel="Design BCE")
+        _style(train_ax, "Epoch", "Training BCE")
+        design_ax.set_title("Dense validation · epochs 1–20" if column == 0 else f"Full record · epochs 1–{end}",
+                            loc="left", fontsize=10, fontweight="bold")
+        if column == 0:
+            train_ax.set_xticks([1, 4, 8, 12, 16, 20])
+        else:
+            train_ax.set_xticks([1, *range(20, end + 1, 20), *([end] if end % 20 else [])])
+        train_ax.set_xlim(.5, limit + max(.5, .018 * limit))
+    best = Line2D([], [], color="#444444", marker="o", markerfacecolor="white", markeredgewidth=1.3,
+                  markersize=6, linestyle="none", label="Lowest design BCE")
+    _legend(fig, extras=(best,), loc="outside lower center")
+    _save(fig, folder, "loss_curves")
+
+
 def _curves(folder, tables):
     fig, axes = plt.subplots(2, 3, figsize=(11, 5.4), layout="constrained")
     for ax, field, label in zip(axes[:, 0], ("average_precision", "auroc"), ("Cell AP", "Cell AUROC"), strict=True):
@@ -130,13 +174,13 @@ def _maxima(folder, tables):
     _save(fig, folder, "normal_image_maxima")
 
 
-def _paired(folder, tables):
+def _paired(folder, tables, role):
     fig, axes = plt.subplots(2, 2, figsize=(9, 5.3), layout="constrained", sharey=True, sharex=True)
     labels = [f"{LABELS[head]} − {LABELS[base]}" for head in HEADS for base in BASELINES]
     for i, scope in enumerate(("visible", "tiny_visible")):
         for j, budget in enumerate((72, 192)):
             ax = axes[i, j]
-            rows = [row for row in tables[f"paired_macro_{scope}"] if row["comparison"] == "cumulative_best"
+            rows = [row for row in tables[f"paired_macro_{scope}"] if row["comparison"] == role
                     and row["right_method"] in BASELINES and row["budget"] == budget]
             ax.axvline(0, color="#888888", linewidth=.7)
             usable = bool(rows and rows[0]["effective_categories"])
@@ -162,7 +206,7 @@ def _paired(folder, tables):
     handles = [Line2D([], [], color=color, marker=marker, label=label, markersize=4)
                for color, marker, label in (("#333333", "o", "Hit rate"), ("#0072B2", "s", "Defect-cell recall"))]
     fig.legend(handles=handles, loc="outside upper center", ncols=2, frameon=False, fontsize=8)
-    _save(fig, folder, "cumulative_best_paired")
+    _save(fig, folder, f"{role}_paired")
 
 
 def figures(folder, tables):
@@ -170,4 +214,7 @@ def figures(folder, tables):
         _optimization(folder, tables)
         _curves(folder, tables)
         _maxima(folder, tables)
-        _paired(folder, tables)
+        has_validation_best = any(row["role"] == VALIDATION_ROLE for row in tables["selections"])
+        if has_validation_best:
+            _loss_curves(folder, tables)
+        _paired(folder, tables, VALIDATION_ROLE if has_validation_best else "cumulative_best")
