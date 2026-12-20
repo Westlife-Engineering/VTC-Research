@@ -2,7 +2,7 @@
 
 [实验计划 §1–3](PLAN.md) · [共用评估协议 §2.4 与 §3](../MLLM-EVALUATION.md) · [配对计分](EFFECTS.md)
 
-2026-12-21 · Tier 3 CPU 验证仅使用 Uniform 开发先导的成功收据。正式验收定容为 `insufficient-evidence`。
+2026-12-21 · Tier 3 CPU 验证先用 Uniform，再扩到三起点的开发先导。正式验收定容为 `insufficient-evidence`。
 
 ## 输入与输出
 
@@ -99,3 +99,23 @@ cd "$E2"
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 taskset -c 108-109 "$PY" -B -m unittest discover -s tests -p 'test_power*.py' -v
 ```
+
+## 四格共同抽样
+
+[主要方向](review_hypotheses.json)要求同一批 VisionSelector 和逐格 S0 两个预算的四个严格定位区间同向。逐格规划只能给出各自概率。为保留同件物品在四种配置中的相关性，[联合程序](diagnostics/power_primary.py)从设计组回执重建实物 × 四格的差值和资格矩阵。每次在类别内按实物共同重抽，外层 256 次，内层每次 2,000 次。各格共享该实物的重复次数，是否可比各自判断。种子基数 421024，在原配额、每类 4、8、16、32、64、128 件情景分别派生。与原配额完全相同的情景只算一次。单列的可用区间、经验方向与 −5 点结果须逐项复现独立运行的全干预功效表。
+
+`estimate`。将各配额的经验分布各自去中心，假设各格真实差均为 −5 个百分点。该值是设定的真值，不能与原点估计相加。统计四个区间在同一次抽样中都非退化且上界小于零的比例。规划内层重抽会使合格实物数浮动，正式效果区间则固定各类别已有的合格数。该近似用于估计等规模下一批的检测条件，不推断两批独立，也不把四个边际概率相乘。所有外层模拟均计入分母。给出可判区间率、各类至少两件的概率、可识别变化、边际与联合概率及 Wilson 95% 蒙特卡洛区间。若没有可用区间，单独报告原因，不能据此判定真实效应为零。80% 只作定容参考。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
+p="$IVT_RUNS/E002/analysis"
+taskset -c 90-92 "$PY" -B -m diagnostics.power_primary \
+  --runs "$p/design.runs" --e001-runs "$IVT_RUNS/E001/scoring/design-v1-runs.txt" \
+  --power "$p/design-power/evidence.json" --sha256 "$power_sha" --scope all \
+  --final-sha256 1c7644a088b819288b5350810f60edbe68c4a705fa7aa93efb1510682b893e67 \
+  --output "$p/design-primary-power.json"
+```
+
+`power_sha` 取全设计组功效证据登记值。先导复算将上面的输入依次替换为 `design-quick.runs`、同一 E001 清单和 `quick3-power/evidence.json`（`7f7e7d01be475c10032513c57b25528bc7c18fcd71550e4f690170d3492728bf`），指定 `--scope quick`，输出 `quick3-primary-v2.json`（`fb5a14e69b031db8308619ef717fb40e5d4d3fb29aa0d1d4bffa8bae18f7c76b`）。先导每类仅一件可见图，四格均无可用区间。独立合成检查另用 48 件、12 类、四格资格不同的夹具，四格联合与嵌入六列的逐项边际相符。

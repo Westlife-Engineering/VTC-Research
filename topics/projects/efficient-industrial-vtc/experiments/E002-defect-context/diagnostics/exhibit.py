@@ -181,7 +181,7 @@ def effect_table(out, name, row, obj, population):
           or obj['stable'] is not None and obj['stable']['n'] == kept, 'Missing sensitivity estimate')
     meta = subset(row, STRATA + CONTRAST) | scope_info(row)
     meta.update(subset=population, terms=row['terms'], eligible=obj['eligible'],
-                missing_truth=obj.get('missing_truth', 0), missing_initial=obj['missing_initial'],
+                missing_truth=obj.get('missing_truth'), missing_initial=obj['missing_initial'],
                 first_n=first['n'], stable_n=obj['stable_n'], sensitivity_n=kept,
                 missing_replay=obj.get('missing_replay_n'), unstable=obj.get('unstable_n'))
     for phase in ('first', 'stable'):

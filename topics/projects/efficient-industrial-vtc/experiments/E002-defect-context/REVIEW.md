@@ -14,10 +14,14 @@
     "selection": {"path": "/run/E002/analysis/design/evidence.json", "sha256": "<design-evidence-sha256>"},
     "matchcheck": {"path": "/run/E002/analysis/design-tight/evidence.json", "sha256": "<matching-evidence-sha256>"},
     "power": {"path": "/run/E002/analysis/design-power/evidence.json", "sha256": "<power-evidence-sha256>"},
-    "timing_source": {"path": "/run/E001/scoring/wall-time/summary.json", "sha256": "<design-timing-sha256>"},
+    "timing_source": {"path": "/run/E001/scoring/wall-planning/summary.json", "sha256": "<design-timing-sha256>"},
     "timing_power": {"path": "/run/E001/scoring/time-power/summary.json", "sha256": "<timing-power-sha256>"},
     "training": {"path": "/run/E003/real-s0/formal/final.json", "sha256": "<training-final-sha256>"},
-    "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"}
+    "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"},
+    "criteria": {"path": "/src/E002-defect-context/review_hypotheses.json", "sha256": "<criteria-sha256>"},
+    "decision_program": {"path": "/src/E002-defect-context/diagnostics/primary_summary.py", "sha256": "<code-sha256>"},
+    "primary_summary": {"path": "/run/E002/analysis/design-maincheck/summary.json", "sha256": "<deletion-and-background-sha256>"},
+    "joint_planning": {"path": "/run/E002/analysis/design-primary-power.json", "sha256": "<planning-sha256>"}
   },
   "selectors": ["uniform", "visionselector", "s0"],
   "hypotheses": [
@@ -64,3 +68,28 @@ taskset -c 97-99 "$PY" -B -m diagnostics.review sample \
 CLI 打印 `summary_sha256`、实际二类图量和配对缺额。将 `summary_sha256` 作为 `Panel(REVIEW_ROOT, review_sha)` 的第二参数和 `editplan.build(..., review_sha=review_sha)` 的关键字参数。用 `scope=all` 按对分片，按实际配对数选择分片数。无配对时只记录缺额。`summary.json` 登记 `role=sealed-review`、原角色、预锁定摘要、各类实际分母、机位与面积层分布、题型和控制缺口、输入和输出摘要。锁 `summary.json` 时连带锁定随目录保存的预锁定文件。下游接口沿用 [设计题单](QUESTIONS.md#运行和接口) 的 `design_images.jsonl`、`design_pairs.jsonl`、题目与控制文件命名，视角行的 `role` 为 `sealed-review`。本组只发布完整复核批次及自动题材料。
 
 原图、掩码和标签保留在独立运行目录。推理请求保持设计组的输入白名单，只有题号、题型、提示和匿名图路径，控制请求另含控制变体。类型代码冲突、60% 象限判据未达到、换图真值缺口和结构真值缺项按原题单规则登记。分母以冻结后的实际合格图和配对为准。
+
+## 2026-12-21 判据与复算
+
+[六项判据](review_hypotheses.json)在看过开发先导四对、E001 自动题和 S0 验证结果之后、192 件干预汇总和封存复核取样之前指定。先导属于设计组，随全组只计一次。设计组仍有探索性。唯一主要方向是删除已选缺陷格 D 对可见图严格定位的影响。依次按 VisionSelector 192、72 及逐格 S0 192、72 报告四格。两批分别判定四格合取，跨批要求两批都通过同一方向。每批各格合格实物可以不同。单格 95% 区间是边际区间，不能解读为八个同时覆盖的置信区间。其他方向用于解释，不以最有利的算子替补主对比。
+
+`hypotheses` 直接取判据 JSON 内容，`criteria` 另绑定该文件原字节。预锁定还绑定主汇总程序、设计组主汇总及[四格规划](POWER.md#四格共同抽样)。`power_primary.py` 随所有 `power*.py` 一起校验。时延定容输入取事先约定的 16 个末位投影目标，不纳入随后完成的投影、缩图和分段诊断。主计时结束要逐对回核定容样本。
+
+从 E002 目录复算，`effects_sha` 和 `match_sha` 分别取登记的效果与较严匹配 `evidence.json` 摘要。复核批替换相应两个输入及输出名，不复估功效。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
+p="$IVT_RUNS/E002/analysis"
+taskset -c 108-110 "$PY" -B -m diagnostics.primary_summary \
+  --effects "$p/design" --sha256 "$effects_sha" \
+  --match "$p/design-tight" --match-sha256 "$match_sha" \
+  --output "$p/design-maincheck"
+```
+
+`primary` 给出视角数、三种子编辑资格、缺题、可比数、稳定数、三种子平均的改对和改错数、主区间、稳定及较严匹配点值。改对和改错可为三分之一的倍数。效应为目标减匹配，原始单位 0–1。`primary-classes` 显示零、一和多件的来源，`primary-matching` 按实际交换量和其余编辑范围给出残差。`background-coverage` 列全 3 × 2 × 2 × 2 格，无共同对比、无完整读出和无稳定读出分别登记。定长合并行不再累加进各精确范围。`background-groups` 按同家族、起点、K、题型、实际范围、阶段对接两批，跨批取键的并集，缺行按缺测。初答与稳定完全相同时共用初答行，稳定数为零时不推断。分层范围未在两批同时出现时不判断重复。
+
+独立复核发现，最初实现把未清点的缺真值填成零，且有编辑资格但全缺该题时可能报错。现按名册核对编辑覆盖，再从编辑数减有题数得到缺口，与较严匹配记录交叉核对。原通用导出未核算的缺真值留空。合成夹具复查有 1 件可编辑、1 件缺定位真值和 0 件可比，结果不填零效应。三起点先导用 `design-quick`（`9231ab17e0b70bb03be819fa4939deb65e5da0f91f675d7d09e7dd05d43ec918`）和 `quick3-match`（`5076e04be1e01bd9e631a978c6dd502bd5b2d19c5a385b4eaee6db8b3e6aaf79`）复算，`quick3-maincheck-v4/summary.json` 为 `d2491e9eeb5ac429af31e4c1a2fd90af8923df74093d87fad0523bbec8353197`。覆盖四对，名册冻结共 96 对，先导四格均无可判区间。
+
+设计组 Full 控制来自 E001 的三变体严格读出，复核组来自 [E002 Full 对照](CONTROLS.md)。换图原目标与新目标须可区分，重排只看原答对且正确字母已换位的可见题。任一规定分母为零记缺测。其余换图和重排只给计数筛查，并列无效数。所有比较仅涉及现有自动题。
