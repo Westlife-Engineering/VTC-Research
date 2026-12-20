@@ -10,8 +10,9 @@ from unittest.mock import patch
 from ivt.spec import BASELINE, E1, ROOT, digest, sha
 from real_eval import registry
 from real_eval.registry_receipts import (
-    ARCHIVE, CATALOG_SHA, DESIGN_SHA, EXPERIMENTS, GRAPH_COUNTS, LOCK_SHA, REVISION,
-    TIMING_SCHEMA, load_job,
+    ARCHIVE, AUX_CAL, AUX_HOST, AUX_NAMESPACES, CATALOG_SHA, DESIGN_SHA, EPOCH_ARMS, EPOCH_PROBE,
+    EPOCH_SCHEMA, EXPERIMENTS, GRAPH_COUNTS, LOCK_SHA, RESIDUAL, RESIDUAL_SCHEMA, REVISION, S0_FINAL,
+    TIMING_SCHEMA, load_job, uri,
 )
 
 
@@ -64,16 +65,23 @@ class RealRegistryTest(unittest.TestCase):
     def job(self, module, args=(), *, tag="test"):
         self.count += 1
         experiment = "E002" if module.startswith("diagnostics.") else "E001"
+        namespace = AUX_NAMESPACES.get(module, experiment)
         run_id = f"20261220T160000Z-gpu41-{self.count:032x}"
-        folder = self.root / experiment / "real-jobs" / run_id
+        folder = self.root / namespace / "real-jobs" / run_id
         source = EXPERIMENTS[experiment] / (module.replace(".", "/") + ".py")
         snapshot = dict(self.pins)
-        for path in set((E1 / "real_eval/job.py", source)):
+        paths = {E1 / "real_eval/job.py", source}
+        if module in AUX_NAMESPACES:
+            paths.update(source.with_name(name) for name in ("editplan.py", "runner.py", "operators.py",
+                                                           "graph_b1.py", "accelerated.py", "epoch_io.py", "residual.py"))
+            e3 = E1.parent / "E003-real-iad-scorer"
+            paths.update(e3 / name for name in ("valgate.py", "s0/fit4096.py", "s0/head.py"))
+        for path in paths:
             rel = path.relative_to(ROOT).as_posix()
             snapshot[rel] = write(folder / "source" / rel, rel.encode())
         save(folder / "snapshot.json", snapshot)
         save(folder / "request.json", request := dict(
-            run_id=run_id, experiment=experiment, git="a" * 40, source=digest(snapshot), cwd=str(E1),
+            run_id=run_id, experiment=namespace, git="a" * 40, source=digest(snapshot), cwd=str(E1),
             tag=tag, index=1, device="GPU-1234abcd", start=1797782400.0 + 10 * self.count,
             module=module, cmd=["taskset", "-c", "16-23", "/python", "-B", "-u", "-m", module, *args]))
         for name in ("tracked.diff", "output.log", "monitor.csv"):
@@ -208,6 +216,124 @@ class RealRegistryTest(unittest.TestCase):
         job.close()
         with self.assertRaisesRegex(ValueError, "prelock_sha256"):
             job.check()
+
+    def test_auxiliary_namespaces_and_failed_attempt_parent(self):
+        residual = self.job(RESIDUAL, ["run", "local", "--verified-graph"], tag="quick-local")
+        epoch = self.job(EPOCH_PROBE, ["run", "--first-pair", "4", "--last-pair", "5"], tag="pairs-04-05")
+        residual.close(rc=1)
+        epoch.close(rc=1, conflict=True)
+        retry = self.job(EPOCH_PROBE, ["run", "--first-pair", "4", "--last-pair", "5"], tag="pairs-04-05")
+        save(retry.folder / "output/protocol.json", {"partial": True})
+        retry.close(rc=1)
+        listing = self.temp / "explicit.runs"
+        write(listing, (f"{residual.folder}/output\n{epoch.folder}\n{retry.folder} {epoch.folder.name}\n").encode())
+        spec = registry.run_list(self.root, f"E002={listing}")
+        out = self.temp / "stage"
+        with patch.object(registry, "experiments", return_value={}):
+            self.assertEqual(registry.preserve(self.root, out, spec, {}), (3, 0))
+        run_dir = out / EXPERIMENTS["E002"].relative_to(ROOT) / "results/runs"
+        rows = {path.stem: registry.read_object(path) for path in run_dir.glob("*.json")}
+        self.assertTrue(all(row["experiment_id"] == "E002" and row["status"] == "failed" for row in rows.values()))
+        self.assertEqual(rows[residual.folder.name]["acceptance"]["head"], "local")
+        record = rows[retry.folder.name]
+        self.assertEqual(record["acceptance"]["pairs"], [4, 5])
+        self.assertEqual(record["parent_run_ids"], [epoch.folder.name])
+        self.assertEqual(registry.hash_in(record, "output/protocol.json"), sha(retry.folder / "output/protocol.json"))
+        write(listing, (epoch.folder.name + "\n").encode())
+        self.assertEqual(registry.run_list(self.root, f"E002/epoch-design={listing}"),
+                         {("E002/epoch-design", epoch.folder.name): ()})
+        write(listing, (str(epoch.folder) + "\n").encode())
+        with self.assertRaisesRegex(ValueError, "outside the explicit"):
+            registry.run_list(self.root, f"E002/residual-design={listing}")
+
+    def test_epoch_shard_uses_command_range_graph_and_linked_view_receipts(self):
+        job = self.job(EPOCH_PROBE, ["run", "--first-pair", "4", "--last-pair", "5"], tag="pairs-04-05")
+        diag = (EXPERIMENTS["E002"] / "diagnostics").relative_to(ROOT)
+        graph = dict(job="20261220T160000Z-gpu41-" + "a" * 32, exit_sha256="b" * 64, validation_sha256="c" * 64,
+                     engine_sha256=job.snapshot[str(diag / "graph_b1.py")],
+                     adapter_sha256=job.snapshot[str(diag / "accelerated.py")])
+        names = ["private-normal", "private-visible"]
+        protocol = dict(schema=EPOCH_SCHEMA, pairs=[4, 5], scope="all", role="design", projection="last",
+                        sealed=False, cohort_sha256=DESIGN_SHA, host_sha256=AUX_HOST, calibration_sha256=AUX_CAL,
+                        threshold=-0.8750000298023224, band=0.0, final_sha256=S0_FINAL, names=names, graph=graph,
+                        model_revision=BASELINE, dataset_revision=REVISION, edge=672, grid=[24, 24], repeats=3,
+                        checkpoints={key: {} for key in registry.EPOCH_CHECKPOINTS}, arms=EPOCH_ARMS)
+        protocol_path = job.folder / "output/protocol.json"
+        views = []
+        for i, view_id in enumerate(names):
+            name = digest(view_id)[:32] + "-epoch.json.gz"
+            path = job.folder / "output" / name
+            artifact = dict(name=name, sha256=write(path), bytes=path.stat().st_size)
+            view = dict(view_id=view_id, questions=3, initial=75, repeats=0, uncached=0, artifact=artifact)
+            views.append(view)
+            save(job.folder / "output" / f"view-{i:03d}.json", view)
+        summary_path = job.folder / "output/summary.json"
+        summary = dict(schema=EPOCH_SCHEMA, protocol_sha256=save(protocol_path, protocol), images=views,
+                       graph=dict(routes=dict(graph=150), eager_layouts=[["binary", 52, 72]], peak_device_bytes=100),
+                       peak_allocated=90, peak_reserved=100)
+        save(summary_path, summary)
+        job.close()
+        record = job.check()
+        self.assertEqual(record["status"], "passed")
+        self.assertEqual(record["acceptance"]["counts"]["initial"], 150)
+        self.assertEqual(record["acceptance"]["graph_proof"], graph)
+        self.assertNotIn("private-normal", json.dumps(record))
+        save(summary_path, dict(summary, protocol_sha256=save(protocol_path, dict(protocol, pairs=[5, 6]))))
+        job.close()
+        with self.assertRaisesRegex(ValueError, "epoch shard"):
+            job.check()
+        save(protocol_path, protocol)
+        save(summary_path, summary)
+        job.close()
+        write(path, b"same-byte!")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            job.check()
+
+    def test_residual_binds_original_fit_and_replay(self):
+        launcher = self.job(RESIDUAL, ["run", "local"], tag="quick-local")
+        formal = self.root / "E003/real-s0/formal"
+        fit_path = formal / "epoch-020/local/summary.json"
+        fit_sha = save(fit_path, dict(last=20, outcome="passed", run_sha256="a" * 64))
+        winner = dict(epoch=4, loss=0.125, model_sha256="b" * 64, summary_sha256=fit_sha,
+                      run_sha256="a" * 64, directory=str(fit_path.parent))
+        replay = dict(job="E003-replay", exit_sha256="c" * 64)
+        final_sha = save(formal / "final.json", dict(schema="real-iad-s0-validation-v2", epoch=140, extend=False,
+                                                     next_epoch=None, replay=replay, heads={"local": {"validation_best": winner}}))
+        known = {replay["job"]: dict(experiment_id="E003", kind="replay", status="passed",
+                    evidence=[dict(uri="ssh://gpu41/replay/exit.json", sha256=replay["exit_sha256"])]),
+                 "E003-fit": dict(experiment_id="E003", kind="evaluation", status="passed",
+                    evidence=[dict(uri=uri(fit_path), sha256=fit_sha)])}
+        checkpoint = {key: winner[key] for key in ("epoch", "loss", "model_sha256", "summary_sha256")}
+        checkpoint.update(head="local", end=140, choice="validation_best", final_sha256=S0_FINAL, replay=replay)
+        names = [f"view-{index}" for index in range(8)]
+        protocol = dict(names=names, checkpoint=checkpoint, editor_slot="s0", schema=RESIDUAL_SCHEMA,
+                        role="design", scope="quick", projection="last", cohort_sha256=DESIGN_SHA,
+                        host_sha256=AUX_HOST, calibration_sha256=AUX_CAL, threshold=-0.8750000298023224, band=0.0,
+                        graph=None)
+        folder = launcher.folder / "output"
+        views = []
+        for index, name in enumerate(names):
+            artifacts = []
+            for kind in ("plan", "binary", "location", "type"):
+                path = folder / f"{digest(name)[:32]}-{kind}.json.gz"
+                artifacts.append(dict(name=path.name, sha256=write(path), bytes=path.stat().st_size))
+            view = dict(view_id=name, questions=3, paths=4, initial=12, repeats=3, uncached=4, artifacts=artifacts)
+            views.append(view)
+            save(folder / f"view-{index:03d}.json", view)
+        save(folder / "summary.json", dict(protocol_sha256=save(folder / "protocol.json", protocol),
+             schema=RESIDUAL_SCHEMA, images=views, peak_allocated=90, peak_reserved=100, graph=None))
+        launcher.close()
+        job, record = launcher.open(), launcher.check()
+        self.assertEqual(record["status"], "passed")
+        parents = set()
+        with patch.object(registry, "S0_FINAL", final_sha):
+            registry.bind_auxiliary_s0(self.root, job, record, known, parents)
+            self.assertEqual(parents, {replay["job"], "E003-fit"})
+            with self.assertRaisesRegex(ValueError, "registered fit"):
+                registry.bind_auxiliary_s0(self.root, job, record, {replay["job"]: known[replay["job"]]}, set())
+            record["acceptance"]["checkpoint"]["model_sha256"] = "e" * 64
+            with self.assertRaisesRegex(ValueError, "frozen local winner"):
+                registry.bind_auxiliary_s0(self.root, job, record, known, set())
 
     def timing_plan(self, name, ident):
         path = self.root / "E001/time" / name

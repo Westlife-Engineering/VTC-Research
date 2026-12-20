@@ -14,6 +14,10 @@ from ivt.spec import BASELINE, E1, ROOT, digest, sha
 
 E2 = E1.parent / "E002-defect-context"
 EXPERIMENTS = {"E001": E1, "E002": E2}
+RESIDUAL = "diagnostics.residual"
+EPOCH_PROBE = "diagnostics.epoch_probe"
+AUX_NAMESPACES = {RESIDUAL: "E002/residual-design", EPOCH_PROBE: "E002/epoch-design"}
+JOB_NAMESPACES = {*EXPERIMENTS, *AUX_NAMESPACES.values()}
 MODULES = {
     "real_eval.quality": ("E001", "inference", "REAL-RUN.md"),
     "real_eval.timing": ("E001", "evaluation", "REALTIME.md"),
@@ -21,6 +25,8 @@ MODULES = {
     "diagnostics.runner": ("E002", "inference", "PILOT.md"),
     "diagnostics.controls": ("E002", "inference", "CONTROLS.md"),
     "diagnostics.graph_b1": ("E002", "evaluation", "GRAPH.md"),
+    RESIDUAL: ("E002", "inference", "RESIDUAL.md"),
+    EPOCH_PROBE: ("E002", "inference", "EPOCH-RUN.md"),
 }
 REPO_URL = "https://github.com/Westlife-Engineering/VTC-Research"
 REVISION = "6713deac4c5fb286c2139b2d674258a25af5ddde"
@@ -36,6 +42,18 @@ BANK_LINE = re.compile(
 TIMING_SCHEMA = "realiad-e001-timing-v1"
 GRAPH_COUNTS = dict(initial=2805, repeat=2256, uncached=24)
 ARCHIVE = "bank.safetensors"
+S0_FINAL = "1c7644a088b819288b5350810f60edbe68c4a705fa7aa93efb1510682b893e67"
+AUX_CAL = "3ab65ab2c575d1b63607988017c2f3abe38bbd43bd711b6010fcbcd054097146"
+AUX_HOST = "efb8160a5a8f4d3973d95e8664c75e38405967f8fa9968aabb8550c0b638da09"
+RESIDUAL_SCHEMA = "e002-design-quick-residual-v1"
+EPOCH_SCHEMA = "e002-design-mllm-checkpoint-v1"
+EPOCH_PAIRS = 96
+EPOCH_ARMS = [["full", 0, 1]]
+EPOCH_CHECKPOINTS = {}
+for head, recall in (("pointwise", 7), ("local", 7), ("global", 9)):
+    for epoch, choice in ((4, "validation_best"), (recall, "recall_best"), (20, "epoch_20"), (140, "terminal")):
+        EPOCH_CHECKPOINTS[f"{head}-{epoch:03d}"] = (head, epoch, choice, 20 if epoch <= 20 else 140)
+        EPOCH_ARMS.extend([[head, epoch, 3], [head, epoch, 8]])
 
 
 def require(condition, message):
@@ -123,7 +141,7 @@ class Job:
 
     @property
     def source(self):
-        experiment = EXPERIMENTS[self.request["experiment"]]
+        experiment = EXPERIMENTS[MODULES[self.module][0]]
         return (experiment / (self.module.replace(".", "/") + ".py")).relative_to(ROOT).as_posix()
 
     @property
@@ -134,16 +152,31 @@ class Job:
         return "cd " + shlex.quote(q["cwd"]) + " && env " + shlex.join([*env, *q["cmd"]])
 
 
-def load_job(root, experiment, run_id):
-    require(experiment in EXPERIMENTS and RUN_ID.fullmatch(run_id), f"invalid Real-IAD Run {run_id}")
-    folder = path_below(root, f"{experiment}/real-jobs/{run_id}")
+def auxiliary_request(job):
+    args = job.request["cmd"][job.request["cmd"].index("-m") + 2:]
+    tag = job.request["tag"]
+    if job.module == RESIDUAL:
+        require(len(args) >= 2 and args[0] == "run" and args[1] in ("local", "global")
+                and args[2:] in ([], ["--verified-graph"]) and tag == f"quick-{args[1]}",
+                f"invalid residual launcher request for {job.run_id}")
+        return dict(role="design", scope="quick", head=args[1], verified_graph=bool(args[2:]))
+    first, last = int(option(args, "--first-pair", "-1")), int(option(args, "--last-pair", "-1"))
+    require(0 <= first < last <= EPOCH_PAIRS and args == ["run", "--first-pair", str(first), "--last-pair", str(last)]
+            and tag == f"pairs-{first:02d}-{last:02d}", f"invalid epoch launcher request for {job.run_id}")
+    return dict(role="design", scope="all", pairs=[first, last], verified_graph=True)
+
+
+def load_job(root, namespace, run_id):
+    require(namespace in JOB_NAMESPACES and RUN_ID.fullmatch(run_id), f"invalid Real-IAD Run {run_id}")
+    folder = path_below(root, f"{namespace}/real-jobs/{run_id}")
     request = read_object(path_below(folder, "request.json"))
     exit_file = path_below(folder, "exit.json")
     require(exit_file.is_file(), f"launcher exit receipt absent for {run_id}")
     closed = read_object(exit_file)
     module = request["module"]
-    require(module in MODULES and MODULES[module][0] == experiment, f"unsupported module {module}")
-    require(request["run_id"] == closed["run_id"] == run_id and request["experiment"] == experiment,
+    require(module in MODULES and AUX_NAMESPACES.get(module, MODULES[module][0]) == namespace,
+            f"unsupported module {module} for launcher namespace {namespace}")
+    require(request["run_id"] == closed["run_id"] == run_id and request["experiment"] == namespace,
             f"launcher identity mismatch for {run_id}")
     cmd = request["cmd"]
     require(isinstance(cmd, list) and all(isinstance(part, str) for part in cmd)
@@ -161,7 +194,18 @@ def load_job(root, experiment, run_id):
     job.artifact("request.json")
     job.snapshot = job.json("snapshot.json")
     require(digest(job.snapshot) == request["source"], f"snapshot identity mismatch for {run_id}")
-    for rel in (job.source, (E1 / "real_eval/job.py").relative_to(ROOT).as_posix()):
+    sources = [job.source, (E1 / "real_eval/job.py").relative_to(ROOT).as_posix()]
+    if module in AUX_NAMESPACES:
+        directory = Path(job.source).parent
+        sources.extend(str(directory / name) for name in ("runner.py", "editplan.py", "operators.py"))
+        job.context.update(auxiliary_request(job))
+        if job.context["verified_graph"]:
+            sources.extend(str(directory / name) for name in ("graph_b1.py", "accelerated.py"))
+        if module == EPOCH_PROBE:
+            sources.extend(str(directory / name) for name in ("epoch_io.py", "residual.py"))
+        training = (E2.parent / "E003-real-iad-scorer").relative_to(ROOT)
+        sources.extend(str(training / name) for name in ("valgate.py", "s0/fit4096.py", "s0/head.py"))
+    for rel in sources:
         require(fingerprint(job.snapshot[rel]), f"invalid source digest for {rel}")
         proof(path_below(folder / "source", rel), job.snapshot[rel])
     for name in ("pip.freeze", "s2prune.diff", "assets.json"):
@@ -257,6 +301,49 @@ def check_timing(job, summary):
             "setup_full_requests": data.get("setup_full_requests", 0)}
 
 
+def check_views(job, summary, protocol, *, epoch=False):
+    views = summary["images"]
+    require(views and [item["view_id"] for item in views] == protocol["names"]
+            and len(set(protocol["names"])) == len(views), f"incomplete diagnostic panel for {job.run_id}")
+    seen, counts = set(), Counter()
+    for i, view in enumerate(views):
+        require(job.json(f"output/view-{i:03d}.json") == view, "diagnostic view differs from summary")
+        questions = output_count(view, "questions", job.run_id)
+        specs = [view["artifact"]] if epoch else view["artifacts"]
+        require(epoch or len(specs) == questions + 1,
+                "diagnostic view missing artifacts")
+        output_count(view, "initial", job.run_id)
+        for item in specs:
+            name = item["name"]
+            require(Path(name).name == name and name.endswith(".json.gz") and name not in seen
+                    and fingerprint(item["sha256"])
+                    and (not epoch or name == digest(view["view_id"])[:32] + "-epoch.json.gz"),
+                    f"invalid or repeated diagnostic artifact {name}")
+            seen.add(name)
+            path = job.artifact("output/" + name, item["sha256"])
+            require(path.stat().st_size == item["bytes"], f"diagnostic output size mismatch at {path}")
+        counts.update({k: view[k] for k in ("initial", "repeats", "uncached", "questions")})
+    return len(views), dict(counts)
+
+
+def check_replay(job, protocol, summary, counts, expected, peak):
+    graph = protocol.get("graph")
+    stats = summary.get("graph")
+    require(expected == bool(graph) == bool(stats), "runner backend mismatch")
+    if graph:
+        source = Path(job.source).parent
+        require(RUN_ID.fullmatch(graph["job"]) and fingerprint(graph["exit_sha256"])
+                and fingerprint(graph["validation_sha256"])
+                and graph["engine_sha256"] == job.snapshot[str(source/"graph_b1.py")]
+                and graph["adapter_sha256"] == job.snapshot[str(source/"accelerated.py")]
+                and stats["eager_layouts"] and stats["routes"].get("graph", 0) > 0
+                and sum(stats["routes"].values()) == counts["initial"] + counts["repeats"]
+                and max(stats["peak_device_bytes"], peak) < 22_000_000_000,
+                "unverified offline graph replay")
+        return dict(graph_proof=graph, graph_routes=stats["routes"], eager_checks=len(stats["eager_layouts"]))
+    return {}
+
+
 def check_runner(job, summary):
     protocol = bind_protocol(job, summary, "real-iad-e002-interventions-v1")
     cmd = job.request["cmd"]
@@ -269,43 +356,62 @@ def check_runner(job, summary):
     if "final_sha256" in job.context:
         require(protocol["s0"]["final_sha256"] == job.context["final_sha256"],
                 "intervention used another S0 checkpoint")
-    views = summary["images"]
-    require(views and [item["view_id"] for item in views] == protocol["names"]
-            and len(set(protocol["names"])) == len(views), f"incomplete diagnostic panel for {job.run_id}")
-    seen, counts = set(), Counter()
-    for i, view in enumerate(views):
-        require(job.json(f"output/view-{i:03d}.json") == view, "diagnostic view differs from summary")
-        require(len(view["artifacts"]) == output_count(view, "questions", job.run_id) + 1,
-                "diagnostic view missing artifacts")
-        output_count(view, "initial", job.run_id)
-        for item in view["artifacts"]:
-            name = item["name"]
-            require(Path(name).name == name and name.endswith(".json.gz") and name not in seen
-                    and fingerprint(item["sha256"]),
-                    f"invalid or repeated diagnostic artifact {name}")
-            seen.add(name)
-            path = job.artifact("output/" + name, item["sha256"])
-            require(path.stat().st_size == item["bytes"], f"diagnostic output size mismatch at {path}")
-        counts.update({k: view[k] for k in ("initial", "repeats", "uncached", "questions")})
-    graph = protocol.get("graph")
-    stats = summary.get("graph")
-    require(("--verified-graph" in cmd) == bool(graph) == bool(stats), "runner backend mismatch")
-    extra = {}
-    if graph:
-        source = Path(job.source).parent
-        require(RUN_ID.fullmatch(graph["job"]) and fingerprint(graph["exit_sha256"])
-                and fingerprint(graph["validation_sha256"])
-                and graph["engine_sha256"] == job.snapshot[str(source/"graph_b1.py")]
-                and graph["adapter_sha256"] == job.snapshot[str(source/"accelerated.py")]
-                and stats["eager_layouts"] and stats["routes"].get("graph", 0) > 0
-                and sum(stats["routes"].values()) == counts["initial"] + counts["repeats"]
-                and max(stats["peak_device_bytes"], job.exit["peak"]) < 22_000_000_000,
-                "unverified offline graph replay")
-        extra = dict(graph_proof=graph, graph_routes=stats["routes"],
-                     eager_checks=len(stats["eager_layouts"]))
+    views, counts = check_views(job, summary, protocol)
+    extra = check_replay(job, protocol, summary, counts, "--verified-graph" in cmd, job.exit["peak"])
     return {**{k: protocol[k] for k in ("scope", "cohort_sha256", "sealed", "index", "total",
                                       "selectors", "projection", "s0", "host_sha256")},
-            "views": len(views), "counts": dict(counts), **extra}
+            "views": views, "counts": counts, **extra}
+
+
+def check_auxiliary(job, summary):
+    epoch = job.module == EPOCH_PROBE
+    schema = EPOCH_SCHEMA if epoch else RESIDUAL_SCHEMA
+    protocol = bind_protocol(job, summary, schema)
+    require(summary["schema"] == schema
+            and (protocol["role"], protocol["scope"], protocol["projection"], protocol["cohort_sha256"],
+                 protocol["host_sha256"], protocol["calibration_sha256"])
+            == ("design", job.context["scope"], "last", DESIGN_SHA, AUX_HOST, AUX_CAL)
+            and all(number(protocol[key]) for key in ("threshold", "band")) and protocol["band"] >= 0,
+            f"unexpected E002 design protocol for {job.run_id}")
+    context = {key: protocol[key] for key in ("cohort_sha256", "projection", "host_sha256", "calibration_sha256",
+                                              "threshold", "band")}
+    views, counts = check_views(job, summary, protocol, epoch=epoch)
+    peak = summary["peak_reserved"]
+    require(type(peak) is int and type(summary["peak_allocated"]) is int
+            and 0 < summary["peak_allocated"] <= peak, "invalid auxiliary GPU memory accounting")
+    for row in summary["images"]:
+        initial, repeats, uncached = (row[key] for key in ("initial", "repeats", "uncached"))
+        require(type(repeats) is int and 0 <= repeats <= initial * 3 and repeats % 3 == 0
+                and type(uncached) is int and 0 <= uncached <= initial,
+                f"invalid per-view generation counts for {job.run_id}")
+        if epoch:
+            require(initial == row["questions"] * len(EPOCH_ARMS)
+                    and repeats % (3 * len(EPOCH_ARMS)) == 0 and uncached in (0, len(EPOCH_ARMS)),
+                    "epoch generation counts differ from the frozen arm roster")
+        else:
+            prefix = digest(row["view_id"])[:32]
+            names = {f"{prefix}-{kind}.json.gz" for kind in ("plan", "binary", "location", "type")}
+            require(row["questions"] == 3 and initial == 3 * output_count(row, "paths", job.run_id)
+                    and 0 < uncached <= row["paths"] and {spec["name"] for spec in row["artifacts"]} == names,
+                    "residual generation counts or view artifacts differ from the quick design")
+    if epoch:
+        first, last = job.context["pairs"]
+        require(protocol["pairs"] == [first, last] and views == 2 * (last - first)
+                and protocol["sealed"] is False and protocol["final_sha256"] == S0_FINAL
+                and (protocol["model_revision"], protocol["dataset_revision"], protocol["edge"], protocol["grid"],
+                     protocol["repeats"], protocol["arms"]) == (BASELINE, REVISION, 672, [24, 24], 3, EPOCH_ARMS)
+                and (views != 2 * EPOCH_PAIRS or (counts["questions"], counts["uncached"]) == (566, 200))
+                and set(protocol["checkpoints"]) == set(EPOCH_CHECKPOINTS), "epoch shard or checkpoint roster differs")
+        context.update(checkpoints=protocol["checkpoints"], arm_count=len(EPOCH_ARMS))
+    else:
+        checkpoint = protocol["checkpoint"]
+        require(views == 8 and counts["questions"] == 24 and protocol["editor_slot"] == "s0"
+                and (checkpoint["head"], checkpoint["epoch"], checkpoint["choice"], checkpoint["end"],
+                     checkpoint["final_sha256"]) == (job.context["head"], 4, "validation_best", 140, S0_FINAL),
+                "unexpected residual design scope or checkpoint")
+        context["checkpoint"] = checkpoint
+    graph = check_replay(job, protocol, summary, counts, job.context["verified_graph"], max(peak, job.exit["peak"]))
+    return dict(context, sealed=False, views=views, counts=counts, **graph)
 
 
 def check_controls(job, summary):
@@ -386,6 +492,8 @@ CHECKS = {
     "diagnostics.runner": check_runner,
     "diagnostics.controls": check_controls,
     "diagnostics.graph_b1": check_graph,
+    RESIDUAL: check_auxiliary,
+    EPOCH_PROBE: check_auxiliary,
 }
 
 
@@ -393,6 +501,8 @@ def disposition(job, root):
     """Return the individual receipt status, separate from scientific acceptance."""
     if job.module == "realbank.build":
         job.context.update(check_bank(job, root))
+    if job.module in AUX_NAMESPACES and "output/protocol.json" in job.files:
+        job.artifact("output/protocol.json")
     if job.exit["conflict"]:
         return "failed", "GPU conflict"
     for name in ("mismatch", "oom", "deadline"):

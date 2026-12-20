@@ -15,7 +15,8 @@ import sys
 from ivt.spec import BASELINE, E1, ROOT, RUNS, digest, sha, put
 
 from .registry_receipts import (
-    DATASET, DESIGN_SHA, EXPERIMENTS, MODULES, REPO_URL, RUN_ID, disposition, load_job,
+    AUX_NAMESPACES, DATASET, DESIGN_SHA, EPOCH_CHECKPOINTS, EXPERIMENTS, JOB_NAMESPACES,
+    MODULES, REPO_URL, RESIDUAL, RUN_ID, S0_FINAL, disposition, load_job,
     option, path_below, proof, read_object, require, uri,
 )
 from .timewave import ROLES, SCHEMA, retained_units
@@ -41,10 +42,12 @@ ATTEMPT_STATES = {"accepted", "failed", "oom", "deadline"}
 
 def run_list(root, descriptor):
     """Each line is a Run ID, path, or either followed by explicit parent IDs."""
-    experiment, sep, filename = descriptor.partition("=")
-    require(sep and experiment in EXPERIMENTS, f"expected E001=<file> or E002=<file>, got {descriptor}")
+    namespace, sep, filename = descriptor.partition("=")
+    require(sep and namespace in JOB_NAMESPACES, f"expected Real-IAD launcher namespace=<file>, got {descriptor}")
     listing = Path(filename).expanduser().resolve()
-    jobs = root / experiment / "real-jobs"
+    jobs = {root / namespace / "real-jobs": namespace}
+    if namespace == "E002":
+        jobs.update({root / name / "real-jobs": name for name in AUX_NAMESPACES.values()})
     entries = {}
     for line in listing.read_text(encoding="utf-8").splitlines():
         parts = shlex.split(line, comments=True)
@@ -53,16 +56,16 @@ def run_list(root, descriptor):
         value, *parents = parts
         path = Path(value).expanduser()
         if len(path.parts) == 1 and RUN_ID.fullmatch(value):
-            folder = jobs / value
+            folder = root / namespace / "real-jobs" / value
         else:
             folder = (listing.parent / path).resolve()
             if folder.name == "output":
                 folder = folder.parent
-        require(folder.parent == jobs and RUN_ID.fullmatch(folder.name),
+        require(folder.parent in jobs and RUN_ID.fullmatch(folder.name),
                 f"{listing}: Run outside the explicit Real-IAD namespace: {value}")
         require(all(RUN_ID.fullmatch(p) for p in parents) and len(set(parents)) == len(parents)
                 and folder.name not in parents, f"{listing}: invalid parent IDs for {folder.name}")
-        key = experiment, folder.name
+        key = jobs[folder.parent], folder.name
         prior = tuple(sorted(parents))
         require(entries.setdefault(key, prior) == prior, f"{listing}: conflicting parent IDs for {folder.name}")
     return entries
@@ -400,12 +403,83 @@ def hash_in(record, name):
     return next((item["sha256"] for item in record.get("evidence", []) if item["uri"].endswith("/" + name)), None)
 
 
+def bind_auxiliary_s0(root, job, record, known, parents):
+    """Check the original decisions and bind the registered fit and replay Run receipts."""
+    context = record["acceptance"]
+    formal = root / "E003/real-s0/formal"
+
+    def source(relative, expected):
+        path = path_below(formal, relative)
+        record["evidence"].append(proof(path, expected))
+        return read_object(path)
+
+    final = source("final.json", S0_FINAL)
+    require((final["schema"], final["epoch"], final["extend"], final["next_epoch"])
+            == ("real-iad-s0-validation-v2", 140, False, None), "unrecognized S0 final decision")
+    replay = final["replay"]
+    prior = known.get(replay["job"])
+    require(prior is not None and (prior["experiment_id"], prior["status"], prior["kind"]) == ("E003", "passed", "replay")
+            and hash_in(prior, "exit.json") == replay["exit_sha256"], "S0 has no registered exact GPU replay")
+    parents.add(replay["job"])
+
+    def fit(head, end, artifact):
+        relative = f"epoch-{end:03d}/{head}/summary.json"
+        expected = artifact["summary_sha256"]
+        path = formal / relative
+        require(str(path.parent) == artifact["directory"], f"unexpected S0 fit source for {head}/{end}")
+        matches = [prior_id for prior_id, prior in known.items()
+                   if prior["experiment_id"] == "E003" and prior["status"] == "passed"
+                   and any(item["uri"] == uri(path) and item["sha256"] == expected
+                           for item in prior.get("evidence", []))]
+        require(len(matches) == 1, f"S0 has no unique registered fit receipt for {head}/{end}")
+        parents.add(matches[0])
+        summary = source(relative, expected)
+        require((summary["last"], summary["outcome"], summary["run_sha256"])
+                == (end, "passed", artifact["run_sha256"]), f"unexpected S0 fit summary for {head}/{end}")
+        return summary
+
+    if job.module == RESIDUAL:
+        head, actual = context["head"], context["checkpoint"]
+        winner = final["heads"][head]["validation_best"]
+        require(all(actual[key] == winner[key] for key in ("epoch", "loss", "model_sha256", "summary_sha256"))
+                and actual["replay"] == replay, f"residual checkpoint differs from the frozen {head} winner")
+        fit(head, 20, winner)
+        return
+
+    decisions = {end: source(f"decision-{end:03d}.json", final["decisions"][str(end)]) for end in (20, 140)}
+    summaries = {}
+    for key, (head, epoch, choice, end) in EPOCH_CHECKPOINTS.items():
+        decision, actual = decisions[end], context["checkpoints"][key]
+        entry = decision["heads"][head]
+        if (head, end) not in summaries:
+            summaries[head, end] = fit(head, end, entry)
+        summary = summaries[head, end]
+        rows = [row for row in summary["epochs"] if row["epoch"] == epoch]
+        require(len(rows) == 1, f"S0 fit does not contain a unique checkpoint for {key}")
+        row = rows[0]
+        validation = row["validation"]
+        expected_replay = replay if epoch == 4 else {"logits_sha256": summary["replayed_epochs"][str(epoch)]}
+        require(actual == dict(head=head, epoch=epoch, choice=choice, end=end, final_sha256=S0_FINAL,
+                               decision_sha256=final["decisions"][str(end)], summary_sha256=entry["summary_sha256"],
+                               run_sha256=entry["run_sha256"], schedule_sha256=decision["schedule_sha256"],
+                               step=row["step"], model_sha256=row["model"]["sha256"],
+                               logits_sha256=validation["logits_sha256"], loss=validation["loss"], replay=expected_replay),
+                f"checkpoint receipt differs from its pinned S0 fit for {key}")
+
+
 def bind_inputs(root, jobs, known):
     for job, record in jobs:
         parents = set(record["parent_run_ids"])
         context = record["acceptance"]
         calibration = context.get("calibration_sha256")
         path = root / "E002/calibration.json"
+        auxiliary = job.module in AUX_NAMESPACES and record["status"] == "passed"
+        if auxiliary:
+            calibration_record = read_object(path_below(root, "E002/calibration.json"))
+            require(sha(path) == calibration
+                    and (calibration_record["threshold"], calibration_record["noise_band"])
+                    == (context["threshold"], context["band"]), "E002 design used another calibration")
+            bind_auxiliary_s0(root, job, record, known, parents)
         if calibration and path.is_file() and sha(path) == calibration:
             record["evidence"].append(proof(path, calibration))
             for ref in read_object(path)["sources"]:
@@ -432,6 +506,13 @@ def bind_inputs(root, jobs, known):
                     and hash_in(prior, "exit.json") == graph["exit_sha256"]
                     and hash_in(prior, "output/summary.json") == graph["validation_sha256"],
                     "B1 replay has no registered exact validation")
+            if auxiliary:
+                engine = source_for("E002", "diagnostics/graph_b1.py") + "@sha256:" + graph["engine_sha256"]
+                require(prior["experiment_id"] == "E002"
+                        and prior["evaluator_revision"] == engine
+                        and prior["acceptance"]["host_sha256"] == context["host_sha256"]
+                        and prior["acceptance"]["calibration_sha256"] == calibration,
+                        "B1 validation used another engine, host or calibration")
             parents.add(graph["job"])
         bank = option(job.request["cmd"], "--bank") or option(job.request["cmd"], "--bank-root")
         if bank:
@@ -482,7 +563,7 @@ def preserve(root, out, specified, waves):
         added[record["run_id"]] = record
         tables.update(files)
     for key, parents in sorted(specified.items()):
-        if key[1] in seen:
+        if key[0] == "E001" and key[1] in seen:
             require(not parents, f"timing wave owns parentage for {key[1]}")
             continue
         job = load_job(root, *key)
@@ -540,8 +621,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="new staging tree outside checkout and run storage")
     parser.add_argument("--run-root", type=Path, default=RUNS)
-    parser.add_argument("--runs", action="append", default=[], metavar="E001=LIST",
-                        help="explicit list of launched Run IDs or paths; may be supplied repeatedly")
+    parser.add_argument("--runs", action="append", default=[], metavar="NAMESPACE=LIST",
+                        help="explicit launcher IDs or paths in E001, E002, E002/residual-design or E002/epoch-design")
     parser.add_argument("--closed-wave", action="append", type=Path, default=[],
                         help="explicit stopped E001 timing namespace, following its repair parents")
     args = parser.parse_args(argv)
