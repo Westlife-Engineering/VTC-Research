@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from mmad import SOURCES, TASKS
 from ivt.downstream import Outcomes
@@ -9,6 +10,30 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_bank_time_does_not_collide_with_residual(self):
+        import ast
+        from ivt.spec import E1
+        tree = ast.parse((E1/"bank/router.py").read_text())
+        names = {node.args[0].value for node in ast.walk(tree) if isinstance(node,ast.Call)
+                 and isinstance(node.func,ast.Name) and node.func.id == "segment"}
+        self.assertNotIn("residual", names)
+        self.assertIn("residual_gram", names)
+
+    def test_segment_projection_name_and_time(self):
+        from ivt.tables import Pair, aggregate
+        pair = Pair("high","prefix-3","last","segments",1)
+        obs = [dict(e2e=4.,parts={"vision":2., "projection":1., "residual":1.})]
+        sample = (obs,obs,[0],None,["calibration"])
+        with patch("ivt.tables.pair_rows", return_value=sample), patch(
+                "ivt.tables.context", return_value={"projection":"last"}):
+            rows, details = aggregate(pair,["calibration"])
+        self.assertFalse(details)
+        self.assertEqual([row["side"] for row in rows], ["full","candidate"])
+        for r in rows:
+            self.assertEqual(r["projection"],"last")
+            self.assertEqual(r["projection_ms"],1)
+            self.assertEqual(sum(v for k,v in r.items() if k.endswith("_ms")), r["total"])
+
     def test_table_roundtrip(self):
         names = [(c, name) for c in ("last","all") for name in ("full","uniform-3","balanced-3")]
         images = []

@@ -32,10 +32,10 @@ FILES = {
     "subset": ("quality", "contrasts", "joint", "margins", "sources", "paired-quality", "agreement",
                "alarm-shifts", "cutoffs"),
     "alarms": ("binary", "binary-pairs", "binary-agreement"),
-    "timing": ("timing", "segments", "directions", "projections", "matched-resize", "health"),
+    "timing": ("timing", "segments", "directions", "projections", "matched-resize", "health", "timing-by-task"),
     "cal": ("timing", "directions", "projections", "health"),
     "evidence": ("attempts", "waves", "retries"),
-    "attention": ("health", "timing", "directions", "switches", "differences"),
+    "attention": ("health", "timing", "directions", "switches", "differences", "timing-by-task"),
 }
 
 

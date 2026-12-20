@@ -199,7 +199,7 @@ class BankRouter:
             # when its final action is the base coverage branch.
             with segment("neighbors"):
                 indices = _nearest(parts)
-            with segment("residual"):
+            with segment("residual_gram"):
                 residual = _residual_gram(query, normal, indices).cpu().numpy()
         del normal, parts
         window = self.bank.raw["window3"]

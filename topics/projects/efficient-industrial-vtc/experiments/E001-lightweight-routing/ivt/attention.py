@@ -48,10 +48,10 @@ def analyze(qa, out):
     images, _ = design("public")
     pop = SimpleNamespace(images=images, meta=question_metadata(images))
     assert len(images) == 152 and len(pop.meta["ids"]) == 736
-    timings, directions, changes, counts = [], [], [], []
+    timings, directions, changes, counts, by_task = [], [], [], [], []
     for key, jobs in implicit.items():
         assert key.mode == "wall" and key.dataset == "public" and key.projection == "last"
-        timing, detail = aggregate(key, jobs)
+        timing, detail = aggregate(key, jobs, by_task)
         timings.extend(timing)
         directions.extend(detail)
         f0, c0, *_ = pair_rows(key, explicit[key])
@@ -79,6 +79,7 @@ def analyze(qa, out):
             counts.append(dict(pair=key.candidate, **row))
     csv_write(out/"health.csv",health)
     csv_write(out/"timing.csv",timings)
+    csv_write(out/"timing-by-task.csv",by_task)
     csv_write(out/"directions.csv",directions)
     csv_write(out/"switches.csv",counts)
     csv_write(out/"differences.csv",changes)

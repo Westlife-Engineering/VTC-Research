@@ -126,7 +126,24 @@ def context(pair, owners, jobs):
                 requests_per_arm=len(owners), blocks=len(names), gpus="|".join(map(str, gpu)))
 
 
-def aggregate(pair, jobs):
+def task_timings(pair, f, c, owners, weights, order, full, cand):
+    from mmad import TASKS
+    inputs, _ = design("public")
+    labels = {q["id"]: q["task"] for image in inputs for q in image["questions"]}
+    assert len(labels) == 736 and not pair.fixed
+    tasks = np.array([labels[r["id"]] for r in f])
+    assert set(tasks) == set(TASKS)
+    for label in TASKS:
+        sel = np.flatnonzero(tasks == label)
+        assert len(sel) == 2*sum(t == label for t in labels.values())
+        meta = context(pair, owners[sel], [order[i] for i in sel])
+        metrics = paired_latency(full[sel],cand[sel],owners[sel],weights)
+        yield dict(**meta, task=label, questions=len(sel)//2, **metrics,
+                   f_nt_avg=np.mean([f[i]["nt"] for i in sel]), c_nt_avg=np.mean([c[i]["nt"] for i in sel]),
+                   f_ttft50=np.median([f[i]["ttft"] for i in sel]), c_ttft50=np.median([c[i]["ttft"] for i in sel]))
+
+
+def aggregate(pair, jobs, by_task=None):
     f, c, owners, weights, order = pair_rows(pair, jobs)
     base = context(pair, owners, order)
     if pair.mode == "segments":
@@ -136,11 +153,15 @@ def aggregate(pair, jobs):
             means = {key: np.mean([r["parts"].get(key, 0) for r in rows]) for key in fields}
             total = np.mean([r["e2e"] for r in rows])
             assert abs(sum(means.values()) - total) < 1e-5
-            parts.append(dict(**base, side=name, total=total, **means))
+            # The arm's projection policy and its timed vocabulary projection share a name.
+            parts.append(dict(**base, side=name, total=total,
+                              **{field+"_ms":value for field,value in means.items()}))
         return parts, []
     full = np.array([r["e2e"] for r in f])
     cand = np.array([r["e2e"] for r in c])
     stats = paired_latency(full, cand, owners, weights)
+    if by_task is not None and pair.dataset == "public":
+        by_task.extend(task_timings(pair, f, c, owners, weights, order, full, cand))
     rows = [dict(**base, **stats, **describe(f, "f_"), **describe(c, "c_"))]
     checks = []
     for job in sorted(set(order)):
@@ -203,16 +224,16 @@ def derive(rows):
 
 def compile_tables(families, out):
     groups, ledger = admit(families)
-    walls, segments, diagnostics = [], [], []
+    walls, segments, diagnostics, by_task = [], [], [], []
     for key, ids in groups.items():
-        rows, checks = aggregate(key, ids)
+        rows, checks = aggregate(key, ids, by_task)
         (segments if key.mode == "segments" else walls).extend(rows)
         diagnostics.extend(checks)
     if "cal" in families:
         freeze_scales([r for r in walls if r["dataset"] == "cal"],
                       [r for r in ledger if r["family"] == "cal"])
     csv_write(out / "health.csv", ledger)
-    for name, observations in (("timing", walls), ("segments", segments),
+    for name, observations in (("timing", walls), ("segments", segments), ("timing-by-task", by_task),
                                ("directions", diagnostics)):
         if observations:
             csv_write(out / (name + ".csv"), observations)

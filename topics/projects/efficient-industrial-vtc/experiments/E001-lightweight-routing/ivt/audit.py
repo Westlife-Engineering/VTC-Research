@@ -50,6 +50,16 @@ def verify_job(folder, mode):
     for f in mandatory:
         name = str((E1 / f).relative_to(ROOT))
         expected = revision_sha(QA_TREE if mode == "quality" else TIME_TREE, E1 / f)
+        if f == "bank/router.py":
+            # The only permitted source delta is a timer label; the former label
+            # collided with uninstrumented time in the timing writer.
+            assert expected == "6c2c14de2f809b054d9daa030ce2d1f806b2887a78b5426612172eaf291c8db2"
+            if snap[name] == "626d6661a86763eff1413f8770d79be32e1c708a17556694f21d23cb30f2f9fb":
+                code = (folder / "code" / name).read_bytes()
+                assert code.count(b'with segment("residual_gram"):') == 1
+                original = code.replace(b'with segment("residual_gram"):', b'with segment("residual"):')
+                assert hashlib.sha256(original).hexdigest() == expected
+                expected = snap[name]
         assert snap[name] == sha(folder / "code" / name) == expected, (folder, f)
         assert revision_sha(request["git"], E1 / f) == expected, (folder, request["git"], f)
     if mode in ("ablate", "implicit"):
