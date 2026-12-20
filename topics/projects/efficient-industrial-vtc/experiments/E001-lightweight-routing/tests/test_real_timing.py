@@ -152,6 +152,10 @@ class TimingStatsTest(unittest.TestCase):
                 for r in ("full", "candidate")]
         explicit_zero = replace(runs[0], protocol=dict(runs[0].protocol, rest_ms=[0, 0, 0]))
         self.assertEqual(len(paired_runs([explicit_zero, *runs[1:]])[0]), 2)
+        init = replace(runs[0], protocol=dict(runs[0].protocol, setup_full_requests=8))
+        self.assertEqual(len(paired_runs([init, *runs[1:]])[0]), 1)
+        both = [replace(r, protocol=dict(r.protocol, setup_full_requests=8)) for r in runs]
+        self.assertEqual(len(paired_runs(both)[0]), 2)
         changed_schedule = replace(runs[0], protocol=dict(runs[0].protocol, rest_ms=[0, 50, 0]))
         pairs, issues = paired_runs([changed_schedule, *runs[1:]])
         self.assertEqual(len(pairs), 1)

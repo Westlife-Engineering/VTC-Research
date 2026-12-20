@@ -110,6 +110,10 @@ def protocol(cohort, args, timed, warm):
     # The initial 672 quick check retains its original cadence, including all retries.
     pace = {} if args.scope == "quick" and args.edge == 672 else {
         "rest_ms": [130, 0, 90] if args.edge == 672 else [240, 120, 200]}
+    if getattr(args, "condition", False):
+        if args.scope == "quick" and args.edge == 672:
+            raise ValueError("the original 672 quick check must retain its original setup")
+        pace["setup_full_requests"] = 8
     return dict(schema=SCHEMA, design_sha256=cohort.sha, scope=args.scope, shard=args.shard,
                 projection=args.projection, direction=args.direction, candidate=args.candidate,
                 role=args.role, edge=args.edge, suite=args.suite, lengths=args.lengths,
@@ -218,6 +222,19 @@ def run(args, folder, cohort, data, timed, warm):
         for name in dict.fromkeys(row["image_id"] for row in records):
             require_time(args.deadline_unix)
             images[name] = stack.enter_context(cohort.load(name))
+        if data.get("setup_full_requests"):
+            # All roles exercise exactly the same uncompressed path in this setup.
+            # These normal images are drawn from warm-up only, never the measured cohort.
+            setup = []
+            defaults = Selector({"full"}, host.device)
+            for q in warm[:data["setup_full_requests"]]:
+                require_time(args.deadline_unix)
+                rec, vector = trial(host, watch, images[q.native_image], q, mapping[q.question_id],
+                                    FULL, defaults, None, args=args, fixed=8, check=True)
+                setup.append(rec)
+                del vector
+            put(folder / "setup.json", setup)
+            torch.cuda.synchronize()
         log_path = folder / "timing.jsonl.gz"
         raw_path = folder / "natural-first-bf16.bin.gz"
         log = stack.enter_context(gzip.open(log_path, "xt", compresslevel=1))
@@ -254,6 +271,8 @@ def run(args, folder, cohort, data, timed, warm):
             health[str(fixed)] = close_health(folder, fixed, watch, begin, warnings, start)
             print("complete length", fixed, "rows", rows, "clean", health[str(fixed)]["clean"], flush=True)
     files = [log_path, raw_path] if raw is not None else [log_path]
+    if data.get("setup_full_requests"):
+        files.append(folder / "setup.json")
     put(folder / "summary.json", dict(schema=SCHEMA, rows=rows, pid=os.getpid(), gpu=watch.uid,
                                      hostname=socket.gethostname(), affinity=sorted(os.sched_getaffinity(0)),
                                      torch=torch.__version__, device_name=device_name,
@@ -275,6 +294,8 @@ def parse_args(argv=None):
     parser.add_argument("--shard", type=int, choices=range(SHARDS), default=0)
     parser.add_argument("--lengths", nargs="+", type=int, choices=LENGTHS)
     parser.add_argument("--bank-root", type=Path)
+    parser.add_argument("--condition", action="store_true",
+                        help="run the fixed common Full startup check before the per-arm warm-up")
     parser.add_argument("--deadline-unix", type=float, default=os.environ.get("REAL_DEADLINE"))
     parser.add_argument("--manifest", action="store_true", help="print frozen protocol and exit before GPU loading")
     args = parser.parse_args(argv)

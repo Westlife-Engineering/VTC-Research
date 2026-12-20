@@ -82,6 +82,16 @@ class TimewaveTest(unittest.TestCase):
         self.assertEqual({u["gpu"] for u in plan["units"] if u["projection"] == "all"}, {7})
         self.assertTrue(all(u["lengths"] == [8] for u in plan["units"]))
 
+    def test_common_initialization_is_locked_for_every_role(self):
+        with self.assertRaisesRegex(ValueError, "672 quick"):
+            self.plan(condition=True)
+        plan = self.plan(scope="cal", candidates=["resize-0.5"], condition=True)
+        unit = plan["units"][0]
+        self.assertEqual(unit["setup_full_requests"], 8)
+        for direction, roles in timewave.ROLES.items():
+            for role in roles:
+                self.assertIn("--condition", timewave.timing_args(unit, direction, role))
+
     def test_unhealthy_pair_retries_both_arms_and_exports_only_accepted_paths(self):
         plan = self.plan()
 

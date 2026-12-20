@@ -52,6 +52,8 @@ def timing_args(unit, direction, role, bank_root=None, deadline=None):
     args = [unit["scope"], unit["candidate"], unit["projection"], direction, role,
             "--edge", str(unit["edge"]), "--suite", unit["suite"], "--shard", str(unit["shard"]),
             "--lengths", *map(str, unit["lengths"])]
+    if unit.get("setup_full_requests"):
+        args.append("--condition")
     if bank_root is not None and role == "candidate" and unit["candidate"].rsplit("-", 1)[0] in BANKS:
         args += ["--bank-root", str(bank_root)]
     if deadline is not None:
@@ -60,7 +62,7 @@ def timing_args(unit, direction, role, bank_root=None, deadline=None):
 
 
 def create_plan(root, *, scope, candidates, gpus, projections=None, shards=None, edge=672,
-                suite="wall", lengths=None, bank_root=None, retries=1, run_root=RUNS):
+                suite="wall", lengths=None, bank_root=None, retries=1, run_root=RUNS, condition=False):
     from real_eval.timing import LENGTHS, PROJECTIONS, SHARDS, parse_args
 
     projections = PROJECTIONS if projections is None else projections
@@ -75,6 +77,8 @@ def create_plan(root, *, scope, candidates, gpus, projections=None, shards=None,
         raise ValueError("select unique main shard indices, or use shard 0 for quick/cal")
     if retries < 0:
         raise ValueError("retries must be nonnegative")
+    if condition and scope=="quick" and edge==672:
+        raise ValueError("initial 672 quick protocol may not be changed")
     if scope == "main":
         if len(gpus) != len(shards):
             raise ValueError("main needs one GPU per selected shard, in shard-list order")
@@ -95,6 +99,8 @@ def create_plan(root, *, scope, candidates, gpus, projections=None, shards=None,
         for candidate in candidates:
             unit = dict(id=f"{len(units):04d}", scope=scope, candidate=candidate, projection=projection,
                         gpu=gpu, shard=shard, edge=edge, suite=suite, lengths=lengths)
+            if condition:
+                unit["setup_full_requests"] = 8
             # Reuse all timing-protocol argument constraints, including bank/grid compatibility.
             parse_args(timing_args(unit, "forward", "candidate", bank_root))
             units.append(unit)
@@ -198,6 +204,8 @@ def check_pair(unit, attempt, cohort, device):
         loaded = read_run(directory, cohort)
         expected = {k: unit[k] for k in ("scope", "edge", "shard", "candidate", "projection", "suite", "lengths")}
         expected.update(direction=attempt["direction"], role=arm["role"])
+        if unit.get("setup_full_requests"):
+            expected["setup_full_requests"] = unit["setup_full_requests"]
         if not loaded or any(loaded[0].protocol.get(k) != v for k, v in expected.items()):
             raise ValueError(f"{arm['role']} timing protocol differs from planned unit")
         runs.extend(loaded)
@@ -365,6 +373,7 @@ def main(argv=None):
     plan_cli.add_argument("--suite", choices=("wall", "segments"), default="wall")
     plan_cli.add_argument("--lengths", type=int, nargs="+", choices=LENGTHS)
     plan_cli.add_argument("--bank-root", type=Path)
+    plan_cli.add_argument("--condition", action="store_true")
     plan_cli.add_argument("--retries", type=int, default=1)
     run_cli = commands.add_parser("run", help="run the finite allocation for a single physical GPU")
     run_cli.add_argument("--gpu", required=True, type=int, choices=range(8))

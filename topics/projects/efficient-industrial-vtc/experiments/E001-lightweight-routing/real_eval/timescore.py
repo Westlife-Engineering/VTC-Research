@@ -63,7 +63,10 @@ def timing_schedule(protocol):
     if (not isinstance(pauses, list) or len(pauses) != len(LENGTHS)
             or not all(isinstance(n, (int, float)) and math.isfinite(n) and n >= 0 for n in pauses)):
         raise ValueError("invalid inter-request timing pauses")
-    return tuple((n, pauses[LENGTHS.index(n)]) for n in lengths)
+    setup = protocol.get("setup_full_requests", 0)
+    if setup not in (0, 8):
+        raise ValueError("unknown common initialization")
+    return tuple((n, pauses[LENGTHS.index(n)], setup) for n in lengths)
 
 
 def candidate_output(source):
@@ -135,6 +138,15 @@ def read_run(directory, cohort):
             raise ValueError(f"{name} request identities differ from the frozen cohort")
     ticks = directory / "timing.jsonl.gz"
     expected_files = {ticks.name}
+    if data.get("setup_full_requests"):
+        expected_files.add("setup.json")
+        setup = read(directory / "setup.json")
+        if len(setup) != 8 or any(
+                rec["arm"] != "full" or rec["fixed"] != 8 or rec["nt"] != 8 or rec["k"] != rec["n"]
+                or rec["projection"] != data["projection"] or rec["direction"] != data["direction"]
+                or any(rec[k] != v for k, v in prompt.items())
+                for rec, prompt in zip(setup, data["warm"][:8], strict=True)):
+            raise ValueError("wrong common startup inputs")
     if 0 in data["lengths"] and data["suite"] == "wall":
         expected_files.add("natural-first-bf16.bin.gz")
     if (set(summary["files"]) != expected_files
