@@ -286,7 +286,7 @@ def verify_primary(panel, views, evidence_path, locked, threshold, band):
 
 
 def main():
-    from . import epoch_probe, epoch_io, effects_reads
+    from . import epoch_probe, epoch_io, effects_reads, epoch_rank
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job", nargs=2, action="append", metavar=("RUN_ID", "EXIT_SHA256"), required=True)
@@ -303,6 +303,8 @@ def main():
     records = cases(panel, views, threshold, band)
     anchors = verify_primary(panel, views, args.design.resolve(), args.design_sha256, threshold, band)
     tables = analyze(records)
+    pair_ids = {r.view: panel.pairs[r.view]["pair_id"] for r in records}
+    tables.update(epoch_rank.analyze(records, pair_ids, threshold, ARMS, list(contrasts()), repeats=DRAWS, seed=SEED))
     # Leave detailed answers, native selections and per-view identifiers in the GPU workspace.
     source = evidence["protocol"]
     report = {k: source[k] for k in ("host_sha256", "model_revision", "dataset_revision", "cohort_sha256",
@@ -313,7 +315,7 @@ def main():
                   job_root=str(epoch_probe.JOBS), jobs=evidence["jobs"], protocol_sha256=evidence["protocol_sha256"],
                   checkpoints=evidence["checkpoints"], bootstrap_draws=DRAWS, bootstrap_seed=SEED,
                   primary=anchors, code_sha256={Path(m).name: sha(Path(m)) for m in
-                          (__file__, epoch_probe.__file__, epoch_io.__file__, effects_reads.__file__)})
+                          (__file__, epoch_probe.__file__, epoch_io.__file__, effects_reads.__file__, epoch_rank.__file__)})
     with TemporaryDirectory(dir=args.output.parent) as tmp:
         folder = Path(tmp) / "epoch"
         for name, rows in tables.items():
