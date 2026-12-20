@@ -50,3 +50,36 @@ taskset -c 122-124 "$PY" -B timed_tables.py \
 类别内重抽的实际支持来自 8 件实物。672² 的 192 行档总体质量区间为零宽，72 行档低端为 0 pp。快检只支持当前小样本的描述性比较。实测时延按各候选对应的 Full 配对，672² 和 1024² 的请求计划不同。Quick 中观察到的速度和自动题差异无法确认 [质量门槛](../MLLM-EVALUATION.md#3同一读出两种证据) 或 [正式效率验收](PLAN.md#效率验收)。
 
 复核时对读 360 条质量行和 48 条一致性行，将两向合并的每条时延行与同 SHA 来源的[快检计时表](results/real-time/quick/timing-both.csv)比对，并复查文件摘要、大小和行数。8 个文件独立复算逐字节一致，见[同题表摘要](results/real-time/qa-quick/summary.json)。快检未测缩图复验，32 个冻结配置在这份快检表中均显示缺主集输入。672² 校准池给出的报警阈值直接用于 1024² 诊断，未在高分辨率重新定阈值。
+
+## 相对冻结尺度的逐题转移
+
+聚合准确率相同仍可能掩盖相反的答题变化。[逐题复算](resize_pairs.py)在 gpu41 读取源质量收据，按同一题号核对候选和事先校准的尺度，逐格重算两种转移和分层配对区间。发布的 [1,152 行独立结果](results/real-time/resize-design/quality.csv)以冻结尺度为 `before`、选格为 `after`。全部 32 个选择、两套样本、18 种读出与分层。两套样本分别是 566 题全设计组与其中 142 道主计时题。该子集沿用独立生成的原答，不计入计时重复。所有对比都保留，未做选择后校正。二元 `common` 列为判对数，在正常图上等于未报警数。`period` 只宽容一个尾随句点。
+
+发布图为 1024² 方图，缩图按 28 倍数对齐。×1 在设计独立生成中直接引用同投影 Full，记录 `design_reference=full`。计时中仍读取独立的 ×1 缩放臂。同题表会核对该臂与配对 Full 的几何与读出，只有一致时才使用 Full 独立质量作几何对照。候选和各自固定尺度已分配同卡复测，适用性依复测回执另判。即使某次复测不等时，仍保留与原有冻结尺度的任务差。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E1"
+export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
+p="$IVT_RUNS/E001/scoring"
+inputs=(--run-list "$p/design-v1-runs.txt" --provenance "$p/design-v1/provenance.json"
+        --calibration "$IVT_RUNS/E002/calibration.json")
+taskset -c 99-101 "$PY" -B resize_pairs.py "${inputs[@]}" --output "$p/resize-pairs-dev-v1"
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+export MPLCONFIGDIR="$IVT_RUNS/tmp/plot-env" IVT_FONTS="$IVT_RUNS/provenance/plot-fonts"
+taskset -c 98-99 "$PY" -B resize_figure.py \
+  --source "$p/resize-pairs-dev-v1" --sha256 2395aa9a95f756c16eaac3ae172a37d893a2137e875d95a44f1c320737af623b \
+  --fonts "$IVT_FONTS" --output "$p/frozen-match-v2.png"
+```
+
+复算时换新输出路径。`resize-pairs-dev-confirm` 的表和[独立生成摘要](results/real-time/resize-design/summary.json)逐字节相同。[绘图](resize_figure.py)以答对题数作图，分区可相加。区间按总体正确率差重抽，单位为百分点。图 SHA-256 为 `cdc24e6311abf4f17ae6e8eac1244f693f6c70c7e45035bd1c1de7bd13e29c7b`。
+
+自然计时完成后，在同一程序另加以下三个来源。此模式逐向读取真实计时请求，重做自然配对，复查候选、缩图与各自在同题质量表中的分母、准确数和无效数，另校验独立生成对应关系。按主表实测比值标记 ±5% 及不等时原因。转移数与直接配对区间只属于这一来源和方向，不能合并正反当成两倍独立题数。
+
+```bash
+taskset -c 99-101 "$PY" -B resize_pairs.py "${inputs[@]}" \
+  --timescore "$p/time-main/summary.json" "$main_sha" \
+  --timed "$p/tq-main/timed-quality.json" "$timed_sha" \
+  --publication results/real-time/main/summary.json "$main_publication_sha" \
+  --output "$p/resize-pairs-timed"
+```
