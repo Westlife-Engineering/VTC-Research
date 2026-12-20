@@ -54,3 +54,7 @@ CPU 复核为 `analysis/20261219T234147Z-gpu41-672fe57c9a5c46849cf433b861fd3198`
 
 - GPU 1，作业 `jobs/20261220T145757Z-gpu41-6a2dfd6ebb064a2ab8516b443336ee52`，代码 `ffed445c9dfcebe264a8e1b6160ade4d316b3683`。
 - `exit.json` SHA-256 为 `168bf842a0f80c9b96f589780bcafa0133fdd403bdc12bfc0f14973cd94c8abe`，`bridged_sources.json` 为 `9b2054ec69e033a09992af5ab1cd94ebda9fed1a012e05f02a0f957d83d6ecaa`。
+
+**独立审查与证据补全。** 审查重建了两问的请求与图像指纹，复核两次退出记录、源文件和读数变化。上述两次只保存图级读数，无法对照已保存的逐格值在事后重算均值。原件保留。23:08（UTC+8）在 GPU 1 用 `6d5d3491835e1f339c67dc8acb4db8eff1242d24` 复验，只增加每个头的 576 个 FP32 格分。矩阵 `bridge-cells.json` SHA-256 为 `2f5bf603d6d16874c13fc9b973cd8f7330a94adc9bab90a272be6585199772f9`。[命令](RUNBOOK.md)及完整运行 `jobs/20261220T150832Z-gpu41-d9f468e0079d4057b6fbaf5d0e9735e8` 对应的 `exit.json` SHA-256 为 `2184852caadf1bdb447fc726cd9afb6ce948c7ff1fbcf740da5e26ece1e06dc6`。
+
+读取该作业的三份 `*-cells.json`，将 FP32 原值逐格转为精确有理数，排序后取最高 6 个求均值并转为双精度，核对最大值和最高格中心所在象限。三头读数均吻合。十八份两入口结果文件与 22:58 版本逐字节相同。此处的格分只来自无标签合成输入。
