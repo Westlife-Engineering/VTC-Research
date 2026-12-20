@@ -137,7 +137,8 @@ class Comparison:
 
 
 class Editor:
-    def __init__(self, regions: Regions, original, feature_rows: np.ndarray, *, divisor: int, selector: str):
+    def __init__(self, regions: Regions, original, feature_rows: np.ndarray, *, divisor: int, selector: str,
+                 target_order=None):
         self.regions = regions
         self.n = regions.case.grid.n
         self.s = frozenset(indices(original, self.n))
@@ -161,7 +162,13 @@ class Editor:
             raise ValueError("Unrepresentable feature norm")
         self.b, self.b_controls, self.b_reason = self._background(features)
         self.ordinary = regions.ordinary - frozenset(self.b)
-        self.defect_order = sorted(self.d, key=lambda i: (-regions.coverage[i], i))
+        if target_order is None:
+            self.defect_order = sorted(self.d, key=lambda i: (-regions.coverage[i], i))
+        else:
+            target_order = tuple(target_order)
+            if frozenset(indices(target_order, self.n)) != self.d:
+                raise ValueError("A frozen priority order must include exactly the target rows")
+            self.defect_order = list(target_order)
 
     def _background(self, features):
         candidates = self.regions.ordinary
@@ -303,31 +310,34 @@ class Editor:
     def _factorial(self, family, seed, rng):
         name = f"factorial-{family}"
         groups = (self.d, getattr(self.regions, family))
+        orders = (self.defect_order, sorted(groups[1]))
         held = tuple(g & self.s for g in groups)
-        if any(g & self.r or len(g) > MAX_SWAP for g in held):
+        if any(g & self.r for g in held):
             return self._result(name, seed, {}, reason="cannot-create-unprotected-absent-factor")
+        if sum(max(1, len(g)) for g in held) > MAX_SWAP:
+            return self._result(name, seed, {}, reason="factorial-shared-swap-cap-exceeded")
         controls = self.ordinary - self.s
-        required = sorted(held[0] | held[1])
+        required = [i for order, selected in zip(orders, held) for i in order if i in selected]
         pairs = self._pairs(required, controls, self.location, rng, len(required))
         if len(pairs) != len(required):
             return self._result(name, seed, {}, reason="unmatched-required-factor-row")
         required_targets, used_controls = self._ends(pairs)
         controls -= used_controls
-        missing = [g for g, selected in zip(groups, held) if not selected]
+        missing = [tuple(i for i in order if i not in self.r)
+                   for order, selected in zip(orders, held) if not selected]
         if len(missing) == 2:
             # Trying each feasible first-factor stratum avoids consuming the only
             # available control for the second factor when another match exists.
-            left = self._pairs(sorted(missing[0] - self.r), controls, self.location, rng, self.n)
+            left = self._pairs(missing[0], controls, self.location, rng, self.n)
             for p in left:
-                right = self._pairs(sorted(missing[1] - self.r), controls - {p.ordinary},
-                                    self.location, rng, 1)
+                right = self._pairs(missing[1], controls - {p.ordinary}, self.location, rng, 1)
                 if right:
                     pairs += (p,) + right
                     break
             else:
                 return self._result(name, seed, {}, reason="no-disjoint-factor-controls")
         elif missing:
-            extra = self._pairs(sorted(missing[0] - self.r), controls, self.location, rng, 1)
+            extra = self._pairs(missing[0], controls, self.location, rng, 1)
             if not extra:
                 return self._result(name, seed, {}, reason="missing-factor-position-match")
             pairs += extra
@@ -407,8 +417,11 @@ class Editor:
             comparisons.extend((self._dose(family, seed, rng), self._factorial(family, seed, rng)))
         removed = self._background_edit("background-remove", seed, rng)
         comparisons.extend((removed, self._background_reverse(removed, seed, rng)))
-        for kind in ("background-full-remove", "background-short-add"):
-            comparisons.append(self._background_edit(kind, seed, rng))
+        # Full removal depends on the image and seed alone. Reuse its matching
+        # across selectors and budgets.
+        full_rng = random.Random(f"E002/full-remove/{self.regions.case.image}/{seed}")
+        comparisons.append(self._background_edit("background-full-remove", seed, full_rng))
+        comparisons.append(self._background_edit("background-short-add", seed, rng))
         return tuple(comparisons)
 
     def trace(self, comparisons: tuple[Comparison, ...]) -> dict:
