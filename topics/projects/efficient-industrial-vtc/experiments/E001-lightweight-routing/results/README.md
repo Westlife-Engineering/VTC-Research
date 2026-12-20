@@ -6,6 +6,8 @@
 
 [各预算的回答和报警数](figures/answer-counts.png) · [相对 Full 的变化及配对区间](figures/answer-deltas.png) · [画图命令](../QUALITY-EXPORT.md#开发组图表)
 
+[五档缩图的时延与冻结尺度](real-time/figures-quick/calibration.png) · [前缀余量与快检自然答](real-time/figures-quick/quick-diagnostics.png) · [读图和复算](../TIME-FIGURES.md)
+
 [独立审核](../REAL-QUALITY-AUDIT.md) · [输入和运行](../REAL-RUN.md) · [评分](../REALSCORE.md) · [来源和导出摘要](real-quality/provenance.json)
 
 - [路由覆盖与错误分析](../ROUTE-COVERAGE.md)按 17 个配置和 3 组可见实物复算[选格与掩码重合](route-coverage/coverage.csv)，再按缺陷格保齐、部分或未选分列[同题结果](route-coverage/outcomes.csv)。[覆盖图](route-coverage/row-coverage.png)与[回答图](route-coverage/coverage-and-outcomes.png)基于同一份[证据锁](route-coverage/evidence.json)。
