@@ -55,6 +55,12 @@ def area_ratio(selection, record):
     return sum(cover)/sum(record["mass"]), len(cover)/len(record["cells"])
 
 
+def finite_interval(diff, denominator):
+    """Use only draws where at least one sampled image has this question."""
+    valid = denominator > 0
+    return ci(100*diff[valid]/denominator[valid]) if valid.any() else (None, None)
+
+
 def by_mask(result, out, repeats=2000):
     data = RUNS / "mmad/evaluation-regions.json"
     assert sha(data) == JOIN_SHA
@@ -109,10 +115,10 @@ def by_mask(result, out, repeats=2000):
                     ref = names.index((projection,"full"))
                     combined = dict(**meta_row, projection=projection, arm=method, task=label)
                     delta = 100*(local[:,j].mean()-local[:,ref].mean())
-                    lo, hi = (ci(100*(num[:,j]-num[:,ref])/den) if den.min()>0 else (None,None))
+                    lo, hi = finite_interval(num[:,j]-num[:,ref], den)
                     outcomes.append(dict(**combined, **transitions(local[:,ref],local[:,j]),
                                          accuracy=100*local[:,j].mean(), delta_pp=delta, lo_pp=lo, hi_pp=hi,
-                                         empty_draws=int((den==0).sum())))
+                                         draws=int((den>0).sum()), empty_draws=int((den==0).sum())))
                     if t not in (0,2) or projection != "last":
                         continue
                     for match in (False,True):

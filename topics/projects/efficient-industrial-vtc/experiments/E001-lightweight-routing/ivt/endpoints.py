@@ -150,6 +150,12 @@ class Draws:
 def bootstrap(images, raw, repeats=2000, grouped=False):
     """Use the evaluator's stratum order, image order, sampled IDs and RNG for query draws."""
     assert raw.shape[:2] == (len(images), len(SLOTS)+len(JOINT_ENDPOINTS))
+    if grouped:
+        scope = {}
+        for image in images:
+            stratum = image["source"], image["category"]
+            if scope.setdefault(image["reference_sha256"], stratum) != stratum:
+                raise ValueError("a reference image crosses source/category strata")
     rng = np.random.RandomState(SEED)
     totals = {s: np.zeros(raw.shape[1:], dtype=np.int64) for s in SOURCES}
     draws = {s: np.zeros((repeats,) + raw.shape[1:], dtype=np.float64) for s in SOURCES}
@@ -190,7 +196,8 @@ def against_evaluator(result, names, draws, column):
     for method, row in result["metrics"].items():
         idx = names.index((column, method))
         official = row["fixed_denominator"]["official_source_macro"]
-        np.testing.assert_allclose(draws.macro[:, idx], [official[t] for t in TITLES], atol=1e-10, rtol=0)
+        target = np.array([official[t] for t in TITLES], dtype=np.float64)
+        np.testing.assert_allclose(draws.macro[:, idx], target, atol=1e-10, rtol=0, equal_nan=True)
         if method != result["baseline"]:
             other = result["paired_bootstrap"]["source_macro"][method]
             ref = names.index((column, result["baseline"]))

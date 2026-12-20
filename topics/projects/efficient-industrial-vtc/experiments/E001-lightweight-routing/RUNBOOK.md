@@ -68,8 +68,11 @@ export CUDA_VISIBLE_DEVICES=""
 
 本轮正式汇总用 [derive.py](ivt/derive.py) 在新目录下调用同一入口。以下命令自动登记 CPU 配置、源码、时间和文件哈希。具体 CPU 作业在 `analysis/<id>/`，标准输出为 `output.log`，结果为 `output/`。较早的独立单测与诊断日志另有原始定位。
 
+这些是从空运行根开始的完整步骤，各组只登记一次成功的正式汇总。`tables cal` 在历史单图配对前执行，本轮已有成功记录 `20261219T234147Z-gpu41-672fe57c9a5c46849cf433b861fd3198`，接续时直接复用。后续重新计算某一张表用上面的无登记命令和独立输出路径。若正式汇总失败，保留失败记录，用 `ivt.derive --parent 失败ID` 后接原模块与参数重试。
+
 ```bash
-"$PY" -B -m ivt.derive tables cal
+# 本轮已完成，接续时跳过
+# "$PY" -B -m ivt.derive tables cal
 "$PY" -B -m ivt.derive tables primary historical soft aspect parts legacy segments high preindex causal
 "$PY" -B -m ivt.derive alarms
 "$PY" -B -m ivt.derive downstream
@@ -80,6 +83,32 @@ export CUDA_VISIBLE_DEVICES=""
 ```
 
 `ledger_run_id` 取自最后一项 `derive` 作业，须等所有派发结束。[ledger.py](ivt/ledger.py)逐项回读退出文件与原始文件、源码快照和设备时间区间，核对队列与作业一一对应。[records.py](ivt/records.py)只向新目录复制显式列出的汇总表，再按队列、独立诊断与 CPU 汇总分别生成 Run。GPU 时间按各单卡进程启动至退出累计，含加载、预热及输出；磁盘量为作业退出时保留文件合计，不含共享权重和旧库，未连续采样瞬时峰值。物理卡退出后再启动的子队列关联前序成功任务。CPU 读出只复用首个健康配对，健康重试另有完整父链。摘要中 `available` 表示在 gpu41 上回读可用，未做异地备份。
+
+## 双图分段调度
+
+先生成 `parts.json`，再在同一环境下执行以下脚本，按投影、图块和方法拆成 16 个互不重叠的任务文件。每个文件只交给一张卡，命令形式为 `"$PY" -B -u -m ivt.queue --gpus "$card" --name "$label" --tasks "$r/matrix/$label.json" --retries 0`。例如 `parts-vl0` 表示末位投影第 0 块，包含 VisionSelector 三种实现及五个缩图档。首轮分组让同投影、同一批图的三种实现留在同一卡上。重试单独核对设备。
+
+```bash
+"$PY" -B - <<'PY'
+from ivt.spec import RUNS,put,read,sha
+folder=RUNS/"matrix"
+orig=read(folder/"parts.json")
+todo={}
+for pr in ("all","last"):
+    for i in range(4):
+        for g,n in (("b",8),("v",11)):
+            tasks={k:v for k,v in orig.items() if v[3]==pr and v[1]==f"public-{i}" and v[2].startswith(("vs","resize"))==(g=="v")}
+            assert len(tasks)==n and not set(tasks).intersection(todo)
+            todo.update(tasks)
+            path=folder/f"parts-{g}{pr[0]}{i}.json"
+            if not path.exists():put(path,tasks)
+            assert read(path)==tasks
+            print(path.name,len(tasks),sha(path))
+assert todo==orig and len(todo)==152
+PY
+```
+
+分段作业为一轮同步插桩，取均值。首位归一化、投影和读回在 `projection_ms`，后续词表投影在 `decode_ms`。`residual_ms` 含未分配开销，包括同步插桩间隙。分段用于辨认时间花在哪里。计算 P50 与 P95 使用独立的正反轮墙钟记录。
 
 ## 分段字段更正
 

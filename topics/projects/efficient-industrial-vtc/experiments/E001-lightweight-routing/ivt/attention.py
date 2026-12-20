@@ -7,10 +7,9 @@ import argparse
 
 import numpy as np
 
-from .agreement import differences, local_values
+from .agreement import checked_join, differences, local_values
 from .endpoints import assemble, bootstrap, question_metadata, transitions
 from .estimates import csv_write
-from .spec import read
 from .tables import admit, aggregate, check_selection, design, first_completed, pair_rows
 
 
@@ -42,10 +41,9 @@ def analyze(qa, out):
     explicit, _ = admit(["primary"])
     implicit, health = admit(["implicit"])
     assert set(explicit) == set(implicit) and len(implicit) == 10
-    join = read(qa/"timed-join.json")
-    linked = {(r["arm"],r["id"]):r for r in join if r["projection"] == "last"}
-    assert len(linked) == 736*11
     images, _ = design("public")
+    linked = {(arm, qid):r for (col, arm, qid), r in checked_join(qa, images).items() if col == "last"}
+    assert len(linked) == 736*11
     pop = SimpleNamespace(images=images, meta=question_metadata(images))
     assert len(images) == 152 and len(pop.meta["ids"]) == 736
     timings, directions, changes, counts, by_task = [], [], [], [], []

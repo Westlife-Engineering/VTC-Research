@@ -84,6 +84,17 @@ class Interrupted(unittest.TestCase):
             self.stop()
         self.assertFalse((self.folder/"interrupted.json").exists())
 
+    def test_receipt_must_cover_every_output(self):
+        from ivt.spec import sha
+        files = {p.name: [p.stat().st_size, sha(p)] for p in self.folder.iterdir()}
+        record = dict(rc=0, files=files)
+        ledger.verify_files(self.folder, record)
+        with self.assertRaises(AssertionError):
+            ledger.verify_files(self.folder, dict(rc=0, files={}))
+        del files["timing.jsonl.gz"]
+        with self.assertRaises(AssertionError):
+            ledger.verify_files(self.folder, record)
+
     def test_startup_file_clock_can_precede_request(self):
         import os
         from datetime import timedelta

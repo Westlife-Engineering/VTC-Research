@@ -16,14 +16,24 @@ def raw_uri(path):
     return "ssh://gpu41" + str(path)
 
 
+def verify_files(folder, state):
+    """Check both directions. A file used by a scorer must be in the original receipt."""
+    receipt_name = "interrupted.json" if state["rc"] is None else "exit.json"
+    actual = {str(p.relative_to(folder)) for p in folder.rglob("*")
+              if p.is_file() and "code" not in p.relative_to(folder).parts and p != folder/receipt_name}
+    assert {"request.json", "snapshot.json"} <= actual
+    assert actual == set(state["files"]), (folder, actual.symmetric_difference(state["files"]))
+    for file, (n, val) in state["files"].items():
+        path = folder / file
+        assert path.stat().st_size == n and sha(path) == val, path
+
+
 def verify(folder):
     req = read(folder / "request.json")
     state = read(receipt(folder))
     assert req["run_id"] == state["run_id"] == folder.name
     assert req["source"] == digest(read(folder / "snapshot.json"))
-    for file, (n, val) in state["files"].items():
-        path = folder / file
-        assert path.stat().st_size == n and sha(path) == val, path
+    verify_files(folder, state)
     for file, val in read(folder / "snapshot.json").items():
         path = (folder/"code"/file) if "/" in file else RUNS/"provenance"/file
         assert sha(path) == val, path
@@ -34,8 +44,6 @@ def verify(folder):
         # The filesystem may timestamp an empty, just-created log one clock tick
         # before the request. Establish order from the start event and receipt.
         assert req["start"] < state["stopped_by"] and state["last_file_mtime"] <= state["stopped_by"]
-        assert set(state["files"]) == {p.name for p in folder.iterdir()
-                                       if p.is_file() and p.name != "interrupted.json"}
         if req["mode"] == "quality" and state["files"]["output.log"][0] == 0:
             assert set(state["files"]) == {"request.json","snapshot.json","tracked.diff","output.log"}
             state.update(no_inference_output=True)

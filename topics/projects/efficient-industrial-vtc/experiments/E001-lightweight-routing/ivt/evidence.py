@@ -11,8 +11,8 @@ import math
 from .ablate import data_name, matrix as extensions
 from .audit import check_result, verify_job
 from .interruption import receipt
-from .spec import RUNS, digest, put, read
-from .timing import ALL, REJECT, THERMAL, groups, pairs
+from .spec import BANKS, RUNS, digest, put, read
+from .timing import ALL, REJECT, THERMAL, groups, pairs, prompts
 
 FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions(), "implicit")
 MATCH = "causal-match.implicit.all.8"
@@ -134,6 +134,20 @@ def samples(dataset):
     return groups(data_name(dataset))
 
 
+def check_segments(arm, parts, route):
+    required = {"preprocess", "vision", "embed", "compact", "prefill", "projection", "decode", "residual"}
+    if arm.divisor > 1:
+        required.add("select")
+    if arm.method in BANKS:
+        required.update(("features", "bank_transfer", "patch_search"))
+        assert route["method"] == arm.method
+        if arm.method != "AP192":
+            required.update(("merger_search", "risk"))
+            required.update(("window_transfer", "window") if route["branch"] == "B"
+                            else ("neighbors", "residual_gram"))
+    assert set(parts) == required, (arm, required.symmetric_difference(parts))
+
+
 def audit_timing(folder):
     """Rebuild all expected positions, paired directions, lengths, and the rejection decision."""
     req = verify_job(folder, read(folder / "request.json")["mode"])
@@ -143,6 +157,9 @@ def audit_timing(folder):
     assert protocol["lengths"] == list(map(int, lengths))
     sample_groups = samples(dataset)
     assert protocol["groups_hash"] == digest(sample_groups)
+    assert protocol["edge"] == (1024 if dataset == "high" else 672)
+    for name, rows in zip(("timed", "warm"), sample_groups, strict=True):
+        assert protocol[name] == [x[1] for x in prompts(rows, name == "warm")]
     state = read(folder / "summary.json")
     count, previous = 0, 0.0
     expected_arms, identity = {}, {}
@@ -169,6 +186,7 @@ def audit_timing(folder):
                     if flags:
                         warnings.append([count, flags])
                     if suite == "segments":
+                        check_segments(arm, r["parts"], r["route"])
                         assert abs(sum(r["parts"].values()) - r["e2e"]) < 1e-5
                         assert all(math.isfinite(x) and x >= -1e-5 for x in r["parts"].values())
                     else:

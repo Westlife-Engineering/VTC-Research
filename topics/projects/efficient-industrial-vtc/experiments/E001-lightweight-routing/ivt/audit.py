@@ -12,6 +12,7 @@ import subprocess
 import numpy as np
 
 from .spec import BASELINE, E1, ROOT, RUNS, MODEL, PROMPT, OLD, digest, read, sha
+from .ledger import verify_files
 
 QA_TREE = "e0c1b84deb7a3384f6ef77e41cd5f5de7ef47dcf"
 TIME_TREE = "24ad5d7e65a52ee235d3001682ae0c3bb0e5ffff"
@@ -33,8 +34,7 @@ def verify_job(folder, mode):
     assert request["mode"] == mode and request["model"] == BASELINE
     assert request["source"] == digest(snap)
     assert end["seconds"] > 0 and end["end"] - request["start"] == end["seconds"]
-    for f, (n, expected) in end["files"].items():
-        assert (folder / f).stat().st_size == n and sha(folder / f) == expected, (folder, f)
+    verify_files(folder, end)
     mandatory = list(GENERATION)
     if mode == "quality":
         mandatory.append("ivt/quality.py")
@@ -198,9 +198,10 @@ def public_check(shard, path, images):
     qids = [q["id"] for image in batch for q in image["questions"]]
     assert len(set(qids)) == len(qids)
     summary = read(path / "summary.json")
-    assert summary["sha256"] == MANIFEST_SHA and summary["ids"] == digest(qids)
-    assert summary["shards"] == SHARDS and summary["shard"] == shard
-    assert summary["arms"] == [a.name for a in ARMS] and tuple(summary["columns"]) == COLUMNS
+    expected = dict(shard=shard, shards=SHARDS, images=len(batch), questions=len(qids),
+                    arms=[a.name for a in ARMS], columns=list(COLUMNS), sha256=MANIFEST_SHA, ids=digest(qids))
+    assert read(path / "selection.json") == expected
+    assert all(summary[k] == v for k, v in expected.items())
     assert summary["generations"] == len(qids) * len(ARMS) * len(COLUMNS)
     records = {(a.name, c): iter(jsonl(path / f"{c}-{a.name}.jsonl.gz")) for a in ARMS for c in COLUMNS}
     for sample in batch:

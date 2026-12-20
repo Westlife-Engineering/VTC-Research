@@ -47,6 +47,10 @@ class PairedQA(unittest.TestCase):
         raw = assemble(images, meta, hits)
         draws = bootstrap(images, raw, 201)
         refs = bootstrap(images, raw, 201, grouped=True)
+        changed = [dict(im) for im in images]
+        changed[0]["reference_sha256"] = changed[-1]["reference_sha256"]
+        with self.assertRaisesRegex(ValueError, "crosses"):
+            bootstrap(changed, raw, 201, grouped=True)
         legacy = {name: {qid: ("!?" if i < 0 else "AB"[i]) for qid, i in zip(meta["ids"], pred[:,k])}
                   for k, (_, name) in enumerate(names)}
         result = evaluate(images, strata_for(images), legacy, "full", 201, 42)

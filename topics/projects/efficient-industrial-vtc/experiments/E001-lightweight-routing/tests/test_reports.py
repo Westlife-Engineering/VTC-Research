@@ -10,6 +10,46 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_physical_card_labels(self):
+        from ivt.tables import check_devices
+        rows = [dict(job="a",gpu=1),dict(job="b",gpu=1)]
+        with patch("ivt.tables.read", return_value=dict(index=1, device="GPU-1")):
+            check_devices(rows)
+        for index, uid in ((1, "GPU-2"),(2, "GPU-1")):
+            rows[1]["gpu"] = index
+            with patch("ivt.tables.read", side_effect=lambda p: dict(index=1,device="GPU-1")
+                       if p.parent.name=="a" else dict(index=index,device=uid)):
+                with self.assertRaises(AssertionError):
+                    check_devices(rows)
+
+    def test_drop_only_empty_timing_draws(self):
+        from ivt.tables import task_draws
+        import numpy as np
+        weights = np.array([[2,0],[1,1],[0,2]])
+        kept, missing = task_draws(np.array([0,0]),weights)
+        self.assertEqual(missing, 1)
+        np.testing.assert_array_equal(kept, weights[:2])
+        self.assertEqual(task_draws([0,1],weights)[1],0)
+
+    def test_segment_labels_match_route(self):
+        from ivt.evidence import check_segments
+        from ivt.route import Arm
+        fields = set("preprocess vision embed compact prefill projection decode residual".split())
+        check_segments(Arm("full"), fields, {})
+        with self.assertRaises(AssertionError):
+            check_segments(Arm("full"), {"undefined"}, {})
+        method = "P61-160510"
+        fields.update("select features bank_transfer patch_search merger_search risk window window_transfer".split())
+        check_segments(Arm(method, 3), fields, dict(method=method, branch="B"))
+        with self.assertRaises(AssertionError):
+            check_segments(Arm(method, 3), fields, dict(method=method, branch="U"))
+
+    def test_finite_mask_draws(self):
+        from ivt.stratify import finite_interval
+        import numpy as np
+        self.assertEqual(finite_interval(np.array([1,0,2]), np.array([4,0,8])), [25.,25.])
+        self.assertEqual(finite_interval(np.zeros(20), np.zeros(20)), (None,None))
+
     def test_hardware_diagnostic_first_complete_distinct_from_first_clean(self):
         from ivt.tables import Pair, first_completed, check_selection
         def trial(job, start, rc, clean, selected, gpu):

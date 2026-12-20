@@ -43,6 +43,16 @@ def check_causal_cards(kept):
         assert device(tag, fixed) == device(other, fixed), (tag, other, fixed)
 
 
+def check_devices(ledger):
+    """Numeric card labels in the exported tables require a stable bijection to NVML UUIDs."""
+    devices = {}
+    for job, index in {(r["job"], r["gpu"]) for r in ledger}:
+        req = read(RUNS / "jobs" / job / "request.json")
+        assert req["index"] == index and req["device"].startswith("GPU-")
+        assert devices.setdefault(index, req["device"]) == req["device"], "GPU index remapped"
+    assert len(set(devices.values())) == len(devices), "GPU UUID remapped"
+
+
 def admit(families, validate=True):
     """One complete, healthy block per locked key. No substitution of individual trials."""
     if "implicit" in families and set(families) != {"implicit"}:
@@ -59,6 +69,7 @@ def admit(families, validate=True):
         groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."), tag == MATCH)].append(job)
     if validate:
         check_causal_cards(kept)
+        check_devices(ledger)
         # Include every completed but flagged process in the integrity check.
         # A terminated or partial file can never enter either timing series.
         jobs = sorted({r["job"] for r in ledger if r["rc"] == 0})
@@ -188,6 +199,13 @@ def context(pair, owners, jobs):
                 requests_per_arm=len(owners), blocks=len(names), gpus="|".join(map(str, gpu)))
 
 
+def task_draws(owners, weights):
+    valid = weights[:, np.unique(owners)].sum(axis=1) > 0
+    if not valid.any():
+        raise ValueError("no valid timing draws for this task")
+    return weights[valid], int((~valid).sum())
+
+
 def task_timings(pair, f, c, owners, weights, order, full, cand):
     from mmad import TASKS
     inputs, _ = design("public")
@@ -199,8 +217,9 @@ def task_timings(pair, f, c, owners, weights, order, full, cand):
         sel = np.flatnonzero(tasks == label)
         assert len(sel) == 2*sum(t == label for t in labels.values())
         meta = context(pair, owners[sel], [order[i] for i in sel])
-        metrics = paired_latency(full[sel],cand[sel],owners[sel],weights)
-        yield dict(**meta, task=label, questions=len(sel)//2, **metrics,
+        valid, empty = task_draws(owners[sel], weights)
+        metrics = paired_latency(full[sel],cand[sel],owners[sel],valid)
+        yield dict(**meta, task=label, questions=len(sel)//2, draws=len(valid), empty_draws=empty, **metrics,
                    f_nt_avg=np.mean([f[i]["nt"] for i in sel]), c_nt_avg=np.mean([c[i]["nt"] for i in sel]),
                    f_ttft50=np.median([f[i]["ttft"] for i in sel]), c_ttft50=np.median([c[i]["ttft"] for i in sel]))
 
