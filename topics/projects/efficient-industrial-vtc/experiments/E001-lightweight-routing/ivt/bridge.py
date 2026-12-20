@@ -87,6 +87,8 @@ def run(folder):
         scores = head(first.query, grid)
         assert scores.shape == (grid.n,) and torch.isfinite(scores).all()
         reference = direct_reference(scores, grid.h, grid.w)
+        put(folder / f"{kind}-cells.json", dict(kind=kind, grid=[grid.h, grid.w],
+                                                dtype=str(scores.dtype), logits=scores.cpu().tolist()))
         ranking = rank_rows(scores)
         assert torch.equal(rank_rows(head(second.query, grid)), ranking)
         selections = {d:select_rows(ranking, budget_count(grid.n,d)) for d in (3,8)}
