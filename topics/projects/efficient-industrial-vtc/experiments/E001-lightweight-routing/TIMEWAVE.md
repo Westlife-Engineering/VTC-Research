@@ -54,3 +54,34 @@ worker 退出值为 0 时本卡分配全部完成，1 表示存在失败或 OOM 
 ## 同卡补测缺向
 
 整组结束后用 `"$PY" -B -m real_eval.timewave repair --source "$wave" --root "$next" --extra 3` 冻结下一组。仅为未获健康配对且用尽额度的方向再分配三次机会。沿用原题、物理卡、投影、长度、预热与健康标准。父清单与每个单元状态以摘要绑定，所有历史尝试随新清单保留。已通过方向沿用首次有效配对，OOM 不补。新清单中仅在列出的卡上执行 `run`。汇总时仅导出最后一份清单，避免重复。补测次数依据告警和缺项确定，不按速度挑选。
+
+## 更换未产出有效方向的测量单元
+
+2026-12-21 北京时间 03:16，以下补测分配已在 gpu41 写入独立计划。原有通过项保持冻结。换卡依据为设备健康拒收或分片尚未开跑，未用测得的时延或答题表现挑卡。相同正反向、Full 与方法的同卡约束保留。计时口径见 [REALTIME](REALTIME.md)。
+
+| 原清单与状态 | 新清单 | 卡 | 新计划 SHA-256 |
+|---|---|---:|---|
+| `quick672-r3` 卡 3 的 `0001`，末位 prefix-8 正反各 12 次健康拒收 | `quick672-shift`，原流程零间隔 | 2 | `3e5e4689f4802e8ef4b0898820a649417ae894bb69b93838897012008c45bad4` |
+| `seg672` 卡 5 分片 0，首配置两向各 3 次拒收，余下未启动 | `seg672-s0`，全部 23 臂 | 4 | `830c40d926f31fbce4d9bce434c46aa527513c17a85a461eb9339fa2b9334f53` |
+| `seg672` 分片 3 未启动 | `seg672-s3a`，5 个缩图、Uniform 和 Norm 各两档、DIV-3 | 1 | `8c73ccf5a1cac319a29c60095a2b8bb3c2829c5a4124756cdf2d9888d3b6b334` |
+| 同片 | `seg672-s3b`，DIV-8，另加 VS、Balanced 和 AP192 各两档 | 7 | `03a0fc6db2690ccfa2e0dd9fc44ddb63c97025c05c0f16fd5547cc2e8ce124f6` |
+| 同片 | `seg672-s3c`，P61、merger-only 和 prefix 各两档 | 0 | `d8c5de1ef14e4dd51476b47ab84fc64602f27579141c757416b838150a083ddd` |
+
+若原分段分片 1、2 用尽重试，补测清单使用 `repair --replaced-shards 0 3`。程序检查被替换整片没有已接受的方向、中断、显存失败或其他错误，并保留原尝试文件摘要。已换卡的同片各自用独立清单，原清单与补测链均进入[作业登记](REAL-REGISTRY.md)。不同板卡的分段绝对毫秒不能直接做因果相减。
+
+## 恢复评分输入
+
+[清单核对](real_eval/time_inputs.py)按计划核对设备、长度、冷启动检查、双向接受序号、作业路径及完整分母。输出交给 `real_eval.timescore` 复查每个原始作业。每条链只给最后的清单。下列示例从 E001 目录执行，`main_leaf` 是主表最后一份清单目录。补测后相应替换列表中的路径。
+
+```bash
+export CUDA_VISIBLE_DEVICES=''
+time_root="$IVT_RUNS/E001/time"
+"$PY" -B -m real_eval.time_inputs planning "$main_leaf" > "$stage/plan-jobs.txt"
+mapfile -t plan_jobs < "$stage/plan-jobs.txt"
+"$PY" -B -m real_eval.timescore "${plan_jobs[@]}" --scope main \
+  --skip-projection-audit --output "$stage/wall-planning"
+"$PY" -B -m real_eval.time_inputs quick "$time_root"/{quick672-r3,quick672-shift,quick1024} > "$stage/quick-jobs.txt"
+"$PY" -B -m real_eval.time_inputs main "$main_leaf" "$time_root"/{seg672,seg672-s0,seg672-s3a,seg672-s3b,seg672-s3c} > "$stage/main-jobs.txt"
+```
+
+`planning` 是[定容协议](LATENCY-POWER.md)事先指定的 16 个候选、末位投影、4 片、双向、两侧，共 256 个进程。固定 1、固定 8 及自然生成一起核对。只用自然生成做定容，不等全投影或分段，也不提前取未完成单元。主表另合并两种投影、全部 23 臂和分段，重做投影一致性审核，并核对定容的 128 对进程及退出摘要与最终主表一致。

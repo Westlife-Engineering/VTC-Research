@@ -137,20 +137,47 @@ def jobs_root(plan):
     return Path(plan["run_root"]) / "E001" / "real-jobs"
 
 
-def repair_plan(source, root, extra):
+def retained_units(plan, states, replaced_shards=()):
+    """A whole segmented shard may move only if it yielded no acceptable direction."""
+    moves = set(replaced_shards)
+    units = plan["units"]
+    if not moves:
+        return units
+    if (len(moves) != len(replaced_shards) or not moves < {u["shard"] for u in units}
+            or any(u["scope"] != "main" or u["suite"] != "segments" for u in units)):
+        raise ValueError("replacement requires a proper subset of main segmented shards")
+    for u in units:
+        if u["shard"] not in moves:
+            continue
+        s = states[u["id"]]
+        if (s["accepted"] or s["status"] not in ("pending", "failed")
+                or (s["status"] == "failed") != bool(s["attempts"])
+                or any(a["status"] != "failed" or "unhealthy arm" not in a.get("error", "")
+                       for a in s["attempts"])):
+            raise ValueError("cannot replace an active, accepted, OOM or otherwise interrupted shard")
+    return [u for u in units if u["shard"] not in moves]
+
+
+def repair_plan(source, root, extra, *, replaced_shards=()):
     """Keep every decision in the first wave. Only failed directions can run again."""
     if extra < 1:
         raise ValueError("a repair must allocate at least one new attempt")
     old = read_plan(source)
-    states = [read_state(source, old, u) for u in old["units"]]
+    all_states = {u["id"]: read_state(source, old, u) for u in old["units"]}
+    kept = retained_units(old, all_states, replaced_shards)
+    states = [all_states[u["id"]] for u in kept]
     if any(s["status"] not in ("complete", "failed", "oom") for s in states):
         raise ValueError("repair requires a closed wave, resume unfinished workers first")
     if not any(s["status"] == "failed" for s in states):
         raise ValueError("no failed non-OOM timing units")
     binding = {}
-    for s in states:
+    for s in all_states.values():
         u = s["unit"]
         path = state_path(source, u)
+        if u["shard"] in replaced_shards and not path.exists():
+            if s["attempts"]:
+                raise ValueError(f"missing attempted shard evidence: {path}")
+            continue
         # Check the exact version of the source ledger being inherited.
         digest = sha(path)
         if read(path) != s or digest != sha(path):
@@ -180,9 +207,11 @@ def repair_plan(source, root, extra):
             s["status"] = "pending"
     parent = dict(path=str(source.resolve()), plan_id=old["id"], sha256=sha(source / "plan.json"),
                   state_sha256=binding, extra_attempts=extra)
+    if replaced_shards:
+        parent["replaced_shards"] = sorted(replaced_shards)
     if read_plan(source) != old:
         raise ValueError("source plan changed during repair")
-    new = dict(old, id=uuid4().hex, created_at=timestamp(), retries=old["retries"] + extra,
+    new = dict(old, id=uuid4().hex, created_at=timestamp(), retries=old["retries"] + extra, units=kept,
                parent=parent)
     root.mkdir(parents=True, exist_ok=False)
     (root / "units").mkdir()
@@ -434,6 +463,8 @@ def main(argv=None):
     repair_cli = commands.add_parser("repair", help="retry missing directions from a closed wave")
     repair_cli.add_argument("--source", type=Path, required=True)
     repair_cli.add_argument("--extra", type=int, required=True)
+    repair_cli.add_argument("--replaced-shards", nargs="+", type=int, choices=range(SHARDS), default=(),
+                            help="main segmented shards with no accepted arm, reassigned in separate plans")
     run_cli = commands.add_parser("run", help="run the finite allocation for a single physical GPU")
     run_cli.add_argument("--gpu", required=True, type=int, choices=range(8))
     run_cli.add_argument("--deadline-unix", type=float, default=os.environ.get("REAL_DEADLINE"))
@@ -452,7 +483,7 @@ def main(argv=None):
                   f"{dict(sorted(Counter(u['gpu'] for u in plan['units']).items()))}")
             return 0
         if args.action == "repair":
-            plan = repair_plan(args.source.resolve(), root, args.extra)
+            plan = repair_plan(args.source.resolve(), root, args.extra, replaced_shards=args.replaced_shards)
             pending = Counter(u["gpu"] for u in plan["units"]
                               if read_state(root, plan, u)["status"] == "pending")
             print(f"{root / 'plan.json'}: GPU counts to repair {dict(pending)}")

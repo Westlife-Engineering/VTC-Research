@@ -2,8 +2,12 @@
 
 import argparse
 from collections import Counter, defaultdict
+import csv
 from hashlib import sha256
+from io import StringIO
+from itertools import product
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -31,6 +35,9 @@ CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
             'real_eval/latency_power.py', 'real_eval/timescore.py', 'real_eval/time_export.py',
             'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
+EFFECTS_CODE = {'effects.py', 'effects_reads.py', 'effects_stats.py'}
+TIMING_PROBABILITIES = ('p50_coverage', 'p95_coverage', 'p50_nondegenerate', 'p95_nondegenerate',
+                        'p50_pass', 'p95_pass', 'timing_pass', 'timing_mc_lo', 'timing_mc_hi')
 
 
 def _canonical(value):
@@ -105,6 +112,7 @@ def _spec(spec, base):
 
 def _design_ready(spec):
     """Bind an actual full development analysis before any confirmation scan."""
+    from .exhibit import REQUIRED
     from .runner import CALIBRATION, DESIGN, DESIGN_SHA, HOST_SHA, S0, pointwise
 
     refs, selectors = spec['artifacts'], spec['selectors']
@@ -132,14 +140,29 @@ def _design_ready(spec):
         raise ValueError('Require full design effects with matching selectors and calibration')
     summary = json.loads(_locked_bytes(path.with_name('summary.json'), proof['effects']))
     _check_selection(design, cal, summary, proof, winner)
+    _check_analysis_outputs(path, summary, 'effects', REQUIRED['effects'], EFFECTS_CODE)
     _check_planning(refs, proof, summary)
+
+
+def _check_analysis_outputs(path, stats, name, required_files, required_code):
+    code = stats['analysis_code_sha256']
+    if (set(code) != required_code
+            or any(_digest(Path(__file__).with_name(k)) != h for k, h in code.items())):
+        raise ValueError(f'Analysis source changed or is incomplete for {name}')
+    if set(stats['files']) != required_files:
+        raise ValueError(f'Incomplete {name} analysis')
+    for file, spec in stats['files'].items():
+        item = path.with_name(file)
+        if item.stat().st_size != spec['bytes'] or _digest(item) != spec['sha256']:
+            raise ValueError(f'Analysis output changed at {item}')
 
 
 def _check_planning(refs, proof, effects):
     """Require independent analyses of the same development receipts before selection."""
+    from .exhibit import REQUIRED
     from .matchcheck import SCHEMA as MATCH
     from .power import SCHEMA as POWER
-    from .power_export import PLAN
+    from .power_export import ANALYSIS_FILES, PLAN
 
     def identity(record):
         return {k: v for k, v in record.items() if k not in ('summary_sha256', 'effects', 'analysis')}
@@ -152,36 +175,108 @@ def _check_planning(refs, proof, effects):
             raise ValueError(f'Unmatched development receipts for {name}')
         stats = json.loads(_locked_bytes(p.with_name('summary.json'), record['summary_sha256']))
         fields = ('cohort_sha256', 'pairs', 'frozen_pairs', 'views', 'questions', 'threshold', 'band')
-        if (stats['schema'] != schema or any(stats[k] != effects[k] for k in fields)
-                or not stats['analysis_code_sha256']
-                or any(_digest(Path(__file__).with_name(k)) != h
-                       for k, h in stats['analysis_code_sha256'].items())):
+        if stats['schema'] != schema or any(stats[k] != effects[k] for k in fields):
             raise ValueError(f'Unverified design parameters for {name}')
         if name == 'power':
             if (not stats['complete_design'] or stats['scope'] != 'development-design'
                     or stats['studies'] <= 0 or stats['formal_acceptance_size'] != 'insufficient-evidence'
                     or any(stats.get(k) != v for k, v in PLAN.items())):
                 raise ValueError('Unverified power design or unsupported formal sample size')
-            required = {'POWER.md', 'scenarios.json'}
+            required, code = set(ANALYSIS_FILES), EFFECTS_CODE | {'power.py', 'power_stats.py'}
         else:
             if stats['selectors'] != proof['selectors']:
                 raise ValueError('Tight matching selector roster changed')
-            required = {'common-effects.jsonl', 'coverage.jsonl', 'effects.jsonl', 'imbalance.jsonl'}
-        if set(stats['files']) != required:
-            raise ValueError(f'Incomplete {name} analysis')
-        for file, spec in stats['files'].items():
-            item = p.with_name(file)
-            if item.stat().st_size != spec['bytes'] or _digest(item) != spec['sha256']:
-                raise ValueError(f'Analysis output changed at {item}')
-    path = Path(refs['timing_power']['path'])
-    report = json.loads(_locked_bytes(path, refs['timing_power']['sha256']))
+            required, code = REQUIRED['matchcheck'], EFFECTS_CODE | {'matchcheck.py', 'geometry.py'}
+        _check_analysis_outputs(p, stats, name, required, code)
+    _check_timing(refs['timing_source'], refs['timing_power'], proof['cohort'])
+
+
+def _timing_targets(source, cohort):
+    from real_eval.time_export import DIRECTIONS, SCHEMA, TARGETS, slots
+    from real_eval.timescore import BOOTSTRAPS
+
+    if (source.get('schema') != SCHEMA or source.get('provenance') != 'local-measurement'
+            or source.get('design_sha256') != cohort or source.get('issues') != []):
+        raise ValueError('Require a clean E001 timing summary on the same design')
+    expected_slots = slots('main')
+    denominators = dict(requests=284, unique_questions=142, objects=48, categories=CATEGORY_COUNT,
+                        repeats=BOOTSTRAPS)
+    paths, exits, ratios = set(), set(), {}
+    for group in source['pair_groups']:
+        if ((group['scope'], group['edge'], group['projection'], group['suite'], group['fixed'])
+                != ('main', 672, 'last', 'wall', 0) or group['candidate'] not in TARGETS):
+            continue
+        arm = group['candidate']
+        pairs = {(p['shard'], p['direction']): p for p in group['pairs']}
+        if (arm in ratios or group['complete'] is not True or group['missing'] != []
+                or len(group['timing_schedules']) != 1
+                or pairs.keys() != expected_slots or len(group['pairs']) != len(expected_slots)):
+            raise ValueError(f'Incomplete or duplicate E001 timing pairs for {arm}')
+        for shard, direction in expected_slots:
+            pair = pairs[shard, direction]
+            if (len(pair['gpu']) != 2 or not all(_text(part) for part in pair['gpu'])
+                    or pair['gpu'] != pairs[shard, DIRECTIONS[0]]['gpu']):
+                raise ValueError(f'Inconsistent E001 timing device for {arm}')
+            for role in ('full', 'candidate'):
+                path, exit_sha = pair[role], _sha(pair[role + '_exit_sha256'])
+                if not _text(path) or not Path(path).is_absolute() or path in paths or exit_sha in exits:
+                    raise ValueError(f'Missing or reused E001 timing receipt for {arm}')
+                paths.add(path)
+                exits.add(exit_sha)
+        stats = group['subsets']['both']['all']
+        if any(stats.get(key) != value for key, value in denominators.items()):
+            raise ValueError(f'Unexpected E001 timing denominators for {arm}')
+        p50, p95 = (stats['e2e'][field] for field in ('p50_ratio', 'p95_ratio'))
+        if not all(math.isfinite(value) and value > 0 for value in (p50, p95)):
+            raise ValueError(f'Invalid E001 timing ratios for {arm}')
+        ratios[arm] = p50, p95
+    if ratios.keys() != set(TARGETS):
+        raise ValueError('Require all E001 timing targets in the complete automatic design')
+    return ratios
+
+
+def _check_timing(source_ref, power_ref, cohort):
+    from real_eval import latency_power
+
+    source = json.loads(_locked_bytes(Path(source_ref['path']), source_ref['sha256']))
+    ratios = _timing_targets(source, cohort)
+    path = Path(power_ref['path'])
+    report = json.loads(_locked_bytes(path, power_ref['sha256']))
+    targets = dict(latency_power.SCENARIOS)
+    expected = set(product(ratios, latency_power.PER_CLASS, targets))
     required = dict(schema='vtc-real-timing-planning-v1', provenance='estimate',
-                    source=refs['timing_source']['sha256'], design_sha256=proof['cohort'],
-                    algorithm=_protocol()['code_sha256']['E001/real_eval/latency_power.py'],
-                    pilot_objects=48, classes=CATEGORY_COUNT, outer=256, inner=2000, seed=421025,
-                    file_sha256=_digest(path.with_name('planning.csv')), formal_size='undetermined')
-    if any(report.get(k) != v for k, v in required.items()) or report.get('rows') != 16*7*4:
+                    source=source_ref['sha256'], design_sha256=cohort,
+                    algorithm=_digest(Path(latency_power.__file__)), pilot_objects=48, classes=CATEGORY_COUNT,
+                    outer=latency_power.OUTER, inner=latency_power.BOOTSTRAPS, seed=latency_power.SEED,
+                    rows=len(expected), formal_size='undetermined')
+    if any(report.get(k) != v for k, v in required.items()):
         raise ValueError('Require complete automatic-task latency planning on the same design')
+    csv_path = path.with_name('planning.csv')
+    data = _locked_bytes(csv_path, report['file_sha256'])
+    reader = csv.DictReader(StringIO(data.decode('utf-8'), newline=''))
+    fields = ('arm', 'scenario', 'per_class', 'objects', 'rescale', 'population_p50_ratio',
+              'population_p95_ratio', *TIMING_PROBABILITIES, 'timing_ref80')
+    if reader.fieldnames != list(fields):
+        raise ValueError('Unexpected latency planning columns')
+    for row in reader:
+        if None in row or None in row.values():
+            raise ValueError('Incomplete or extra latency planning values')
+        arm, n, scenario = row['arm'], int(row['per_class']), row['scenario']
+        key = (arm, n, scenario)
+        if key not in expected or int(row['objects']) != CATEGORY_COUNT * n:
+            raise ValueError('Unexpected or duplicate latency planning scenario')
+        expected.remove(key)
+        p50, p95 = ratios[arm]
+        target = targets[scenario]
+        factor = 1. if target is None else target / p50
+        scaled = dict(rescale=factor, population_p50_ratio=p50*factor, population_p95_ratio=p95*factor)
+        if any(not math.isclose(float(row[k]), value, rel_tol=1e-12) for k, value in scaled.items()):
+            raise ValueError('Latency planning scenario disagrees with its E001 timing source')
+        if (any(not 0 <= float(row[k]) <= 1 for k in TIMING_PROBABILITIES)
+                or row['timing_ref80'] != str(float(row['timing_pass']) >= .80)):
+            raise ValueError('Invalid latency planning probability')
+    if expected:
+        raise ValueError('Missing latency planning scenarios')
 
 
 def _check_selection(design, cal, summary, proof, winner):
@@ -204,8 +299,6 @@ def _check_selection(design, cal, summary, proof, winner):
                     threshold=cal['threshold'], band=cal['noise_band'])
     if any(summary.get(k) != value for k, value in required.items()):
         raise ValueError('Incomplete design analysis or mismatched measurement protocol')
-    if any(_digest(Path(__file__).with_name(k)) != v for k, v in summary['analysis_code_sha256'].items()):
-        raise ValueError('Effects source changed since the design analysis')
 
 
 def _prerequisites(spec):

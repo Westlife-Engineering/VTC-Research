@@ -18,7 +18,7 @@ from .registry_receipts import (
     DATASET, DESIGN_SHA, EXPERIMENTS, MODULES, REPO_URL, RUN_ID, disposition, load_job,
     option, path_below, proof, read_object, require, uri,
 )
-from .timewave import ROLES, SCHEMA
+from .timewave import ROLES, SCHEMA, retained_units
 
 
 sys.path.insert(0, str(ROOT))
@@ -131,7 +131,7 @@ def load_wave(path, root, loaded, ancestry=frozenset()):
         parent = load_wave(Path(binding["path"]), root, loaded, ancestry | {path})
         require((binding["plan_id"], binding["sha256"], binding["state_sha256"])
                 == (parent.plan["id"], sha(parent.path / "plan.json"), parent.proofs)
-                and plan["units"] == parent.plan["units"]
+                and plan["units"] == retained_units(parent.plan, parent.states, binding.get("replaced_shards", ()))
                 and plan["bank_root"] == parent.plan["bank_root"]
                 and plan["retries"] == parent.plan["retries"] + binding["extra_attempts"],
                 f"timing repair parent or protocol differs at {path}")

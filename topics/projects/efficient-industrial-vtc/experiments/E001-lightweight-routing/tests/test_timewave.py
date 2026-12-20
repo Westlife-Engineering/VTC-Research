@@ -141,6 +141,22 @@ class TimewaveTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no failed"):
             timewave.repair_plan(destination, self.base / "unused", 1)
 
+    def test_only_replace_whole_unused_or_health_rejected_segment_shards(self):
+        plan = self.plan(scope="main", suite="segments", gpus=[2, 2, 2], shards=[0, 1, 2], retries=0)
+        self.assertEqual(self.run_unit(plan, dispatch=lambda arm, _: self.arm_result(arm, health=False)), "failed")
+        def once(arm, _):
+            return self.arm_result(arm, health=len(self.calls) != 5)
+        self.assertEqual(self.run_unit(plan, plan["units"][1], dispatch=once), "failed")
+        with self.assertRaisesRegex(ValueError, "cannot replace"):
+            timewave.repair_plan(self.root, self.base / "illegal", 2, replaced_shards=[1, 2])
+        with self.assertRaisesRegex(ValueError, "proper subset"):
+            timewave.repair_plan(self.root, self.base / "illegal", 2, replaced_shards=[0, 1, 2])
+        child = timewave.repair_plan(self.root, self.base / "new", 2, replaced_shards=[0, 2])
+        self.assertEqual(child["units"], plan["units"][1:2])
+        self.assertEqual(set(child["parent"]["state_sha256"]), {"0000", "0001"})
+        self.assertEqual(child["parent"]["replaced_shards"], [0, 2])
+        self.assertIn("reverse", timewave.read_state(self.base / "new", child, child["units"][0])["accepted"])
+
     def test_oom_preserves_attempt_and_skips_unit(self):
         plan = self.plan()
         dispatch = lambda arm, _: self.arm_result(arm, rc=1, failure="oom")

@@ -123,6 +123,8 @@ def observations(group, cohort):
             expected = ("main", 672, group["candidate"], "last", "wall", pair["shard"], 0, pair["direction"], arm)
             if len(stages) != 1 or stages[0].key != expected or list(stages[0].gpu) != pair["gpu"]:
                 raise ValueError("Wrong experiment, sample, direction, card or endpoint")
+            if not stages[0].exit_sha256 or stages[0].exit_sha256 != pair.get(arm + "_exit_sha256"):
+                raise ValueError("Timing launcher receipt differs from the frozen summary")
             runs.append(stages[0])
     checked, errors = paired_runs(runs)
     if errors or len(checked) != 8:

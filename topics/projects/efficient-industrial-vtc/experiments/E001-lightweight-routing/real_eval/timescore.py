@@ -35,6 +35,7 @@ class Run:
     fixed: int
     rows: tuple
     clean: bool
+    exit_sha256: str | None = None
 
     @property
     def key(self):
@@ -110,6 +111,26 @@ def check_row(row, metadata, *, stamp, warm, ordinal, fixed, arm, data, summary)
         raise ValueError("wall timing contains synchronized segment measurements")
 
 
+def check_launcher(directory, summary, lengths):
+    """Bind every timing and health input to the same successful launcher receipt."""
+    job = directory.parent
+    request = read(job / "request.json")
+    raw = (job / "exit.json").read_bytes()
+    result = json.loads(raw)
+    if (directory != job / "output" or result["rc"] != 0 or result["conflict"] is not False
+            or request["module"] != "real_eval.timing" or request["experiment"] != "E001"
+            or not request["run_id"] == result["run_id"] == job.name or request["device"] != summary["gpu"]):
+        raise ValueError("launcher reported a failed, conflicting or mismatched attempt")
+    names = {"protocol.json", "summary.json", *summary["files"], *(f"health-{n}.json" for n in lengths)}
+    if any(Path(name).name != name for name in names):
+        raise ValueError("unexpected timing evidence path")
+    for file in [job / "request.json", *(directory / name for name in sorted(names))]:
+        rel = file.relative_to(job).as_posix()
+        if file.is_symlink() or result["files"].get(rel) != [file.stat().st_size, sha(file)]:
+            raise ValueError(f"timing file differs from launcher receipt: {job.name}/{rel}")
+    return hashlib.sha256(raw).hexdigest()
+
+
 def read_run(directory, cohort):
     data = read(directory / "protocol.json")
     summary = read(directory / "summary.json")
@@ -124,14 +145,7 @@ def read_run(directory, cohort):
         raise ValueError("unexpected Real-IAD inference or timing protocol")
     timing_schedule(data)
     launched = directory.parent / "request.json"
-    if launched.is_file():
-        request = read(launched)
-        result = read(directory.parent / "exit.json")
-        same_job = request["run_id"] == result["run_id"] == directory.parent.name
-        if (result["rc"] or result["conflict"] or request["module"] != "real_eval.timing"
-                or not same_job or request["experiment"] != "E001"
-                or request["device"] != summary["gpu"]):
-            raise ValueError("launcher reported a failed, conflicting or mismatched attempt")
+    exit_digest = check_launcher(directory, summary, data["lengths"]) if launched.is_file() else None
     timed, warm = requests(cohort, data["scope"], data["shard"], data["direction"])
     for name, items in (("timed", timed), ("warm", warm)):
         if data[name] != [input_record(cohort, q) for q in items]:
@@ -187,7 +201,7 @@ def read_run(directory, cohort):
             if (warnings, delta, clean) != (health["warnings"], health["delta"], health["clean"]) or (
                     clean != summary["clean"][str(fixed)]):
                 raise ValueError("throttle diagnostics disagree with rows or counters")
-            slices.append(Run(directory, data, summary, fixed, tuple(rows), clean))
+            slices.append(Run(directory, data, summary, fixed, tuple(rows), clean, exit_digest))
         if stream.readline() or count != summary["rows"]:
             raise ValueError("unexpected extra or missing timing rows")
     return slices
@@ -377,7 +391,9 @@ def summarize(pairs):
                       fixed=fixed, complete=complete, timing_schedules=schedules, subsets=subsets,
                       pairs=[dict(shard=shard,
                           direction=direction, gpu=pair.full.gpu, full=str(pair.full.directory),
-                          candidate=str(pair.candidate.directory), gap_seconds=pair.gap_seconds)
+                          candidate=str(pair.candidate.directory), gap_seconds=pair.gap_seconds,
+                          **(dict(full_exit_sha256=pair.full.exit_sha256,
+                                  candidate_exit_sha256=pair.candidate.exit_sha256) if scope != "cal" else {}))
                            for (shard, direction), pair in sorted(items.items())],
                       missing=sorted(expected_slots - items.keys()))
         if complete and scope == "main" and suite == "wall" and projection == "last" and fixed == 0:
