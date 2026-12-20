@@ -12,6 +12,10 @@
   "artifacts": {
     "design": {"path": "/run/E002/real-design/summary.json", "sha256": "<design-summary-sha256>"},
     "selection": {"path": "/run/E002/analysis/design/evidence.json", "sha256": "<design-evidence-sha256>"},
+    "matchcheck": {"path": "/run/E002/analysis/design-tight/evidence.json", "sha256": "<matching-evidence-sha256>"},
+    "power": {"path": "/run/E002/analysis/design-power/evidence.json", "sha256": "<power-evidence-sha256>"},
+    "timing_source": {"path": "/run/E001/scoring/wall-time/summary.json", "sha256": "<design-timing-sha256>"},
+    "timing_power": {"path": "/run/E001/scoring/time-power/summary.json", "sha256": "<timing-power-sha256>"},
     "training": {"path": "/run/E003/real-s0/formal/final.json", "sha256": "<training-final-sha256>"},
     "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"}
   },
@@ -27,6 +31,8 @@
   ]
 }
 ```
+
+设计组的严格匹配和自动题[功效模拟](POWER.md)须分别完整复算。预锁定程序在读复核清单前逐一检查两者与主效果使用相同作业、全部视角、阈值、分析代码和正确摘要，并核验 [E001 时延模拟](../E001-lightweight-routing/LATENCY-POWER.md)的源表、参数和 448 个情景。同一批验证在取样和每次复核作业前重新运行。每类至多 4 对的机制复核与设计组等额，便于检查在同样规模上能否重现方向。这一上限不能解读为通过正式验收所需的样本量。若设计功效不足，按原门槛给出未确定并保留实际可比范围。
 
 `artifacts` 可补入冻结选模和检查点登记文件。`selectors` 按 `uniform`、`visionselector`、`s0` 的相对顺序列出实际可运行的方法。所有已登记的方法均使用 1/3 和 1/8 两档。`prelock` 验证数据锁及每份证据文件的摘要，绑定题单和干预源码摘要，并发布 `prelock.json`。在揭封前将打印的 `prelock_sha256` 登记到独立运行记录。
 

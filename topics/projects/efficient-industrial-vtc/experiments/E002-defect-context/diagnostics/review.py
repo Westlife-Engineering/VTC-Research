@@ -21,12 +21,14 @@ PRELOCK_SCHEMA = 'e002-review-prelock-v1'
 SOURCE_ROLE = 'confirmation'
 REVIEW_ROLE = 'sealed-review'
 CATEGORY_COUNT = 24
-REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration'}
+REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration',
+                      'matchcheck', 'power', 'timing_power', 'timing_source'}
 CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
               'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py', 'accelerated.py')
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
+            'real_eval/latency_power.py', 'real_eval/timescore.py', 'real_eval/time_export.py',
             'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
 
 
@@ -128,6 +130,56 @@ def _design_ready(spec):
         raise ValueError('Require full design effects with matching selectors and calibration')
     summary = json.loads(_locked_bytes(path.with_name('summary.json'), proof['effects']))
     _check_selection(design, cal, summary, proof, winner)
+    _check_planning(refs, proof, summary)
+
+
+def _check_planning(refs, proof, effects):
+    """Require independent analyses of the same development receipts before selection."""
+    from .matchcheck import SCHEMA as MATCH
+    from .power import SCHEMA as POWER
+    from .power_export import PLAN
+
+    def identity(record):
+        return {k: v for k, v in record.items() if k not in ('summary_sha256', 'effects', 'analysis')}
+
+    for name, schema in (('matchcheck', MATCH), ('power', POWER)):
+        p = Path(refs[name]['path'])
+        record = json.loads(_locked_bytes(p, refs[name]['sha256']))
+        if (p.name != 'evidence.json' or record['analysis'] != name or record['effects'] is not None
+                or identity(record) != identity(proof)):
+            raise ValueError(f'Unmatched development receipts for {name}')
+        stats = json.loads(_locked_bytes(p.with_name('summary.json'), record['summary_sha256']))
+        fields = ('cohort_sha256', 'pairs', 'frozen_pairs', 'views', 'questions', 'threshold', 'band')
+        if (stats['schema'] != schema or any(stats[k] != effects[k] for k in fields)
+                or not stats['analysis_code_sha256']
+                or any(_digest(Path(__file__).with_name(k)) != h
+                       for k, h in stats['analysis_code_sha256'].items())):
+            raise ValueError(f'Unverified design parameters for {name}')
+        if name == 'power':
+            if (not stats['complete_design'] or stats['scope'] != 'development-design'
+                    or stats['studies'] <= 0 or stats['formal_acceptance_size'] != 'insufficient-evidence'
+                    or any(stats.get(k) != v for k, v in PLAN.items())):
+                raise ValueError('Unverified power design or unsupported formal sample size')
+            required = {'POWER.md', 'scenarios.json'}
+        else:
+            if stats['selectors'] != proof['selectors']:
+                raise ValueError('Tight matching selector roster changed')
+            required = {'common-effects.jsonl', 'coverage.jsonl', 'effects.jsonl', 'imbalance.jsonl'}
+        if set(stats['files']) != required:
+            raise ValueError(f'Incomplete {name} analysis')
+        for file, spec in stats['files'].items():
+            item = p.with_name(file)
+            if item.stat().st_size != spec['bytes'] or _digest(item) != spec['sha256']:
+                raise ValueError(f'Analysis output changed at {item}')
+    path = Path(refs['timing_power']['path'])
+    report = json.loads(_locked_bytes(path, refs['timing_power']['sha256']))
+    required = dict(schema='vtc-real-timing-planning-v1', provenance='estimate',
+                    source=refs['timing_source']['sha256'], design_sha256=proof['cohort'],
+                    algorithm=_protocol()['code_sha256']['E001/real_eval/latency_power.py'],
+                    pilot_objects=48, classes=CATEGORY_COUNT, outer=256, inner=2000, seed=421025,
+                    file_sha256=_digest(path.with_name('planning.csv')), formal_size='undetermined')
+    if any(report.get(k) != v for k, v in required.items()) or report.get('rows') != 16*7*4:
+        raise ValueError('Require complete automatic-task latency planning on the same design')
 
 
 def _check_selection(design, cal, summary, proof, winner):

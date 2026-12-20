@@ -37,3 +37,16 @@ calibration=3ab65ab2c575d1b63607988017c2f3abe38bbd43bd711b6010fcbcd054097146
 图模式含 5,049 次图执行、36 次原路径准备、142 次捕获（47.74 秒）。图与原路径摘要 SHA-256 依次为 `775da4d85d0d9c24362418f783a825f25d8f027c1ab5980e86b8e89bac0a90da`、`363ddda73a2593157e0de502aa892f81b42b37f585f48a2e39df0e5bcf187402`。
 
 正式使用需显式指定 `diagnostics.runner --verified-graph`。[适配器](diagnostics/accelerated.py) 核验上述 GPU 校验作业、退出状态、实现与宿主哈希、校准版本。每进程遇到新的题型、文本长度和视觉行数组合时，首次走图的结果再与原路径逐字段对照；每图的重新编码对照沿用原路径。单次汇总禁止混用图和无图作业。保留失败记录，结果出现差异或过显存门槛即拒收。
+
+### 正式入口的第二次先导
+
+`local-measurement`。在同卡运行 `real_eval.job 1 E002 pilot-g diagnostics.runner --scope quick --selectors uniform --verified-graph --calibration-sha256 "$calibration"`。作业 `20261220T175035Z-gpu41-38d8f3bc60d643f9a429d69e1bd3a7a9` 成功退出，峰值设备内存 18,657,509,376 字节。共 5,025 次图执行、36 次原路径准备，另有 24 次原路径重新编码和 18 种新布局的原路径额外校验。142 次捕获共用 47.52 秒。整次 640.85 秒。
+
+[收据复算](EFFECTS.md) 使用 `$IVT_RUNS/E002/analysis/pilot-g.runs` 和 E001 的 `quick-v1-runs.txt`，参数 `--scope quick --selectors uniform --analysis effects`，输出 `pilot-g-comparison`。和原先导以同一版统计代码复算的 `u-proof-v3` 逐文件比较，6 份 JSONL 哈希相同，另 2 份 gzip 的压缩文件摘要不同，解压后逐字节相同。两份摘要的其余字段全部一致。E001 可核的 72 次初答无变化。通过范围仅为这批真实 Uniform 输入，三起点复验继续按布局核查。
+
+| 文件 | SHA-256 |
+|---|---|
+| 作业 `exit.json` | `e4d437933ebd807199658802c6d450629b6811ec73905e815d3513dc37c335fe` |
+| 作业 `output/summary.json` | `d56f9e0fa042268a556fd5786df8954efba4f4d80c3ea96198c28d3738c41c64` |
+| `pilot-g-comparison/evidence.json` | `fcbfb26a9a83a8286f5c3b3c7ebe450eb69f4fb9bd2edad5e061e86813615ad1` |
+| `u-proof-v3/evidence.json` | `e3600b55a6d79d13660ab3c72d2317cc2c0290e66a2501a26d44a606295d3c55` |
