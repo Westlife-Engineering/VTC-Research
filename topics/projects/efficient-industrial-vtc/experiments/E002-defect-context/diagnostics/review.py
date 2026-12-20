@@ -27,6 +27,7 @@ REVIEW_ROLE = 'sealed-review'
 CATEGORY_COUNT = 24
 REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration',
                       'matchcheck', 'power', 'timing_power', 'timing_source'}
+PRIMARY_ARTIFACTS = {'criteria', 'primary_summary', 'joint_planning', 'decision_program'}
 CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
@@ -94,6 +95,8 @@ def _spec(spec, base):
     required = REQUIRED_ARTIFACTS if 's0' in selectors else REQUIRED_ARTIFACTS - {'training'}
     if not isinstance(artifacts, dict) or not required <= artifacts.keys():
         raise ValueError('Require design, selection, calibration and any selected S0 training evidence')
+    if tuple(selectors) == SELECTORS and not PRIMARY_ARTIFACTS <= artifacts.keys():
+        raise ValueError('The three-selector comparison requires joint evidence and the registered criteria')
     hypotheses = spec['hypotheses']
     if not isinstance(hypotheses, list) or not hypotheses:
         raise ValueError('Require at least one frozen hypothesis with subgroups and a criterion')
@@ -142,6 +145,69 @@ def _design_ready(spec):
     _check_selection(design, cal, summary, proof, winner)
     _check_analysis_outputs(path, summary, 'effects', REQUIRED['effects'], EFFECTS_CODE)
     _check_planning(refs, proof, summary)
+    if tuple(selectors) == SELECTORS:
+        _check_primary(spec, proof, summary)
+
+
+def _check_primary(spec, proof, effects):
+    """Recheck the all-selector deletion decision against both design analyses and planning."""
+    refs = spec['artifacts']
+    here = Path(__file__).resolve().parent
+
+    def load(key):
+        return json.loads(_locked_bytes(Path(refs[key]['path']), refs[key]['sha256']))
+
+    criteria = load('criteria')
+    order = ['D-remove-location', 'D-complement', 'context', 'B-proxy', 'normal-and-readout', 'full-controls']
+    if (criteria != spec['hypotheses'] or [r['id'] for r in criteria] != order
+            or refs['criteria']['sha256'] != _digest(here.parent/'review_hypotheses.json')
+            or refs['decision_program']['sha256'] != _digest(here/'primary_summary.py')):
+        raise ValueError('Criteria or primary decision code do not match the declared hypotheses')
+    primary, planning = load('primary_summary'), load('joint_planning')
+    columns = [(s, 576//d) for s in ('visionselector', 's0') for d in DIVISORS]
+    n = effects['pairs']
+    if (primary['schema'] != 'e002-primary-audit-v1' or primary['scope'] != 'all'
+            or primary['split'] != 'design' or primary['pairs'] != n or primary['frozen_pairs'] != n
+            or primary['cohort_sha256'] != proof['cohort']
+            or primary['sources'] != [refs[k]['sha256'] for k in ('selection', 'matchcheck')]
+            or primary['script_sha256'] != refs['decision_program']['sha256']
+            or primary['exhibit_sha256'] != _digest(here/'exhibit.py')
+            or [(r['selector'], r['k']) for r in primary['columns']] != columns
+            or [r['direction'] for r in primary['columns']] != primary['four_directions']):
+        raise ValueError('Primary panel is not the matching full design analysis')
+    expected = dict(schema='e002-primary-planning-v1', scope='all', role='design', objects=n,
+                    primary=order[0], metric='location/strict-correct', direction=-1, assumed_true_effect=-.05,
+                    cohort=proof['cohort'], power_sha256=refs['power']['sha256'], effects_runs=proof['runs_sha256'],
+                    inner=2000, outer=256, seed=421024, reference=.8, formal_acceptance_size='insufficient-evidence')
+    code = ('power.py', 'power_stats.py', 'power_primary.py', 'receipts.py')
+    if (any(planning.get(k) != v for k, v in expected.items())
+            or planning['code'] != {k: _digest(here/k) for k in code}
+            or [(r['selector'], r['k']) for r in planning['columns']] != columns
+            or sum(planning['classes'].values()) != n or not planning['projections']
+            or planning['projections'][0]['allocation'] != 'observed-allocation'
+            or planning['projections'][0]['objects'] != n):
+        raise ValueError('Joint planning does not match the complete design and power receipts')
+    origin = Path(refs['primary_summary']['path'])
+    counts, class_counts = {}, {}
+    for filename, meta in primary['tables'].items():
+        path = origin.with_name(filename)
+        if path.stat().st_size != meta['bytes'] or _digest(path) != meta['sha256']:
+            raise ValueError('Primary table changed after analysis')
+        if not re.fullmatch(r'primary(?:-classes)?-[0-9]+\.csv', filename):
+            continue
+        with path.open(newline='', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                key = (row['selector'], int(row['k']))
+                if key not in columns:
+                    continue
+                target = class_counts.setdefault(key, {}) if 'category' in row else counts
+                entry = row.get('category', key)
+                if entry in target:
+                    raise ValueError('Duplicate primary denominator')
+                target[entry] = int(row['comparable'])
+    for key, panel in zip(columns, planning['columns'], strict=True):
+        if counts.get(key) != panel['comparable'] or class_counts.get(key) != panel['by_class']:
+            raise ValueError('Primary effects and planning do not have the same eligible objects by category')
 
 
 def _check_analysis_outputs(path, stats, name, required_files, required_code):
