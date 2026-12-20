@@ -29,7 +29,8 @@ CHANNELS = {
 FILES = {
     "qa": ("quality", "contrasts", "joint", "margins", "sources", "categories", "readout", "alarm-shifts",
            "footprint", "selection-overlap", "region-coverage", "region-answers", "region-conditioned", "shards"),
-    "subset": ("quality", "contrasts", "joint", "margins", "sources", "paired-quality", "agreement", "alarm-shifts"),
+    "subset": ("quality", "contrasts", "joint", "margins", "sources", "paired-quality", "agreement",
+               "alarm-shifts", "cutoffs"),
     "alarms": ("binary", "binary-pairs", "binary-agreement"),
     "timing": ("timing", "segments", "directions", "projections", "matched-resize", "health"),
     "cal": ("timing", "directions", "projections", "health"),

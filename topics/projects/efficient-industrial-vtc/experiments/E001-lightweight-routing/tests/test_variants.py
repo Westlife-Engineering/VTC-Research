@@ -13,6 +13,18 @@ from ivt.route import Arm, reshape, uniform
 
 
 class Identity(unittest.TestCase):
+    def test_cutoff_tie_multiplicity_and_order(self):
+        from ivt.cutoff_check import verify_boundary
+        from ivt.audit import tensor_sha
+        scores = np.zeros(576, dtype=float)
+        scores[:3] = [3.,2.,2.]
+        rec = dict(cut=2., boundary_ties=2, boundary_selected=1, selection_order=[0,2],
+                   selected_sha=tensor_sha([0,2]))
+        verify_boundary(scores, rec, 2)
+        for invalid in (dict(boundary_ties=1), dict(selection_order=[2,0]), dict(boundary_selected=2),
+                        dict(selection_order=[0,1]), dict(selection_order=[0,0])):
+            self.assertRaises(AssertionError, verify_boundary, scores, {**rec, **invalid},2)
+
     def test_one_job_multiple_length_parents(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path

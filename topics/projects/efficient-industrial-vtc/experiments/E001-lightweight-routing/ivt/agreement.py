@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +10,7 @@ import numpy as np
 from mmad import SOURCES
 from mmad.score import parse_fixed, scores
 from .downstream import Outcomes, fingerprint
+from . import cutoff_check
 from .endpoints import assemble, transitions
 from .estimates import csv_write
 from .quality import ARMS, COLUMNS
@@ -40,6 +42,8 @@ def analyze(qa, out, extended=True):
         families += ["soft","aspect"]
     groups, _ = admit(families)
     images, _ = design("public")
+    replay = cutoff_check.load_replay(images) if extended else None
+    tested = defaultdict(set)
     base = read(qa / "timed-join.json")
     link = {(r["projection"], r["arm"], r["id"]):r for r in base}
     assert len(link) == len(base) == 736*22
@@ -51,6 +55,9 @@ def analyze(qa, out, extended=True):
         assert key.mode == "wall" and key.dataset == "public" and not key.fixed
         full, candidate, _, _, _ = pair_rows(key, jobs)
         col, name = key.projection, key.candidate
+        if extended and name.startswith(("vs-","vs_fast-","vs_mean-")):
+            cutoff_check.crosscheck(replay, name, candidate)
+            tested[name].add(col)
         for side, obs in (("full",full),(name,candidate)):
             a, b = obs[::2], obs[1::2]
             assert [r["id"] for r in a] == [r["id"] for r in b] == results.meta["ids"]
@@ -92,6 +99,8 @@ def analyze(qa, out, extended=True):
         put(out / ("evaluator-" + col + ".json"), r)
     csv_write(out / "paired-quality.csv", paired)
     csv_write(out / "agreement.csv", checks)
+    if extended:
+        cutoff_check.report(out, replay, tested)
 
 
 if __name__ == "__main__":
