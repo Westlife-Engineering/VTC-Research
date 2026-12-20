@@ -94,7 +94,7 @@ def launch(index,stage,args):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("gpu",type=int,choices=range(7))
+    p.add_argument("gpu",type=int,choices=range(8))
     p.add_argument("stage",choices=("extract4096","fit4096","supply"))
     p.add_argument("args",nargs=argparse.REMAINDER)
     a = p.parse_args()

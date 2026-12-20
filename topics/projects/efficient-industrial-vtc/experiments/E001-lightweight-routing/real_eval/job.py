@@ -109,7 +109,7 @@ def launch(index,experiment,tag,module,args):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("gpu",type=int,choices=range(7))
+    p.add_argument("gpu",type=int,choices=range(8))
     p.add_argument("experiment",choices=("E001","E002"))
     p.add_argument("tag")
     p.add_argument("module")

@@ -139,7 +139,7 @@ def run(opts):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("gpu",type=int,choices=range(7))
+    p.add_argument("gpu",type=int,choices=range(8))
     p.add_argument("--train",required=True)
     p.add_argument("--design",required=True)
     p.add_argument("--resume",action="store_true")
