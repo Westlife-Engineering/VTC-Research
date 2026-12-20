@@ -29,10 +29,21 @@ summary = analyze(items, threshold=tau, band=repeat_band, output=Path(run_dir) /
 
 | 文件 | 内容 |
 | --- | --- |
-| `coverage.jsonl` | 按比较、选择器、预算、可见性、缺陷面积层记录全部冻结合格数、较严子集数和失败阈值。已观察的实际长度、交换格数和剂量范围定义精确分层，多重失败可重叠。汇总行给出已输入与冻结分母、原编辑不可实施原因、各已输入选择器均通过的视角数及配对两侧均通过的数量。跨选择器覆盖在比较名和预算内求交。 |
+| `coverage.jsonl` | 按比较、选择器、预算、可见性、缺陷面积层记录全部冻结合格数、较严子集数和失败阈值。已观察的实际长度、交换格数和剂量范围定义精确分层，多重失败可重叠。汇总行给出已输入与冻结分母、原编辑不可实施原因、各已输入选择器均通过的视角数及配对两侧均通过的数量。原 `tight_all_selectors` 在比较名和预算内按视角求交。 |
 | `imbalance.jsonl` | 每个覆盖分层的合格组和较严子集，按匹配槽类别给出各维度的有符号均值、绝对均值、单对有符号极值和最大绝对值。先在种子内对槽取均值，再对种子和视角等权平均。行列、边缘、距 D、范数使用普通格减目标格。余弦差沿用目标格减普通格。两格切比雪夫位移本身非负。缺测保留零分母和 `null`。 |
-| `effects.jsonl` | 同一目标与普通格操作之差、固定实际剂量的对比及四臂析因。逐题型同时给全部冻结合格组与较严子集，沿用主分析的正负方向、配对转移、选项间隔、初次结果、重放稳定子集及可用的实物重抽区间。合格但缺初次答案单列。较严组全空时 `first.n` 为 0。 |
-| `summary.json` | 锁定队列、修订、校准、阈值、网格、分析代码及各输出文件摘要。 |
+| `effects.jsonl` | 同一目标与普通格操作之差、固定实际剂量的对比及四臂析因。逐选择器和题型给全部冻结合格组与较严子集，沿用主分析的配对转移、选项间隔、初次结果、重放稳定子集及可用的实物重抽区间。两组均区分合格编辑、已有真值和初次缺测。 |
+| `common-effects.jsonl` | 按比较、预算、可见性、缺陷面积和准确的逐种子编辑范围记录各选择器的合格数、较严数以及同视角交集。每项对比和题型同时给共同真值、共同初次和共同稳定视角及各选择器独立的配对读出。 |
+| `summary.json` | 锁定队列、修订、校准、阈值、网格、分析代码及各输出文件摘要。更新后的 schema 为 `e002-matchcheck-v2`。 |
+
+## 共同紧匹配估计
+
+共同合格视角须在本次锁定的每一种选择器下，针对同一预算和比较，逐种子具有相同的原始行数、编辑后行数、交换格数、析因 D/C 格数和实际剂量序列。共同紧集另要求每一选择器的每个匹配槽都通过上表。输出保留可见异常、正常以及各自的面积层。不同实际剂量或交换范围各自成行。仅运行 Uniform 的快检登记 `insufficient-selectors`。若已锁定两种选择器，交集仅覆盖该两种。三路结论须对应 `selectors` 完整列出 Uniform、VisionSelector、S0 的批次。
+
+- `eligible = missing_truth + with_truth` 隔开编辑可行性与题目真值。位置题没有唯一答案的视角保留在编辑分母，由 `missing_truth` 计数。
+- `with_truth = missing_initial + first_n` 只在有真值的视角统计初次缺测。共同初次需要所有纳入选择器和各自的三种子对比臂都有初次结果。各选择器在这一视角交集上计算自己的原配对效应。
+- `stable_n` 在共同初次中要求各选择器的对比臂满足相同的重放稳定规则。各选择器使用同一个 `stable_view_ids` 敏感性子集，`replay_audit` 单列各自的重放缺失与波动。两个视角集相同时，`stable` 为 `null`。稳定集空而初次非空时，`stable.n` 为 0。
+
+同一对比可凭 `tight_view_ids`、`truth_view_ids`、`initial_view_ids` 和 `stable_view_ids` 核对分母及原始收据。空的设计分层登记 `no-eligible-edits`，没有同视角同范围的共同合格编辑登记 `no-common-eligible-edits`，各选择器共同合格但无全通过编辑登记 `no-common-tight-matches`。剂量曲线逐种子变化时，若存在共同紧集则登记 `no-fixed-contrast`。按题型另登记 `no-common-truth`、`no-common-initial` 或 `no-common-stable`。v2 的 `effects.jsonl` 保留各选择器原有的宽分层和准确分层，也将从前混入 `missing_initial` 的无真值视角改列 `missing_truth`。该表的初次分母取 `first.n`。
 
 正常图单列，面积层来自其配对可见异常。稀疏分层保留点估计及缺失区间。B 仍是与缺陷行高相似的自动代理，由已混合的视觉行构成。报告仅涉及同一清单内的匹配残差和成对答案差，B 的残余空间位置差仍可能解释观察到的效应。子集比例较低时保留覆盖限制。
 
@@ -42,7 +53,10 @@ summary = analyze(items, threshold=tau, band=repeat_band, output=Path(run_dir) /
 source ../E003-real-iad-scorer/env.sh
 cd "$E2"
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
-taskset -c 96-98 "$PY" -B -m unittest discover -s tests -p 'test_matchcheck.py' -v
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+taskset -c 117-118 "$PY" -B -m unittest discover -s tests -p 'test_matchcheck.py' -v
 ```
 
-5 项专项测试和 E002 当次完整 CPU 测试的 78 项均通过。验证使用合成匹配清单和答案，另以合成特征和掩码检查真实编辑清单构造器。正式设计组与封存复核组的子集覆盖和配对读出待测。
+专项 9 项、E002 全套 90 项 CPU 测试均通过。测试用合成三路清单和答案检查逐种子范围、同图初次和重放交集、位置真值缺口及空分层，并以合成特征和掩码验证真实编辑清单构造器。真实先导复验复用 [8 件开发组收据](PILOT.md#复验)，将 CPU 汇总命令追加 `--analysis matchcheck` 并换用新输出目录。正式设计组的三路共同分母和效应随完整收据验收。
+
+2026-12-21 · `local-measurement`。gpu41 回读开发先导的 8 个视角和 24 题。与 v1 逐文件核对，覆盖和匹配差两表字节相同，1,902 条单选择器效应保留原值。该批位置题均有真值，198 条共同分层均登记 `insufficient-selectors`。输出在 `$IVT_RUNS/E002/analysis/pilot-u-matchcheck-v2-3bzmwL/matchcheck`，`summary.json` 的 SHA-256 为 `667eb9cc8a32ba9bb2d567d310e988ab3caa0abec09e6d256b568e8b815f8e55`，`evidence.json` 的 SHA-256 为 `96149b7a3df60e49cec18ca208bed6fd5875b6503ad04f13298b6005e6c3bf5a`。

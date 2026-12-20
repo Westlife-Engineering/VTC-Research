@@ -8,7 +8,7 @@ from pathlib import Path
 import statistics
 import tempfile
 
-from .editplan import DIVISORS, FEATURE_SHAPE, GRID
+from .editplan import DIVISORS, FEATURE_SHAPE, GRID, SELECTORS
 from .effects import (Analysis, BACKGROUND, BASELINE, COMPARISONS, CONTEXT, DEFECT, EXACT_ONLY,
                       MATCH_FIELDS, Scope, _arms, _contrast_specs, _hash_file, _json, _rate, _scope, _writer)
 from .effects_reads import finite, require
@@ -17,7 +17,7 @@ from .geometry import _distance
 from .operators import SEEDS
 
 
-SCHEMA = "e002-matchcheck-v1"
+SCHEMA = "e002-matchcheck-v2"
 COMPARISON_NAMES = tuple(name for name in COMPARISONS if name != BASELINE)
 CONTRAST_ROLES = {"matched", "dose-endpoint", "dose-vs-control", "dose-step", "interaction",
                   "context-with-defect", "context-without-defect", "defect-with-context",
@@ -137,10 +137,12 @@ def _balance(records, component, field):
                          max_absolute=max(m.max_absolute for m in measured))
 
 
-def _effect(candidates, spec, kind, *, categories=False):
+def _effect(members, by_view, spec, kind, *, categories=False):
+    candidates = [by_view[v] for v in members if v in by_view]
     outcomes = [value for value in candidates if value is not None]
     accepted = [value for value in outcomes if value.stable]
-    return dict(eligible=len(candidates), missing_initial=len(candidates) - len(outcomes), **stability(outcomes),
+    return dict(eligible=len(members), with_truth=len(candidates), missing_truth=len(members) - len(candidates),
+                missing_initial=len(candidates) - len(outcomes), **stability(outcomes),
                 first=summarize(outcomes, spec, kind, categories=categories),
                 stable=None if len(outcomes) == len(accepted) else summarize(accepted, spec, kind))
 
@@ -241,8 +243,6 @@ class MatchAnalysis(Analysis):
             designs = self.designs[ident]
             for (visibility, area), roster in sorted(slices.items()):
                 population = sorted(roster & designs.keys())
-                # Outcomes can be absent by path. A missing question kind is an
-                # independent coverage gap, so the design denominator is retained.
                 if not population or (visibility, kind) not in self.by_question:
                     continue
                 scopes = defaultdict(list)
@@ -257,20 +257,103 @@ class MatchAnalysis(Analysis):
                 for scope, members in groups:
                     tight = [v for v in members if not designs[v].failures]
                     categories = scope is None and area == "all"
-                    first = _effect([outcomes.get(v) for v in members], contrast, kind, categories=categories)
+                    first = _effect(members, outcomes, contrast, kind, categories=categories)
                     sensitive = first if len(tight) == len(members) else _effect(
-                        [outcomes.get(v) for v in tight], contrast, kind, categories=categories)
+                        tight, outcomes, contrast, kind, categories=categories)
                     self.output["effects"](dict(selector=selector, divisor=divisor, comparison=name, kind=kind,
                                                 visibility=visibility, area=area, scope=_scope(scope),
                                                 contrast=contrast.name, contrast_role=contrast.role,
                                                 terms=contrast.terms, eligible=first, tight=sensitive))
+        self._common_tables(slices)
+
+    def _common_tables(self, slices):
+        selectors = tuple(selector for selector in SELECTORS if selector in self.selectors)
+        kinds = {visibility: sorted(kind for side, kind in self.by_question if side == visibility)
+                 for visibility in ("visible", "normal")}
+        for divisor in DIVISORS:
+            for name in COMPARISON_NAMES:
+                for visibility in kinds:
+                    for area in ("all", "tiny", "larger"):
+                        roster = slices.get((visibility, area), set())
+                        groups = defaultdict(lambda: defaultdict(dict))
+                        for selector in selectors:
+                            records = self.designs[selector, divisor, name]
+                            for view_id in roster & records.keys():
+                                record = records[view_id]
+                                groups[record.scope][selector][view_id] = record
+                        key = dict(divisor=divisor, comparison=name, visibility=visibility, area=area)
+                        for scope, records in sorted((groups or {None: {}}).items(),
+                                                     key=lambda entry: _json(_scope(entry[0]))):
+                            self._common_group(key, scope, selectors, records, len(roster), kinds[visibility])
+
+    def _common_group(self, key, scope, selectors, records, roster_n, kinds):
+        eligible = {selector: records.get(selector, {}) for selector in selectors}
+        tight = {selector: {view_id for view_id, record in members.items() if not record.failures}
+                 for selector, members in eligible.items()}
+        common_eligible, common_tight = set(), []
+        if len(selectors) > 1:
+            first, *others = eligible.values()
+            common_eligible = set(first).intersection(*others)
+            common_tight = sorted(set.intersection(*tight.values()))
+        specs = () if scope is None else _contrast_specs(key["comparison"], scope)
+        specs = [spec for spec in specs if spec.role in CONTRAST_ROLES]
+        if len(selectors) < 2:
+            status = "insufficient-selectors"
+        elif scope is None:
+            status = "no-eligible-edits"
+        elif not common_eligible:
+            status = "no-common-eligible-edits"
+        elif not common_tight:
+            status = "no-common-tight-matches"
+        elif not specs:
+            status = "no-fixed-contrast"
+        else:
+            status = "ok"
+        contrasts = []
+        if status == "ok":
+            for spec in specs:
+                for kind in kinds:
+                    by_selector = {selector: self.effects.get(
+                        ((selector, key["divisor"], key["comparison"]), spec, kind), {})
+                        for selector in selectors}
+                    contrasts.append(self._common_effect(common_tight, by_selector, spec, kind))
+        self.output["common-effects"](key | dict(scope=_scope(scope), selectors=selectors, status=status,
+                                                roster_views=roster_n,
+                                                eligible_by_selector={s: len(v) for s, v in eligible.items()},
+                                                tight_by_selector={s: len(v) for s, v in tight.items()},
+                                                common_eligible=len(common_eligible), common_tight=len(common_tight),
+                                                tight_view_ids=common_tight, contrasts=contrasts))
+
+    @staticmethod
+    def _common_effect(members, by_selector, spec, kind):
+        truth = [v for v in members if all(v in outcomes for outcomes in by_selector.values())]
+        initial = [v for v in truth if all(outcomes[v] is not None for outcomes in by_selector.values())]
+        stable = [v for v in initial if all(outcomes[v].stable for outcomes in by_selector.values())]
+        if not truth:
+            status = "no-common-truth"
+        elif not initial:
+            status = "no-common-initial"
+        elif not stable:
+            status = "no-common-stable"
+        else:
+            status = "ok"
+        estimates = {}
+        for selector, outcomes in by_selector.items():
+            first = [outcomes[v] for v in initial]
+            accepted = [outcomes[v] for v in stable]
+            estimates[selector] = dict(first=summarize(first, spec, kind), replay_audit=stability(first),
+                                       stable=None if stable == initial else summarize(accepted, spec, kind))
+        return dict(contrast=spec.name, contrast_role=spec.role, terms=spec.terms, kind=kind, status=status,
+                    eligible=len(members), with_truth=len(truth), missing_truth=len(members) - len(truth),
+                    missing_initial=len(truth) - len(initial), first_n=len(initial), stable_n=len(stable),
+                    truth_view_ids=truth, initial_view_ids=initial, stable_view_ids=stable, by_selector=estimates)
 
     def _direction_tables(self, slices):
         pass
 
 
 def analyze(items, threshold, band, output: Path):
-    """Summarize the unchanged paired contrasts on the fixed tight-match subset."""
+    """Audit match balance and summarize paired contrasts on fixed tight-match subsets."""
     require(finite(threshold) and finite(band) and band >= 0, "Expected finite frozen threshold and nonnegative band")
     output = Path(output)
     require(not output.exists(), "Use a new E002 matchcheck output directory")
@@ -278,7 +361,7 @@ def analyze(items, threshold, band, output: Path):
     with tempfile.TemporaryDirectory(prefix=".e002-matchcheck-", dir=output.parent) as tmp:
         root = Path(tmp) / "matchcheck"
         root.mkdir()
-        tables = ("coverage", "imbalance", "effects")
+        tables = ("coverage", "imbalance", "effects", "common-effects")
         with ExitStack() as stack:
             streams = {name: stack.enter_context((root / (name + ".jsonl")).open("w", encoding="utf-8"))
                        for name in tables}
@@ -289,6 +372,8 @@ def analyze(items, threshold, band, output: Path):
         code = ("matchcheck.py", "effects.py", "effects_reads.py", "effects_stats.py", "geometry.py")
         summary.update(schema=SCHEMA, limits=LIMITS.copy(), norm_width=FEATURE_SHAPE[1],
                        membership="Every frozen slot passes in every seed of one complete comparison plan",
+                       common_membership=("Same view, comparison, budget and Scope in every admitted selector; "
+                                          "all frozen slots pass across selectors and seeds"),
                        component_sign="ordinary minus target, except target minus ordinary cosine gap",
                        analysis_code_sha256={name: sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                                              for name in code},
