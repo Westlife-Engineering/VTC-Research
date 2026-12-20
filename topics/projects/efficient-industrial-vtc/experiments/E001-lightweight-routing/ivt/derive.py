@@ -16,13 +16,14 @@ def run(name, inputs, parent):
     base = RUNS / "analysis"
     if parent:
         assert (base / parent / "exit.json").is_file()
-    if name in ("agreement", "attention"):
+    if name in ("agreement", "attention", "explore"):
         assert len(inputs) == 1
         path = base / inputs[0]
         assert read(path / "request.json")["module"] == "downstream"
         state = read(path / "exit.json")
         assert state["rc"] == 0
-        assert sha(path / "output/timed-join.json") == state["files"]["output/timed-join.json"][1]
+        key = "output/shards.csv" if name == "explore" else "output/timed-join.json"
+        assert sha(path / key) == state["files"][key][1]
         op.append(str(path / "output"))
     elif name == "tables":
         from .evidence import FAMILIES
@@ -56,7 +57,7 @@ def run(name, inputs, parent):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--parent")
-    p.add_argument("name", choices=("tables","alarms","downstream","agreement","ledger","attention","soft_cost"))
+    p.add_argument("name", choices=("tables","alarms","downstream","agreement","ledger","attention","soft_cost","explore"))
     p.add_argument("inputs", nargs="*")
     args = p.parse_args()
     sys.exit(run(args.name, args.inputs, args.parent))
