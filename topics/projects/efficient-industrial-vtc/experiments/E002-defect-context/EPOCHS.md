@@ -50,3 +50,20 @@ taskset -c 88-90 "$PY" -B -m diagnostics.epoch_effects \
 - `binary_changes.csv` 沿用相同轮次及头部对照。为保留同机位配对，按品类分层重抽完整的可见与正常实物对，每一对的两侧、全部候选和时期共用同一次抽样。2,000 次，种子 42。每次重算排序、准确率和两臂差，报告未校正的 95% 百分位区间。不与按单侧实物重抽的 `answers.csv` 区间混用。
 
 [计算程序](diagnostics/epoch_rank.py)用 [CPU 数值测试](tests/test_epoch_rank.py)核对并列、空权重块、阈值、配对缺失和共同稳定集合。`local-measurement` 另按 [E001 的 22 份质量作业](../E001-lightweight-routing/REAL-QUALITY-AUDIT.md)重建 21 个末位配置的配对分数矩阵，在全体及微小两组逐一调用 `ranking`，权重为全一。84 个 AUROC 和 AP 与[原表](../E001-lightweight-routing/results/real-quality/binary-rank.csv)最大绝对差小于 5 × 10⁻¹⁰。此为实现核对，未使用后续分轮作业结果。
+
+## 按检查点画图
+
+在 `epoch_effects` 输出完整并记录 `evidence.json` 摘要后，只读经过校验的汇总表生成四张图。实际轮次只有四个。折线轴采用等间距类别，第二点为逐格 7、局部 7、全图 9 轮，不能据相邻点斜率比较训练速度。分开显示可见类型与象限、二元排序及准确率、选格覆盖，以及 20 到 140 轮的 24 个配对差。二元阈值用首词分数直接计算，严格文字生成和允许一个句点的读出在表里分列。7B 答案只由压缩后的视觉行与原题提示生成，打分头的格级概率不参与判题。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+export CUDA_VISIBLE_DEVICES=''
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+taskset -c 88-90 "$PY" -B -m unittest discover -s tests -p 'test_epoch_figures.py'
+taskset -c 88-90 "$PY" -B epoch_figures.py --source "$epoch_export" \
+  --sha256 "$epoch_evidence_sha" --fonts "$IVT_RUNS/provenance/plot-fonts" \
+  --output "$epoch_figures"
+```
+
+[画图程序](epoch_figures.py)核对分母、轮次、Full、两侧报警和主比较转移计数。输出的 `sources.json` 绑定汇总证据、共享图形模块、字体和四份 PNG。合成表的计数、缺臂、重复、轮次和非有限值拦截已通过 [CPU 测试](tests/test_epoch_figures.py)。
