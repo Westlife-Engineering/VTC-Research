@@ -11,7 +11,7 @@ from .agreement import differences, local_values
 from .endpoints import assemble, bootstrap, question_metadata, transitions
 from .estimates import csv_write
 from .spec import read
-from .tables import admit, aggregate, design, pair_rows
+from .tables import admit, aggregate, check_selection, design, first_completed, pair_rows
 
 
 def compare_inputs(rows, control):
@@ -49,9 +49,11 @@ def analyze(qa, out):
     pop = SimpleNamespace(images=images, meta=question_metadata(images))
     assert len(images) == 152 and len(pop.meta["ids"]) == 736
     timings, directions, changes, counts, by_task = [], [], [], [], []
+    first_timing, selection = first_completed(health), []
     for key, jobs in implicit.items():
         assert key.mode == "wall" and key.dataset == "public" and key.projection == "last"
         timing, detail = aggregate(key, jobs, by_task)
+        selection.append(check_selection(key,jobs,first_timing,timing[0]))
         timings.extend(timing)
         directions.extend(detail)
         f0, c0, *_ = pair_rows(key, explicit[key])
@@ -78,6 +80,7 @@ def analyze(qa, out):
         for row in check:
             counts.append(dict(pair=key.candidate, **row))
     csv_write(out/"health.csv",health)
+    csv_write(out/"health-sensitivity.csv",selection)
     csv_write(out/"timing.csv",timings)
     csv_write(out/"timing-by-task.csv",by_task)
     csv_write(out/"directions.csv",directions)

@@ -59,10 +59,55 @@ def admit(families, validate=True):
         groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."), tag == MATCH)].append(job)
     if validate:
         check_causal_cards(kept)
-        jobs = sorted(set(kept.values()))
+        # Include every completed but flagged process in the integrity check.
+        # A terminated or partial file can never enter either timing series.
+        jobs = sorted({r["job"] for r in ledger if r["rc"] == 0})
         n = sum(audit_timing(RUNS / "jobs" / j) for j in jobs)
         print("Verified", len(jobs), "jobs", n, "raw requests including warmup and rejected lengths")
     return groups, ledger
+
+
+def first_completed(ledger):
+    """Lookup by accepted job and length. Includes flagged starts, excludes partial files."""
+    trials = defaultdict(list)
+    for row in ledger:
+        trials[row["tag"],row["length"]].append(row)
+    result = {}
+    for (tag, length), group in trials.items():
+        finished = sorted((r for r in group if r["rc"] == 0), key=lambda r: (r["start"],r["job"]))
+        accepted, = [r for r in group if r["accepted"]]
+        assert accepted == next(r for r in finished if r["clean"])
+        original = finished[0]
+        key = accepted["job"], length
+        assert key not in result
+        result[key] = dict(job=original["job"], moved=original["gpu"] != accepted["gpu"],
+                           excluded=sum(not r["clean"] for r in finished),
+                           partial=len(group)-len(finished), flagged=not original["clean"])
+    return result
+
+
+def check_selection(pair, jobs, first, clean):
+    """Sensitivity of ratio estimates to hardware rejection. No promotion from these rows."""
+    assert pair.mode == "wall" and clean["fixed"] == pair.fixed
+    prior = [first[j,pair.fixed] for j in jobs]
+    originals = [r["job"] for r in prior]
+    changed = sum(r["flagged"] for r in prior)
+    assert changed == sum(j != k for j,k in zip(jobs,originals,strict=True))
+    if changed:
+        full, short, owners, _, _ = pair_rows(pair, originals)
+        assert len(full) == len(short) == clean["requests_per_arm"] and len(set(owners)) == clean["images"]
+        f50, f95 = np.quantile([r["e2e"] for r in full],[.50,.95])
+        c50, c95 = np.quantile([r["e2e"] for r in short],[.50,.95])
+    else:
+        f50, c50, f95, c95 = [clean[k] for k in ("full_p50","cand_p50","full_p95","cand_p95")]
+    base = {k:clean[k] for k in ("dataset","projection","arm","fixed","blocks","images","requests_per_arm")}
+    return dict(**base, first_flagged=changed, moved_blocks=sum(r["moved"] for r in prior),
+                flagged_attempts=sum(r["excluded"] for r in prior), incomplete=sum(r["partial"] for r in prior),
+                first_ratio=c50/f50, accepted_ratio=clean["ratio"],
+                savings_shift_pp=100*(c50/f50-clean["ratio"]),
+                first_tail=c95/f95, accepted_tail=clean["tail_ratio"],
+                tail_savings_shift_pp=100*(c95/f95-clean["tail_ratio"]),
+                first_jobs="|".join(originals), accepted_jobs="|".join(jobs))
 
 
 def read_length(job, fixed):
@@ -242,8 +287,12 @@ def derive(rows):
 def compile_tables(families, out):
     groups, ledger = admit(families)
     walls, segments, diagnostics, by_task = [], [], [], []
+    first = first_completed(ledger)
+    checks_selection = []
     for key, ids in groups.items():
         rows, checks = aggregate(key, ids, by_task)
+        if key.mode == "wall" and key.dataset != "cal":
+            checks_selection.append(check_selection(key,ids,first,rows[0]))
         (segments if key.mode == "segments" else walls).extend(rows)
         diagnostics.extend(checks)
     if "cal" in families:
@@ -251,6 +300,7 @@ def compile_tables(families, out):
                       [r for r in ledger if r["family"] == "cal"])
     csv_write(out / "health.csv", ledger)
     for name, observations in (("timing", walls), ("segments", segments), ("timing-by-task", by_task),
+                               ("health-sensitivity", checks_selection),
                                ("directions", diagnostics)):
         if observations:
             csv_write(out / (name + ".csv"), observations)

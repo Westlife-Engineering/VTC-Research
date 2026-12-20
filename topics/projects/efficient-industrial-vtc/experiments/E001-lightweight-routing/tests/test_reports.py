@@ -10,6 +10,41 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_hardware_diagnostic_first_complete_distinct_from_first_clean(self):
+        from ivt.tables import Pair, first_completed, check_selection
+        def trial(job, start, rc, clean, selected, gpu):
+            return dict(tag="a", length=1, job=job, start=start, rc=rc, clean=clean,
+                        accepted=selected, gpu=gpu)
+        rows = [trial("measured",9,0,True,True,4), trial("partial",1,None,False,False,2),
+                trial("flagged",3,0,False,False,2), trial("late",10,0,True,False,1)]
+        first = first_completed(rows)
+        self.assertEqual(first["measured",1], dict(job="flagged", moved=True, excluded=1,
+                                                 partial=1, flagged=True))
+        pair = Pair("legacy","uniform-3","last","wall",1)
+        clean = dict(dataset="legacy",projection="last",arm="uniform-3",fixed=1,blocks=1,
+                     images=1,requests_per_arm=2,ratio=.9,tail_ratio=1.02)
+        fake = ([dict(e2e=100)]*2,[dict(e2e=95)]*2,[0,0],None,None)
+        with patch("ivt.tables.pair_rows",return_value=fake) as consume:
+            observed=check_selection(pair,["measured"],first,clean)
+        consume.assert_called_once_with(pair,["flagged"])
+        self.assertAlmostEqual(observed["savings_shift_pp"],5)
+        self.assertAlmostEqual(observed["tail_savings_shift_pp"],-7)
+        self.assertEqual(observed["first_flagged"],1)
+        rows[0]["accepted"], rows[3]["accepted"] = False, True
+        with self.assertRaises(AssertionError):
+            first_completed(rows)
+
+    def test_hardware_diagnostic_length_is_part_of_key(self):
+        from ivt.tables import first_completed
+        base = dict(tag="a", job="original", gpu=1, start=1, rc=0)
+        rows = [dict(base,length=8,clean=True,accepted=True),
+                dict(base,length=1,clean=False,accepted=False),
+                dict(base,length=1,clean=True,accepted=True,job="retry",start=2)]
+        original = first_completed(rows)
+        self.assertFalse(original["original",8]["flagged"])
+        self.assertTrue(original["retry",1]["flagged"])
+        self.assertFalse(original["retry",1]["moved"])
+
     def test_device_change_requires_companion_for_exact_length(self):
         from ivt.evidence import MATCH
         from ivt.tables import check_causal_cards
