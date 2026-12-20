@@ -8,6 +8,7 @@ from pathlib import Path
 import shlex
 
 from .estimates import csv_write
+from .interruption import receipt, wave_state
 from .spec import BASELINE, RUNS, digest, put, read, sha
 
 
@@ -17,7 +18,7 @@ def raw_uri(path):
 
 def verify(folder):
     req = read(folder / "request.json")
-    state = read(folder / "exit.json")
+    state = read(receipt(folder))
     assert req["run_id"] == state["run_id"] == folder.name
     assert req["source"] == digest(read(folder / "snapshot.json"))
     for file, (n, val) in state["files"].items():
@@ -29,6 +30,9 @@ def verify(folder):
     if (folder / "bridged_sources.json").exists():
         for file, val in read(folder / "bridged_sources.json").items():
             assert sha(folder / "code" / file) == val, file
+    if state["rc"] is None:
+        assert req["start"] <= state["last_file_mtime"] <= state["stopped_by"]
+        state.update(end=state["stopped_by"], seconds=state["stopped_by"] - req["start"])
     assert state["seconds"] == state["end"] - req["start"] and state["seconds"] > 0
     return req, state
 
@@ -45,25 +49,28 @@ def metadata(folder, wave, label):
         rejected = "|".join(k for k, v in health.items() if not v["clean"])
     else:
         rejected = ""
-    peaks = [state["disk_free"], req["disk_free"]]
+    peaks = [req["disk_free"], state.get("disk_free",req["disk_free"])]
     return dict(job=folder.name, wave=wave, name=label, mode=req["mode"], tag=req["tag"], gpu=req["index"],
                 parent=req["parent"], start=req["start"], end=state["end"],
                 rc=state["rc"], seconds=round(state["seconds"],6), bytes=state["bytes"], free_min=min(peaks),
-                rejected_lengths=rejected, git=req["git"], source=req["source"], exit_sha256=sha(folder/"exit.json"))
+                rejected_lengths=rejected, git=req["git"], source=req["source"], exit_sha256=sha(receipt(folder)),
+                **(dict(receipt="interrupted.json", supervisor_rc=state["supervisor_rc"],
+                        end_is_upper_bound=True) if state["rc"] is None else {}))
 
 
 def scan(partial=False):
     items, registry, counters = [], {}, {}
     for folder in sorted((RUNS / "waves").iterdir()):
         req = read(folder/"requests.json")
-        if not (folder / "result.json").is_file():
+        if not (folder / "result.json").is_file() and not (folder / "interrupted.json").is_file():
             if partial:
                 continue
             raise ValueError(f"unfinished queue {folder}")
-        state = read(folder/"result.json")
         name = req["name"]
         subset = []
         events = [json.loads(line) for line in (folder/"events.jsonl").read_text().splitlines()]
+        state, interrupted = wave_state(folder, req, events)
+        events.extend(interrupted)
         ok, started = {}, {}
         precursors = set(req["prior"].values())
         for r in events:
@@ -75,7 +82,8 @@ def scan(partial=False):
             assert r["tag"] == started.pop(card)
             if r["phase"] == "unavailable":
                 continue
-            assert r["phase"] == "exit"
+            assert r["phase"] in ("exit","interrupted")
+            assert (r["rc"] is None) == (r["phase"] == "interrupted")
             job = r["job"]
             detail = read(RUNS/"jobs"/job/"request.json")
             tag = r["tag"]
@@ -104,15 +112,19 @@ def scan(partial=False):
             items.append(row)
             subset.append(row)
         assert not started and ok == state["complete"]
-        assert set(ok) | set(state["failed"]) | {r[0] for r in state["pending"]} == set(req["tasks"])
+        attempted = set(ok) | set(state["failed"]) | {r["tag"] for r in interrupted}
+        assert attempted | {r[0] for r in state["pending"]} == set(req["tasks"])
         counters[folder.name] = dict(name=name, jobs=len(subset), completed=len(ok), requested=len(req["tasks"]),
-                                     seconds=sum(r["seconds"] for r in subset), finished=not state["pending"],
+                                     seconds=sum(r["seconds"] for r in subset), finished=not (state["pending"] or interrupted),
                                      pending=len(state["pending"]), failed=len(state["failed"]),
                                      releases=sum(r["phase"] == "unavailable" for r in events),
                                      prior=sorted(precursors),
                                      wall_seconds=max(r["at"] for r in events)-min(r["at"] for r in events),
                                      disk_bytes=sum(r["bytes"] for r in subset),
                                      hashes={p.name:sha(p) for p in folder.glob("*") if p.is_file()})
+        if interrupted:
+            counters[folder.name].update(interrupted=len(interrupted), supervisor_rc=state["supervisor_rc"],
+                                         end_is_upper_bound=True)
     for folder in sorted((RUNS/"jobs").iterdir()):
         if folder.name not in registry:
             if partial:

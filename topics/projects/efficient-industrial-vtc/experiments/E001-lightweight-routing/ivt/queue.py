@@ -10,6 +10,7 @@ import threading
 import time
 
 from .job import launch, new_id
+from .interruption import receipt
 from .spec import RUNS, put, read, stable
 
 
@@ -28,8 +29,8 @@ def lineage(tasks):
                 assert launch_request["tag"].split("~")[0] == root
                 assert [launch_request["mode"], *launch_request["args"][:4]] == spec[:5]
                 assert length in launch_request["args"][4:]
-                exit_status = read(RUNS/"jobs"/job/"exit.json")
-                if not exit_status["rc"]:
+                exit_status = read(receipt(RUNS/"jobs"/job))
+                if exit_status["rc"] == 0:
                     health = read(RUNS/"jobs"/job/("health-"+length+".json"))
                     assert not health["clean"], "refusing to replace a healthy observation"
         parents[tag] = old

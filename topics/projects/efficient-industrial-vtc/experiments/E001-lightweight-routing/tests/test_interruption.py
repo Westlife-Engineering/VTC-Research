@@ -1,0 +1,85 @@
+"""A partial timing file must never substitute for a completed pair."""
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import time
+import unittest
+from unittest.mock import patch
+
+from ivt import evidence, interruption, ledger, queue
+from ivt.spec import BASELINE, digest, put, read
+
+
+class Interrupted(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        for mod in (evidence, interruption, ledger, queue):
+            fix = patch.object(mod, "RUNS", self.base)
+            fix.start()
+            self.addCleanup(fix.stop)
+        self.wave = self.base / "waves" / "batch"
+        self.folder = self.base / "jobs" / "partial"
+        spec = ["ablate","public-1","vs_fast-3","all","wall","0"]
+        self.spec = spec
+        put(self.wave/"requests.json", dict(name="soft", tasks={"tag":spec, "next":spec}, gpus=[2], prior={}))
+        event = dict(tag="tag", phase="start", at=time.time()-12, gpu=2)
+        (self.wave/"events.jsonl").write_text(json.dumps(event) + "\n")
+        put(self.folder/"request.json", dict(run_id="partial", git="commit", start=time.time()-10,
+            source=digest({}), tag="tag", index=2, model=BASELINE, mode=spec[0], args=spec[1:],
+            disk_free=300000, parent=None))
+        put(self.folder/"snapshot.json", {})
+        (self.folder/"timing.jsonl.gz").write_bytes(b"incomplete")
+        self.bound = datetime.now(timezone.utc).isoformat()
+
+    def stop(self):
+        interruption.record("batch", ["partial"], self.bound, 143)
+
+    def test_no_fabricated_exit_and_retry_has_parent(self):
+        with patch.object(evidence,"index",return_value={"tag":("soft",self.spec)}):
+            with self.assertRaises(AssertionError):
+                evidence.retry_request(("soft",),"premature")
+            self.stop()
+            ok, ledger_rows, gaps, _ = evidence.coverage(("soft",))
+            self.assertFalse(ok)
+            self.assertEqual(list(gaps),[("tag",0)])
+            self.assertIsNone(ledger_rows[0]["rc"])
+            retry = evidence.retry_request(("soft",),"again")
+        self.assertEqual(retry, {"tag~again":self.spec})
+        self.assertEqual(queue.lineage(retry)["tag~again"], {"0":["partial"]})
+        self.assertEqual(queue.successful("soft"),{})
+        items, waves, _ = ledger.scan()
+        self.assertEqual(waves["batch"]["pending"], 1)
+        self.assertEqual(waves["batch"]["interrupted"], 1)
+        self.assertEqual(waves["batch"]["completed"], 0)
+        self.assertIsNone(items[0]["rc"])
+        self.assertTrue(items[0]["end_is_upper_bound"])
+        self.assertEqual(items[0]["supervisor_rc"],143)
+        self.assertFalse((self.folder/"exit.json").exists())
+        self.assertFalse((self.wave/"result.json").exists())
+        self.assertEqual(len((self.wave/"events.jsonl").read_text().splitlines()),1)
+        with self.assertRaises(AssertionError):
+            self.stop()
+
+    def test_refuse_changed_evidence_or_conflicting_success(self):
+        self.stop()
+        log = self.wave/"events.jsonl"
+        original = log.read_bytes()
+        log.write_bytes(original + b" ")
+        with self.assertRaises(AssertionError):
+            interruption.wave_state(self.wave,read(self.wave/"requests.json"),[])
+        log.write_bytes(original)
+        (self.folder/"timing.jsonl.gz").write_bytes(b"edited")
+        with self.assertRaises(AssertionError):
+            ledger.scan()
+        put(self.folder/"exit.json",dict(rc=0))
+        with self.assertRaises(AssertionError):
+            interruption.receipt(self.folder)
+
+    def test_existing_result_prevents_reclassification(self):
+        put(self.wave/"result.json", dict(complete={"tag":"partial"}))
+        with self.assertRaises(AssertionError):
+            self.stop()
+        self.assertFalse((self.folder/"interrupted.json").exists())

@@ -10,6 +10,7 @@ import math
 
 from .ablate import data_name, matrix as extensions
 from .audit import check_result, verify_job
+from .interruption import receipt
 from .spec import RUNS, digest, put, read
 from .timing import ALL, REJECT, THERMAL, groups, pairs
 
@@ -44,14 +45,15 @@ def catalogue():
         family, expected = index()[tag]
         args = req["args"]
         assert req["mode"] == expected[0] and args[:4] == expected[1:5] and set(args[4:]) <= set(expected[5:])
-        target = folder / "exit.json"
+        target = receipt(folder)
         if not target.exists():
             incomplete.append(dict(tag=tag, job=folder.name, status="active"))
             continue
         outcome = read(target)
         assert outcome["run_id"] == req["run_id"] == folder.name
         if outcome["rc"] != 0:
-            incomplete.append(dict(tag=tag, job=folder.name, status="failed"))
+            status = "interrupted" if outcome["rc"] is None else "failed"
+            incomplete.append(dict(tag=tag, job=folder.name, status=status))
             for length in args[4:]:
                 by_key[tag, length].append(dict(tag=tag, family=family, job=folder.name, length=int(length),
                                                 gpu=req["index"], clean=False, alerts=None, thermal_us=None,
@@ -184,7 +186,7 @@ if __name__ == "__main__":
         p.error("Unknown family")
     ok, recs, gaps, incomplete = coverage(selected)
     print("accepted", len(ok), "unmeasured", sum(not v for v in gaps.values()),
-          "failed health", sum(bool(v) for v in gaps.values()),
+          "pending replacement", sum(bool(v) for v in gaps.values()),
           "by GPU", Counter((r["gpu"], r["clean"]) for r in recs))
     if a.audit:
         print("verified requests", sum(audit_timing(RUNS / "jobs" / x)

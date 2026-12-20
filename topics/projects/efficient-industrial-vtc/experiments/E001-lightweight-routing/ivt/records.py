@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 
 from .ledger import commandline, raw_uri, verify
+from .interruption import receipt
 from .spec import ANNOTATION, BASELINE, E1, ROOT, RUNS, TIMER_HASH, digest, put, read, sha
 
 ENV = raw_uri(RUNS / "provenance/pip.freeze")
@@ -112,10 +113,15 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
     modes = sorted({v[0] for v in tasks.values()})
     reject = sum(len(r["rejected_lengths"].split("|")) for r in rows if r["rejected_lengths"])
     status = ("failed" if summary["failed"] else
-              "incomplete" if summary["pending"] or reject else "passed")
+              "incomplete" if summary["pending"] or reject or summary.get("interrupted") else "passed")
     info = dict(label=name, assigned=summary["requested"], exited_ok=summary["completed"],
                 pending=summary["pending"], failed=summary["failed"], health_rejected_lengths=reject,
                 gpu_releases=summary["releases"])
+    result_file = "result.json"
+    if summary.get("interrupted"):
+        result_file = "interrupted.json"
+        info.update(interrupted=summary["interrupted"], supervisor_rc=summary["supervisor_rc"],
+                    child_rc="unknown", times="upper bounds for interrupted jobs")
     if name in ("kernels", "bridge"):
         info.update(role="engineering smoke", labeled_transfer_examples=0, qualification="unavailable")
     # Replay the explicit requests. Some are subsets of previous or split matrices.
@@ -148,7 +154,7 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
                 cmd, parents, folder/"requests.json", first["git"], sorted({dataset(v) for v in tasks.values()}),
                 "ivt." + "/".join(modes) + " per-job hashes in attempts.csv", "gpu41 RTX 3090 " +
                 ",".join(map(str, req["gpus"])), summary["wall_seconds"], summary["seconds"]/3600,
-                summary["disk_bytes"], [folder/p for p in ("requests.json","events.jsonl","result.json")],
+                summary["disk_bytes"], [folder/p for p in ("requests.json","events.jsonl",result_file)],
                 info, git_commits=commits, working_tree_hash=digest_jobs, exit_map_sha256=exit_map,
                 snapshot_uri=raw_uri(RUNS/"jobs") + "/{job}/snapshot.json")
 
@@ -257,7 +263,7 @@ def registry(out, ledger):
     records, chosen = {}, {}
     for row in attempts:
         key = row["wave"]
-        assert row["exit_sha256"] == sha(RUNS/"jobs"/row["job"]/"exit.json")
+        assert row["exit_sha256"] == sha(receipt(RUNS/"jobs"/row["job"]))
         assert owners[row["job"]] == (key or row["job"])
         if not key:
             rec = standalone(out, row)
