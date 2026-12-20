@@ -138,6 +138,14 @@ def load_wave(path, root, loaded, ancestry=frozenset()):
                 and plan["bank_root"] == parent.plan["bank_root"]
                 and plan["retries"] == parent.plan["retries"] + binding["extra_attempts"],
                 f"timing repair parent or protocol differs at {path}")
+        if "unstarted_units" in binding or (parent.path / "continued.json").exists():
+            marker = read_object(parent.path / "continued.json")
+            untouched = sorted(k for k, s in parent.states.items()
+                               if s["status"] == "pending" and not s["attempts"] and not s["accepted"])
+            require(untouched and binding.get("unstarted_units") == untouched and
+                    all((u["scope"], u["suite"]) == ("main", "wall") for u in plan["units"]) and
+                    marker == dict(path=str(path), id=plan["id"], sha256=sha(plan_file)),
+                    f"inconsistent wall timing continuation at {path}")
         for key, state in states.items():
             old = parent.states[key]
             require(state["attempts"][:len(old["attempts"])] == old["attempts"]

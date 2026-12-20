@@ -112,6 +112,54 @@ class TimewaveTest(unittest.TestCase):
         self.assertEqual(self.run_unit(plan), "complete")
         self.assertEqual(len(self.calls), 6)
 
+    def test_transfer_retains_successes_and_requires_all_wall_workers_stopped(self):
+        from real_eval.registry import load_wave
+
+        self.root = self.base / "runs/E001/time/original"
+        plan = self.plan(scope="main", shards=[0, 1], gpus=[2, 3], retries=0)
+        source = self.root
+        target = self.root.with_name("repair")
+        self.assertEqual(self.run_unit(plan, dispatch=lambda arm, _: self.arm_result(
+            arm, health=len(self.calls) >= 2)), "failed")
+        before = self.pairs(plan)
+        self.assertEqual(set(before["accepted"]), {"reverse"})
+        with (self.base / "runs/gpu-3.lock").open("a") as lease:
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaises(BlockingIOError):
+                timewave.repair_plan(source, target, 2, carry_unstarted=True)
+        self.assertFalse(target.exists())
+        updated = timewave.repair_plan(source, target, 2, carry_unstarted=True)
+        self.assertEqual(updated["parent"]["unstarted_units"], ["0001"])
+        self.assertEqual(set(updated["parent"]["state_sha256"]), {"0000"})
+        self.assertEqual(updated["units"], plan["units"])
+        self.assertEqual(self.pairs(plan), before)
+        self.assertEqual(read(source/"continued.json")["id"], updated["id"])
+        with self.assertRaisesRegex(ValueError, "already continued"):
+            timewave.repair_plan(source, self.base / "another", 2, carry_unstarted=True)
+        self.root = target
+        self.assertEqual(self.run_unit(updated), "complete")
+        self.assertEqual(len(self.calls), 6)
+        self.assertEqual(self.pairs(updated)["accepted"]["reverse"], before["accepted"]["reverse"])
+        self.assertEqual(self.run_unit(updated, updated["units"][1]), "complete")
+        self.assertEqual(len(self.calls), 10)
+        wave = load_wave(target, self.base / "runs", {})
+        self.assertEqual(wave.parent.states["0001"]["attempts"], [])
+        timewave.store(source / "continued.json", dict(path=str(source)))
+        with self.assertRaisesRegex(ValueError, "inconsistent wall"):
+            load_wave(target, self.base / "runs", {})
+
+    def test_transfer_rejects_pending_attempts_or_an_interrupted_unit(self):
+        plan = self.plan(scope="main", candidates=["prefix-8", "norm-3", "prefix-3"], shards=[0], retries=0)
+        self.assertEqual(self.run_unit(plan, dispatch=lambda arm, _: self.arm_result(arm, health=False)), "failed")
+        unit = plan["units"][1]
+        state = timewave.read_state(self.root, plan, unit)
+        for status in ("running", "paused", "pending"):
+            state.update(status=status, attempts=[dict(status="failed")])
+            timewave.store(timewave.state_path(self.root, unit), state)
+            with self.assertRaisesRegex(ValueError, "closed wave"):
+                timewave.repair_plan(self.root, self.base / "reject", 2, carry_unstarted=True)
+        self.assertFalse((self.root / "continued.json").exists())
+
     def test_repair_keeps_first_success_and_consumes_only_failed_directions(self):
         plan = self.plan(candidates=["prefix-3", "prefix-8", "norm-3"], retries=0)
         def first(arm, _):

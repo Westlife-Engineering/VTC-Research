@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -158,15 +159,46 @@ def retained_units(plan, states, replaced_shards=()):
     return [u for u in units if u["shard"] not in moves]
 
 
-def repair_plan(source, root, extra, *, replaced_shards=()):
-    """Keep every decision in the first wave. Only failed directions can run again."""
+def repair_plan(source, root, extra, *, replaced_shards=(), carry_unstarted=False):
+    """Keep previous decisions and optionally transfer untouched wall units under all worker locks."""
+    if not carry_unstarted:
+        return _repair_plan(source, root, extra, replaced_shards, False)
+    old = read_plan(source)
+    if replaced_shards or any((u["scope"], u["suite"]) != ("main", "wall") for u in old["units"]):
+        raise ValueError("only an intact main wall allocation can transfer untouched units")
+    with ExitStack() as stack:
+        for gpu in sorted({u["gpu"] for u in old["units"]}):
+            lock = stack.enter_context((Path(old["run_root"]) / f"gpu-{gpu}.lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if read_plan(source) != old:
+            raise ValueError("plan changed while acquiring worker locks")
+        child = _repair_plan(source, root, extra, (), True)
+        store(source / "continued.json", dict(path=str(root.resolve()), id=child["id"],
+                                              sha256=sha(root / "plan.json")))
+        return child
+
+
+def _repair_plan(source, root, extra, replaced_shards, carry_unstarted):
+    """Only exhausted directions can run again. Never remeasure an accepted direction."""
+    if (source / "continued.json").exists():
+        raise ValueError("source has already continued in another namespace")
     if extra < 1:
         raise ValueError("a repair must allocate at least one new attempt")
     old = read_plan(source)
     all_states = {u["id"]: read_state(source, old, u) for u in old["units"]}
     kept = retained_units(old, all_states, replaced_shards)
     states = [all_states[u["id"]] for u in kept]
-    if any(s["status"] not in ("complete", "failed", "oom") for s in states):
+    untouched = set()
+    if carry_unstarted:
+        for s in states:
+            if s["status"] == "pending" and not s["attempts"] and not s["accepted"]:
+                untouched.add(s["unit"]["id"])
+            if s["status"] == "failed" and any(
+                    a["status"] == "failed" and "unhealthy arm" not in a.get("error", "") for a in s["attempts"]):
+                raise ValueError("inspect non-health failures before transferring wall units")
+        if not untouched:
+            raise ValueError("no untouched units, use ordinary repair")
+    if any(s["status"] not in ("complete", "failed", "oom") and s["unit"]["id"] not in untouched for s in states):
         raise ValueError("repair requires a closed wave, resume unfinished workers first")
     if not any(s["status"] == "failed" for s in states):
         raise ValueError("no failed non-OOM timing units")
@@ -174,6 +206,8 @@ def repair_plan(source, root, extra, *, replaced_shards=()):
     for s in all_states.values():
         u = s["unit"]
         path = state_path(source, u)
+        if u["id"] in untouched and not path.exists():
+            continue
         if u["shard"] in replaced_shards and not path.exists():
             if s["attempts"]:
                 raise ValueError(f"missing attempted shard evidence: {path}")
@@ -209,6 +243,8 @@ def repair_plan(source, root, extra, *, replaced_shards=()):
                   state_sha256=binding, extra_attempts=extra)
     if replaced_shards:
         parent["replaced_shards"] = sorted(replaced_shards)
+    if untouched:
+        parent["unstarted_units"] = sorted(untouched)
     if read_plan(source) != old:
         raise ValueError("source plan changed during repair")
     new = dict(old, id=uuid4().hex, created_at=timestamp(), retries=old["retries"] + extra, units=kept,
@@ -408,6 +444,8 @@ def worker(root, plan, gpu, deadline):
 
     with (RUNS / f"gpu-{gpu}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (root / "continued.json").exists():
+            raise ValueError("this wave has already continued, use its child plan")
         old_signals = {s: signal.signal(s, request_stop) for s in (signal.SIGINT, signal.SIGTERM)}
         try:
             statuses = []
@@ -463,6 +501,8 @@ def main(argv=None):
     repair_cli = commands.add_parser("repair", help="retry missing directions from a closed wave")
     repair_cli.add_argument("--source", type=Path, required=True)
     repair_cli.add_argument("--extra", type=int, required=True)
+    repair_cli.add_argument("--carry-unstarted", action="store_true",
+                            help="transfer unopened main wall units after all workers have cleanly stopped")
     repair_cli.add_argument("--replaced-shards", nargs="+", type=int, choices=range(SHARDS), default=(),
                             help="main segmented shards with no accepted arm, reassigned in separate plans")
     run_cli = commands.add_parser("run", help="run the finite allocation for a single physical GPU")
@@ -483,7 +523,8 @@ def main(argv=None):
                   f"{dict(sorted(Counter(u['gpu'] for u in plan['units']).items()))}")
             return 0
         if args.action == "repair":
-            plan = repair_plan(args.source.resolve(), root, args.extra, replaced_shards=args.replaced_shards)
+            plan = repair_plan(args.source.resolve(), root, args.extra, replaced_shards=args.replaced_shards,
+                               carry_unstarted=args.carry_unstarted)
             pending = Counter(u["gpu"] for u in plan["units"]
                               if read_state(root, plan, u)["status"] == "pending")
             print(f"{root / 'plan.json'}: GPU counts to repair {dict(pending)}")
@@ -510,6 +551,8 @@ def main(argv=None):
                     print(f"GPU {gpu}: {dict(sorted(Counter(s['status'] for s in chosen).items()))}")
         return 0
     except BlockingIOError:
+        if args.action == "repair":
+            parser.exit(1, "all source workers must release their GPU locks before repair\n")
         parser.exit(1, f"GPU {args.gpu} is already leased\n")
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")
