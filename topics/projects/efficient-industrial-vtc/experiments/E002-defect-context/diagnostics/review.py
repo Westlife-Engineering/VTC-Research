@@ -32,7 +32,7 @@ CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
               'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py', 'accelerated.py',
-              'exhibit.py', 'auto_joint.py')
+              'exhibit.py', 'auto_joint.py', 'selection_audit.py')
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
             'real_eval/latency_power.py', 'real_eval/timescore.py', 'real_eval/time_export.py',
             'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')

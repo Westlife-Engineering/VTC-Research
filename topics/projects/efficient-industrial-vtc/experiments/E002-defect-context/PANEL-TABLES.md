@@ -82,3 +82,5 @@ taskset -c 101-103 "$PY" -B panel_figures.py \
 | `quick3-pr-v3/summary.json` | `a190d3b858d4e81e6901a9b0a8ef771d5334c62c7b9ecf288e0bb881345debc0` |
 | `quick3-dose-v2/manifest.json` | `ad130fdb3a44435229ba9be1f7b878617e6c640bf5575b6d4f7987392d51ab35` |
 | `quick3-panel-figs-v3/sources.json` | `253729fdbd8445032ce6dd060db6af0daeb840d82fb021a8ea88591995a21963` |
+
+复核修正后的生产入口用合成 4 对删为 3 对、24 道题删为 18 道走通了 48 格读出。去重批次、校准、作业清单、分母、源收据或原表任何一处被改写时均拒绝。追加核对去重收据对应的 `receipts.py` 和三份效果分析程序与预锁一致。另见[选格缺题核验](SELECTION.md#可复算凭据)。改用 `quick3-geom-v2` 配合 `quick3-pr-v3` 和 `quick3-maincheck-v5` 画图，三图逐字节不变。`quick3-panel-figs-v4/sources.json` 摘要为 `f193b3d0562cd8f505db5d78c1ca33423dd2729d32683617a27effa005b1bc07`。

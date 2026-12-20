@@ -247,7 +247,7 @@ def verify_programs(code):
         check(code.get('E002/' + name) == sha(BASE/name), 'Changed prelocked E002 program ' + name)
 
 
-def omitted_pair(design, clean, measures, source, signature):
+def omitted_pair(design, clean, measures, source, signature, code):
     check(design['split'] == clean['split'] == 'design' and clean['disjoint']
           and design['pairs'] == clean['frozen_pairs'] == design['frozen_pairs'] == clean['pairs']+1
           and design['pieces'] == design['views'] == 2*design['pairs']
@@ -257,6 +257,8 @@ def omitted_pair(design, clean, measures, source, signature):
           'Different design or incorrect one-pair omission')
     check(source['method'] == 'disjoint' and clean['interventions'] == [source['evidence_sha256']]
           and subset(source, SHARED) == subset(clean, SHARED)
+          and source['analysis_code_sha256'] == subset(code, ('effects.py', 'effects_reads.py', 'effects_stats.py'))
+          and signature['wrapper'] == code['receipts.py']
           and signature['calibration'] == clean['calibration_sha256']
           and signature['runs_sha256'] == clean['runs_sha256']
           and signature['images'] == design['views'] and signature['scope'] == 'all',
@@ -285,7 +287,7 @@ def main(args):
           and refs['primary_summary']['sha256'] == args.design_primary[1],
           'Comparison does not follow prelock')
     source, signature = verify_receipts(Path(args.clean_receipts[0]), args.clean_receipts[1], 'disjoint')
-    clean = omitted_pair(a, c, view_effects(cr), source, signature)
+    clean = omitted_pair(a, c, view_effects(cr), source, signature, prereg['protocol']['code_sha256'])
     design_lock, controls = load_design_controls()
     check(all(design_lock[k] == a[k] for k in ('cohort_sha256', 'calibration_sha256')), 'Design controls changed')
     ctr = pinned(Path(args.controls[0]), args.controls[1])

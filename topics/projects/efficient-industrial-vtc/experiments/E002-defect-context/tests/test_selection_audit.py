@@ -1,7 +1,8 @@
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
-from diagnostics.selection_audit import METHODS, BUDGETS, aggregate, geometry
+from diagnostics.selection_audit import METHODS, BUDGETS, aggregate, geometry, outcomes
 
 
 def regions():
@@ -17,6 +18,20 @@ def fixture():
 
 
 class SelectionTest(unittest.TestCase):
+    def test_absent_type_cannot_contribute_to_joint(self):
+        names = {"binary": "Yes", "type": "A", "location": "B"}
+        qs = [dict(kind=k, truth=t, labels=[t], answers={"full": t}, replays={}) for k, t in names.items()]
+        def read(raw, *args):
+            return SimpleNamespace(answers=[raw]*3)
+        with patch("diagnostics.selection_audit.read_result", side_effect=read), \
+                patch("diagnostics.selection_audit.replay_changes", return_value=False):
+            for group, fields in ((qs[::2], {"tau", "location"}), (qs[:1], {"tau"}),
+                                  (qs[:2], {"tau", "type"}), (qs, {"tau", "type", "location", "both"})):
+                for record in outcomes(group, {"full": ()}, "full", -.875, 0):
+                    self.assertEqual(record, dict.fromkeys(fields, True))
+            with self.assertRaisesRegex(ValueError, 'missing binary'):
+                outcomes(qs[1:], {"full": ()}, "full", -.875, 0)
+
     def test_grid_and_area(self):
         found = geometry(regions(), list(range(72)))
         self.assertEqual([found[v] for v in ("hit", "intact", "recall", "area")], [1, 0, .5, .25])

@@ -111,7 +111,7 @@ class ReviewTests(unittest.TestCase):
         spec['selectors'] = ['uniform']
         self.assertEqual(review._spec(spec, self.root), spec)
         files = review._protocol()['code_sha256']
-        for source in ('analysis.py', 'matchcheck.py', 'power.py', 'E001/ivt/estimates.py',
+        for source in ('analysis.py', 'matchcheck.py', 'power.py', 'selection_audit.py', 'E001/ivt/estimates.py',
                        'E002/decision_tables.py', 'E002/panel_release.py', 'E002/dose_summary.py',
                        'E002/panel_figures.py'):
             self.assertEqual(len(files[source]), 64)

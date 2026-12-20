@@ -18,18 +18,23 @@ class DecisionTests(unittest.TestCase):
         full = dict(dec.PINNED, split='design', pairs=4, frozen_pairs=4, pieces=8, views=8, questions=23,
                     cohort_sha256='a', runs_sha256='b', calibration_sha256='c')
         clean = dict(full, pairs=3, pieces=6, views=6, questions=17, disjoint=True, interventions=['d'])
-        sig = dict(calibration='c', runs_sha256='b', images=8, scope='all')
-        src = dict(clean, method='disjoint', evidence_sha256='d')
+        effects = {'effects.py':'y', 'effects_reads.py':'z', 'effects_stats.py':'w'}
+        code = effects | {'receipts.py':'q'}
+        sig = dict(calibration='c', runs_sha256='b', images=8, scope='all', wrapper='q')
+        src = dict(clean, method='disjoint', evidence_sha256='d', analysis_code_sha256=effects)
         rows = {'deletion': dict(n='3', eligible='3')}
-        self.assertIs(dec.omitted_pair(full, clean, rows, src, sig), rows)
+        self.assertIs(dec.omitted_pair(full, clean, rows, src, sig, code), rows)
         for changed in (dict(split='sealed-review'), dict(calibration_sha256='e'), dict(views=7),
                         dict(pieces=5), dict(frozen_pairs=3), dict(questions=22), dict(interventions=['x'])):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
-                dec.omitted_pair(full, clean | changed, rows, src | changed, sig)
+                dec.omitted_pair(full, clean | changed, rows, src | changed, sig, code)
         with self.assertRaisesRegex(ValueError, 'exceeds roster'):
-            dec.omitted_pair(full, clean, {'deletion': dict(n='4', eligible='4')}, src, sig)
+            dec.omitted_pair(full, clean, {'deletion': dict(n='4', eligible='4')}, src, sig, code)
         with self.assertRaisesRegex(ValueError, 'Different disjoint'):
-            dec.omitted_pair(full, clean, rows, src, sig | {'runs_sha256': 'x'})
+            dec.omitted_pair(full, clean, rows, src, sig | {'runs_sha256': 'x'}, code)
+        for name in code:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Different disjoint'):
+                dec.omitted_pair(full, clean, rows, src, sig, code | {name:'older'})
 
     @classmethod
     def setUpClass(cls):

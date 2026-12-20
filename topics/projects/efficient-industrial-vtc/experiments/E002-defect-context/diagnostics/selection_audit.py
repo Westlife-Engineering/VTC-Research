@@ -48,10 +48,10 @@ def outcomes(questions, paths, path, threshold, band):
         copies = [read(row) for row in q["replays"].get(path, [])]
         stable[kind] = not replay_changes(first, copies, kind == "binary")
         results[kind] = first.answers[2 if kind == "binary" else 0] == truth
-    require({"type", "binary"}.issubset(results), "missing type or binary")
+    require("binary" in results, "missing binary")
     for table in (results, stable):
         table["tau"] = table.pop("binary")
-        if "location" in table:
+        if "location" in table and "type" in table:
             table["both"] = table["location"] and table["type"]
     return results, stable
 
