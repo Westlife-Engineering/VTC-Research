@@ -16,7 +16,7 @@ from tempfile import NamedTemporaryFile
 import time
 from uuid import uuid4
 
-from ivt.spec import BANKS, E1, RUNS, SIZES, read
+from ivt.spec import BANKS, E1, RUNS, SIZES, read, sha
 
 SCHEMA = "realiad-e001-timewave-v1"
 ROLES = {"forward": ("full", "candidate"), "reverse": ("candidate", "full")}
@@ -135,6 +135,62 @@ def read_state(root, plan, unit):
 
 def jobs_root(plan):
     return Path(plan["run_root"]) / "E001" / "real-jobs"
+
+
+def repair_plan(source, root, extra):
+    """Keep every decision in the first wave. Only failed directions can run again."""
+    if extra < 1:
+        raise ValueError("a repair must allocate at least one new attempt")
+    old = read_plan(source)
+    states = [read_state(source, old, u) for u in old["units"]]
+    if any(s["status"] not in ("complete", "failed", "oom") for s in states):
+        raise ValueError("repair requires a closed wave, resume unfinished workers first")
+    if not any(s["status"] == "failed" for s in states):
+        raise ValueError("no failed non-OOM timing units")
+    binding = {}
+    for s in states:
+        u = s["unit"]
+        path = state_path(source, u)
+        # Check the exact version of the source ledger being inherited.
+        digest = sha(path)
+        if read(path) != s or digest != sha(path):
+            raise ValueError(f"source unit changed during repair: {path}")
+        binding[u["id"]] = digest
+        successes = {}
+        attempts = Counter()
+        for number, a in enumerate(s["attempts"], 1):
+            direction = a["direction"]
+            if a["number"] != number or direction not in DIRECTIONS or direction in successes:
+                raise ValueError("inconsistent source timing attempt sequence")
+            if a["status"] == "accepted":
+                successes[direction] = number
+            elif a["status"] not in ("oom", "failed", "deadline"):
+                raise ValueError("nonterminal source attempt")
+            if a["status"] != "deadline":
+                attempts[direction] += 1
+        if successes != {d: a["attempt"] for d, a in s["accepted"].items()}:
+            raise ValueError("source acceptance does not match attempts")
+        if s["status"] == "complete" and set(successes) != set(DIRECTIONS):
+            raise ValueError("incomplete source marked complete")
+        if s["status"] == "failed":
+            missing = set(DIRECTIONS) - set(successes)
+            if (not missing or any(attempts[d] != old["retries"] + 1 for d in missing)
+                    or any(a["status"] == "oom" for a in s["attempts"])):
+                raise ValueError("invalid retry decision in source")
+            s["status"] = "pending"
+    parent = dict(path=str(source.resolve()), plan_id=old["id"], sha256=sha(source / "plan.json"),
+                  state_sha256=binding, extra_attempts=extra)
+    if read_plan(source) != old:
+        raise ValueError("source plan changed during repair")
+    new = dict(old, id=uuid4().hex, created_at=timestamp(), retries=old["retries"] + extra,
+               parent=parent)
+    root.mkdir(parents=True, exist_ok=False)
+    (root / "units").mkdir()
+    for s in states:
+        s.update(plan_id=new["id"], updated_at=timestamp())
+        store(state_path(root, s["unit"]), s)
+    store(root / "plan.json", new)
+    return new
 
 
 def find_job(plan, arm):
@@ -375,13 +431,16 @@ def main(argv=None):
     plan_cli.add_argument("--bank-root", type=Path)
     plan_cli.add_argument("--condition", action="store_true")
     plan_cli.add_argument("--retries", type=int, default=1)
+    repair_cli = commands.add_parser("repair", help="retry missing directions from a closed wave")
+    repair_cli.add_argument("--source", type=Path, required=True)
+    repair_cli.add_argument("--extra", type=int, required=True)
     run_cli = commands.add_parser("run", help="run the finite allocation for a single physical GPU")
     run_cli.add_argument("--gpu", required=True, type=int, choices=range(8))
     run_cli.add_argument("--deadline-unix", type=float, default=os.environ.get("REAL_DEADLINE"))
     status_cli = commands.add_parser("status", help="show current progress from the unit ledger")
     status_cli.add_argument("--json", action="store_true")
     paths_cli = commands.add_parser("paths", help="list exact accepted REAL_OUTPUT paths")
-    for command in (plan_cli, run_cli, status_cli, paths_cli):
+    for command in (plan_cli, repair_cli, run_cli, status_cli, paths_cli):
         command.add_argument("--root", required=True, type=Path)
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -391,6 +450,12 @@ def main(argv=None):
             plan = create_plan(root, **opts)
             print(f"{root / 'plan.json'}: {len(plan['units'])} units; GPU counts "
                   f"{dict(sorted(Counter(u['gpu'] for u in plan['units']).items()))}")
+            return 0
+        if args.action == "repair":
+            plan = repair_plan(args.source.resolve(), root, args.extra)
+            pending = Counter(u["gpu"] for u in plan["units"]
+                              if read_state(root, plan, u)["status"] == "pending")
+            print(f"{root / 'plan.json'}: GPU counts to repair {dict(pending)}")
             return 0
         plan = read_plan(root)
         if args.action == "run":

@@ -58,4 +58,14 @@ indices, detail = selector.pick(
 )
 ```
 
-源码依据当前工作树基线 `2151f9edf2c0033143d152fbfdaee1a89d00d90c` 中的 E001、E006、E007 文件与新增 [realbank](realbank/) 代码。已读并核对实际 (672, 576, K=192/72) 路径、来源角色和相机顺序。真实 GPU 特征、耗时、资源和答题质量待运行。
+源码依据当前工作树基线 `2151f9edf2c0033143d152fbfdaee1a89d00d90c` 中的 E001、E006、E007 文件与新增 [realbank](realbank/) 代码。已读并核对实际 (672, 576, K=192/72) 路径、来源角色和相机顺序。
+
+## 2026-12-21 建库核验
+
+`local-measurement` · gpu41 RTX 3090 物理卡 1。用同一台冻结宿主一次构建全部 24 个产品库，launcher 用时 539.15 秒，逐秒 NVML 显存使用峰值 18,846,253,056 字节。768 张参照图，每类 32 张。独立标准化用 758 张正常图，switch 24 张、wooden_beads 30 张，其余 22 类各 32 张。逐类复读 `read_bank_manifest`，按归档实际长度与 SHA-256 核验全部 `bank.safetensors`，共 16,760,561,856 字节。对品类名到 `bank.json` SHA-256 的字典计算 `ivt.spec.digest`，结果为 `88251e52e2e28240ba4c6dc11f75cf4e80eed6658ab8bee084796bb88cca5007`。这一阶段只验建库与来源，检索的在线代价由[独立计时](REALTIME.md)给出。
+
+源码基线 `d02405b2b543db80eba2264bbd0086e3b7d631bb`，完整快照与作业记录在 `$IVT_RUNS/E001/real-jobs/20261220T162720Z-gpu41-4df90efba8f84eef9b12132af3160aaa/`。其中 `request.json`、`exit.json` 的 SHA-256 分别为 `858b56783981f7272f38eeb01b151e32ee4854c0cf0eb717b665631f3ca6807f`、`e2c459ccef57c17a5cf4aa90ea34073a1cd666900db76f611993e85ef5f76855`。原命令在 E001 目录加载环境后运行。
+
+```bash
+"$PY" -B -u -m real_eval.job 1 E001 bank realbank.build --output "$IVT_RUNS/E001/realbank/v1"
+```

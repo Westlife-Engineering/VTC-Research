@@ -6,6 +6,8 @@
 
 ## 近期安排
 
+[数据核验](experiments/E003-real-iad-scorer/results/DATA.md)后，Real-IAD 自动题、[配对计时](experiments/E001-lightweight-routing/REALTIME.md)、[等 K 干预](experiments/E002-defect-context/PILOT.md)和 [S0 等轮训练](experiments/E003-real-iad-scorer/S0-LOCK.md)已进入执行。旧公开评测与 Real-IAD 分开解释。精标与完整质量门槛的缺项见[当前决定](STATUS.md)。
+
 **压缩后还能答对哪些问题？** 同一张图分别问缺陷与正常部件，要求冻结的 MLLM 独立作答。用[统一题单和读出](experiments/MLLM-EVALUATION.md)核查两题能否同时答对、回答耗时和相对全量的得失。在线无库为主，有库结果与直接检测单列。[共同预算与进度](experiments/README.md)按每幅图的保留比例组织。
 
 | 优先级 | 工作 | 决定下一步的证据 |

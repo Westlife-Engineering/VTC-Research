@@ -3,21 +3,31 @@ topic_id: efficient-industrial-vtc
 title: 工业多任务质检的高效视觉压缩
 category: project
 status: active
-execution_milestone: smoke-passed
+execution_milestone: small-scale-eval-done
 started: '2026-12-19'
-updated: '2026-12-20'
-next_step: 完成 E001 独立下游评测和同卡计时。Real-IAD 搁置，E002 与 E003 做接口和单元核验。
+updated: '2026-12-21'
+next_step: 完成 Real-IAD 自动题与计时。S0 三头等轮续训结束后锁定逐格头，在设计组做 E002 三路对照，再按预注册方案独立复核。
 ---
 
 # 当前决定
+
+**2026-12-21 · Tier 3，gpu41。** 研究者补齐 1024² 数据后，[核验通过](experiments/E003-real-iad-scorer/results/DATA.md)。恢复 Real-IAD 设计实验，旧访问失败保留在历史。24 类内按实物隔离，6 类整类留出保持封存。MMAD 已有公开结果只做独立描述，不用于选型。下列数字为 `local-measurement`。
+
+| 工作 | 已验证的范围 | 后续条件 |
+|---|---|---|
+| [E001](experiments/E001-lightweight-routing/REAL-RUN.md) | [MMAD 下游](experiments/E001-lightweight-routing/results/qa/)与历史工程回看单列。Real-IAD 快检及 [24 类正常库](experiments/E001-lightweight-routing/REALBANK.md)已完成 | 全部自动题、双投影和同卡耗时。先冻结计时校准，再做等时缩图复测。拒收的计时保留原始作业 |
+| [E002](experiments/E002-defect-context/PILOT.md) | 8 图 Uniform 先导，验证路径、重放和 E001 接口 | 设计组在三种起点上比较。复核前冻结方法、假设与功效估计。自动题不足以确认背景干扰或结构保持 |
+| [E003](experiments/E003-real-iad-scorer/S0-LOCK.md) | 128 图冒烟，4,096 训练视角与 512 验证视角。三个头固定 20 轮均完成，按训练损失同步续训 | 保存原始 20 轮和续训分表。只交付最终锁定的逐格头累计最佳给 E002 |
+
+当前缺少双人独立精标，关系、结构、同图联合正确率和需人工确认的区域缺测。遵循 [S0 范围](experiments/E003-real-iad-scorer/PLAN.md#4小规模-s0-训练与停止条件)，本轮不启动 S1–S3、下游训练验收、中层特征或整类留出评测。E004、E005 保持原安排。
+
+## 历史
 
 **2026-12-20 · Tier 3，gpu41。** 按[数据约定](experiments/README.md#数据获取)与本轮授权运行。[Real-IAD](assets/REAL-IAD.md)未取得可验证的原件，已搁置。跳过相应自动题、精标、正式干预和训练。MMAD 与母库限原有评测，不能借作开发、建库或训练。历史工程回看沿用旧库与旧清单。
 
 [E001 执行锁](experiments/E001-lightweight-routing/FALLBACK.md)记录两图预算、分母、选格和时间边界。[补充对照](experiments/E001-lightweight-routing/SENSITIVITY.md)处理独立审查发现的成本差异。[VisionSelector](experiments/E001-lightweight-routing/visionselector/README.md)与[历史有库动作](experiments/E001-lightweight-routing/bank/README.md)已核对。可用评测资源 ready，开发输入冒烟 passed。公开评测和配对计时正在执行，首批计时包含待重跑的设备告警。尚未汇总正式成绩。
 
 [E002](experiments/E002-defect-context/PLAN.md) 与 [E003](experiments/E003-real-iad-scorer/PLAN.md) 的真实数据资源 blocked，真实实验 not-run，最近真实运行 n/a。算法与拆分检查单列，不能推断机制或迁移。S1–S3 未满足前置条件。E004 待做，E005 与中层剪枝暂缓。
-
-## 历史
 
 **2026-12-20 · Tier 2 计划修订。** 两档优先，先查 Real-IAD，再按可用数据分工。现已获得 Tier 3 执行授权。
 

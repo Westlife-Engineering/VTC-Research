@@ -1,5 +1,9 @@
 # Real-IAD 1024² 访问核查
 
+**2026-12-20 恢复。** 研究者提供了 1024² 图像与官方索引包。gpu41 [已逐项核验 31 个压缩包及实物分组](../experiments/E003-real-iad-scorer/results/DATA.md)，完成划分并启动 [E001](../experiments/E001-lightweight-routing/REAL-RUN.md)、[E002](../experiments/E002-defect-context/QUESTIONS.md)、[E003 S0](../experiments/E003-real-iad-scorer/S0-LOCK.md)。下列记录只反映此前的网络与资源状态。
+
+## 首轮访问记录
+
 2026-12-20 03:42–03:44 UTC+8 · gpu41 · Tier 3 · `local-measurement`（访问与本地文件核查）
 
 官方入口指向 Hugging Face，发布卡列明研究用途与 CC BY-NC-SA 4.0。实验采用的发布修订为 `6713deac4c5fb286c2139b2d674258a25af5ddde`。官方项目页列出 1024² 图像及独立划分压缩包，官方示例说明图像按类别打包。服务器标准 Hugging Face 环境变量与本地令牌位置均未发现可用凭据，用户资产目录、运行目录与标准 HF 缓存中未发现所需数据。[官方项目页](https://realiad4ad.github.io/Real-IAD/#dataset-download) · [固定修订发布卡](https://huggingface.co/datasets/Real-IAD/Real-IAD/blob/6713deac4c5fb286c2139b2d674258a25af5ddde/README.md) · [官方示例](https://github.com/Tencent/AnomalyDetection_Real-IAD/blob/98c28ffbe95b380d17a3777d77219152368c19e9/README.md#11-download-the-decompress-the-dataset)

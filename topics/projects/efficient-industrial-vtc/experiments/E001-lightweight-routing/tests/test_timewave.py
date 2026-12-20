@@ -112,6 +112,35 @@ class TimewaveTest(unittest.TestCase):
         self.assertEqual(self.run_unit(plan), "complete")
         self.assertEqual(len(self.calls), 6)
 
+    def test_repair_keeps_first_success_and_consumes_only_failed_directions(self):
+        plan = self.plan(candidates=["prefix-3", "prefix-8", "norm-3"], retries=0)
+        def first(arm, _):
+            return self.arm_result(arm, health=len(self.calls) != 1)
+        self.assertEqual(self.run_unit(plan, dispatch=first), "failed")
+        source = self.root
+        self.root = self.base / "repair"
+        with self.assertRaisesRegex(ValueError, "closed wave"):
+            timewave.repair_plan(source, self.root, 2)
+        destination, self.root = self.root, source
+        self.assertEqual(self.run_unit(plan, plan["units"][1]), "complete")
+        self.assertEqual(self.run_unit(plan, plan["units"][2],
+                                       dispatch=lambda arm, _: self.arm_result(arm, rc=1, failure="oom")), "oom")
+        original = self.pairs(plan)
+        self.root = destination
+        new = timewave.repair_plan(source, self.root, 2)
+        self.assertEqual(new["units"], plan["units"])
+        self.assertNotEqual(new["id"], plan["id"])
+        self.assertEqual(new["parent"]["plan_id"], plan["id"])
+        before = len(self.calls)
+        for unit, wanted in zip(new["units"], ("complete", "complete", "oom"), strict=True):
+            self.assertEqual(self.run_unit(new, unit), wanted)
+        self.assertEqual([d[0] + r[0] for d, r, _, _ in self.calls[before:]], ["ff", "fc"])
+        self.assertEqual(self.pairs(new)["accepted"]["reverse"], original["accepted"]["reverse"])
+        self.assertEqual(self.pairs(new)["attempts"][:-1], original["attempts"])
+        self.assertEqual(original, timewave.read_state(source, plan, plan["units"][0]))
+        with self.assertRaisesRegex(ValueError, "no failed"):
+            timewave.repair_plan(destination, self.base / "unused", 1)
+
     def test_oom_preserves_attempt_and_skips_unit(self):
         plan = self.plan()
         dispatch = lambda arm, _: self.arm_result(arm, rc=1, failure="oom")
