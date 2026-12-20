@@ -31,7 +31,14 @@ def verify(folder):
         for file, val in read(folder / "bridged_sources.json").items():
             assert sha(folder / "code" / file) == val, file
     if state["rc"] is None:
-        assert req["start"] <= state["last_file_mtime"] <= state["stopped_by"]
+        # The filesystem may timestamp an empty, just-created log one clock tick
+        # before the request. Establish order from the start event and receipt.
+        assert req["start"] < state["stopped_by"] and state["last_file_mtime"] <= state["stopped_by"]
+        assert set(state["files"]) == {p.name for p in folder.iterdir()
+                                       if p.is_file() and p.name != "interrupted.json"}
+        if req["mode"] == "quality" and state["files"]["output.log"][0] == 0:
+            assert set(state["files"]) == {"request.json","snapshot.json","tracked.diff","output.log"}
+            state.update(no_inference_output=True)
         state.update(end=state["stopped_by"], seconds=state["stopped_by"] - req["start"])
     assert state["seconds"] == state["end"] - req["start"] and state["seconds"] > 0
     return req, state
@@ -55,7 +62,8 @@ def metadata(folder, wave, label):
                 rc=state["rc"], seconds=round(state["seconds"],6), bytes=state["bytes"], free_min=min(peaks),
                 rejected_lengths=rejected, git=req["git"], source=req["source"], exit_sha256=sha(receipt(folder)),
                 **(dict(receipt="interrupted.json", supervisor_rc=state["supervisor_rc"],
-                        end_is_upper_bound=True) if state["rc"] is None else {}))
+                        end_is_upper_bound=True, no_inference_output=state.get("no_inference_output",False))
+                   if state["rc"] is None else {}))
 
 
 def scan(partial=False):
@@ -89,6 +97,10 @@ def scan(partial=False):
             tag = r["tag"]
             assert detail["index"] == r["gpu"] and tag == detail["tag"]
             assert [detail["mode"], *detail["args"]] == req["tasks"][tag]
+            if r["phase"] == "interrupted":
+                starts = [e["at"] for e in events if e["gpu"] == card and e["phase"] == "start" and
+                          e["tag"] == tag]
+                assert max(starts) <= detail["start"] < r["at"]
             row = metadata(RUNS/"jobs"/job, folder.name, name)
             assert row["rc"] == r["rc"] and job not in registry
             if row["parent"]:

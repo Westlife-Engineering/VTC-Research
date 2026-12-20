@@ -83,3 +83,17 @@ class Interrupted(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.stop()
         self.assertFalse((self.folder/"interrupted.json").exists())
+
+    def test_startup_file_clock_can_precede_request(self):
+        import os
+        from datetime import timedelta
+        stamp = (datetime.now(timezone.utc) - timedelta(seconds=11)).timestamp()
+        for path in self.folder.iterdir():
+            os.utime(path,(stamp,stamp))
+        self.stop()
+        job, = ledger.scan()[0]
+        self.assertIsNone(job["rc"])
+        self.assertTrue(job["end_is_upper_bound"])
+        (self.folder/"unexpected.bin").write_bytes(b"later")
+        with self.assertRaises(AssertionError):
+            ledger.scan()

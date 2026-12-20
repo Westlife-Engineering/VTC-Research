@@ -118,10 +118,17 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
                 pending=summary["pending"], failed=summary["failed"], health_rejected_lengths=reject,
                 gpu_releases=summary["releases"])
     result_file = "result.json"
+    supporting = []
     if summary.get("interrupted"):
         result_file = "interrupted.json"
         info.update(interrupted=summary["interrupted"], supervisor_rc=summary["supervisor_rc"],
                     child_rc="unknown", times="upper bounds for interrupted jobs")
+        if key == "20261219T200012Z-gpu41-b0bf91e47422404b979514b62a0ade29":
+            assert sum(str(r.get("no_inference_output")) == "True" for r in rows) == 3
+            note = RUNS / "logs/mmad-handoff.log"
+            assert sha(note) == "6ae745ad01b46a085f2f4084c5f52af801845db3dcb7e3e133890d27f2010f1d"
+            supporting.append(note)
+            info.update(handoff="reassigned before inference", completed_shards=summary["completed"])
     if name in ("kernels", "bridge"):
         info.update(role="engineering smoke", labeled_transfer_examples=0, qualification="unavailable")
     # Replay the explicit requests. Some are subsets of previous or split matrices.
@@ -154,7 +161,7 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
                 cmd, parents, folder/"requests.json", first["git"], sorted({dataset(v) for v in tasks.values()}),
                 "ivt." + "/".join(modes) + " per-job hashes in attempts.csv", "gpu41 RTX 3090 " +
                 ",".join(map(str, req["gpus"])), summary["wall_seconds"], summary["seconds"]/3600,
-                summary["disk_bytes"], [folder/p for p in ("requests.json","events.jsonl",result_file)],
+                summary["disk_bytes"], [folder/p for p in ("requests.json","events.jsonl",result_file)] + supporting,
                 info, git_commits=commits, working_tree_hash=digest_jobs, exit_map_sha256=exit_map,
                 snapshot_uri=raw_uri(RUNS/"jobs") + "/{job}/snapshot.json")
 
