@@ -10,7 +10,7 @@ import numpy as np
 
 from real_eval.stimuli import Cohort
 from real_eval.timing import ARMS, SHARDS, main_pairs, parse_args, requests
-from real_eval.timescore import (FROZEN_PROJECTION_FIELDS, Run, calibration, check_equal_time,
+from real_eval.timescore import (FROZEN_PROJECTION_FIELDS, Run, calibration, check_equal_time, latency_checks,
                                  cluster_draws, first_logits, paired_runs, paired_stats, projection_audit,
                                  projection_latency, sample_quantiles, summarize)
 
@@ -198,6 +198,15 @@ class TimingStatsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             first_logits(BytesIO(raw), dict(row, first_hash="corrupt"))
 
+    def test_zero_width_interval_does_not_certify_a_latency_gate(self):
+        times = dict(p50_ratio=.8, p50_ratio_ci=[.8, .8], p50_speedup_ci=[1.25, 1.25],
+                     p95_ratio_ci=[.8, .8])
+        self.assertEqual(latency_checks(times), dict(p50_at_least_10pct=True, speedup_ci_above_one=None,
+                         p95_ci_within_5pct=None, p95_ci_state="undetermined", p50_ci_at_least_10pct=None))
+        times.update(p50_ratio_ci=[.75, .9], p50_speedup_ci=[1.111, 1.333], p95_ratio_ci=[.91, 1.05])
+        self.assertEqual(latency_checks(times), dict(p50_at_least_10pct=True, speedup_ci_above_one=True,
+                         p95_ci_within_5pct=True, p95_ci_state="within-tolerance", p50_ci_at_least_10pct=True))
+
     def test_calibration_needs_all_scales_on_same_card_and_main_rechecks(self):
         def summary(name, ms, gpu="UUID", scope="cal", fixed=8):
             return dict(scope=scope, edge=672, candidate=name, projection="last", fixed=fixed,
@@ -218,6 +227,10 @@ class TimingStatsTest(unittest.TestCase):
         self.assertEqual([x["status"] for x in check_equal_time(main, frozen)], ["equal-time", "different-time"])
         main[1]["timing_schedules"] = [((8, 50),)]
         self.assertEqual(check_equal_time(main, frozen)[0]["status"], "different-timing-schedule")
+        for ms in (75.99999, 76, 84, 84.00001):
+            main = [summary("uniform-3", 80, scope="main"), summary("resize-0.67", ms, scope="main")]
+            expected = "equal-time" if ms in (76, 84) else "different-time"
+            self.assertEqual(check_equal_time(main, frozen)[0]["status"], expected)
 
 
 if __name__ == "__main__":

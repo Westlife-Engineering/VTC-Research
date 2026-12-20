@@ -326,9 +326,14 @@ def report_calibration(scope, sources, relevant, tables):
                 values = numbers(row, [key for key in fields if key in row])
                 if "target_ms" in values:
                     values["delta_ms"] = values["resize_ms"] - values["target_ms"]
-                if status == "equal-time" and not (values["same_shard_cards"] is True
-                        and values["same_timing_schedule"] is True and abs(values["delta_ratio"]) <= .05):
-                    raise ValueError("Equal-time retest disagrees with its timing checks")
+                if status in ("equal-time", "different-time"):
+                    if (values["same_shard_cards"] is not True or values["same_timing_schedule"] is not True
+                            or min(values["resize_ms"], values["target_ms"]) <= 0):
+                        raise ValueError("Equal-time retest has no valid same-card measurements")
+                    ratio = values["resize_ms"] / values["target_ms"]
+                    if (not math.isclose(values["delta_ratio"], ratio - 1, rel_tol=0, abs_tol=1e-14)
+                            or (.95 <= ratio <= 1.05) != (status == "equal-time")):
+                        raise ValueError("Equal-time retest disagrees with its timing checks")
                 shown = "unverified-calibration-receipt" if status == "equal-time" and not verified else status
                 tables["equal-time"].append(dict(base, status=shown, resize=resize,
                     lock_sha256=source.calibration_sha, calibration_receipt_verified=verified, **values))

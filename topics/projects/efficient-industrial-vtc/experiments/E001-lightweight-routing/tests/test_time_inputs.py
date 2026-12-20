@@ -41,7 +41,7 @@ class TimingInputTest(unittest.TestCase):
                       lengths=[1, 8, 0], setup_full_requests=8) for i, (s, e, t, a, p, m) in enumerate(keys)]
         plan = dict(id="a", units=units)
         root = Path("/fixture")
-        with patch.object(source, "read_plan", return_value=plan), patch.object(
+        with patch.object(source, "verify_pair"), patch.object(source, "read_plan", return_value=plan), patch.object(
                 source, "read_state", self.completed):
             self.assertEqual(len(source.collect("planning", [root])), 256)
             with self.assertRaisesRegex(ValueError, "duplicate"):
@@ -49,3 +49,31 @@ class TimingInputTest(unittest.TestCase):
             plan["units"] = [u for u in units if u["candidate"] != "norm-8"]
             with self.assertRaisesRegex(ValueError, "missing"):
                 source.collect("planning", [root])
+
+    def test_verify_pair_requires_real_device_and_affinity(self):
+        from types import SimpleNamespace
+        job = SimpleNamespace(request=dict(device="A"), context=dict(affinity=[3, 4]))
+        pair = dict(arms=[{}, {}])
+        with patch.object(source, "owner"), patch.object(source, "timing_arm", return_value=({}, job)):
+            args = (Path(), {"run_root": "/"}, {}, pair)
+            source.verify_pair(*args, {"device": ["gpu41", "A"]})
+            with self.assertRaisesRegex(ValueError, "device"):
+                source.verify_pair(*args, {"device": ["gpu41", "B"]})
+
+    def test_reconcile_catches_changed_receipts_and_duplicate_slots(self):
+        groups = []
+        for c in source.TARGETS:
+            for n in source.LENGTHS:
+                pairs = [dict(shard=s, direction=d, gpu=["gpu41", str(s)],
+                              full=f"/{c}/{s}/{d}/f", candidate=f"/{c}/{s}/{d}/c",
+                              full_exit_sha256=f"f{c}{s}{d}", candidate_exit_sha256=f"c{c}{s}{d}")
+                         for s in range(4) for d in source.DIRECTIONS]
+                groups.append(dict(scope="main", edge=672, projection="last", suite="wall", candidate=c,
+                                   complete=True, missing=[], fixed=n, pairs=pairs))
+        summary = {"issues": [], "pair_groups": groups}
+        self.assertEqual(len(source.planning_receipts(summary)), 128)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            source.planning_receipts(dict(summary, pair_groups=groups + groups[:1]))
+        groups[0]["pairs"][0]["candidate_exit_sha256"] = "changed"
+        with self.assertRaisesRegex(ValueError, "workloads"):
+            source.planning_receipts(summary)

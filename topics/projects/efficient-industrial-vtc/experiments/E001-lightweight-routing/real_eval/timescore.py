@@ -397,22 +397,26 @@ def summarize(pairs):
                            for (shard, direction), pair in sorted(items.items())],
                       missing=sorted(expected_slots - items.keys()))
         if complete and scope == "main" and suite == "wall" and projection == "last" and fixed == 0:
-            times = subsets["both"]["all"]["e2e"]
-            tail_lower, tail_upper = times["p95_ratio_ci"]
-            if tail_upper <= 1.05:
-                tail = "within-tolerance"
-            elif tail_lower > 1.05:
-                tail = "above-tolerance"
-            else:
-                tail = "undetermined"
-            result["provisional_latency_checks"] = dict(
-                p50_at_least_10pct=times["p50_ratio"] <= .90,
-                speedup_ci_above_one=times["p50_speedup_ci"][0] > 1,
-                p95_ci_within_5pct=tail_upper <= 1.05, p95_ci_state=tail,
-                p50_ci_at_least_10pct=times["p50_ratio_ci"][1] <= .90,
-            )
+            result["provisional_latency_checks"] = latency_checks(subsets["both"]["all"]["e2e"])
         summary.append(result)
     return summary
+
+
+def latency_checks(times):
+    """Keep the point estimate even if resampling gives no usable interval."""
+    low, high = times["p50_ratio_ci"]
+    slow, shigh = times["p50_speedup_ci"]
+    lower, upper = times["p95_ratio_ci"]
+    tail = "undetermined"
+    if lower < upper:
+        if upper <= 1.05:
+            tail = "within-tolerance"
+        elif lower > 1.05:
+            tail = "above-tolerance"
+    return dict(p50_at_least_10pct=times["p50_ratio"] <= .90,
+                speedup_ci_above_one=slow > 1 if low < high and slow < shigh else None,
+                p95_ci_within_5pct=upper <= 1.05 if lower < upper else None, p95_ci_state=tail,
+                p50_ci_at_least_10pct=high <= .90 if low < high else None)
 
 
 def median(row, role):
@@ -473,7 +477,7 @@ def check_equal_time(summary, frozen):
                 elif not same_schedule:
                     status = "different-timing-schedule"
                 else:
-                    status = "equal-time" if abs(ratio) <= .05 else "different-time"
+                    status = "equal-time" if .95 <= control_ms / target_ms <= 1.05 else "different-time"
                 check.update(status=status,
                              target_ms=target_ms, resize_ms=control_ms, delta_ratio=ratio,
                              same_shard_cards=same_cards, same_timing_schedule=same_schedule,

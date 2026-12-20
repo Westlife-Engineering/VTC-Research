@@ -101,3 +101,15 @@ time_root="$IVT_RUNS/E001/time"
 ```
 
 [回归检查](tests/test_timewave.py)覆盖活跃锁、未完成单元、先前已接受方向、历史尝试父级追溯、重复换清单和回执篡改。无未启动单元时沿用普通 `repair`。
+
+## 配卡和定容证据核对
+
+独立复核指出，配对时和登记时已核原件，汇总入口此前只核获选路径、长度、启动参数及单元状态。现 `time_inputs` 还沿补测链追溯每个已接受方向的原波次，核对历史单元摘要、启动请求、卡号、UUID、两侧 CPU 绑定、作业 ID、退出凭据、标签与健康信息。只访问该次任务所选的单元，未完成的全投影数据不进入定容。校准 84 对以及已关闭快检中成功的 30 对通过核验。三档生成长度须引用同一配对。
+
+主表完成后以下列方式对照定容证据。两份摘要都需要独立记录的 SHA-256。按候选、分片、方向逐一比对 128 对实测进程的设备、两侧完整路径及退出 SHA-256，要求集合和映射均相同，最终表另须已执行投影复核。
+
+```bash
+p="$IVT_RUNS/E001/scoring"
+CUDA_VISIBLE_DEVICES='' taskset -c 90-91 "$PY" -B -m real_eval.time_inputs compare \
+  "$p/wall-planning/summary.json" "$planning_sha" "$p/time-main/summary.json" "$main_sha"
+```

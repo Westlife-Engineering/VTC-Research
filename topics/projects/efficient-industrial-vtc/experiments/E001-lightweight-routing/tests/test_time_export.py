@@ -144,6 +144,25 @@ class TimeExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disagrees"):
             exporter.export([main, cal], self.root / "invalid")
 
+    def test_equal_time_boundaries_and_wrong_status(self):
+        for i, ms in enumerate((76, 84, 75.99, 84.01)):
+            status = "equal-time" if 76 <= ms <= 84 else "different-time"
+            record = dict(candidate="norm-3", edge=672, projection="last", resize="resize-0.5", fixed=8,
+                          status=status, target_ms=80, resize_ms=ms, delta_ratio=ms / 80 - 1,
+                          same_shard_cards=True, same_timing_schedule=True)
+            for invalid in (False, True):
+                if invalid:
+                    record["status"] = "equal-time" if status == "different-time" else "different-time"
+                stem = f"boundary{i}-{invalid}"
+                src, _ = self.source(stem, summary([sample_group()], equal_time_retest=[record],
+                                      frozen_calibration=dict(sha256="a" * 64, path=PRIVATE)))
+                out = self.root / ("out-" + stem)
+                if invalid:
+                    with self.assertRaisesRegex(ValueError, "disagrees"):
+                        exporter.export([src], out, ("main",))
+                else:
+                    exporter.export([src], out, ("main",))
+
     def test_overlapping_summaries_rejected_and_csv_split(self):
         group = sample_group()
         a, _ = self.source("first", summary([group]))
