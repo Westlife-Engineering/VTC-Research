@@ -77,10 +77,14 @@ def catalogue():
                        for k, v in health["delta"].items())
             clean = not health["warnings"] and not any(health["delta"][key] for key in THERMAL)
             assert bool(clean) == health["clean"]
+            masks = Counter(mask for _, mask in health["warnings"])
+            assert all(m and (m & REJECT) == m for m in masks)
             by_key[tag, length].append(dict(tag=tag, family=family, job=folder.name, length=int(length),
                                             gpu=req["index"], clean=clean, alerts=len(health["warnings"]),
                                             thermal_us=sum(health["delta"][key] for key in THERMAL),
-                                            phase=req["tag"], start=req["start"], rc=0))
+                                            phase=req["tag"], start=req["start"], rc=0,
+                                            alert_masks="|".join(f"{m}={masks[m]}" for m in sorted(masks)),
+                                            **{k+"_us":health["delta"][k] for k in THERMAL}))
     for recs in by_key.values():
         recs.sort(key=lambda r: (r["start"], r["job"]))
     return by_key, incomplete

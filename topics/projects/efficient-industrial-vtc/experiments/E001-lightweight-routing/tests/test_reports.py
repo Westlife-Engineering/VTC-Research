@@ -10,6 +10,21 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_appendix_joins_and_savings_endpoints(self):
+        from ivt.report_tables import ARM, MAIN, budget, index, saving, transition
+        from ivt.timing import ALL, FREE_COMPARE
+        self.assertEqual(set(MAIN), {a.name for a in FREE_COMPARE})
+        self.assertEqual({a for a in ARM if a != "full"}, {n for n in ALL if not
+                         n.startswith(("AP192-", "P61-", "merger-only-", "prefix-"))})
+        for a in MAIN:
+            self.assertEqual(budget(a), ALL[a].count(576))
+        self.assertEqual(saving(dict(ratio=".95", ratio_lo=".88", ratio_hi="1.04")),
+                         "+5.00 [-4.00, +12.00]")
+        self.assertEqual(transition(dict(wrong_to_right=2, right_to_wrong=3, net=-1, cand_correct=5,
+                                         ref_correct=6, retained=".5")), "2 / 3 / -1")
+        with self.assertRaises(AssertionError):
+            index([{"arm":"a"}]*2, "arm")
+
     def test_physical_card_labels(self):
         from ivt.tables import check_devices
         rows = [dict(job="a",gpu=1),dict(job="b",gpu=1)]

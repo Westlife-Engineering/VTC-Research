@@ -110,6 +110,18 @@ PY
 
 分段作业为一轮同步插桩，取均值。首位归一化、投影和读回在 `projection_ms`，后续词表投影在 `decode_ms`。`residual_ms` 含未分配开销，包括同步插桩间隙。分段用于辨认时间花在哪里。计算 P50 与 P95 使用独立的正反轮墙钟记录。
 
+## 查看与复算图表
+
+在仓库的 E001 目录使用 Python 3.10。汇总明细只需标准库，图使用 Matplotlib 3.8.4 和 NumPy 1.24.4。两者均只读已归档的 CSV，不读取模型或逐题预测。输出路径必须未使用。本轮画图时单独在 `PYTHONPATH` 前段加了 gpu41 旧目录 `~/VTC-Research-routing-E006/.tmp/e006/expert/isolated` 以读取 Matplotlib，模型和计分环境未改。
+
+```bash
+preview="$(mktemp -d)"
+python -B -m ivt.report_tables results "$preview/TABLES.md"
+python -B -m ivt.figures results "$preview/figures"
+```
+
+明细脚本检查双投影各臂的四源七任务汇总、图与题的分母、转移恒等式，以及双图子集两条独立汇总路径的相邻 Full 区间。时延表中 `fixed=0` 代表自然回答。`timing/health.csv` 与 `attention/health.csv` 中 `alert_masks` 的 `掩码=计数` 按请求统计，前后两次采样按位或后应用拒收掩码，同一请求最多记一次。包含预热和反向轮。单次采样标志与设备累计微秒数分别报告。此前已归档的校准表保留原始列。
+
 ## 分段字段更正
 
 2026-12-20 08:08（UTC+8）。用 1024 来源的 8 个作业试汇总时，投影策略与投影耗时都写到 `projection`，导致 Python 拒绝生成分段表。现将所有分段耗时列加 `_ms` 后缀。对保留的 864 条请求重新回读，得到 16 行分段均值和 8 行独立计时。另查出 P61 及 merger 分支的残差 Gram 计算会和未分配时间共用 `residual`。正式有库分段前把 Gram 的标签改为 `residual_gram`。只变更计时标签，未改分支、计算、边界或已测原件。源摘要由 `6c2c14de2f809b054d9daa030ce2d1f806b2887a78b5426612172eaf291c8db2` 变为 `626d6661a86763eff1413f8770d79be32e1c708a17556694f21d23cb30f2f9fb`，核验器仅放行能逐字恢复原版的该项修改。
