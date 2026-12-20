@@ -15,6 +15,8 @@ from .spec import RUNS, digest, put, read
 from .timing import ALL, REJECT, THERMAL, groups, pairs
 
 FAMILIES = ("primary", "historical", "legacy", "segments", "cal", "high", *extensions(), "implicit")
+MATCH = "causal-match.implicit.all.8"
+MATCH_SPEC = ["ablate", "cal-implicit", "uniform-8", "all", "wall", "1"]
 
 
 @lru_cache(None)
@@ -24,6 +26,13 @@ def index():
         for key, args in read(RUNS / "matrix" / (group + ".json")).items():
             assert key not in entries
             entries[key] = (group, args)
+    # The first implicit block stays in the evidence. An independent companion
+    # is needed only for the one explicit length transferred to another GPU.
+    match = RUNS / "matrix/causal-match.json"
+    if match.exists():
+        assert read(match) == {MATCH: MATCH_SPEC}
+        assert entries["causal.implicit.all.8"][1][:6] == MATCH_SPEC
+        entries[MATCH] = ("causal", MATCH_SPEC)
     return entries
 
 

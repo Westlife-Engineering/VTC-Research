@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from .estimates import cluster_counts, csv_write, paired_latency
-from .evidence import audit_timing, coverage, index, samples
+from .evidence import MATCH, audit_timing, coverage, index, samples
 from .spec import RUNS, SIZES, digest, put, read, sha
 from .timing import ALL, prompts
 
@@ -25,6 +25,22 @@ class Pair:
     mode: str
     fixed: int
     preindex: bool = False
+    companion: bool = False
+
+
+def check_causal_cards(kept):
+    """Match the explicit and implicit comparisons by physical device, separately for each length."""
+    def device(tag, fixed):
+        job = kept[tag, fixed]
+        return read(RUNS / "jobs" / job / "request.json")["device"]
+    for (tag, fixed) in kept:
+        if not tag.startswith("causal.explicit."):
+            continue
+        other = tag.replace("explicit", "implicit")
+        if (tag, fixed) == ("causal.explicit.all.8", 1) and (MATCH, 1) in kept:
+            assert (other, 1) in kept and device(other, 1) != device(MATCH, 1)
+            other = MATCH
+        assert device(tag, fixed) == device(other, fixed), (tag, other, fixed)
 
 
 def admit(families, validate=True):
@@ -40,8 +56,9 @@ def admit(families, validate=True):
         _, args = index()[tag]
         dataset, candidate, projection, suite = args[1:5]
         kind = "public" if dataset.startswith("public") else dataset
-        groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."))].append(job)
+        groups[Pair(kind, candidate, projection, suite, length, tag.startswith("preindex."), tag == MATCH)].append(job)
     if validate:
+        check_causal_cards(kept)
         jobs = sorted(set(kept.values()))
         n = sum(audit_timing(RUNS / "jobs" / j) for j in jobs)
         print("Verified", len(jobs), "jobs", n, "raw requests including warmup and rejected lengths")
@@ -120,7 +137,7 @@ def describe(rows, prefix):
 def context(pair, owners, jobs):
     names = sorted(set(jobs))
     gpu = [read(RUNS / "jobs" / n / "request.json")["index"] for n in names]
-    return dict(dataset=pair.dataset, projection=pair.projection,
+    return dict(dataset=pair.dataset + ("-match" if pair.companion else ""), projection=pair.projection,
                 arm=pair.candidate.replace("prefix-", "preindex-") if pair.preindex else pair.candidate,
                 fixed=pair.fixed, mode=pair.mode, images=len(set(owners)),
                 requests_per_arm=len(owners), blocks=len(names), gpus="|".join(map(str, gpu)))

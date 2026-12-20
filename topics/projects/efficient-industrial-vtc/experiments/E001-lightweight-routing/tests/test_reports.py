@@ -10,6 +10,25 @@ from ivt.stratify import area_ratio
 
 
 class Tables(unittest.TestCase):
+    def test_device_change_requires_companion_for_exact_length(self):
+        from ivt.evidence import MATCH
+        from ivt.tables import check_causal_cards
+        kept = {(f"causal.{mode}.all.8",k):"gpu3" for mode in ("explicit","implicit") for k in (1,8)}
+        with patch("ivt.tables.read", side_effect=lambda path:{"device":path.parent.name}):
+            check_causal_cards(kept)
+            kept["causal.explicit.all.8",1] = "replacement"
+            with self.assertRaises(AssertionError):
+                check_causal_cards(kept)
+            kept[MATCH,1] = "replacement"
+            check_causal_cards(kept)
+            kept["causal.implicit.all.8",8] = "replacement"
+            with self.assertRaises(AssertionError):
+                check_causal_cards(kept)
+            kept["causal.implicit.all.8",8] = "gpu3"
+            del kept["causal.implicit.all.8",1]
+            with self.assertRaises(AssertionError):
+                check_causal_cards(kept)
+
     def test_bank_time_does_not_collide_with_residual(self):
         import ast
         from ivt.spec import E1
