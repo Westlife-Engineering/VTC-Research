@@ -162,6 +162,30 @@ class RealRegistryTest(unittest.TestCase):
         self.assertEqual(record["parent_run_ids"], [pilot.folder.name])
         self.assertRaisesRegex(ValueError, "registered pilot receipt",
                                registry.bind_inputs, self.root, [(graph.open(), record)], {})
+        # A different inference run must bind the exact successful graph receipt.
+        other = self.job("diagnostics.runner", ["--calibration-sha256", calibration,
+                                                "--scope", "quick", "--verified-graph"])
+        adapter = str(Path(source).with_name("accelerated.py"))
+        for rel in (source, adapter):
+            other.snapshot[rel] = write(other.folder / "source" / rel, rel.encode())
+        save(other.folder / "snapshot.json", other.snapshot)
+        save(other.folder / "request.json", dict(other.request, source=digest(other.snapshot)))
+        graph_ref = dict(job=graph.folder.name, engine_sha256=other.snapshot[source],
+                         adapter_sha256=other.snapshot[adapter], exit_sha256=sha(graph.folder/"exit.json"),
+                         validation_sha256=sha(graph.folder/"output/summary.json"))
+        fp = save(other.folder / "output/protocol.json", dict(protocol, graph=graph_ref))
+        for spec in specs:
+            write(other.folder/"output"/spec["name"])
+        save(other.folder / "output/view-000.json", view)
+        save(other.folder / "output/summary.json", dict(protocol_sha256=fp, images=[view],
+             graph=dict(routes=dict(graph=4), eager_layouts=[["binary", 52, 72]], peak_device_bytes=100)))
+        other.close()
+        result = other.check()
+        self.assertRaisesRegex(ValueError, "registered exact validation",
+                               registry.bind_inputs, self.root, [(other.open(), result)], {})
+        registry.bind_inputs(self.root, [(other.open(), result)], {graph.folder.name: record})
+        self.assertEqual(result["parent_run_ids"], [graph.folder.name])
+        self.assertEqual(result["acceptance"]["eager_checks"], 1)
 
     def test_controls_bind_summary_to_prelock_and_code(self):
         locks = dict(panel_sha256="1" * 64, prelock_sha256="2" * 64, calibration_sha256="3" * 64)

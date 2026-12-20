@@ -133,7 +133,7 @@ def collect(jobs, panel, methods, threshold, band, cal_sha, final_sha, reference
             evidence, expected_views):
     truth = unique(panel.rows("questions"), lambda q: q["question_id"])
     assert truth.keys() == panel.questions.keys()
-    seen, lock = set(), None
+    seen, lock, graph_lock = set(), None, None
     for job in jobs:
         assert re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-gpu41-[0-9a-f]{32}", job)
         directory = BASE / job
@@ -147,6 +147,15 @@ def collect(jobs, panel, methods, threshold, band, cal_sha, final_sha, reference
         summary = read(directory/"output/summary.json")
         assert summary["protocol_sha256"] == files["output/protocol.json"][1]
         assert protocol["schema"] == SCHEMA and protocol["host_sha256"] == HOST_SHA
+        graph = protocol.get("graph")
+        if evidence and graph_lock != graph:
+            raise ValueError("Readout implementation changed within the assessment")
+        graph_lock = graph
+        assert ("--verified-graph" in req["cmd"]) == bool(graph) == bool(summary.get("graph"))
+        if graph:
+            from . import accelerated
+            assert graph == accelerated.proof(HOST_SHA, cal_sha)
+            accelerated.verify(summary["graph"], summary["images"], ex["peak"])
         assert protocol["projection"] == "last" and tuple(protocol["selectors"]) == methods
         assert protocol["cohort_sha256"] == panel.sha and protocol["sealed"] == panel.sealed
         if panel.sealed:
@@ -175,6 +184,7 @@ def collect(jobs, panel, methods, threshold, band, cal_sha, final_sha, reference
         evidence.append(dict(run_id=job, gpu=req["index"], device=req["device"], git=req["git"],
                              source=req["source"], images=len(names), counts=dict(totals), seconds=ex["seconds"],
                              peak=ex["peak"], protocol=summary["protocol_sha256"], s0=lock,
+                             graph=graph, graph_counts=summary.get("graph"),
                              launcher_sha256=sha(directory/"exit.json"), summary=files["output/summary.json"][1]))
         print("accepted", job, len(names), len(seen), flush=True)
     if seen != set(expected_views):

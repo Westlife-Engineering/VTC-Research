@@ -424,6 +424,15 @@ def bind_inputs(root, jobs, known):
                         and hash_in(parent, "exit.json") == context["pilot_exit_sha256"]
                         and hash_in(parent, "output/summary.json") == context["pilot_summary_sha256"],
                         "B1 verifier pilot does not match the registered pilot receipt")
+        if "graph_proof" in context:
+            graph = context["graph_proof"]
+            prior = known.get(graph["job"])
+            require(prior is not None and prior["status"] == "passed"
+                    and prior["acceptance"]["mode"] == "graph"
+                    and hash_in(prior, "exit.json") == graph["exit_sha256"]
+                    and hash_in(prior, "output/summary.json") == graph["validation_sha256"],
+                    "B1 replay has no registered exact validation")
+            parents.add(graph["job"])
         bank = option(job.request["cmd"], "--bank") or option(job.request["cmd"], "--bank-root")
         if bank:
             bank_uri = uri((Path(job.request["cwd"]) / bank).resolve())

@@ -25,7 +25,7 @@ REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration'}
 CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
-              'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py')
+              'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py', 'accelerated.py')
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
             'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
 

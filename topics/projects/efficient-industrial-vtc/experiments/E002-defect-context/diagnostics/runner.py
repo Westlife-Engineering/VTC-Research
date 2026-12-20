@@ -92,8 +92,9 @@ def select(p, router, head, methods):
     return selections, trace
 
 
-def bound_answer(host, p, stim, keep, request, path):
-    result = generate(host, p, stim, keep, "last")
+def bound_answer(host, p, stim, keep, request, path, replay_engine=None):
+    result = (generate(host, p, stim, keep, "last") if replay_engine is None
+              else replay_engine.generate(p, stim, keep))
     record = HostRecord._capture(request, path, result)
     assert result["selected"] == (keep.tolist() if keep is not None else None)
     return result, record.sha256
@@ -128,7 +129,7 @@ def reviewed_panel(root, expected, methods, final_sha, calibration_sha, prelock_
 
 
 @torch.inference_mode()
-def execute_image(host, router, head, panel, name, methods, threshold, band, folder):
+def execute_image(host, router, head, panel, name, methods, threshold, band, folder, replay_engine=None):
     rgb = panel.load(name)
     artifacts, started = [], time.monotonic()
     question_count = calls = repeated = online = 0
@@ -154,7 +155,7 @@ def execute_image(host, router, head, panel, name, methods, threshold, band, fol
                    for path, rows in plan["unique"].items()}
         answers, checks = {}, {}
         for path, keep in indices.items():
-            answers[path], checks[path] = bound_answer(host, p, stim, keep, request, path)
+            answers[path], checks[path] = bound_answer(host, p, stim, keep, request, path, replay_engine)
         calls += len(answers)
         assert {r["visual_hash"] for r in answers.values()} == {answers["full"]["visual_hash"]}
         if j == 0:
@@ -163,7 +164,7 @@ def execute_image(host, router, head, panel, name, methods, threshold, band, fol
         replay = replay_plan(plan, answers, stim.labels, threshold, band)
         replays, repeat_hash = {}, {}
         for path in replay["paths"]:
-            rows = [bound_answer(host, p, stim, indices[path], request, path) for _ in range(3)]
+            rows = [bound_answer(host, p, stim, indices[path], request, path, replay_engine) for _ in range(3)]
             replays[path] = [r for r, _ in rows]
             repeat_hash[path] = [sig for _, sig in rows]
             repeated += len(rows)
@@ -200,6 +201,10 @@ def run(args, folder):
     names = panel.selected(args.scope, args.index, args.total)
     Host, host_sha = host_components()
     assert host_sha == HOST_SHA
+    replay_engine = graph = None
+    if args.verified_graph:
+        from . import accelerated
+        graph = accelerated.proof(host_sha, args.calibration_sha256)
     host = Host()
     router = Selector({"uniform", "vs"} if "visionselector" in methods else {"uniform"}, host.device)
     head, record = pointwise(args.final_sha256, host_sha, host.device) if "s0" in methods else (None, None)
@@ -207,14 +212,20 @@ def run(args, folder):
                     sealed=panel.sealed, index=args.index, total=args.total, names=names, selectors=methods,
                     threshold=threshold, band=band, calibration_sha256=args.calibration_sha256,
                     projection="last", s0=record, prelock_sha256=args.prelock_sha256)
+    if graph:
+        protocol["graph"] = graph
+        replay_engine = accelerated.CheckedReplay(host)
     put(folder / "protocol.json", protocol)
     results = []
     for n, name in enumerate(names):
-        item = execute_image(host, router, head, panel, name, methods, threshold, band, folder)
+        item = execute_image(host, router, head, panel, name, methods, threshold, band, folder, replay_engine)
         results.append(item)
         put(folder / f"view-{n:03d}.json", item)
         print("view", n+1, len(names), item["initial"], item["repeats"], round(item["seconds"],2), flush=True)
-    put(folder / "summary.json", dict(protocol_sha256=sha(folder/"protocol.json"), images=results,
+    stats = replay_engine.stats() if replay_engine else None
+    if replay_engine:
+        accelerated.verify(stats, results, torch.cuda.max_memory_reserved())
+    put(folder / "summary.json", dict(protocol_sha256=sha(folder/"protocol.json"), images=results, graph=stats,
                     peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved()))
 
 
@@ -225,6 +236,7 @@ def main():
     p.add_argument("--calibration-sha256", required=True)
     p.add_argument("--final-sha256")
     p.add_argument("--prelock-sha256")
+    p.add_argument("--verified-graph", action="store_true")
     p.add_argument("--scope", choices=("quick", "rest", "all"), required=True)
     p.add_argument("--index", type=int, default=0)
     p.add_argument("--total", type=int, default=1)

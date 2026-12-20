@@ -287,9 +287,25 @@ def check_runner(job, summary):
             path = job.artifact("output/" + name, item["sha256"])
             require(path.stat().st_size == item["bytes"], f"diagnostic output size mismatch at {path}")
         counts.update({k: view[k] for k in ("initial", "repeats", "uncached", "questions")})
+    graph = protocol.get("graph")
+    stats = summary.get("graph")
+    require(("--verified-graph" in cmd) == bool(graph) == bool(stats), "runner backend mismatch")
+    extra = {}
+    if graph:
+        source = Path(job.source).parent
+        require(RUN_ID.fullmatch(graph["job"]) and fingerprint(graph["exit_sha256"])
+                and fingerprint(graph["validation_sha256"])
+                and graph["engine_sha256"] == job.snapshot[str(source/"graph_b1.py")]
+                and graph["adapter_sha256"] == job.snapshot[str(source/"accelerated.py")]
+                and stats["eager_layouts"] and stats["routes"].get("graph", 0) > 0
+                and sum(stats["routes"].values()) == counts["initial"] + counts["repeats"]
+                and max(stats["peak_device_bytes"], job.exit["peak"]) < 22_000_000_000,
+                "unverified offline graph replay")
+        extra = dict(graph_proof=graph, graph_routes=stats["routes"],
+                     eager_checks=len(stats["eager_layouts"]))
     return {**{k: protocol[k] for k in ("scope", "cohort_sha256", "sealed", "index", "total",
                                       "selectors", "projection", "s0", "host_sha256")},
-            "views": len(views), "counts": dict(counts)}
+            "views": len(views), "counts": dict(counts), **extra}
 
 
 def check_controls(job, summary):
