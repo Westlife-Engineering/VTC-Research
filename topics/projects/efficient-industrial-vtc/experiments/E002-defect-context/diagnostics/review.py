@@ -26,7 +26,8 @@ REQUIRED_ARTIFACTS = {'design', 'selection', 'training', 'calibration',
 CATALOG_NAME = 'catalog.jsonl'
 CODE_FILES = ('review.py', 'cohort.py', 'questions.py', 'editplan.py', 'geometry.py', 'operators.py',
               'runner.py', 'panel.py', 'host_records.py', 'receipts.py', 'controls.py', 'controlscore.py',
-              'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py', 'accelerated.py')
+              'analysis.py', 'effects.py', 'effects_reads.py', 'effects_stats.py', 'graph_b1.py', 'accelerated.py',
+              'exhibit.py', 'auto_joint.py')
 UPSTREAM = ('real_eval/quality.py', 'real_eval/stimuli.py', 'real_eval/scoring.py', 'real_eval/paired.py',
             'real_eval/latency_power.py', 'real_eval/timescore.py', 'real_eval/time_export.py',
             'real_eval/job.py', 'ivt/estimates.py', 'ivt/model.py', 'ivt/route.py', 'ivt/spec.py')
@@ -67,6 +68,7 @@ def _protocol():
     code = {name: _digest(here.with_name(name)) for name in CODE_FILES}
     code.update({'E001/' + name: _digest(e1 / name) for name in UPSTREAM})
     code.update({'E003/s0/' + path.name: _digest(path) for path in sorted((e3 / 's0').glob('*.py'))})
+    code.update({'E003/' + name: _digest(e3 / name) for name in ('valgate.py', 'blocks.py')})
     code.update({p.name: _digest(p) for pat in ('power*.py', 'matchcheck*.py')
                  for p in sorted(here.parent.glob(pat))})
     return {'dataset_revision': REVISION, 'seed': SEED, 'source_role': SOURCE_ROLE,

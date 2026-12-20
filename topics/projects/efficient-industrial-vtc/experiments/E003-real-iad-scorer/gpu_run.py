@@ -46,7 +46,7 @@ def launch(index,stage,args):
     out = HOME/"jobs"/ident
     out.mkdir()
     cpu = f"{16*index}-{16*index+7}"
-    module = "supply" if stage=="supply" else "s0."+stage
+    module = {"supply": "supply", "validation": "valgate", "adaptive": "adaptive"}.get(stage, "s0."+stage)
     cmd = ["taskset","-c",cpu,sys.executable,"-B","-u","-m",module,*args]
     env = dict(os.environ,CUDA_VISIBLE_DEVICES=uid,IVT_GPU=uid)
     head = subprocess.check_output(["git","rev-parse","HEAD"],text=True,cwd=ROOT).strip()
@@ -95,7 +95,7 @@ def launch(index,stage,args):
 if __name__=="__main__":
     p = argparse.ArgumentParser()
     p.add_argument("gpu",type=int,choices=range(8))
-    p.add_argument("stage",choices=("extract4096","fit4096","supply"))
+    p.add_argument("stage",choices=("extract4096","fit4096","supply","validation","adaptive"))
     p.add_argument("args",nargs=argparse.REMAINDER)
     a = p.parse_args()
     # Training stays single-GPU. Independent frozen design rows have no shared

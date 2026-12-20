@@ -42,8 +42,19 @@ def pointwise(final_sha, host_sha, device):
     last = read_json(formal / "final.json", final_sha)
     end = last["epoch"]
     assert end >= 20 and end % 10 == 0 and not last["extend"] and last["next_epoch"] is None
-    assert read_json(formal / f"decision-{end:03d}.json", final_sha) == last
     assert last["source_sha256"] == code_fingerprint() == S0_SHA and host_sha == HOST_SHA
+    if last.get("schema") == "real-iad-s0-validation-v2":
+        import valgate
+        winner = last["heads"]["pointwise"]["validation_best"]
+        head = valgate.restore(formal, last, "pointwise", device)
+        _, run, _ = valgate.selected(winner, "pointwise")
+        assert run["train"]["sha256"] == TRAIN and run["design"]["sha256"] == DESIGN_FEATURES
+        for split in ("train", "design"):
+            assert run[split]["host_sha256"] == host_sha and run[split]["source_sha256"] == SOURCE
+        return head, dict(head="pointwise", final_sha256=final_sha, end=end, epoch=winner["epoch"],
+                          model_sha256=winner["model_sha256"], summary_sha256=winner["summary_sha256"],
+                          choice="validation_best", loss=winner["loss"], replay=last["replay"])
+    assert read_json(formal / f"decision-{end:03d}.json", final_sha) == last
     assert last["relative_threshold"] == .005 and set(last["heads"]) == {"pointwise", "local", "global"}
     for kind, entry in last["heads"].items():
         root = formal / f"epoch-{end:03d}" / kind
