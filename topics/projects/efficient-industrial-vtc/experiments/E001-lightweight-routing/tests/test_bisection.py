@@ -8,7 +8,7 @@ import numpy as np
 from ivt import bisection, timing
 from ivt.estimates import cluster_counts
 from ivt.route import Arm
-from ivt.soft_cost import changes, contrasts
+from ivt.soft_cost import changes, contrasts, repeated_changes
 from ivt.spec import read
 from ivt.tables import admit, compile_tables
 
@@ -67,6 +67,15 @@ class SoftCost(unittest.TestCase):
                    selected_sha="sel",first_hash="x",generated_ids=[1,2],option_logits=[1.1,2.2],
                    first_id=1,raw_response="A")
         self.assertEqual(changes([row],[dict(row,generated_ids=[1,3])])["generated_ids"],1)
+        for name, prefix in (("vs-3", "original"), ("vs_fast-3", "fast")):
+            a = dict(row, arm=name, slot=0)
+            b = dict(a, slot=1, phase=1, raw_response="B", first_id=2, generated_ids=[2,3])
+            self.assertEqual(changes([a,b],[a,b])["raw_response"], 0)
+            counts = repeated_changes([a,b],prefix)
+            for key in ("generated_ids","raw_response","first_id"):
+                self.assertEqual(counts[prefix+"_reverse_"+key],1)
+            with self.assertRaises(AssertionError):
+                repeated_changes([b,a],prefix)
         for key in ("visual_hash","position_hash","selected_sha","input_hash","id","phase"):
             with self.assertRaises(AssertionError):
                 changes([row],[{**row,key:"changed"}])

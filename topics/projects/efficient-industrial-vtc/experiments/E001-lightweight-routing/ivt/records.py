@@ -155,9 +155,9 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
         first = min(rows, key=lambda r:r["start"])
     else:
         # No assigned card passed the idle test, so no inference was attempted.
-        assert summary["pending"] and parents
-        first = read(out/"runs"/(min(parents)+".json"))
-        first = {"git": first["git_commit"]}
+        assert summary["pending"] and not summary["completed"] and summary["releases"]
+        first = {"git":req["queue_git"]}
+        info.update(no_inference=True, commit_scope="scheduler only")
     digest_jobs = digest({r["job"]:r["source"] for r in rows})
     exit_map = digest({r["job"]:r["exit_sha256"] for r in rows})
     return emit(out, folder, "inference" if "quality" in modes else "evaluation", status,
@@ -165,8 +165,9 @@ def wave(out, key, summary, rows, owners, earlier, calibration=None):
                 "ivt." + "/".join(modes) + " per-job hashes in attempts.csv", "gpu41 RTX 3090 " +
                 ",".join(map(str, req["gpus"])), summary["wall_seconds"], summary["seconds"]/3600,
                 summary["disk_bytes"], [folder/p for p in ("requests.json","events.jsonl",result_file)] + supporting,
-                info, git_commits=commits, working_tree_hash=digest_jobs, exit_map_sha256=exit_map,
-                snapshot_uri=raw_uri(RUNS/"jobs") + "/{job}/snapshot.json")
+                info, git_commits=commits, exit_map_sha256=exit_map,
+                **(dict(working_tree_hash=digest_jobs,
+                        snapshot_uri=raw_uri(RUNS/"jobs") + "/{job}/snapshot.json") if rows else {}))
 
 
 def lines(path):

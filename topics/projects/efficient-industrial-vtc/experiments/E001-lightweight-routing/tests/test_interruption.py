@@ -95,6 +95,27 @@ class Interrupted(unittest.TestCase):
         with self.assertRaises(AssertionError):
             ledger.verify_files(self.folder, record)
 
+    def test_no_idle_gpu_on_first_attempt(self):
+        from ivt import records
+        key = "zero_jobs"
+        tasks = {"same": ["bisection", "public-0", "vs-8", "last", "wall", "0"]}
+        commit = "7"*40
+        folder = self.base/"waves"/key
+        put(self.base/"matrix"/"one.json",tasks)
+        put(folder/"requests.json", dict(name="one", gpus=[4], tasks=tasks, prior={}, queue_git=commit))
+        put(folder/"result.json",dict(complete={}, failed={}, pending=[["same",None,0]]))
+        (folder/"events.jsonl").write_text('{"phase":"unavailable"}\n')
+        summary = dict(jobs=0,hashes={},prior=[],pending=1,failed=0,completed=0,requested=1,
+                       releases=1,seconds=0,wall_seconds=0.1,disk_bytes=0)
+        with patch.object(records, "RUNS", self.base):
+            item = records.wave(self.base/"out",key,summary,[],{},{})
+        self.assertEqual(item["status"],"incomplete")
+        self.assertEqual(item["gpu_hours"],0)
+        self.assertEqual(item["git_commit"],commit)
+        self.assertEqual(item["parent_run_ids"],[])
+        self.assertTrue(item["acceptance"]["no_inference"])
+        self.assertNotIn("snapshot_uri",item)
+
     def test_startup_file_clock_can_precede_request(self):
         import os
         from datetime import timedelta

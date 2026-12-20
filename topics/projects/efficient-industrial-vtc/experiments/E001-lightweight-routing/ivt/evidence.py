@@ -23,7 +23,15 @@ MATCH_SPEC = ["ablate", "cal-implicit", "uniform-8", "all", "wall", "1"]
 def index():
     entries = {}
     for group in FAMILIES:
-        for key, args in read(RUNS / "matrix" / (group + ".json")).items():
+        path = RUNS / "matrix" / (group + ".json")
+        if group == "bisection":
+            from .bisection import requests
+            tasks = requests()
+            if path.exists():
+                assert read(path) == tasks
+        else:
+            tasks = read(path)
+        for key, args in tasks.items():
             assert key not in entries
             entries[key] = (group, args)
     # The first implicit block stays in the evidence. An independent companion

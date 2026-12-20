@@ -35,6 +35,19 @@ def changes(original, fast):
                                              for x,y in zip(original,fast,strict=True)))
 
 
+def repeated_changes(rows, prefix):
+    """Within one implementation, detect flips shared by both arms across rounds."""
+    a, b = rows[::2], rows[1::2]
+    for first, second in zip(a, b, strict=True):
+        assert (first["phase"], second["phase"]) == (0, 1)
+        assert first["id"] == second["id"] and first["arm"] == second["arm"]
+        assert first["slot"] != second["slot"]
+    delta = differences(a,b)
+    assert not any(delta[k] for k in ("input_hash","visual_hash","position_hash","selected_sha"))
+    delta["vocab_changes"] = sum(x["first_hash"] != y["first_hash"] for x,y in zip(a,b,strict=True))
+    return {prefix+"_reverse_"+k: v for k,v in delta.items()}
+
+
 def wall(rows):
     return np.array([r["e2e"] for r in rows])
 
@@ -59,6 +72,7 @@ def analyze(out):
         metrics = contrasts(wall(original),wall(fast),owners,weights)
         overhead.append(dict(**meta,images=152,questions=736,requests_per_side=len(original),
                              **metrics, **changes(original,fast), first_delta_ms=original_delta,
+                             **repeated_changes(original,"original"), **repeated_changes(fast,"fast"),
                              first_flagged=sum(r["flagged"] for r in initial),
                              moves=sum(r["moved"] for r in initial),
                              original_nt=np.mean([r["nt"] for r in original]),

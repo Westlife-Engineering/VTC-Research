@@ -11,7 +11,7 @@ import time
 
 from .job import launch, new_id
 from .interruption import receipt
-from .spec import RUNS, put, read, stable
+from .spec import RUNS, command, put, read, stable
 
 
 def lineage(tasks):
@@ -52,7 +52,7 @@ def run(gpus, tasks, prior, name, retries=1):
     directory.mkdir(parents=True)
     log = directory / "events.jsonl"
     put(directory / "requests.json", dict(name=name, gpus=gpus, tasks=tasks, prior=prior,
-                                         health_ancestors=history))
+                                         queue_git=command("git","rev-parse","HEAD"), health_ancestors=history))
     print("WAVE", name, directory.name, len(tasks), flush=True)
     todo = deque((tag, latest(history.get(tag, {})), 0) for tag in tasks)
     lock = threading.Lock()
