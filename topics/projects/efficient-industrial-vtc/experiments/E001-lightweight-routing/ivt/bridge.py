@@ -1,6 +1,7 @@
 """Run label-free GPU interface checks only. No Real-IAD metadata, training or scores."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 import shutil
 import sys
@@ -12,6 +13,18 @@ import torch
 from .model import Host, tensor_hash
 from .spec import E1, PROMPT, ROOT, SEED, put, sha
 from .timing import Watch
+
+
+def direct_reference(scores, height, width):
+    """Independent scalar check of the three uncalibrated host readouts."""
+    values = scores.detach().cpu().tolist()
+    assert len(values) == height * width and all(map(math.isfinite, values))
+    ordered = sorted(range(len(values)), key=lambda i: -values[i])
+    row, col = divmod(ordered[0], width)
+    top = ordered[:math.ceil(len(values) / 100)]
+    return dict(max=values[ordered[0]], top_one_percent=math.fsum(values[i] for i in top) / len(top),
+                quadrant=("top" if row + .5 < height / 2 else "bottom") + "-" +
+                         ("left" if col + .5 < width / 2 else "right"))
 
 
 def sources(folder):
@@ -73,6 +86,7 @@ def run(folder):
         head = head.to(h.device).eval()
         scores = head(first.query, grid)
         assert scores.shape == (grid.n,) and torch.isfinite(scores).all()
+        reference = direct_reference(scores, grid.h, grid.w)
         ranking = rank_rows(scores)
         assert torch.equal(rank_rows(head(second.query, grid)), ranking)
         selections = {d:select_rows(ranking, budget_count(grid.n,d)) for d in (3,8)}
@@ -99,7 +113,9 @@ def run(folder):
                 other = independent[3*j+column]
                 assert other["divisor"] == divisor and other["question_id"] == qa[j].question_id
                 assert all(other[k] == v for k, v in value.items())
+                assert other["direct_scores"] == reference
                 checks.append(dict(kind=kind, d=divisor, prompt=j, n=grid.n, k=value["k"],
+                                   direct=reference,
                                    selected=value["selected_sha"], position=value["position_hash"],
                                    sequence=value["length"], envelope=record.sha256, nt=value["nt"]))
                 put(folder / f"{kind}-{j}-{divisor}.json", dict(e002=record.to_dict(), e003=other))

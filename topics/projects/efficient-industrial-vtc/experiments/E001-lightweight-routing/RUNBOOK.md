@@ -49,6 +49,7 @@ CUDA_VISIBLE_DEVICES="" "$PY" -B -m unittest discover -s tests -v
 
 - `cal` 先跑同卡。用 `ivt.tables 输出目录 cal` 锁定 `matrix/scales.json`。之后 `legacy` 按投影分卡，`segments` 是同步分解，`high` 是 1024 来源的开发图诊断。每次均由 `--tasks` 读取固定规格或其按投影分出的不交子集。
 - `preindex` 使用预置 GPU 索引。`causal` 仅作开发图 SDPA 敏感性。公开双图计时组的 `soft` 为 VisionSelector 变体，`aspect` 为缩图，`parts` 为分段。独立诊断 `kernel` 与 `bridge` 使用单项任务字典，键为 `kernel.audit` 或 `bridge.audit`，值为相应模块名单元素数组。后者仅用无标签噪声张量检查宿主接口，未训练头。
+- E003 增加直接读出后，沿用相同的 `--name bridge` 与相同的合成输入复查 7B 接口。附加的 `matrix/bridge-readouts.json` 为 `{"bridge.readouts":["bridge"]}`，按 `ivt.spec.put` 写入，SHA-256 为 `b57427f4095492a9420d86cd2fb37e9bce30700b527d359013cd8878a0e496ad`。三种头仍只初始化。逐项用 Python 稳定排序、`math.fsum` 和格中心坐标复核最大值、前 1% 的均值与最高格象限。该检查不读取工业数据，也不拟合阈值或探针。
 - `implicit` 补测只在[开发图内核检查](CHECKS.md)通过后启动。新进程内用局部工厂创建宿主，预填充掩码由已经过核对的 `CausalMask` 提供。复用原始计时函数，Full 与候选均走同一路径，每对单独保存 `attention.json`。40 个区块的矩阵 SHA-256 为 `44d2689756c15f43a13fa89b8390064ac5c9ae1aa92a0e872364d9ec6471f417`。
 - 纯视觉复核 `cutoff` 用 `{"cutoff.audit":["cutoff"]}` 作为任务字典，独立进程按锁中 152 图顺序读取每图首题的双图输入，开启选序追踪。模型不作语言生成，不用于计时。后续按查询图、两投影、每道题、两轮逐一核对同一选集及分数边界。
 - `bisection` 在新进程内替换相邻对照，直接比较两个实现。按 `bisection-{last,all}-{3,8}.json` 四个文件分批，使用同名队列。无 Full，不能混入对 Full 的汇总。见[事后加测登记](SENSITIVITY.md#visionselector-的相邻实现对照)。
