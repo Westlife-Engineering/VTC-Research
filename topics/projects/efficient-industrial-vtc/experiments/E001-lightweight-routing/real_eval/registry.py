@@ -222,7 +222,10 @@ def csv_chunks(rows):
     def encode(row):
         stream = StringIO(newline="")
         writer = csv.DictWriter(stream, ARM_FIELDS, lineterminator="\n")
-        writer.writeheader() if row is None else writer.writerow(row)
+        if row is None:
+            writer.writeheader()
+        else:
+            writer.writerow(row)
         return stream.getvalue()
 
     header = encode(None)

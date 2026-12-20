@@ -95,7 +95,6 @@ class Job:
     snapshot: dict = field(default_factory=dict)
     pins: dict = field(default_factory=dict)
     context: dict = field(default_factory=dict)
-    linked: dict = field(default_factory=dict)
 
     @property
     def files(self):
@@ -117,7 +116,6 @@ class Job:
                 f"launcher artifact mismatch at {path}")
         if readback and name not in self.evidence:
             self.evidence[name] = proof(path, recorded)
-        self.linked[name] = [size, recorded]
         return path
 
     def json(self, name, expected=None):
