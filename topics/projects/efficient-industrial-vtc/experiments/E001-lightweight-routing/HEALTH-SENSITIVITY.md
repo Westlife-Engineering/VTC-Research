@@ -34,3 +34,25 @@ taskset -c 114-116 "$PY" -B health_sensitivity.py \
 | `quick1024` | 16 | 0 | 0 | 0 | 0 | 8 个可比候选×投影，0 个跨线 |
 
 原卡 `quick672-r3` 的末位 Prefix-8 两向均未接受，诊断比值保留。换卡的 `quick672-shift` 在自己的批次内比较。以上验证仅覆盖快检，主墙钟结论由主批结束后的回读确定。六项[合成回归](tests/test_health_sensitivity.py)覆盖健康拒收与非健康失败区分、10% 跨线、自然计数偏移、完整批次拒收、接受版摘要比对及父链尝试归属。
+
+## 导出报告表和图
+
+用 `--projections last all` 回读完整主墙钟末端清单，再将所得诊断 JSON 的 SHA-256 与原 timescore 摘要的 SHA-256 一并传给[报告导出器](health_tables.py)。环境和摘要变量沿用上面的调用。以下命令把图表写到新目录。
+
+```bash
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+export MPLCONFIGDIR="$health_dir/mpl"
+health_sha="$(sha256sum "$health_dir/summary.json" | cut -d ' ' -f 1)"
+taskset -c 111-113 "$PY" -B health_tables.py "$health_dir/summary.json" "$health_sha" \
+  --timescore-summary "$wall_summary" "$wall_sha" \
+  --output "$health_dir/publication" --fonts "$IVT_RUNS/provenance/plot-fonts"
+```
+
+| 文件 | 内容 |
+| --- | --- |
+| `comparisons.csv` | 全部候选、两种投影、三种生成长度的双向及分向汇总。分列记录首次完整和正式接受的 E2E P50/P95 毫秒与候选／Full 比值，以及 TTFT 比值。每行有期望、接受及同卡可比的分片方向数和每臂请求数。 |
+| `card-health.csv` | 按物理卡编号和投影汇总尝试数、正式接受方向、健康拒收及其他失败。自然正式请求、自然预热或计数器、仅同批其他长度触发这三种拒收原因互斥。固定 1、固定 8、自然的受影响整对计数可以重叠。投影 `both` 为该卡两列合计。 |
+| `natural-p50.png` | 末位自然生成的双向汇总。连接线表示两版在各分片方向均可同卡比较。正式值减首次值以百分点表示。 |
+| `summary.json` | 两份输入、末端清单、分析器、导出器、字体和每个发布文件的 SHA-256；末位自然双向比较的跨 0.90 点数、跨线方向及接受与可比分母。 |
+
+正式导出核对主墙钟的 184 个单元、其 368 个接受方向和各方向的 1／8／自然三档。跨线计数涵盖图中的 23 个候选及控制臂，以候选的完整双向汇总为单位。同卡可比总数是跨线分母。快检用 `--quick` 按各末端清单单独导出，保留缺项和换卡边界。发布表和图可独立留存，逐尝试诊断 JSON 保留在执行端。

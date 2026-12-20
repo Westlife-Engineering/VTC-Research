@@ -18,7 +18,7 @@ taskset -c 120-122 "$PY" -B -m unittest discover -s tests -p 'test_epoch_probe.p
 
 ## 单卡执行
 
-由已有执行授权确认设备及本轮额度后，在加载相同环境的 shell 使用原排他 launcher。提交后的真实 GPU 运行仍待实测。默认覆盖全部 96 对。
+在加载相同环境的 shell 使用原排他 launcher。默认覆盖全部 96 对，实际分片如下。每个分片重新装入 7B 和 12 个已冻结的 S0 检查点。
 
 ```bash
 "$PY" -B -u -m diagnostics.epoch_probe launch "$epoch_gpu"
@@ -42,3 +42,7 @@ CUDA_VISIBLE_DEVICES='' taskset -c 120-122 "$PY" -B -m diagnostics.epoch_probe v
 ```
 
 Python 入口 `diagnostics.epoch_probe.load_jobs([(job_id, exit_sha256), ...])` 返回 `(views, evidence)`。每个视角项为 `(view_id, [(question_id, answers, replays), ...])`。两种映射都使用 `(head, epoch, divisor)` 键，Full 为 `("full", 0, 1)`。未触发重放的题对应空映射。`evidence["selections"][view_id][head, epoch]` 提供完整 `order`、`logits` 和按压缩除数索引的 `keep`。同次回读也附带闭合的作业、协议、校准和检查点记录。
+
+## 真实分片检查
+
+2026-12-21 北京时间，gpu41 的 GPU 0 上运行 `"$PY" -B -u -m diagnostics.epoch_probe launch 0 --first-pair 0 --last-pair 4`。源提交 `9b782a6c4b14999dc5b2d1fff16d05fcc3f624ee`，运行目录 `$IVT_RUNS/E002/epoch-design/real-jobs/20261220T230901Z-gpu41-3f9abc88e5b5433cbcb3c7dc9474c61c/`。退出码为零，`exit.json` 的 SHA-256 为 `83cd5134a9883c55662c5af0983fe097013c2590eaa52ef11d7c7fcd250bd520`。用 [verified_job](diagnostics/epoch_io.py) 核验 8 件、24 个问题，初答 600 次、重放 450 次、另有 50 次未缓存复核。后者与缓存路径上一致。监控峰值 18,598,789,120 字节，包含装载、建图和复核共 170.95 秒。此处 `local-measurement` 只用于分片规模和显存核验，同一分片计入完整设计组一次。
