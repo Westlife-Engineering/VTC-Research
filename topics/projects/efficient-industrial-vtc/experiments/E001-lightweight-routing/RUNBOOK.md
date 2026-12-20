@@ -79,6 +79,7 @@ export CUDA_VISIBLE_DEVICES=""
 # "$PY" -B -m ivt.derive tables cal
 "$PY" -B -m ivt.derive tables primary historical soft aspect parts legacy segments high preindex causal
 "$PY" -B -m ivt.derive alarms
+"$PY" -B -m ivt.derive alarm_check "$alarms_run_id"
 "$PY" -B -m ivt.derive downstream
 "$PY" -B -m ivt.derive agreement "$downstream_run_id"
 "$PY" -B -m ivt.derive attention "$downstream_run_id"

@@ -26,6 +26,7 @@ CHANNELS = {
     "downstream": "qa", "agreement": "subset", "alarms": "alarms", "ledger": "evidence",
     "attention": "attention", "soft_cost": "bisection", "explore": "explore",
     "discrimination": "discrimination",
+    "alarm_check": "alarm_check",
 }
 # Explicit allowlist. JSON files with individual answers and raw diagnostic rows never leave gpu41.
 FILES = {
@@ -41,6 +42,7 @@ FILES = {
     "bisection": ("health", "overhead", "blocks"),
     "explore": ("formats", "paired-family"),
     "discrimination": ("ranking", "within-category", "auc-pairs"),
+    "alarm_check": ("formats", "pairs", "shifts"),
     "attention": ("health", "timing", "directions", "switches", "differences", "timing-by-task",
                   "health-sensitivity"),
 }
@@ -212,6 +214,9 @@ def inputs_for(req, label, buckets):
         keys = ("primary","historical","soft","aspect","cutoff")
     elif label == "alarms":
         keys = ("legacy",)
+    elif label == "alarm_check":
+        keys = ("legacy",)
+        parents.update(req["inputs"])
     elif label in ("explore","discrimination"):
         keys = ("mmad",)
         parents.update(req["inputs"])
@@ -239,6 +244,8 @@ def analysis(out, path, buckets, calibration, selected):
     info = dict(table_group=label, rc=state["rc"], joint_qualification="unavailable")
     if label in ("explore","discrimination"):
         info.update(role="post-score diagnostics", projection="last")
+    if label == "alarm_check":
+        info.update(role="post-score check of period and historical operating points")
     evidence = [path/"exit.json"]
     if not state["rc"]:
         assert label not in selected, f"unaccounted analysis repeat {path}"
@@ -253,7 +260,7 @@ def analysis(out, path, buckets, calibration, selected):
             copy(locked, out/label/locked.name, sha(locked))
             evidence.append(locked)
             sources.append("results/cal/" + locked.name)
-    data = {"qa": PUBLIC, "subset": PUBLIC, "alarms": HIST, "cal": DEV,
+    data = {"qa": PUBLIC, "subset": PUBLIC, "alarms": HIST, "alarm_check": HIST, "cal": DEV,
             "attention": PUBLIC, "bisection": PUBLIC, "explore": PUBLIC,
             "discrimination": PUBLIC}.get(label, [PUBLIC,HIST,DEV])
     return emit(out, path, "analysis" if label == "evidence" else "score-only",
