@@ -9,7 +9,7 @@ next_step: 在已冻结的 96 对独立实物上检验相同方向。设计组�
 
 # E002 · 缺陷、参照和干扰分别怎样改变 MLLM 的答案
 
-[当前报告](REPORT.md) · [选格与真实缺陷格的空间对照](SELECTION.md) · [两道自动题联合](AUTO-JOINT.md) · [不同训练轮次的问答比较](EPOCHS.md)
+[当前报告](REPORT.md) · [选格与真实缺陷格的空间对照](SELECTION.md) · [同预算比较](EQUAL-K.md) · [两道自动题联合](AUTO-JOINT.md) · [不同训练轮次的问答比较](EPOCHS.md)
 
 [冻结题单](QUESTIONS.md) · [双人核验材料](MANUAL.md) · [8 图先导](PILOT.md) · [干预](EDITS.md) · [读出](EFFECTS.md) · [独立复核](REVIEW.md)
 
