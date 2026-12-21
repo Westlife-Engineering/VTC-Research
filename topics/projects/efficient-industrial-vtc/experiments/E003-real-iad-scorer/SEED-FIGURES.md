@@ -28,9 +28,29 @@ taskset -c 117-118 "$PY" -B seed_figures.py \
 
 ## 已核对
 
-CPU 测试使用仓库中已核验的 42 号复验摘要及其逐轮匹配的主训练轻量表，并经真实汇总函数的行导出接口生成夹具。43、44 的分值用于合成边界覆盖，包括最低损失并列、最低点恰好在第 20 轮和整个臂缺测。人工检查了部分覆盖和合成满覆盖两种成图。真实 43、44 发布表待复验后检查。
+CPU 测试使用仓库中已核验的 42 号复验摘要及其逐轮匹配的主训练轻量表，并经真实汇总函数的行导出接口生成夹具。合成夹具覆盖最低损失并列、最低点恰好在第 20 轮和整个臂缺测。2026-12-21 核对真实 9 臂 180 个验证点后，用固定证据在 CPU 独立复算，训练及验证[损失图](results/seed-figures/loss.png)、[召回图](results/seed-figures/recall.png)及[来源](results/seed-figures/figure-sources.json)均与提交版逐字节相同。
 
 ```bash
 export TMPDIR="$(mktemp -d "$IVT_RUNS/tmp/e003-seed-figure-test.XXXXXX")"
 taskset -c 117-118 "$PY" -B -m unittest discover -s tests -p 'test_seed_figures.py' -v
 ```
+
+## 格级与图级验证指标
+
+[格级图](results/seed-metrics/grid.png) · [每图最高格图](results/seed-metrics/image-max.png) · [逐轮汇总](results/seed-metrics/metrics.csv) · [证据和代码指纹](results/seed-metrics/sources.json) · [复算程序](seed_metrics.py)
+
+两张图共用 9 条训练轨迹的 180 份 FP32 验证 logits。每轮先核对实物顺序、权重、训练记录、分数摘要和设计缓存。每图 576 格，二值格标签为变换后的掩码有交集，图标签为本视角缺陷可见。格级在所有格子上合并计分，图级每图取最大 logit。两种分类均以 `logit > 0` 为阳性。格级排序、全负诊断及并列值处理沿用[主曲线](CURVES.md)。没有使用语言模型答案或问答阈值。仅在 BCE 最低轮标记菱形，图上的其他峰值不参与选模。
+
+```bash
+source ./env.sh
+export CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TMPDIR=/tmp
+export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
+export MPLCONFIGDIR="$(mktemp -d /tmp/e003-seed-metrics-mpl.XXXXXX)"
+p="$IVT_RUNS/registry/seed-sensitivity-v1"
+result=$(mktemp -d "$IVT_RUNS/tmp/seed-metrics.XXXXXXXX")
+taskset -c 86-88 "$PY" -B -m seed_metrics --runs "$S0_RUNS" \
+  --seed-source "$p/cpu-v1/results/seed-sensitivity" \
+  --fonts "$IVT_RUNS/provenance/plot-fonts" --out "$result/metrics"
+```
+
+2026-12-21，gpu41。初次缺绘图库，复用本工作区已有的锁定环境。第二次图级 AP 纵轴整数显示会掩盖半个百分点，改为一位小数后输出至 `metrics-v3`，两次逐轮表完全相同。最终来源摘要为 `37e12f88ab564d12bd361a745c066ceca9242e60ac36e2c70defbb0afd2a3399`。另从已安装的 `results/seed-sensitivity` 重算，PNG 和 CSV 逐字节一致，来源索引只有输入目录不同。180 次格级 AP 和 AUROC 相对原记录最大绝差分别为 2.23 × 10⁻¹⁶ 以内和 0，42 号 60 次与主表的全部计数和指标相同。独立读取 180 份原始分数，核对两种粒度全部混淆计数和准确率，另直接枚举正负图对重算图级 AUROC，以每张正图分数为切点重算图级 AP，全部吻合。

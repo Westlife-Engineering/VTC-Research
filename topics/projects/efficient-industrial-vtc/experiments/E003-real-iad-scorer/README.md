@@ -2,14 +2,16 @@
 experiment_id: E003
 topic_id: efficient-industrial-vtc
 title: 只看待检图的轻量打分器能否迁移到未见品类
-stage: S0 · 完成 140 轮主记录和异卡 20 轮重训
-finding: 三头实际各 140 轮，早期验证损失低谷在 3–5 轮附近。可见缺陷图后期损失上升，跨类迁移未测试。
-next_step: 在 E002 复验预指定的逐格头第 4 轮权重，保留原召回率选模对照。
+stage: S0 · 主训练、异卡重训及三种子复验完成
+finding: 三头各 140 轮。三种子九条曲线验证 BCE 最低点均在第 3–5 轮，三组均在第 20 轮满足停止条件。跨类迁移未测。
+next_step: 保留给 E002 的逐格第 4 轮及原召回选模对照，结合独立问答和人工证据判断能否进入后续阶段。
 ---
 
 # E003 · 只看待检图的轻量打分器能否迁移到未见品类
 
 [训练与验证曲线](REPORT.md#训练多久) · [分轮指标与复算](CURVES.md) · [交互图表，下载 HTML 后离线打开](results/curves/view.html)
+
+[随机种子复验](REPORT.md#换种子后还会早停吗) · [三种子逐轮训练和验证损失](results/seed-figures/loss.png) · [逐格指标](results/seed-metrics/grid.png) · [图级指标](results/seed-metrics/image-max.png)
 
 [数据核验](results/DATA.md) · [三头方案](S0-LOCK.md) · [验证损失](VALGATE.md) · [初期波动](VAL-SENSITIVITY.md) · [验证和统计](ANALYSIS.md) · [作业登记](S0-REGISTRY.md)
 
