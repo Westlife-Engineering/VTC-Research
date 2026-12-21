@@ -13,6 +13,6 @@ next_step: 保留逐格第 4 轮和原召回选模对照。E002 复核未支持�
 
 [随机种子复验](REPORT.md#换种子后还会早停吗) · [三种子逐轮训练和验证损失](results/seed-figures/loss.png) · [逐格指标](results/seed-metrics/grid.png) · [图级指标](results/seed-metrics/image-max.png)
 
-[数据核验](results/DATA.md) · [三头方案](S0-LOCK.md) · [验证损失](VALGATE.md) · [初期波动](VAL-SENSITIVITY.md) · [验证和统计](ANALYSIS.md) · [作业登记](S0-REGISTRY.md)
+[单图打分成本](SCORE-COST.md) · [数据核验](results/DATA.md) · [三头方案](S0-LOCK.md) · [验证损失](VALGATE.md) · [初期波动](VAL-SENSITIVITY.md) · [验证和统计](ANALYSIS.md) · [作业登记](S0-REGISTRY.md)
 
 [结果与边界](REPORT.md) · [异卡重训](ADAPTIVE.md#独立重训结果) · [直接检测与视觉读出](READOUTS.md) · [先导计划](PLAN.md) · [共用问答评测](../MLLM-EVALUATION.md) · [实验索引](../README.md) · [当前决定](../../STATUS.md)
