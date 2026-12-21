@@ -70,6 +70,42 @@ class BrowserCurvesTest(unittest.TestCase):
         write_csv(self.training, training)
         self.seal()
 
+    def test_training_replay(self):
+        payload = browser.build_payload(self.metrics, self.training)
+        folder = self.root / "replay"
+        folder.mkdir()
+        samples = []
+        for row in self.rows:
+            for pop, n in (("train", 4096), ("normal_visible", 2732)):
+                samples.append({**row, "population": pop, "train_logits_sha256": "a"*64,
+                                "design_logits_sha256": row["logits_sha256"], "online_train_bce": row["train_bce"],
+                                "grid_n": n*576, "grid_positive": 9757, "max_n": n, "max_positive": 1365,
+                                "replay_bce": row["epoch"] / n})
+
+        def seal():
+            write_csv(folder/"metrics.csv", samples)
+            data = dict(schema="train-replay-v1", table_sha256=sha256((folder/"metrics.csv").read_bytes()).hexdigest(),
+                        validation_exact=96, count=96, epochs=browser.VALIDATION_EPOCHS, weight=20,
+                        curves_sha256=payload["proof"]["evidence.json"], final=payload["proof"]["最终训练链"],
+                        seed=42, zero_cut="logit > 0", training_split=dict(normal=1367, visible=1365, invisible=1364))
+            proof = json.dumps(data).encode()
+            (folder/"evidence.json").write_bytes(proof)
+            return sha256(proof).hexdigest()
+
+        pin = seal()
+        updated = browser.include_replay(payload, folder, pin)
+        self.assertNotIn("replay", payload)
+        self.assertEqual(updated["replay"]["global"]["series"]["replay_bce"][1][31], 140/2732)
+        self.assertEqual(updated["replay"]["local"]["series"]["replay_bce"][0][20], 30/4096)
+        with self.assertRaisesRegex(ValueError, "training replay"):
+            browser.include_replay(payload, folder, "0"*64)
+        samples[-1]["max_n"] -= 1
+        with self.assertRaisesRegex(ValueError, "checkpoint or split"):
+            browser.include_replay(payload, folder, seal())
+        samples.pop()
+        with self.assertRaisesRegex(ValueError, "missing or duplicate"):
+            browser.include_replay(payload, folder, seal())
+
     def seal(self):
         write_csv(self.measured, self.rows)
         evidence = {

@@ -159,6 +159,7 @@ summary { font-weight: 650; }
       <label class="toolbar-label">纵轴
         <select id="scale"><option value="fit">适配当前范围</option><option value="full">完整尺度</option></select>
       </label>
+      <label id="head-label" class="toolbar-label" hidden>打分头 <select id="head"></select></label>
       <label id="metric-label" class="toolbar-label" hidden>指标 <select id="metric"></select></label>
     </div>
     <div class="toolbar-label epoch-picker" role="group" aria-label="选择轮次">
@@ -175,6 +176,7 @@ summary { font-weight: 650; }
     <span><i class="key global" aria-hidden="true"></i>全图残差头</span>
     <span><i class="key selection" aria-hidden="true"></i>当前轮次</span>
   </div>
+  <p class="hint" id="replay-note" hidden>三组使用同一轮末权重。训练子集只保留正常图和当前视角缺陷可见的图，剔除 1,364 张缺陷不可见的异常件视角。两组训练样本都参与了优化。样本构成不同，比较时请同时看平衡准确率和 AUROC。</p>
   <section id="charts" class="charts" aria-label="训练与验证曲线"></section>
   <p id="interaction-hint" class="hint">轮次按实际间隔排列。点击图内或将焦点移入图后按 ← / → 键，可跳转到该图的实测轮次。训练线连接逐轮日志，验证点只画复评过的检查点。</p>
   <section class="snapshot" aria-labelledby="snapshot-title">
@@ -228,6 +230,7 @@ const style = {
 };
 const metricInfo = {
   train_loss: ["训练 BCE", "BCE"],
+  replay_bce: ["轮末加权 BCE", "BCE"],
   validation_bce: ["验证 BCE", "BCE"],
   normal_bce: ["无可见缺陷图 BCE", "BCE"],
   visible_bce: ["可见缺陷图 BCE", "BCE"],
@@ -265,6 +268,12 @@ const views = {
     label: "概览", metrics: [...overview, "grid_balanced_accuracy", "grid_ap", "max_auroc"],
     hint: "格级准确率可与图中的全判阴性基线对照。表内百分比为实测比例乘以 100。",
   },
+  ...(data.replay ? {replay: {
+    label: "训练与验证对照",
+    metrics: ["replay_bce", ...["grid", "max"].flatMap(prefix =>
+      Object.keys(classNames).map(key => prefix + "_" + key))],
+    hint: "训练数据有 9,757 个正格，验证数据有 1,778 个正格。阈值是 logit > 0。表内比率均乘以 100。"
+  }} : {}),
   loss: {
     label: "损失",
     metrics: ["validation_bce", "train_loss", "normal_bce", "visible_bce",
@@ -294,6 +303,9 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 const percent = (value, precision = 3) => (100 * value).toFixed(precision) + "%";
 const isTrain = (metric) => Object.hasOwn(data.train, metric);
 const measuredIndex = (epoch) => data.validationEpochs.indexOf(epoch);
+const replayMode = () => state.view === "replay";
+const headLabel = () => style[$("#head").value].label;
+const usualHint = $("#interaction-hint").textContent;
 
 function create(tag, text, attributes = {}) {
   const node = document.createElement(tag);
@@ -304,6 +316,12 @@ function create(tag, text, attributes = {}) {
 
 function valuesFor(metric, epoch) {
   const index = isTrain(metric) ? epoch - 1 : measuredIndex(epoch);
+  if (replayMode()) {
+    const head = $("#head").value;
+    const train = data.replay[head].series[metric].map(sample => sample[index]);
+    const reference = metric === "replay_bce" ? "validation_bce" : metric;
+    return [...train, data.validation[reference][data.heads.indexOf(head)][index]];
+  }
   return (data.train[metric] || data.validation[metric]).map((head) => head[index]);
 }
 
@@ -386,7 +404,7 @@ function drawChart(svg, metric) {
   const left = 60, right = width - 11, top = 20, bottom = height - 28;
   const [start, end] = limits[state.range];
   const epochs = plotEpochs(metric), observed = epochs.map((epoch) => valuesFor(metric, epoch));
-  const baseline = metric === "grid_accuracy" ? data.baselines.grid
+  const baseline = replayMode() ? null : metric === "grid_accuracy" ? data.baselines.grid
     : metric === "max_accuracy" ? data.baselines.max : null;
   const points = observed.flat();
   if (baseline !== null) points.push(baseline);
@@ -417,10 +435,11 @@ function drawChart(svg, metric) {
     label(Math.min(right - 7, Math.max(left + 6, px)), 13, state.epoch, "pick-label"));
 
   for (const [i, head] of data.heads.entries()) {
-    if (isTrain(metric)) {
+    if (isTrain(metric) || replayMode()) {
       const path = epochs.map((epoch, j) => [x(epoch), y(observed[j][i])].join(",")).join(" ");
       graphics.push(`<polyline points="${path}" stroke="${style[head].color}" stroke-dasharray="${style[head].dash}" class="curve"/>`);
-    } else {
+    }
+    if (!isTrain(metric)) {
       for (const [j, epoch] of epochs.entries()) {
         if (epoch !== state.epoch) graphics.push(mark(x(epoch), y(observed[j][i]), head, false));
       }
@@ -476,8 +495,8 @@ function chartNavigation(svg, metric) {
 function addChart(metric) {
   const figure = create("figure", "", {class: "chart"});
   const header = create("div", "", {class: "chart-heading"});
-  header.append(create("h2", metricInfo[metric][0]),
-    create("p", (isTrain(metric) ? "训练日志" : "设计验证") + " · " + metricInfo[metric][1]));
+  const kind = replayMode() ? headLabel() : (isTrain(metric) ? "训练日志" : "设计验证");
+  header.append(create("h2", metricInfo[metric][0]), create("p", kind + " · " + metricInfo[metric][1]));
   const svg = document.createElementNS(svgNamespace, "svg");
   svg.setAttribute("tabindex", "0");
   svg.setAttribute("role", "group");
@@ -487,7 +506,8 @@ function addChart(metric) {
   chartNavigation(svg, metric);
   const unit = metric === "grid_accuracy" ? "grid" : metric === "max_accuracy" ? "max" : null;
   let description = isTrain(metric) ? "逐轮日志" : "实测检查点";
-  if (unit) description += " · 点线为全判阴性 " + percent(data.baselines[unit]);
+  if (unit && !replayMode()) description += " · 点线为全判阴性 " + percent(data.baselines[unit]);
+  if (replayMode()) description += " · 连线辅助观察，不补算中间轮次";
   figure.append(header, svg, create("figcaption", description, {class: "chart-foot"}));
   $("#charts").append(figure);
 }
@@ -508,6 +528,7 @@ function drawSnapshot() {
   const observed = measuredIndex(epoch);
   const isSelected = epoch === data.selectedEpoch;
   $("#snapshot-title").textContent = "第 " + epoch + " 轮" + (isSelected ? " · S0 选模点" : "");
+  if (replayMode()) $("#snapshot-title").textContent += " · " + headLabel();
   $("#snapshot-status").textContent = observed >= 0 ? "该轮有设计验证记录" : "该轮仅有训练日志";
   const view = views[state.view];
   const body = $("#snapshot");
@@ -529,7 +550,9 @@ function drawSnapshot() {
   hashes.replaceChildren();
   if (observed >= 0) {
     for (const [i, head] of data.heads.entries()) {
-      hashes.append(create("dt", style[head].label + " logits"), create("dd", data.logits[i][observed]));
+      hashes.append(create("dt", style[head].label + " 验证 logits"), create("dd", data.logits[i][observed]));
+      if (data.replay) hashes.append(create("dt", style[head].label + " 训练 logits"),
+        create("dd", data.replay[head].logits[observed]));
     }
   }
 }
@@ -541,6 +564,18 @@ function buildView() {
     button.setAttribute("aria-pressed", button.dataset.view === state.view);
   }
   $("#metric-label").hidden = overviewMode;
+  $("#head-label").hidden = !replayMode();
+  $("#replay-note").hidden = !replayMode();
+  $("#interaction-hint").textContent = replayMode()
+    ? "仅显示轮末有保存权重的 32 个检查点。点击曲线或聚焦后按左右键，查看同一头在训练和验证数据上的实测值。"
+    : usualHint;
+  const series = replayMode()
+    ? ["训练全体 · 4,096 图", "训练子集 · 2,732 图", "设计验证 · 512 图"]
+    : data.heads.map(h => style[h].label);
+  series.forEach((name, i) => {
+    document.querySelectorAll(".legend span")[i].lastChild.textContent = name;
+    document.querySelectorAll("thead th")[i+1].textContent = name;
+  });
   if (!overviewMode) {
     $("#metric").replaceChildren(...view.metrics.map((metric) =>
       create("option", metricInfo[metric][0], {value: metric})));
@@ -567,6 +602,8 @@ function setRange(range, wantedEpoch = state.epoch) {
   setEpoch(Math.max(start, Math.min(end, wantedEpoch)));
 }
 
+for (const head of data.heads) $("#head").append(create("option", style[head].label, {value: head}));
+$("#head").addEventListener("change", buildView);
 for (const [key, view] of Object.entries(views)) {
   state.byView[key] = key === "overview" ? null : view.metrics[0];
   const button = create("button", view.label, {type: "button", "data-view": key, "aria-pressed": key === state.view});

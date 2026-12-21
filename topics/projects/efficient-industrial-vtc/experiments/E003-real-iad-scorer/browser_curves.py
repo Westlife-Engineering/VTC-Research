@@ -8,6 +8,7 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 
 
 HEADS = ("pointwise", "local", "global")
@@ -122,6 +123,54 @@ def build_payload(metrics: Path, training: Path) -> dict:
     }
 
 
+def include_replay(payload: dict, root: Path, pin: str) -> dict:
+    """Attach end-of-epoch measurements on the original samples. Keep online training logs separate."""
+    proof = (root / "evidence.json").read_bytes()
+    raw = (root / "metrics.csv").read_bytes()
+    meta = json.loads(proof)
+    count = len(HEADS) * len(VALIDATION_EPOCHS)
+    if not (sha256(proof).hexdigest() == pin and meta["schema"] == "train-replay-v1"
+            and meta["table_sha256"] == sha256(raw).hexdigest()
+            and meta["curves_sha256"] == payload["proof"]["evidence.json"]
+            and meta["final"] == payload["proof"]["最终训练链"]
+            and meta["validation_exact"] == meta["count"] == count and meta["epochs"] == list(VALIDATION_EPOCHS)
+            and meta["weight"] == 20 and meta["seed"] == 42 and meta["zero_cut"] == "logit > 0"
+            and meta["training_split"] == {"normal": 1367, "visible": 1365, "invisible": 1364}):
+        raise ValueError("training replay does not match validation evidence")
+    rows = list(csv.DictReader(io.StringIO(raw.decode(), newline="")))
+    by_key = {(r["head"], int(r["epoch"]), r["population"]): r for r in rows}
+    sizes = {"train": 4096, "normal_visible": 2732}
+    if len(by_key) != len(rows) or set(by_key) != {
+        (head, epoch, pop) for head in HEADS for epoch in VALIDATION_EPOCHS for pop in sizes
+    }:
+        raise ValueError("missing or duplicate replay row")
+    fields = ("replay_bce", *(f"{unit}_{k}" for unit in ("grid", "max") for k in CLASSIFICATION_METRICS))
+    replay = {}
+    for i, head in enumerate(HEADS):
+        data = {field: [[], []] for field in fields}
+        digests = []
+        for j, epoch in enumerate(VALIDATION_EPOCHS):
+            logit_sha = by_key[head, epoch, "train"]["train_logits_sha256"]
+            digests.append(logit_sha)
+            for part, (pop, n) in enumerate(sizes.items()):
+                row = by_key[head, epoch, pop]
+                if not (re.fullmatch("[0-9a-f]{64}", logit_sha) and row["train_logits_sha256"] == logit_sha
+                        and row["design_logits_sha256"] == payload["logits"][i][j]
+                        and float(row["online_train_bce"]) == payload["train"]["train_loss"][i][epoch - 1]
+                        and float(row["validation_bce"]) == payload["validation"]["validation_bce"][i][j]
+                        and int(row["max_n"]) == n and int(row["grid_n"]) == n * 576
+                        and int(row["max_positive"]) == 1365 and int(row["grid_positive"]) == 9757):
+                    raise ValueError("replay checkpoint or split mismatch")
+                for field in fields:
+                    value = float(row[field])
+                    if not math.isfinite(value) or value < 0 or (field != "replay_bce" and value > 1):
+                        raise ValueError("invalid replay measurement")
+                    data[field][part].append(value)
+        replay[head] = {"series": data, "logits": digests}
+    return {**payload, "replay": replay, "proof": {
+        **payload["proof"], "轮末训练分数复算": pin, "训练复算 metrics.csv": meta["table_sha256"]}}
+
+
 def render(payload: dict) -> str:
     serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     serialized = serialized.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
@@ -135,9 +184,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metrics", type=Path, required=True, help="Directory with measured.csv and evidence.json")
     parser.add_argument("--training", type=Path, required=True, help="Frozen S0 training.csv")
+    parser.add_argument("--replay", nargs=2, metavar=("DIR", "SHA256"), help="Verified training replay")
     parser.add_argument("--out", type=Path, required=True, help="New HTML output path")
     args = parser.parse_args()
-    html = render(build_payload(args.metrics, args.training))
+    payload = build_payload(args.metrics, args.training)
+    if args.replay:
+        payload = include_replay(payload, Path(args.replay[0]), args.replay[1])
+    html = render(payload)
     with args.out.open("x", encoding="utf-8") as stream:
         stream.write(html)
 
