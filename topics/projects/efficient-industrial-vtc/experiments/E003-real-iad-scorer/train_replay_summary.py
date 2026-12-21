@@ -46,16 +46,17 @@ def verified(home, job, pin):
     req = read_json(folder / "request.json")
     status, snapshot, digest = verify_launcher(folder, req, pin)
     check(not status["conflict"] and status["rc"] == 0 and req["stage"] == "train_replay"
-          and req["cmd"][-2:] == ["-m", "train_replay"] and req["cwd"] == str(reg.HERE),
+          and req["cmd"][-3:] == ["-m", "train_replay", job] and req["cwd"] == str(reg.HERE),
           "unsuccessful or unrelated replay launch")
     for name in ("gpu_run.py", "train_replay.py", "curve_metrics.py", "analysis4096/sources.py"):
         rel = (reg.EXPERIMENT / name).as_posix()
         check(sha_file(folder / "code" / rel) == snapshot[rel] == sha_file(reg.HERE / name),
               "replay source changed")
     last = last_line(folder)
-    path = root / "scores" / "receipt.json"
+    path = folder / "scores" / "receipt.json"
     receipt = read_json(path, last["receipt_sha256"])
     check(last["count"] == COUNT == len(receipt["records"]) and receipt["schema"] == replay.REPLAY
+          and receipt["job"] == job
           and receipt["data"] == replay.DATA and receipt["final"] == replay.FINAL
           and receipt["gpu"] == req["device"] and receipt["source"] == sha_file(Path(replay.__file__)),
           "unexpected replay source or measured epochs")

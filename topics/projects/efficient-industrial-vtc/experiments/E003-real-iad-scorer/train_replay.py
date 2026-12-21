@@ -14,7 +14,7 @@ from curve_metrics import DATA, FINAL, OBSERVED_EPOCHS, check
 from s0 import fit4096
 from s0.materialized import load_split
 from s0.recipe4096 import Recipe4096
-from s0.records import canonical, sha_bytes, sha_file
+from s0.records import canonical, read_json, sha_bytes, sha_file
 
 
 SPLIT = {"normal": 1367, "visible": 1365, "invisible": 1364}
@@ -74,19 +74,30 @@ def verified_design(scores, block, row):
           "validation logits differ from the original GPU run")
 
 
+def job_directory(launcher, ident, gpu):
+    folder = launcher / "jobs" / ident
+    check(ident and folder.resolve() == folder and folder.parent == launcher / "jobs"
+          and folder.name == ident and folder.is_dir(), "invalid replay job directory")
+    req = read_json(folder / "request.json")
+    check(req["run_id"] == ident and req["device"] == gpu and req["stage"] == "train_replay"
+          and req["cmd"][-3:] == ["-m", "train_replay", ident], "wrong launcher job")
+    return folder
+
+
 def main():
     launcher = Path(os.environ["S0_RUNS"])
     gpu = os.environ.get("IVT_GPU", "")
-    check(len(sys.argv) == 1 and launcher.is_absolute() and launcher == launcher.resolve()
+    check(len(sys.argv) == 2 and launcher.is_absolute() and launcher == launcher.resolve()
           and launcher.name == "launcher" and launcher.parent.name == REPLAY
           and (launcher / "jobs").is_dir() and gpu.startswith("GPU-")
           and gpu == os.environ.get("CUDA_VISIBLE_DEVICES") and torch.cuda.device_count() == 1,
           "launch via gpu_run.py in a separate train-replay-v1/launcher directory")
+    folder = job_directory(launcher, sys.argv[1], gpu)
     device = torch.device("cuda:0")
     runtime = fit4096._configure(device)
     home = launcher.parent.parent
     train, dev, chain, proof = inputs(home)
-    out = launcher.parent / "scores"
+    out = folder / "scores"
     out.mkdir()
     records = []
     for name, block, row in checkpoints(train, chain):
@@ -103,7 +114,7 @@ def main():
             output.write(raw)
         records.append(dict(meta, train_logits_sha256=digest))
         print(name, row["epoch"], "validation=exact", digest, flush=True)
-    result = dict(schema=REPLAY, gpu=gpu, runtime=runtime, train=proof["training_cache_sha256"],
+    result = dict(schema=REPLAY, job=folder.name, gpu=gpu, runtime=runtime, train=proof["training_cache_sha256"],
                   design=proof["design_cache_sha256"], final=FINAL, data=DATA,
                   source=sha_file(Path(__file__)), records=records)
     receipt = canonical(result)

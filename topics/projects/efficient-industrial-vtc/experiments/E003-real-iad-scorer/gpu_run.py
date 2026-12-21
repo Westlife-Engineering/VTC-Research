@@ -49,6 +49,8 @@ def launch(index,stage,args):
     module = {"supply": "supply", "validation": "valgate", "adaptive": "adaptive",
               "seedcheck": "seedcheck", "train_replay": "train_replay"}.get(stage, "s0."+stage)
     cmd = ["taskset","-c",cpu,sys.executable,"-B","-u","-m",module,*args]
+    if stage == "train_replay":
+        cmd.append(ident)
     env = dict(os.environ,CUDA_VISIBLE_DEVICES=uid,IVT_GPU=uid)
     head = subprocess.check_output(["git","rev-parse","HEAD"],text=True,cwd=ROOT).strip()
     source = snapshot(out)

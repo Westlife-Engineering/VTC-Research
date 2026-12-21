@@ -59,3 +59,19 @@ class ReplayTests(TestCase):
     def test_invalid_run(self):
         with self.assertRaises(ValueError):
             sc.verified(Path("/tmp"), "../jobs", "e" * 64)
+
+    def test_isolate_retries(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            for ident in ("interrupted", "done"):
+                sub = root / "jobs" / ident
+                sub.mkdir(parents=True)
+                meta = dict(run_id=ident, stage="train_replay", device="GPU-a",
+                            cmd=["-m", "train_replay", ident])
+                (sub / "request.json").write_bytes(tr.canonical(meta))
+                selected = tr.job_directory(root, ident, "GPU-a")
+                self.assertEqual(selected, sub)
+                (selected / "scores").mkdir()
+            for ident, gpu in (("interrupted", "GPU-b"), ("../jobs/done", "GPU-a")):
+                with self.assertRaises(ValueError):
+                    tr.job_directory(root, ident, gpu)
