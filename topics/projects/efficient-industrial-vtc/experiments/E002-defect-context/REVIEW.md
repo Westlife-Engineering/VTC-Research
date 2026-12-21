@@ -101,3 +101,17 @@ taskset -c 108-110 "$PY" -B -m diagnostics.primary_summary \
 ### 揭封前的附加核对
 
 独立复核发现，原预锁覆盖了判据和主汇总，跨批汇总、分批导出、剂量汇总和画图入口仍可更换。现将 `decision_tables.py`、`panel_release.py`、`dose_summary.py`、`panel_figures.py` 的字节摘要一并加入预锁，在取样、推理和跨批判读入口核验。主判据、分组与阈值未改。去重对照另需核验独立的原作业收据，详见[冻结前回归](PANEL-TABLES.md#冻结前回归)。[背景案例](BACKGROUND-CASES.md)按固定哈希抽取，仅作设计组解释。
+
+## 2026-12-21 揭封前登记
+
+北京时间 08:16，gpu41 独立工作树 `codex/efficient-industrial-vtc-gpu41`，输入与分析代码见提交 `53c76cc6909b46a97351257fb390f4891cb3371c`。复核样本尚未提取。已用上述规程完成实际锁定。实测主结果、估计和判据分开登记。
+
+- [预锁原件](results/review-lock/prelock.json) SHA-256 `9848cbaf2798d15b127c9b45c99a9883f63ac2bb85f8a534ca2522e8043b2e3c`。gpu41 路径 `$IVT_RUNS/E002/review-prelock.json`。由[规格](results/review-lock/review-spec.json)（SHA-256 `e009ce32a9f8f9fb0b10ae3ee1970182f5977d1116e0fc4f014993a7f786f4dc`）在 CPU 89–91 生成。引用 1 项数据锁与 12 项独立来源。取样前从 GitHub 远端分支重新核对该文件的字节摘要，GPU 执行继续核验全部引用。
+- [方向与判据](review_hypotheses.json) SHA-256 `d09197bdcad5f8e92cad21d4333b98abd515a636f4910884da25897d2e5d40b1`。起点为 Uniform、VisionSelector、第 4 轮逐格 S0。两档分别保留 192 和 72 行。设计、复核分别报告，同一学习起点的一档和另一档不合并。控制组、稳定性、匹配残差、未标结构均按原规则处理。
+- 复算的 GPU 作业清单为 `$IVT_RUNS/E002/analysis/design.runs`，SHA-256 `09943212b16eb7f215ddf4bddb2bb12774fb154cd07dee32645c3e2f86297cce`。对应 [47 份运行记录](results/runs/)和[主效果收据](results/receipts/design/evidence.json)。按 `jobs[].run_id` 顺序逐行写入，末尾保留换行。独立[较严匹配](results/receipts/design-tight-v2/evidence.json)、[定容](results/receipts/design-power/evidence.json)和[去重](results/receipts/design-disjoint/evidence.json)使用相同原始作业。较严匹配全缺真值的修订见[前后核对](MATCHCHECK.md#全设计组缺题修正与独立回读)。
+
+`local-measurement`　原始 [design-maincheck-v2 主表](results/design-primary/primary-01.csv)在 96 件可见实物上，VisionSelector 两档有 78、63 件可比，逐格 S0 两档有 86、78 件可比。缺陷格移除减去等量匹配普通格移除的严格象限准确率差依次为 −19.66、−20.63、−19.38、−7.26 个百分点。四个配对区间均低于零。较严匹配可比分母为 0、0、0、2。后者没有足够数据判读，主表也无法识别位置等残余混杂。[五张原表摘要](results/design-primary/summary.json) · [按类分母](results/design-primary/primary-classes-01.csv) · [匹配残差](results/design-primary/primary-matching-01.csv)
+
+`estimate`　若每个学习起点和预算的真实定位准确率均下降 5 个百分点，按本次设计组的经验分布模拟，每类 4 件可见时，单批四个区间都支持方向的频率为 9.0%（模拟误差区间 6.1%–13.1%）。每类 32 件为 81.6%（76.4%–85.9%）。该假设下当前规模对小效应把握不足。保持已有的每类最多 4 对封存复核安排，按实物独立检验同规模的方向，保留缺项和未确定。扩样曲线复用了有限实物，不能定出正式验收规模。[联合模拟](results/review-lock/design-primary-power.json) · [E001 时延先决材料](../E001-lightweight-routing/LATENCY-POWER.md) · [绘图入口](PLANNING-FIGURE.md)
+
+![四个主定位比较在给定效应下的单批支持频率与按类候选实物数。](results/review-lock/e002-primary-planning.png)

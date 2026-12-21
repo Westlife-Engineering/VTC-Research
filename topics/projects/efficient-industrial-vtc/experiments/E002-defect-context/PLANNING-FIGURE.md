@@ -31,4 +31,6 @@ taskset -c 105-106 "$PY" -B -m planning_figure \
   --fonts "$IVT_FONTS" --output "$planning_tmp/figures" --timing
 ```
 
-输出为 `e002-primary-planning.png`，启用时延时另有 `e001-latency-planning.png`。同一环境下可用 `PYTHONWARNINGS=error taskset -c 105-106 "$PY" -B -m unittest discover -s tests -p test_planning_figure.py -v` 复验合成输入、锁绑定和 PNG 元数据。验证范围为 CPU 合成聚合数据，真实锁后绘图命令 `unverified`。
+输出为 `e002-primary-planning.png`，启用时延时另有 `e001-latency-planning.png`。同一环境下可用 `PYTHONWARNINGS=error taskset -c 105-106 "$PY" -B -m unittest discover -s tests -p test_planning_figure.py -v` 复验合成输入、锁绑定和 PNG 元数据。
+
+2026-12-21 在 gpu41 读回[冻结文件](results/review-lock/prelock.json)并执行上述绘图，实际输出目录为 `$IVT_RUNS/E002/analysis/prelock-plots`。[E002 图](results/review-lock/e002-primary-planning.png) SHA-256 为 `a1e5ca4c86d6015870de37079e90b0355868f00d689df3459afdf2a095494a89`，[E001 图](../E001-lightweight-routing/results/real-time/power/e001-latency-planning.png) 为 `7766b6dc3c99d235259ad5a117de57b085bee0404e9c8d96fc760df4a04e8462`。已核验落盘摘要和两图版面。

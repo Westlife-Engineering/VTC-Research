@@ -31,3 +31,11 @@ CUDA_VISIBLE_DEVICES='' taskset -c 82-83 "$PY" -B -u -m real_eval.latency_power 
 初版试算留在 gpu41 的 `$IVT_RUNS/E001/scoring/time-power`。摘要 SHA-256 为 `9acbb30eb3c3151afe0d46f017e1e5b98473e19f4fc23ca2609880da02b09233`，算法 SHA-256 为 `841305d5d991a90b6936cd4bd8ed60c0e3c74b4068fa8c9ca9d498db484c6424`。该版不进入 E002 锁或汇总。两次的输入均为 `$IVT_RUNS/E001/scoring/wall-planning/summary.json`，SHA-256 为 `2a5fa6008af10c28676609933f26c10874d2f598b2445aa8e9907c602bfbb0a4`。均实际使用 CPU 108–110，命令的其余选项同上。
 
 `estimate`　修订后的 `time-power-v2` 摘要 SHA-256 为 `c0e257d10bb1c739df88efc65ae57acb0c782600d8eb02deb73873decda4d009`。448 行均按 E002 预锁定入口回验。相对初版，70 行总体 P50 的尾数改为情景指定值。只有 Norm-3 边界情景每类 2、4、8、16 件的通过次数从 128、117、124、130 各增一次，分母均为 256。非退化率、区间覆盖、P95 判定和 80% 参考线结论均未变化。源时延和实测门槛未受影响。
+
+## 与复核一起冻结的模拟
+
+[情景全表](results/real-time/power/planning.csv) · [摘要](results/real-time/power/summary.json) · [跨实验冻结记录](../E002-defect-context/REVIEW.md#2026-12-21-揭封前登记)
+
+![16 个末位配置按四种时延假设与七种类别配额的门槛通过概率。](results/real-time/power/e001-latency-planning.png)
+
+`estimate`　保留经验分布时，112 个配置与配额组合中有 98 个达到 80% 参考线，P61 的两档在七种规模都没有达到。设 P50 比值为 0.85 的 112 行均超过参考线。正好处于 0.90 时的通过概率为 40.23%–60.55%。扩大样本量很难让恰好落在点估计门槛的系统稳定通过。独立复算检查了全部情景和 20 行的完整内外层重抽。结果以本次固定配额、经验分布及模拟种子为限。
