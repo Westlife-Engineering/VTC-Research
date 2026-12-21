@@ -100,3 +100,32 @@ taskset -c 101-103 "$PY" -B panel_figures.py \
 | `design-maincheck-v2/summary.json` | `d90477f65e06d983485977ddfd20909f34822a5c42ec01a49bc1b0a50a1f2ba1` | [主比较](results/design-primary/summary.json) |
 | `design-figures/sources.json` | `e31b6e3ad9faeeb3295dd9f7f240410e67c474ea1ca95cbae7c4131c5940072a` | [三张图](results/design-figures/sources.json) |
 | `design-cases/evidence.json` | `b5012731c42beeed64ef02c6eb4f39c3bcb2921fa2e42f56d3b1a184c02ecbae` | [预定哈希取例](results/design-cases/cases.md) |
+
+## 复核组与跨批登记
+
+`local-measurement` · 2026-12-21，gpu41。按[复核收据](REVIEW.md#2026-12-21-复核收据)读入同一封存组。下表相对 `p=$IVT_RUNS/E002/analysis`。末列链接轻量文件，逐题数据与剂量全表留执行端。设计组仅在事先规定的敏感性读出中去掉一对，复核组无交集。
+
+| 相对 p 的文件 | SHA-256 | 内容 |
+| --- | --- | --- |
+| `review-export/manifest.json` | `2cfbb63cc1f6e95c6c9ba5788df2886c14e67d36eca7b8329cb1968f9000c2c5` | [全干预导出](EXHIBIT.md) |
+| `review-joint/evidence.json` | `b1e635d824de4197bf5561c028d1a18e31c245fd4d6a9913a023ab3baa3df06e` | [两道自动题同图](results/review-panel/joint-01.csv) |
+| `control-review.json` | `dce157d797ab77cb74d2168d9d22cf9b764229ea9191472a6ad0bf3e6813a2c3` | [Full 对照](results/decisions/control-detail-01.csv) |
+| `review-tables/summary.json` | `f4dfbab2e24a0e333a10258547d1e581294bb94c4f21d787d5200eee35a8a22e` | [复核单批表](results/review-panel/summary.json) |
+| `review-geom/evidence.json` | `2aef074423b90645a895c0ba5ddf3f435b354b681b789e63858f2a9ef87011c9` | [选格几何](results/review-geometry/evidence.json) |
+| `review-figures/sources.json` | `c2cfacdd876b87b006ef54ce92a403a241bbf3ffba01f5611b10fbdb3ae02a86` | [选格与干预图](results/review-figures/sources.json) |
+| `review-maincheck/summary.json` | `458626ffac151f9ae437538b4037df1d96c4a7fb4f8f53f8472a1fd2d7ae51e4` | [复核主表与背景组](results/review-primary/summary.json) |
+| `decisions/summary.json` | `eceea794a95ef06bafa601de4c86140ac5ef40fc9aad9349c502c531c8aebb6f` | [两批合取与对照](results/decisions/summary.json) |
+| `paired-figures/sources.json` | `42a0ffd06039e8a2811a6d909b35a104a5db69fd98bb6e191e45ef4b0c451f33` | [跨批区间图](results/paired-figures/sources.json) |
+| `review-binary-shift/evidence.json` | `407a6e45d8f525903be57cda1d756f26f1a99daa18a42eee3b51ff454236d381` | [二元分数和共同阈值](results/review-binary-shift/evidence.json) |
+| `dose-both/manifest.json` | `f1b752dac77fb9c9640dda8ccbc6a56acc760cd5580abf8d42e230a36a1caa7e` | [剂量覆盖与示例](results/dose-both/manifest.json) |
+| `review-choice/evidence.json` | `b06b640cc05b0b4fac8ebba85dabc282dab46a4179fb6093fd7123d54573f0da` | [选项转移与间隔](results/review-choice/evidence.json) |
+| `review-choice-figures/sources.json` | `d46f9bff77f9ea9234a3339d989a53b26b1e56877af4031c688710c72ae2bd81` | [答题变化图](results/review-choice-figures/sources.json) |
+| `review-equal-k/evidence.json` | `de820d706f936df743d913cf125b0467793868f5f041d081d0fae6e2b78f2e7f` | [同 K 配对](results/review-equal-k/evidence.json) |
+| `review-equal-k-figures/sources.json` | `caf554932446ccce7c8bd5030ba3b88d75a9642983f44a51030cabb6098b3718` | [同 K 变化图](results/review-equal-k-figures/sources.json) |
+
+### 输入对应关系
+
+1. [主表](REVIEW.md)与[展陈](EXHIBIT.md)的 `--effects` 传 `$p/review`，`--match` 传 `$p/review-tight`，分别用两份收据摘要。输出依次为 `review-maincheck`、`review-export`。
+2. [同图](AUTO-JOINT.md)与[几何](SELECTION.md)均用 `--runs "$p/review.runs" --scope all`，并传与收据相同的封存清单、预锁、校准及 S0 终点，`--receipts-evidence` 取 `$p/review/evidence.json`。本批独立于 E001，不传设计组题单。`panel_release.py` 取 `review-export` 和 `review-joint`。单批制图取 `review-tables`、`review-maincheck`、`review-geom`。
+3. 跨批沿用上文设计组、去重组及去重收据，取 `review-tables`、`review-maincheck` 和 `control-review.json`。两张[跨批图](PAIRED-FIGURES.md)只读 `decisions`。[全剂量汇总](DOSE-SUMMARY.md)并排读 `design-export-v2` 和 `review-export`。
+4. [二元分数](BINARY-SHIFT.md)、[选项变化](CHOICES.md)及[同 K 比较](EQUAL-K.md)以 `review.runs`、`review/evidence.json`、`review-tables`、本批题单和预锁为输入。它们是附加描述，未参与封存判据。各工具按原命令改用新输出目录。
