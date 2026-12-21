@@ -46,3 +46,47 @@ taskset -c 119-121 "$PY" -B dose_summary.py \
 ```bash
 taskset -c 119-121 "$PY" -B -m unittest discover -s tests -p 'test_dose_summary.py' -v
 ```
+
+## 两批实物结果
+
+`local-measurement` · 2026-12-21。按[双批输入](PANEL-TABLES.md#复核组与跨批登记)完成。[覆盖](results/dose-both/comparison/coverage-01.csv) · [图例分母](results/dose-both/figures/examples-01.csv) · [原始分卷指纹](results/dose-both/manifest.json)。按上面的最大共同覆盖规则，可见侧各项选中逐格 S0、K=192、第一圈邻域、M=14。正常侧各项选中 VisionSelector、K=192、第一圈邻域、M=14。两图起点不同，不能直接相减。
+
+![按覆盖选择的可见实物参照剂量图](results/dose-both/figures/visible.png)
+
+![按覆盖选择的正常实物假干预剂量图](results/dose-both/figures/normal.png)
+
+### 相同范围内的全部端点
+
+以下是看到两批数据后的补查。按选择器、K、邻域、可见性、M、实际起点、完整剂量向量和题型逐项核对 `available/first`。同一实物可用于多项。这里统计比较项数，不可当作实物数或独立检验数。95% 区间沿用按品类内实物重抽的原结果，未做多重比较校正。主分析仍按[原冻结判据](review_hypotheses.json)执行。
+
+| 可比较情况 | 可见检出 | 可见类型 | 可见定位 | 正常误报 | 正常类型 | 正常定位 |
+|---|---:|---:|---:|---:|---:|---:|
+| 独立范围并集 | 324 | 324 | 324 | 313 | 313 | 313 |
+| 两批都出现 | 161 | 161 | 161 | 166 | 166 | 166 |
+| 两批都可计分 | 161 | 161 | 149 | 166 | 166 | 166 |
+| 两批最高减最低均有严格同向、非退化区间 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+1,911 项中 930 项只出现在一批，12 项有一批缺定位真值。969 项有两批得分，967 项没有确定的跨批方向。仅两项的最高减最低区间两批均在零以上。两项都在 K=72、C1、M=16、实际剂量 0/1/8/16，对应预算的 0%、1.39%、11.11%、22.22%。下表保留变化方向相反的实物，按图先取三个种子均值。「正 / 负 / 零」看每件实物的净变化。「增 / 减」为三个干预种子平均后改对 / 改错，或新增 / 撤销报警的图当量。最后一列是每次删掉一个在场品类后重算的点值范围。
+
+| 读出 | 批次 | 实物 / 品类 | 实物正 / 负 / 零 | 增 / 减 | 差，百分点 [95% 区间] | 去一类，百分点 |
+|---|---|---:|---:|---:|---:|---:|
+| VisionSelector 严格定位 | 设计 | 17 / 13 | 2 / 1 / 14 | 1⅓ / ⅓ | +5.88 [3.92, 7.84] | 0 至 +8.89 |
+| 同上 | 复核 | 12 / 10 | 3 / 1 / 8 | 2⅓ / ⅓ | +16.67 [11.11, 27.78] | +9.09 至 +21.21 |
+| Uniform 阈值检出 | 设计 | 17 / 13 | 4 / 0 / 13 | 4 / 0 | +23.53 [17.65, 29.41] | +18.75 至 +26.67 |
+| 同上 | 复核 | 12 / 10 | 2 / 0 / 10 | 1⅓ / 0 | +11.11 [2.78, 27.78] | +3.70 至 +12.12 |
+
+**定位改善依赖少数实物。** 设计组去掉 `pcb` 一类，定位净改善归零。两批各有 9 个品类仅一件可比，类别内重抽时这些实物始终在样本中。复核组 13 件可操作，1 件没有定位题。其余 12 件在四档的定位正确率为 33.33%、36.11%、38.89%、50.00%，两个中间档相对 0 档的区间都退化。设计和复核分别有 1/17 和 3/12 件保留的 D 行数本来就是零。Uniform 检出项则分别为 13/17 和 9/12。固定 D 集合并不能保证 D 在场。这两项都不足以说明普遍剂量效应、D 与 C 互补或正常图无损。严匹配后上述四行均无可比实物。
+
+![事后回查的单一剂量范围，三种起点、可见与正常、所有题型均列](results/dose-endpoint-figure/context-16.png)
+
+[全端点](results/dose-endpoints/endpoints.csv) · [覆盖汇总](results/dose-endpoints/coverage.csv) · [复算代码](dose_endpoints.py) · [测试](tests/test_dose_endpoints.py)。二元图中可见侧越高代表检出越多，正常侧越高代表误报越多。两种题的正常侧准确率均按「无可见缺陷」计分。各侧为自身可比池，同档不必是同一实物对。`no_d` 在正常图上指没有选中配对投影的目标行。原件独立回读重新核验了 47 + 48 份作业的完整性、等 K、固定的 D 集合、保护区域字段（人工 R 缺测，本批为空）、嵌套 C、逐件变化、类别内重抽区间及剔除品类范围，逐项一致。执行端目录为 `$IVT_RUNS/E002/analysis/dose-scan-v1` 和 `dose-scan-chart-v1`。沿用文首环境，复算写入新目录。
+
+```bash
+out=$(mktemp -d "$IVT_RUNS/tmp/dose-endpoints.XXXXXXXX")
+taskset -c 93-95 "$PY" -B dose_endpoints.py --runs "$IVT_RUNS" --output "$out/data"
+taskset -c 88-89 "$PY" -B dose_endpoint_figure.py \
+    --source "$out/data" --sha256 daf78228b170e5d6aacc294a00cd8c3948baf25ac2b622f23eaf5f3374631a56 \
+    --fonts "$IVT_FONTS" --output "$out/figure"
+diff -qr "$out/data" results/dose-endpoints
+diff -qr "$out/figure" results/dose-endpoint-figure
+```
