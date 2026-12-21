@@ -29,7 +29,7 @@ time taskset -c 93-95 "$PY" -B binary_shift.py \
   --output "$TMPDIR/e002-design-binary-shift"
 ```
 
-复核入口接收一批的 `--runs`、`--effects`、`--tables` 与新 `--output`，并使用该批冻结 `--panel`、`--panel-sha256` 和 `--prelock-sha256`。该命令省去设计用 `--e001-runs`。需要本批所有已完成原作业与分批表，预锁检查复用正式收据入口。当前仅验证设计输入。
+复核入口接收一批的 `--runs`、`--effects`、`--tables` 与新 `--output`，并使用该批冻结 `--panel`、`--panel-sha256` 和 `--prelock-sha256`。该命令省去设计用 `--e001-runs`。需要本批所有已完成原作业与分批表，预锁检查复用正式收据入口。设计组与复核组均已完成回读，命令参数见上文，两批凭据分列如下。
 
 ## 设计组回读记录
 
@@ -45,3 +45,13 @@ time taskset -c 93-95 "$PY" -B binary_shift.py \
 | `binary-shift.md` | `03e91bfc46662c43efad4578a6d0ce1892fb33d97e0aa025deb4c6353c7e4fc0` |
 
 Full 的正常误报为 7/96，可见检出为 30/96。逐格 S0 的 192 行短集在两侧的同图平均漂移分别为 +0.685 和 +0.865，固定阈值误报和检出对应 8/96 和 36/96。72 行短集的平均漂移为 +1.517 和 +1.674，误报与检出为 18/96 和 54/96。其图像级 AUROC 从 Full 的 0.730 到 0.767，配对差 +0.038［+0.010, +0.064］。这批图上排序改善与固定阈值误报增加同时出现。Uniform、VisionSelector 两个预算的正常侧均分均上移，可见侧平均漂移为 −0.156 至 +0.246，固定阈值检出为 20–27/96。以上为全设计组初答，复核的独立批次和其他题型需各自结果支持。
+
+## 复核组回读
+
+`local-measurement` · 2026-12-21。[分数、检出、误报、AUROC 与 AP](results/review-binary-shift/binary-shift.md) · [原表](results/review-binary-shift/binary-shift.csv) · [证据](results/review-binary-shift/evidence.json)
+
+![复核组 96 对的累计分布，右列 S0 的正常和可见分布均向高分移动。](results/review-binary-shift/binary-shift.png)
+
+同一冻结阈值下，Full 检出 24/96、误报 6/96。逐格 S0 72 行检出 47/96、误报 23/96，新增 23 个检出，新增 17 个误报，未撤销已有报警。两侧平均分差分别上移 1.691、1.555。图级 AUROC 从 0.6823 升到 0.7160，配对差 +0.0337 [0.0018, 0.0649]。AP 从 0.701 到 0.728。192 行的 AUROC 差为 +0.016，区间 [−0.006, +0.036]。复核组没有重设阈值。S0 两档的正常代价均超过本批预定界限。[两批报警检查](results/decisions/alarms-01.csv)
+
+独立计算核对报警所有两向变化、两侧平均分差、AUC 的同分处理以及 AP 的同分分组。原始二元答案尾随句点，在严格解析下全部无效。容许单个英文句点时答案和 `s > 0` 逐题一致。

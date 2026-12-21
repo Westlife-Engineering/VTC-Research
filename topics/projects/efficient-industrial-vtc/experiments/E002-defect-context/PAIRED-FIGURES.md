@@ -31,3 +31,11 @@ taskset -c 105-106 "$PY" -B paired_figures.py \
 export TMPDIR="$plot_work"
 taskset -c 105-106 "$PY" -B -m unittest discover -s tests -p test_paired_figures.py
 ```
+
+## 真实两批
+
+`local-measurement` · gpu41 · 2026-12-21。[两批输入清单](PANEL-TABLES.md#复核组与跨批登记) · [图源与摘要](results/paired-figures/sources.json)。四个主要定位比较满足冻结合取。逐格 S0 的 72 行档在两批都超出正常误报增量界限。192 行档设计未定、复核超界。全部正式质量条件仍未判定。
+
+![可见定位的移除对照](results/paired-figures/paired-deletion.png)
+
+![正常误报的两批比较](results/paired-figures/paired-normal-alarm.png)
