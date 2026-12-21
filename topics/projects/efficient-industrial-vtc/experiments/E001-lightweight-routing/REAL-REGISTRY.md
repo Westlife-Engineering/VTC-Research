@@ -72,3 +72,21 @@ cd "$repo"
 taskset -c 108-109 "$repo_py" -B tools/build_index.py
 taskset -c 108-109 "$repo_py" -B tools/validate_repository.py
 ```
+
+## 672² 主集登记
+
+2026-12-21，gpu41，`local-measurement`。同一清单的重试只指定末次命名空间，保留父链。命令如下，当前已登记时需在清洁的源检出或新暂存路径核对。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E1"
+export CUDA_VISIBLE_DEVICES=''
+waves=()
+for wave in main672-r2 seg672-r2 seg672-s0 seg672-s3a-r2 seg672-s3b-r2 seg672-s3c-r2; do
+    waves+=(--closed-wave "$IVT_RUNS/E001/time/$wave")
+done
+stage=$(mktemp -d /tmp/ivt-real-registry.XXXXXXXX)
+taskset -c 108-110 "$PY" -B -m real_eval.registry "${waves[@]}" --out "$stage/registry"
+```
+
+本批含 11 份时序 Run 和 [11 份对应的分片表](results/real-registry/)。首轮有 5 份计划未全部通过，各自保留 failed，另 6 份 passed。2,034 个不同的单臂进程均正常退出，实际占用合计 58.124 GPU·h，含未接受尝试。复测前后共 1,017 个方向配对。端到端 472 对中接收 368 对，分段 545 对中接收 368 对。被拒的 281 对仍在表中，不能按单臂退出码纳入。两套合计 1,472 个接收臂的 UUID 与 `$IVT_RUNS/E001/scoring/time-main-jobs.txt` 一一对齐。登记回执在 `$IVT_RUNS/registry/main-time-v1/`，全表见 [Run 索引](results/runs.jsonl)，[尝试敏感性](HEALTH-SENSITIVITY.md)仅分析端到端。
