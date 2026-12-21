@@ -19,7 +19,7 @@ taskset -c 122-124 "$PY" -B timed_tables.py \
   --output "$scratch/export"
 ```
 
-主集使用同样的 `--timed "$main_timed_quality" "$main_timed_quality_sha256"`。提供 `--main-publication "$main_time_publication/summary.json" "$main_time_sha256"` 可核对公开 [等时复测](TIME-EXPORT.md) 的自然生成行，须匹配冻结缩图、两个计时来源和实测中位数。仅有主集同题汇总时仍可导出各臂时延和已证明分母相同的质量对照。此时同卡状态未核，时延差保留点值。主集实际导出待其核定输入，当前以合成测试验证分支。
+主集使用同样的 `--timed "$main_timed_quality" "$main_timed_quality_sha256"`。本次加入 `--main-publication "$main_time_publication/summary.json" "$main_time_sha256"` 核对[等时复测](TIME-EXPORT.md)的自然生成行，须匹配冻结缩图、两个计时来源和实测中位数。缺此参数时同卡状态未核，仅保留点值。实测的[主集同题表](results/real-time/qa-main/summary.json)和下文逐题复算使用同一份 142 题清单。
 
 ## 表格与分母
 
@@ -83,3 +83,30 @@ taskset -c 99-101 "$PY" -B resize_pairs.py "${inputs[@]}" \
   --publication results/real-time/main/summary.json "$main_publication_sha" \
   --output "$p/resize-pairs-timed"
 ```
+
+## 主集同题核验
+
+2026-12-21，gpu41，`local-measurement`。主集源为[端到端正式生成](TIME-EXPORT.md#672²-主集的输入和独立复核)和独立设计表。执行下列命令后，前节 `resize_pairs.py` 的三个摘要变量分别取 `main_sha`、`timed_sha` 和 `main_publication_sha`。使用原路径的 SHA-256 如下，复验时另存输出，按新文件核对摘要。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E1"
+export CUDA_VISIBLE_DEVICES=''
+p="$IVT_RUNS/E001/scoring"
+main_sha=f88fcf7775b6848b82300e4b1572d0f92d34fbc3432d81fd83ae03e2f8c0397d
+timed_sha=f3815d5513be490dafe26affca3790e5a0d35370d0a48a2f9a80ffc2aef2af9f
+main_publication_sha=0257ab46b25022042df8dd0eab26f54ff4f43de35714b0fbc6b5d547be4d6361
+scratch=$(mktemp -d "$IVT_RUNS/tmp/e001-qa-main.XXXXXXXX")
+taskset -c 89-91 "$PY" -B -m real_eval.timed_quality \
+  --timescore "$p/time-main/summary.json" "$main_sha" --run-list "$p/design-v1-runs.txt" \
+  --quality-provenance "$p/design-v1/provenance.json" --calibration "$IVT_RUNS/E002/calibration.json" \
+  --output "$scratch/timed-quality.json" --scope main --edge 672
+taskset -c 115-116 "$PY" -B timed_tables.py --timed "$p/tq-main/timed-quality.json" "$timed_sha" \
+  --calibration results/real-time/cal/summary.json eb660d48aa8cb7a183412a60aad385328565a39b2aba34bd53ac0eda6513bcb9 \
+  --main-publication results/real-time/main/summary.json "$main_publication_sha" --output "$scratch/qa-main"
+```
+
+- [覆盖](results/real-time/qa-main/coverage.csv)中 42 组同题齐全，4 组前缀只作计时诊断。按每方向 142 题、48 件、24 类核验，二元 48、类型 48、定位 46。实际生成中严格二元均无效且计错，阈值读出另列。
+- [一致性](results/real-time/qa-main/agreement.csv)中正反向 11,928 对、计时和独立生成 23,856 对、×1 缩图和配对 Full 568 对，逐题几何、选格、正常库、首位摘要、选项与输出均一致。这些是同一读出内部的重复。[两种投影](TIME-EXPORT.md#672²-主集的输入和独立复核)之间有差异。
+- 从 168 个校准进程、736 个主墙钟进程和 16 份 672² 独立质量作业复核锁、正式流、配卡、时序、健康和反向顺序。逐项复现 32 组五点校准和 64 个主集[等时判断](results/real-time/main/equal-time.csv)。自然回答等时 8/32，固定 8 ID 等时 25/32。全投影下 AP192 的 192 行差约 +5.043%，不等时，Uniform 的 72 行差约 −4.920%，等时。
+- 原答案独立计算 1,890 行[候选对 Full](results/real-time/qa-main/quality.csv)、各 1,152 行[真实计时](results/real-time/resize-timed/quality.csv)与[独立生成](results/real-time/resize-design/quality.csv)的候选对缩图转移。分母、四格、无效数和 2,000 次实物重抽区间全部通过。计时版本[摘要](results/real-time/resize-timed/summary.json) SHA-256 为 `18b9fec1cbe2695ddb4da8fc0889792a7b991b3106accdda72d02d5d112b2e25`。独立用重复整件的做法核对了末位自然回答双向合并的 E2E 区间。

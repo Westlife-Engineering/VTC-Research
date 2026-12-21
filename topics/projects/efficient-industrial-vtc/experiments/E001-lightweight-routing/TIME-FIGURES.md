@@ -31,6 +31,8 @@ taskset -c 114-116 "$PY" -B time_figures.py \
 
 ## 主集导图
 
+2026-12-21，gpu41，`local-measurement`。[自然回答的端到端时延与尾部](results/real-time/figures-main/main-latency.png) · [严格答题与冻结尺度](results/real-time/figures-main/main-quality-resize.png) · [来源和图件摘要](results/real-time/figures-main/provenance.json)。校准图与快检批次逐字节相同。右侧 ±5% 状态来自自然生成。如需逐题改对、改错和区间，使用[原回答重算的等时缩图表](results/real-time/resize-timed/quality.csv)。
+
 先按[同题质量与时延发布表](TIMED-TABLES.md)生成含 `--main-publication` 回执的主集同题表。以下四个主集变量分别指向实测发布和同题表的摘要文件以及事先核定的 SHA-256。等时缩图沿用校准锁。已有主集图时选择一个新的输出目录。
 
 ```bash

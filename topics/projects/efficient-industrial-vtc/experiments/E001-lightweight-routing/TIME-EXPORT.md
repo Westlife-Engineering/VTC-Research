@@ -43,3 +43,32 @@ taskset -c 123-124 "$PY" -B -m real_eval.time_export \
 **统计边界，`verified`。** 独立用 48 件、24 类、142 题、正反向 284 请求的合成数据，显式重复整件记录，复核 2,000 次分层重抽、P50 加速比和 P95 比值与毫秒差区间，另核定容中的频数分位数。复核发现原代码以绝对偏离量判断等时，浮点减法可误拒 76/80 和 84/80。现直接在未舍入的缩图与候选时间比上判定闭区间 [0.95, 1.05]。分开核对实际毫秒、方向、配卡及日程。零宽区间原可判通过，现与[定容](LATENCY-POWER.md)一样将区间判据留空，P95 状态记为 `undetermined`，保留点估计。未事后增加尾部实物数门槛。
 
 汇总修改仅涉及 CPU。二次读取 `cal672v2` 仍得到同样的 84 对、零问题，冻结 JSON 与原件逐字节一致，SHA-256 为 `b905837a8bb22d228b08b2df3c5f70846823f804b49c8f308382a32d5bb4bf75`。以原目录重导出，全部校准 CSV 逐字节相同。[摘要](results/real-time/cal/summary.json)只更新导出器指纹。汇总代码修订后 E001 全部 128 项 CPU 测试通过。
+
+## 672² 主集的输入和独立复核
+
+2026-12-21，gpu41，`local-measurement`。[主表](results/real-time/main/summary.json) · [时延条件](results/real-time/main/latency-checks.csv) · [同题转移](TIMED-TABLES.md#主集同题核验) · [分段成本](SEGMENT-COSTS.md#主集复算) · [台账](REAL-REGISTRY.md#672²-主集登记)
+
+在 E001 目录用以下输入回读。命名空间与登记完全相同。原输出使用 `$IVT_RUNS/E001/scoring/{time-main,complete-export}`，重放使用独立路径。完整单元包含每片正反向同卡的 Full 和候选。两种套件、两种投影、23 种配置、三档生成长度共 276 组。23 种含 16 个选格配置、5 档缩图、2 个仅测时的预置前缀。打开了 1,472 个不同进程的 4,416 份长度回执，得到 2,208 对，无缺失或对齐异常。[定容](LATENCY-POWER.md)时使用的 128 对也在终版逐对复核无变化。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E1"
+export CUDA_VISIBLE_DEVICES=''
+p="$IVT_RUNS/E001/scoring"
+out=$(mktemp -d "$IVT_RUNS/tmp/e001-main.XXXXXXXX")
+waves=()
+for wave in main672-r2 seg672-r2 seg672-s0 seg672-s3a-r2 seg672-s3b-r2 seg672-s3c-r2; do
+    waves+=("$IVT_RUNS/E001/time/$wave")
+done
+taskset -c 75-77 "$PY" -B -m real_eval.time_inputs main "${waves[@]}" > "$out/jobs.txt"
+mapfile -t jobs <"$out/jobs.txt"
+test "${#jobs[@]}" -eq 1472
+taskset -c 75-77 "$PY" -B -m real_eval.timescore "${jobs[@]}" --scope main \
+    --frozen-calibration "$p/timecal/resize-calibration.json" --output "$out/time-main"
+taskset -c 118-119 "$PY" -B -m real_eval.time_export \
+    "$p/timecal" "$out/time-main" "$p/quick-time" --output "$out/export"
+```
+
+在 gpu41 把主集与校准、快检共同导出，校准与快检 CSV 及摘要与上次发布逐字节一致。主集源 `time-main/summary.json` SHA-256 为 `f88fcf7775b6848b82300e4b1572d0f92d34fbc3432d81fd83ae03e2f8c0397d`，导出摘要为 `0257ab46b25022042df8dd0eab26f54ff4f43de35714b0fbc6b5d547be4d6361`。验证覆盖和全部 17 个 CSV 的摘要与行数。逐个进程比对 17 份计时、选格和模型核心文件及环境、补丁、资产清单摘要均一致。主集采用 RTX 3090、PyTorch 2.4.1+cu121、驱动 620.70.06。详见[每个进程和父链](REAL-REGISTRY.md)。
+
+**读出差异已复核。** 从 736 个端到端进程的正式请求重建 [1,104 行聚合](results/real-time/main/projection-consistency.csv)和 39,192 个双列比较。每档输出长度的 13,064 对里，首位完整向量的哈希均不同，首 ID、选项最大值位置、生成序列和答案各有 13,062 对相同。独立抽查 10 对 BF16 原件，含翻转及最大差样本。自然生成时 152,064 维词表最大绝对差为 0.125。一次定位翻转来自 ×0.67 的手机电池，末位与全序列投影之间的选项间距从 0.125 到并列，正反方向均重现。按三种长度计数会重复这一个问题。读出之间未发现长度变化。保留[两列的真实时间差](results/real-time/main/projection-latency.csv)，每列以自己的配对 Full 计算降时。

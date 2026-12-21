@@ -25,3 +25,11 @@ taskset -c 98-100 "$PY" -B segment_costs.py "$p/time-main/summary.json" "$main_s
 ```
 
 输出为表、`stage-savings.png` 和 `summary.json`。2026-12-21 在 gpu41 已从已接受的十种方法与控制各取一个正向分段对，核验两臂三种输出长度合计 2,160 次请求的分段集合与总和。这项检查只验证读回与路径。图版另用合成数据核验。
+
+## 主集复算
+
+2026-12-21，gpu41，`local-measurement`。[主集输入](TIME-EXPORT.md#672²-主集的输入和独立复核) · [成本图](results/real-time/stage-costs/stage-savings.png) · [分解与区间](results/real-time/stage-costs/costs.csv) · [摘要](results/real-time/stage-costs/summary.json)
+
+独立核对 9 份分段 Run 及其 736 个已接收进程，78,384 条正式请求和 22,080 条预热请求均通过逐条加总。三种输出长度共用每臂原进程。每种长度、每个配置和投影有 142 题两向、284 次请求，含 24 类 48 件实物。以实物为单位，在类别内重抽 2,000 次，复算 138 行均值、分位数和 3,036 个区间端点均一致。自然生成逐请求的两臂输出 ID 数相同。
+
+图中首个节省项包含预填充和首次词表投影。读出列各从自己的 Full 扣除候选耗时。表中差值采用候选减 Full，图中节省采用相反方向。末位自然回答、72 行时，P61 的合计耗时均值增加 11.71 ms，95% 区间 [10.68, 12.69] ms。取相同预算，DIV 减少 113.12 ms，AP192 减少 107.67 ms，VisionSelector 减少 97.21 ms。分段进程增加了显式同步，正式端到端中位数另见[墙钟测量](results/real-time/qa-main/latency.csv)。

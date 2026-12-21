@@ -4,6 +4,12 @@
 
 ## Real-IAD 设计自动题
 
+[主集计时与复核](../TIME-EXPORT.md#672²-主集的输入和独立复核) · [自然回答 P50 与 P95](real-time/figures-main/main-latency.png) · [同题质量与等时性](real-time/figures-main/main-quality-resize.png) · [分段图](real-time/stage-costs/stage-savings.png)
+
+- [2,034 个计时进程的登记](../REAL-REGISTRY.md#672²-主集登记)对应[公开计时摘要](real-time/main/summary.json)中的 276 个完整配置。计时 CSV 续片和首片一起读。仅对 [末位自然回答](real-time/main/latency-checks.csv)判定短答时延门槛。
+- [同题表](real-time/qa-main/summary.json)按 48 件、142 题、每题两向复测。[相对各自 Full 的改对和改错](real-time/qa-main/quality.csv)与[相对冻结尺度的直接配对](real-time/resize-timed/quality.csv)使用不同参照。后者的 [等时条件](real-time/resize-timed/alignment.csv)取自真实自然回答。全部设计实物的 566 题另参见[独立生成](real-time/resize-design/quality.csv)。
+- [分段表](real-time/stage-costs/costs.csv)重建 736 个插桩进程的请求级成本。[双投影读出](real-time/main/projection-consistency.csv)在未插桩计时中比对，两列各自有独立的 [Full 参照](real-time/main/projection-latency.csv)。
+
 [各预算的回答和报警数](figures/answer-counts.png) · [相对 Full 的变化及配对区间](figures/answer-deltas.png) · [画图命令](../QUALITY-EXPORT.md#开发组图表)
 
 [五档缩图的时延与冻结尺度](real-time/figures-quick/calibration.png) · [前缀余量与快检自然答](real-time/figures-quick/quick-diagnostics.png) · [读图和复算](../TIME-FIGURES.md)
