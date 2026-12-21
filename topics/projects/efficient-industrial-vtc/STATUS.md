@@ -6,10 +6,24 @@ status: active
 execution_milestone: small-scale-eval-done
 started: '2026-12-19'
 updated: '2026-12-21'
-next_step: 完成 Real-IAD 同卡计时、E002 独立实物复核、检查点与训练种子复验。
+next_step: 保留等时缩图与逐格 S0 对照。先核对 32 件实物的结构与关系真值，再估算正式评测需要的样本量。
 ---
 
 # 当前决定
+
+**2026-12-21 · Tier 3，gpu41。** E001、E002 和 E003 本轮 S0 可执行项目已完成。[跨实验结论](FINDINGS.md)与[实验登记](experiments/README.md)列出实测和适用范围。下表数字为 `local-measurement`，决定为 `workspace-inference`。维持 `small-scale-eval-done`。自动题和短答时延均已实测，正式多任务质量仍未判定。
+
+| 工作 | 证据与限制 | 决定 |
+|---|---|---|
+| [E001 路由](experiments/E001-lightweight-routing/REPORT.md) | 单图短答 16 档中 14 档达到时延条件，兼与冻结缩图等时的 3 档答题差区间均含零。MMAD 双图 DIV 留 72 行，节时伴随定位退化 | 保留缩图。没有满足全部条件的原分辨率复验候选，停止扩库与门限搜索 |
+| [E002 干预](experiments/E002-defect-context/REPORT.md) | 两批各 96 对。两个学习式起点各两档在各自可编辑样本上均见删除缺陷格的定位损失。补入遗漏缺陷格未稳定改善逐格 S0。该头 72 行复核误报率相对 Full 增加 17.71 个百分点 | 预定逐格头保留作诊断。[三头设计组补查](experiments/E002-defect-context/RESIDUAL-DESIGN.md)不改变独立复核的权重 |
+| [E003 训练](experiments/E003-real-iad-scorer/REPORT.md) | 三种子验证损失低谷在第 3–5 轮。种子 42 异卡重训按修订规则实际在第 20 轮停止。原 140 轮和召回选模结果保留 | 采用种子 42 逐格头第 4 轮。按[本轮范围](experiments/E003-real-iad-scorer/PLAN.md#4小规模-s0-训练与停止条件)不扩展训练或启用整类留出 |
+
+下一步优先[双人盲核](experiments/E002-defect-context/MANUAL.md)。32 件独立实物的 64 条草稿和两份离线表单已复核，尚无人工回执。结构、关系、人工确认的参照与保护区、同图缺陷与结构联合正确率均缺测。先核实题目可答性、视觉依赖和标注一致性，之后为独立实物评测估算样本量。S1–S3 缺少进入条件。E004 待做，E005 与中层剪枝暂缓。
+
+## 历史
+
+**2026-12-21 执行中的记录，已由上文取代。**
 
 **2026-12-21 · Tier 3，gpu41。** 研究者补齐 1024² 数据后，[核验通过](experiments/E003-real-iad-scorer/results/DATA.md)。24 类内，复核组与训练、验证、校准及设计实物[逐项确认无交叉](experiments/E002-defect-context/REVIEW.md#复核名册与实物隔离)。设计组与 S0 验证组有一件正常实物的不同视角，另报去掉整对的结果。6 类整类留出保持封存。MMAD 已有公开结果只做独立描述，不用于选型。下列数字为 `local-measurement`。
 
@@ -20,8 +34,6 @@ next_step: 完成 Real-IAD 同卡计时、E002 独立实物复核、检查点与
 | [E003](experiments/E003-real-iad-scorer/VALGATE.md) | 4,096 训练视角和 512 验证视角。三个头各 140 轮均已完成。验证 BCE 在 3–5 轮附近达到早期低谷，后期在可见缺陷图上升 | 按研究者修订，以验证损失窗口判定停止，最低单点选权重。只交付已核验的逐格头第 4 轮给 E002，原召回率选模另列 |
 
 当前缺少双人独立精标，关系、结构、同图联合正确率和需人工确认的区域缺测。遵循 [S0 范围](experiments/E003-real-iad-scorer/PLAN.md#4小规模-s0-训练与停止条件)，本轮不启动 S1–S3、下游训练验收、中层特征或整类留出评测。E004、E005 保持原安排。
-
-## 历史
 
 **2026-12-20 · Tier 3，gpu41。** 按[数据约定](experiments/README.md#数据获取)与本轮授权运行。[Real-IAD](assets/REAL-IAD.md)未取得可验证的原件，已搁置。跳过相应自动题、精标、正式干预和训练。MMAD 与母库限原有评测，不能借作开发、建库或训练。历史工程回看沿用旧库与旧清单。
 

@@ -2,20 +2,22 @@
 
 **同一工件要验数量、验槽位，还要指出违规处。能否只压缩一次，让整张工单更快完成，同时保住最容易丢失的那项判断？**
 
-[当前决定](STATUS.md) · [实验索引](experiments/README.md) · [调研问题](literature/README.md)
+[研究结论](FINDINGS.md) · [当前决定](STATUS.md) · [实验索引](experiments/README.md) · [调研问题](literature/README.md)
 
-## 近期安排
+## 先导结果
 
-[数据核验](experiments/E003-real-iad-scorer/results/DATA.md)后，Real-IAD 自动题、[配对计时](experiments/E001-lightweight-routing/REALTIME.md)、[等 K 干预](experiments/E002-defect-context/PILOT.md)和 [S0 等轮训练](experiments/E003-real-iad-scorer/S0-LOCK.md)已进入执行。旧公开评测与 Real-IAD 分开解释。精标与完整质量门槛的缺项见[当前决定](STATUS.md)。
+**Real-IAD 单图短答中，多数选格方案缩短了回答时间。逐格 S0 保住更多缺陷格，也让正常图的误答增多。** 2026-12-21，gpu41 的 Real-IAD 自动题、独立实物复核、S0 等轮训练和 E001 配对计时已完成。下列为 `local-measurement`。完整质量验收仍缺双人核验的关系与结构真值。
 
 **压缩后还能答对哪些问题？** 同一张图分别问缺陷与正常部件，要求冻结的 MLLM 独立作答。用[统一题单和读出](experiments/MLLM-EVALUATION.md)核查两题能否同时答对、回答耗时和相对全量的得失。在线无库为主，有库结果与直接检测单列。[共同预算与进度](experiments/README.md)按每幅图的保留比例组织。
 
-| 优先级 | 工作 | 决定下一步的证据 |
+| 实验 | 阅读入口 | 主要观察 |
 |---|---|---|
-| P0 | [E001 轻量路由](experiments/E001-lightweight-routing/PLAN.md) | 1/3、1/8 双档比较 Full 与等时缩图，质量达标后检验 E2E 中位数能否降至少 10% |
-| P0 | [E001 VisionSelector 工业迁移](experiments/E001-lightweight-routing/PLAN.md#visionselector) | 冻结公共打分头，检验细小缺陷和部件关系能否同时答对 |
-| P0 | [E002 缺陷与上下文替换](experiments/E002-defect-context/PLAN.md) | 移除或补入缺陷格、正常参照和疑似干扰，检查哪类题变好、哪类题受损 |
-| S0 并行 | [E003 Real-IAD 轻量打分器](experiments/E003-real-iad-scorer/PLAN.md) | 三种掩码头与 E001 并行准备，S1–S3 看 E002，先分析条件贡献再决定是否做 S3 |
+| E001 | [轻量路由和缩图](experiments/E001-lightweight-routing/REPORT.md) | 16 档中 14 档达到 Real-IAD 单图短答时延条件。兼与预定缩图等时的 3 档未显示明确答题优势 |
+| E001 | [MMAD 公开双图问答](experiments/E001-lightweight-routing/REPORT.md#mmad-全量答题) | DIV 留 72 行，计时子集节省 10.62%，全量定位下降 8.74 个百分点 |
+| E002 | [替换视觉行与实际答题](experiments/E002-defect-context/REPORT.md) | 复核组留 72 行，逐格 S0 较 VisionSelector 在可见缺陷图多答对 22 题，在正常图少答对 23 题 |
+| E003 | [轻量 MLP 与训练曲线](experiments/E003-real-iad-scorer/REPORT.md) | 三头各训练 140 轮。三种子验证损失最低点均在第 3–5 轮，修订规则重训在第 20 轮同步停止 |
+
+[交互训练曲线，下载 HTML 后离线打开](experiments/E003-real-iad-scorer/results/curves/view.html) · [同预算对照](experiments/E002-defect-context/EQUAL-K.md) · [三头干预](experiments/E002-defect-context/RESIDUAL-DESIGN.md) · [人工核验材料](experiments/E002-defect-context/MANUAL.md)
 
 [E004 共享前缀](experiments/E004-shared-prefix/PLAN.md)列为待做。[E005 换验收条款](experiments/E005-inspection-criteria/PLAN.md)和 ViT 中层剪枝暂缓。Tier 3 执行范围及缺项见 [E001 执行锁](experiments/E001-lightweight-routing/FALLBACK.md)和[数据访问记录](assets/REAL-IAD.md)。
 
