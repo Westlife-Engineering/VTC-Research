@@ -3,7 +3,7 @@ experiment_id: E001
 topic_id: efficient-industrial-vtc
 title: 轻量路由能否在答对工业问题的同时省时
 stage: P0 · 自动题与计时完成
-finding: Real-IAD 短答 14/16 档通过时延条件。4 档实际等时，严格质量对缩图的差值区间均含零。MMAD 双图 DIV 留 72 行降时 10.62%，全量定位降 8.74 点。
+finding: Real-IAD 短答 14/16 档通过时延条件，其中 3 档也与冻结缩图等时，答题差值区间均含零。MMAD 双图 DIV 留 72 行降时 10.62%，全量定位降 8.74 点。
 next_step: 保留等时缩图。关系、结构和同图联合正确率需人工真值，现阶段不推荐扩大检索库或做原图入围复验。
 ---
 
