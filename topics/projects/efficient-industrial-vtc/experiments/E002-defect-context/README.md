@@ -2,9 +2,9 @@
 experiment_id: E002
 topic_id: efficient-industrial-vtc
 title: 缺陷、参照和干扰分别怎样改变 MLLM 的答案
-stage: P0 · 三起点开发诊断
-finding: 8 图 Uniform 先导的 5,085 次读出核对一致。逐格头已按验证损失锁定并重放。
-next_step: 完成三起点的配对问答和匹配审查，冻结功效估计与复核假设。
+stage: P0 · 完成三起点设计诊断和独立复核取样
+finding: 设计组 6 个配置的定位均受移除缺陷格影响。逐格 S0 留 72 行时相对 Full 多检出 24 件，也多误报 11 件。
+next_step: 在已冻结的 96 对独立实物上检验相同方向。设计组另比训练轮次与读出。
 ---
 
 # E002 · 缺陷、参照和干扰分别怎样改变 MLLM 的答案

@@ -6,17 +6,17 @@ status: active
 execution_milestone: small-scale-eval-done
 started: '2026-12-19'
 updated: '2026-12-21'
-next_step: 完成 Real-IAD 同卡计时与三起点设计组干预。按设计组的功效估计与冻结假设独立复核。
+next_step: 完成 Real-IAD 同卡计时、E002 独立实物复核、检查点与训练种子复验。
 ---
 
 # 当前决定
 
-**2026-12-21 · Tier 3，gpu41。** 研究者补齐 1024² 数据后，[核验通过](experiments/E003-real-iad-scorer/results/DATA.md)。恢复 Real-IAD 设计实验，旧访问失败保留在历史。24 类内按实物隔离，6 类整类留出保持封存。MMAD 已有公开结果只做独立描述，不用于选型。下列数字为 `local-measurement`。
+**2026-12-21 · Tier 3，gpu41。** 研究者补齐 1024² 数据后，[核验通过](experiments/E003-real-iad-scorer/results/DATA.md)。24 类内，复核组与训练、验证、校准及设计实物[逐项确认无交叉](experiments/E002-defect-context/REVIEW.md#复核名册与实物隔离)。设计组与 S0 验证组有一件正常实物的不同视角，另报去掉整对的结果。6 类整类留出保持封存。MMAD 已有公开结果只做独立描述，不用于选型。下列数字为 `local-measurement`。
 
 | 工作 | 已验证的范围 | 后续条件 |
 |---|---|---|
-| [E001](experiments/E001-lightweight-routing/REAL-RUN.md) | [MMAD 下游](experiments/E001-lightweight-routing/results/qa/)与历史工程回看单列。Real-IAD 设计组 566 道自动题、[24 类正常库](experiments/E001-lightweight-routing/REALBANK.md)和缩图计时校准均已完成 | 补齐自然生成墙钟、固定长度及独立分段，检验等时缩图。拒收的计时保留原始作业 |
-| [E002](experiments/E002-defect-context/PILOT.md) | 8 图 Uniform 先导，[图执行等价核对](experiments/E002-defect-context/GRAPH.md)和 S0 检查点重放通过 | 设计组在三种起点上比较。复核前冻结方法、假设与功效估计。自动题不足以确认背景干扰或结构保持 |
+| [E001](experiments/E001-lightweight-routing/REPORT.md) | [MMAD 下游](experiments/E001-lightweight-routing/results/qa/)与历史工程回看单列。Real-IAD 设计组 566 道自动题、[24 类正常库](experiments/E001-lightweight-routing/REALBANK.md)和缩图校准完成。末位投影自然生成已有 14/16 个配置[通过短答时延门槛](experiments/E001-lightweight-routing/MONITOR-SENSITIVITY.md) | 补齐双投影、分段和同题质量，检验等时缩图。时延通过不等于多任务通过 |
+| [E002](experiments/E002-defect-context/REPORT.md) | 设计组 96 对上，三起点各两档均出现移除缺陷格相对普通格的定位损失。较严匹配后每组只有 0–2 件可比。已[冻结判据和取样](experiments/E002-defect-context/REVIEW.md) | 按相同方法在独立的 96 对实物上复核。另查不同训练轮次。自动题不足以确认背景干扰或结构保持 |
 | [E003](experiments/E003-real-iad-scorer/VALGATE.md) | 4,096 训练视角和 512 验证视角。三个头各 140 轮均已完成。验证 BCE 在 3–5 轮附近达到早期低谷，后期在可见缺陷图上升 | 按研究者修订，以验证损失窗口判定停止，最低单点选权重。只交付已核验的逐格头第 4 轮给 E002，原召回率选模另列 |
 
 当前缺少双人独立精标，关系、结构、同图联合正确率和需人工确认的区域缺测。遵循 [S0 范围](experiments/E003-real-iad-scorer/PLAN.md#4小规模-s0-训练与停止条件)，本轮不启动 S1–S3、下游训练验收、中层特征或整类留出评测。E004、E005 保持原安排。
