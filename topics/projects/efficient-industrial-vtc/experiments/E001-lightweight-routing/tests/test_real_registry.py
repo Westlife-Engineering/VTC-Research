@@ -8,10 +8,11 @@ import unittest
 from unittest.mock import patch
 
 from ivt.spec import BASELINE, E1, ROOT, digest, sha
-from real_eval import registry
+from real_eval import registry, registry_receipts
 from real_eval.registry_receipts import (
     ARCHIVE, AUX_CAL, AUX_HOST, AUX_NAMESPACES, CATALOG_SHA, DESIGN_SHA, EPOCH_ARMS, EPOCH_PROBE,
-    EPOCH_SCHEMA, EXPERIMENTS, GRAPH_COUNTS, LOCK_SHA, RESIDUAL, RESIDUAL_SCHEMA, REVISION, S0_FINAL,
+    EPOCH_SCHEMA, EXPERIMENTS, GRAPH_COUNTS, LOCK_SHA, RESIDUAL, RESIDUAL_DESIGN, RESIDUAL_DESIGN_SCHEMA,
+    RESIDUAL_REPLAY, RESIDUAL_REPLAY_REQUESTS, RESIDUAL_REPLAY_SCHEMA, RESIDUAL_SCHEMA, REVISION, S0_FINAL,
     TIMING_SCHEMA, load_job, uri,
 )
 
@@ -76,6 +77,12 @@ class RealRegistryTest(unittest.TestCase):
                                                            "graph_b1.py", "accelerated.py", "epoch_io.py", "residual.py"))
             e3 = E1.parent / "E003-real-iad-scorer"
             paths.update(e3 / name for name in ("valgate.py", "s0/fit4096.py", "s0/head.py"))
+        if module in (RESIDUAL_DESIGN, RESIDUAL_REPLAY):
+            paths.update(source.with_name(name) for name in
+                         ("epoch_probe.py", "geometry.py", "host_records.py", "panel.py"))
+        if module == RESIDUAL_REPLAY:
+            paths.add(source.with_name("residual_design.py"))
+            paths.update(e3 / name for name in ("s0/e001.py", "s0/records.py"))
         for path in paths:
             rel = path.relative_to(ROOT).as_posix()
             snapshot[rel] = write(folder / "source" / rel, rel.encode())
@@ -289,6 +296,84 @@ class RealRegistryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
             job.check()
 
+    def test_residual_design_request_and_failed_attempt_identity(self):
+        listing = self.temp / "rest.runs"
+        job = self.job(RESIDUAL_DESIGN, ["run", "global", "15"], tag="rest-global-15")
+        job.close(rc=1)
+        write(listing, (job.folder.name + "\n").encode())
+        self.assertEqual(registry.run_list(self.root, f"E002/residual-design={listing}"),
+                         {("E002/residual-design", job.folder.name): ()})
+        record = job.check()
+        self.assertEqual((record["experiment_id"], record["status"]), ("E002", "failed"))
+        scope = record["acceptance"]
+        self.assertEqual((scope["role"], scope["scope"], scope["head"], scope["index"], scope["total"]),
+                         ("design", "rest", "global", 15, 16))
+        for head, index, tag in (("pointwise", "15", "rest-pointwise-15"),
+                                 ("global", "16", "rest-global-16"),
+                                 ("global", "15", "rest-local-15"),
+                                 ("global", "015", "rest-global-15")):
+            with self.subTest(head=head, index=index, tag=tag):
+                invalid = self.job(RESIDUAL_DESIGN, ["run", head, index], tag=tag)
+                invalid.close(rc=1)
+                with self.assertRaisesRegex(ValueError, "invalid residual design launcher"):
+                    invalid.check()
+
+    def test_residual_design_shard_verifies_graph_outputs_and_wrong_arms(self):
+        for head, part, view_count in (("local", 0, 12), ("global", 15, 10)):
+            with self.subTest(head=head, part=part):
+                launcher = self.job(RESIDUAL_DESIGN, ["run", head, str(part)], tag=f"rest-{head}-{part:02d}")
+                folder = launcher.folder / "output"
+                source = (EXPERIMENTS["E002"] / "diagnostics").relative_to(ROOT)
+                graph = dict(job="20261220T160000Z-gpu41-" + "a" * 32, exit_sha256="b" * 64,
+                             validation_sha256="c" * 64, engine_sha256=launcher.snapshot[str(source / "graph_b1.py")],
+                             adapter_sha256=launcher.snapshot[str(source / "accelerated.py")])
+                names = [f"private-rest-{i}" for i in range(view_count)]
+                checkpoint = dict(head=head, epoch=4, choice="validation_best", end=140, final_sha256=S0_FINAL)
+                protocol = dict(schema=RESIDUAL_DESIGN_SCHEMA, names=names, checkpoint=checkpoint, graph=graph,
+                                editor_slot="s0", role="design", scope="rest", projection="last", index=part,
+                                total=16, cohort_sha256=DESIGN_SHA, host_sha256=AUX_HOST, calibration_sha256=AUX_CAL,
+                                threshold=-0.8750000298023224, band=0.0)
+                views = []
+                for i, name in enumerate(names):
+                    kinds = ("plan", "binary", "type") if i == 0 else ("plan", "binary", "location", "type")
+                    artifacts = []
+                    for kind in kinds:
+                        path = folder / f"{digest(name)[:32]}-{kind}.json.gz"
+                        artifacts.append(dict(name=path.name, sha256=write(path), bytes=path.stat().st_size))
+                    questions = len(kinds) - 1
+                    view = dict(view_id=name, questions=questions, paths=4, initial=4 * questions,
+                                repeats=3, uncached=4, artifacts=artifacts)
+                    views.append(view)
+                    save(folder / f"view-{i:03d}.json", view)
+                summary = dict(schema=RESIDUAL_DESIGN_SCHEMA, images=views, peak_allocated=90, peak_reserved=100,
+                               graph=dict(routes=dict(graph=15 * view_count - 4),
+                                          eager_layouts=[["binary", 52, 72]], peak_device_bytes=100))
+
+                def close(data):
+                    protocol_sha = save(folder / "protocol.json", data)
+                    save(folder / "summary.json", dict(summary, protocol_sha256=protocol_sha))
+                    launcher.close()
+
+                close(protocol)
+                record = launcher.check()
+                self.assertEqual(record["status"], "passed")
+                self.assertEqual(record["acceptance"]["views"], view_count)
+                self.assertEqual(record["acceptance"]["counts"]["questions"], 3 * view_count - 1)
+                self.assertNotIn("private-rest", json.dumps(record))
+                self.assertTrue(record["source_records"][0].endswith("/RESIDUAL-DESIGN.md"))
+                for invalid, message in ((dict(protocol, index=part + 1), "residual design shard"),
+                                         (dict(protocol, names=names[::-1]), "incomplete diagnostic panel"),
+                                         (dict(protocol, graph=None), "runner backend mismatch"),
+                                         (dict(protocol, checkpoint=dict(checkpoint, head="pointwise")),
+                                          "checkpoint")):
+                    close(invalid)
+                    with self.assertRaisesRegex(ValueError, message):
+                        launcher.check()
+                close(protocol)
+                write(path, b"same bytes")
+                with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                    launcher.check()
+
     def test_residual_binds_original_fit_and_replay(self):
         launcher = self.job(RESIDUAL, ["run", "local"], tag="quick-local")
         formal = self.root / "E003/real-s0/formal"
@@ -329,11 +414,94 @@ class RealRegistryTest(unittest.TestCase):
         with patch.object(registry, "S0_FINAL", final_sha):
             registry.bind_auxiliary_s0(self.root, job, record, known, parents)
             self.assertEqual(parents, {replay["job"], "E003-fit"})
+            rest = self.job(RESIDUAL_DESIGN, ["run", "local", "0"], tag="rest-local-00")
+            rest.close()
+            registry.bind_auxiliary_s0(self.root, rest.open(), record, known, rest_parents := set())
+            self.assertEqual(rest_parents, parents)
             with self.assertRaisesRegex(ValueError, "registered fit"):
                 registry.bind_auxiliary_s0(self.root, job, record, {replay["job"]: known[replay["job"]]}, set())
             record["acceptance"]["checkpoint"]["model_sha256"] = "e" * 64
             with self.assertRaisesRegex(ValueError, "frozen local winner"):
                 registry.bind_auxiliary_s0(self.root, job, record, known, set())
+
+    def test_residual_cross_replay_checks_receipts_and_classifies_mismatches(self):
+        calibration = save(self.root / "E002/calibration.json", {"sources": []})
+        source_digest = "a" * 64
+        request_path = self.temp / "original.json"
+        rows = []
+        for offset in (0, 1):
+            keep = list(range(offset, offset + 72))
+            rows.append(dict(question_id="private-question", path="r-" + digest(keep), keep=keep,
+                             expected_sha256="b" * 64))
+        manifest = dict(schema=RESIDUAL_REPLAY_REQUESTS, design_sha256=DESIGN_SHA, source_sha256=source_digest,
+                        rows=rows)
+        requests_digest = save(request_path, manifest)
+        launcher = self.job(RESIDUAL_REPLAY, ["run", "--requests", str(request_path), "--sha256", requests_digest],
+                            tag="cross-replay")
+        folder = launcher.folder / "output"
+        write(folder / "requests.json", request_path.read_bytes())
+        request_path.unlink()
+        source = (EXPERIMENTS["E002"] / "diagnostics").relative_to(ROOT)
+        graph = dict(job="20261220T160000Z-gpu41-" + "a" * 32, exit_sha256="b" * 64, validation_sha256="c" * 64,
+                     engine_sha256=launcher.snapshot[str(source / "graph_b1.py")],
+                     adapter_sha256=launcher.snapshot[str(source / "accelerated.py")])
+        known = {graph["job"]: dict(experiment_id="E002", status="passed",
+                    evaluator_revision=registry.source_for("E002", "diagnostics/graph_b1.py") + "@sha256:" + graph["engine_sha256"],
+                    acceptance=dict(mode="graph", host_sha256=AUX_HOST, calibration_sha256=calibration),
+                    evidence=[dict(uri="ssh://gpu41/graph/exit.json", sha256=graph["exit_sha256"]),
+                              dict(uri="ssh://gpu41/graph/output/summary.json", sha256=graph["validation_sha256"])])}
+        protocol = dict(schema=RESIDUAL_REPLAY_SCHEMA, role="design", scope="cross-replay", sealed=False,
+                        cohort_sha256=DESIGN_SHA, host_sha256=AUX_HOST, calibration_sha256=calibration,
+                        projection="last", edge=672, grid=[24, 24], requests_sha256=requests_digest,
+                        source_sha256=source_digest, repeats=3, graph=graph)
+        archive = folder / "replays.json.gz"
+        artifact = dict(name=archive.name, sha256=write(archive), bytes=archive.stat().st_size)
+        summary = dict(schema=RESIDUAL_REPLAY_SCHEMA, requests=2, questions=1, repeats=6, mismatches=0,
+                       artifact=artifact, peak_allocated=90, peak_reserved=100,
+                       graph=dict(routes={"graph": 4, "priming": 2}, eager_layouts=[["binary", 52, 72]],
+                                  peak_device_bytes=100))
+
+        def close(plan, result):
+            protocol_sha = save(folder / "protocol.json", plan)
+            save(folder / "summary.json", dict(result, protocol_sha256=protocol_sha))
+            launcher.close()
+
+        with patch.object(registry_receipts, "AUX_CAL", calibration):
+            close(protocol, summary)
+            record = launcher.check()
+            self.assertEqual(record["status"], "passed")
+            registry.bind_inputs(self.root, [(launcher.open(), record)], known)
+            self.assertEqual(record["parent_run_ids"], [graph["job"]])
+            self.assertEqual(registry.hash_in(record, "output/requests.json"), requests_digest)
+            self.assertEqual(registry.hash_in(record, "output/replays.json.gz"), artifact["sha256"])
+            self.assertNotIn("private-question", json.dumps(record))
+
+            eager = dict(summary, graph=dict(routes={"unsupported": 6}, eager_layouts=[], peak_device_bytes=100))
+            close(protocol, eager)
+            self.assertEqual(launcher.check()["status"], "passed")
+            close(protocol, dict(eager, mismatches=1))
+            failed = launcher.check()
+            self.assertEqual((failed["status"], failed["acceptance"]["rc"], failed["acceptance"]["mismatches"]),
+                             ("failed", 0, 1))
+            self.assertEqual(registry.hash_in(failed, "output/replays.json.gz"), artifact["sha256"])
+
+            close(protocol, dict(summary, repeats=7))
+            with self.assertRaisesRegex(ValueError, "invalid cross-replay completion counts"):
+                launcher.check()
+            close(dict(protocol, source_sha256="e" * 64), summary)
+            with self.assertRaisesRegex(ValueError, "cross-replay request source differs"):
+                launcher.check()
+            close(protocol, summary)
+            write(archive, b"same bytes")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                launcher.check()
+
+    def test_residual_cross_replay_requires_absolute_request_path(self):
+        launcher = self.job(RESIDUAL_REPLAY, ["run", "--requests", "relative.json", "--sha256", "a" * 64],
+                            tag="cross-replay")
+        launcher.close(rc=1)
+        with self.assertRaisesRegex(ValueError, "invalid cross-replay launcher request"):
+            launcher.check()
 
     def test_intervention_binds_pointwise_fit_and_replay(self):
         formal = self.root / "E003/real-s0/formal"

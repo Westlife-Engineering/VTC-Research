@@ -16,7 +16,7 @@ from ivt.spec import BANKS, BASELINE, E1, ROOT, RUNS, digest, sha, put
 
 from .registry_receipts import (
     AUX_NAMESPACES, DATASET, DESIGN_SHA, EPOCH_CHECKPOINTS, EXPERIMENTS, JOB_NAMESPACES,
-    MODULES, REPO_URL, RESIDUAL, RUN_ID, S0_FINAL, disposition, load_job,
+    MODULES, REPO_URL, RESIDUAL, RESIDUAL_DESIGN, RESIDUAL_REPLAY, RUN_ID, S0_FINAL, disposition, load_job,
     option, path_below, proof, read_object, require, uri,
 )
 from .timewave import ROLES, SCHEMA, retained_units
@@ -382,6 +382,8 @@ def standalone(root, job, parents):
     core_files = {"request.json", "exit.json", "snapshot.json", "tracked.diff", "output.log", "monitor.csv",
                   "output/summary.json", "output/protocol.json", "output/oom.json",
                   "output/deadline.json", "output/mismatch.json", "output/answers.jsonl.gz"}
+    if job.module == RESIDUAL_REPLAY:
+        core_files.update(("output/requests.json", "output/replays.json.gz"))
     evidence = [item for name, item in job.evidence.items() if name in core_files or name.startswith("bank/")]
     pins = {}
     for key, item in job.pins.items():
@@ -446,8 +448,8 @@ def bind_auxiliary_s0(root, job, record, known, parents):
                 == (end, "passed", artifact["run_sha256"]), f"unexpected S0 fit summary for {head}/{end}")
         return summary
 
-    if job.module in (RESIDUAL, "diagnostics.runner"):
-        if job.module == RESIDUAL:
+    if job.module in (RESIDUAL, RESIDUAL_DESIGN, "diagnostics.runner"):
+        if job.module in (RESIDUAL, RESIDUAL_DESIGN):
             head, actual = context["head"], context["checkpoint"]
         else:
             head, actual = "pointwise", context["s0"]
@@ -496,10 +498,11 @@ def bind_inputs(root, jobs, known):
                 bind_auxiliary_s0(root, job, record, known, parents)
         if auxiliary:
             calibration_record = read_object(path_below(root, "E002/calibration.json"))
-            require(sha(path) == calibration
-                    and (calibration_record["threshold"], calibration_record["noise_band"])
-                    == (context["threshold"], context["band"]), "E002 design used another calibration")
-            bind_auxiliary_s0(root, job, record, known, parents)
+            require(sha(path) == calibration, "E002 design used another calibration")
+            if job.module != RESIDUAL_REPLAY:
+                require((calibration_record["threshold"], calibration_record["noise_band"])
+                        == (context["threshold"], context["band"]), "E002 design used another calibration")
+                bind_auxiliary_s0(root, job, record, known, parents)
         if calibration and path.is_file() and sha(path) == calibration:
             record["evidence"].append(proof(path, calibration))
             for ref in read_object(path)["sources"]:
