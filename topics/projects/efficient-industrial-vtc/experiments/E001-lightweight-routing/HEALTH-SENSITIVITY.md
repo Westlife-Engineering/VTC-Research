@@ -2,6 +2,18 @@
 
 [主计时协议](REALTIME.md) · [补测与父链](TIMEWAVE.md) · [汇总口径](TIME-EXPORT.md) · [分析入口](health_sensitivity.py)
 
+## 主墙钟结果
+
+2026-12-21 · gpu41 · `local-measurement` · [配对与时间](results/real-time/wall-health/comparisons.csv) · [物理卡与告警](results/real-time/wall-health/card-health.csv) · [输入输出摘要](results/real-time/wall-health/summary.json)
+
+![23 个末位自然生成配置从首次完整到正式接受的中位时延比值变化。](results/real-time/wall-health/natural-p50.png)
+
+**要求设备记录合格后，末位自然生成的 23 个配置均未跨过 0.90 的中位耗时比值线。** 包括 16 个主目标、5 个缩图和 2 个前缀诊断。末位最大绝对变化出现在 ×0.9 缩图，差 1.2785 个百分点。全投影的最大变化是均匀 72 行，差 0.2306 点以内。全部 414 个按方向、长度和投影划分的比较也没有跨过这条点值线。此结论限 0.90 点值。首次完整和正式接受的样本时序不同，个别区间判断会变，例如等尺寸缩图的末位自然加速比区间下界从未高于 1 变为高于 1，两次均未达到 10% 的降时目标。
+
+共 184 单元、368 个分片方向。292 个方向首次通过，76 个方向有补测。472 次完整尝试中 104 次因健康标准未获接受，另 368 次各贡献固定 1、8 和自然生成三档。拒收中，32 次涉及自然正式请求告警、3 次涉及自然预热或计数器、69 次只由同批其他长度触发。按物理卡 0、1、3、7 分别拒收 22、22、41、19 次。[1 Hz 监控敏感性](MONITOR-SENSITIVITY.md#完整墙钟复核)另查未被边界采样捕捉的读数。
+
+独立回读 944 个进程收据和含预热的 128,790 条计时记录，按品类在实物内保持配对重抽，复算 414 项全题和 1,242 项分题型的 E2E、TTFT 点值和区间。正式接受 21.1042 GPU·h，健康拒收另计 5.9603 GPU·h，共 27.0644 GPU·h。这里按每个启动器起止时间求和，不含分段进程、快检或其他实验。末位投影的 128 对冻结定容输入在最终墙钟中逐一匹配。CSV 导出改用 LF 便于跨机器验证，已比对两版逐字段内容及图像字节。E001 的 163 项 CPU 测试通过。
+
 ## 调用
 
 在 gpu41 的 E001 独立工作树执行 CPU 回读，使用已关闭的单一主墙钟末端清单。包含普通 repair 或 `--carry-unstarted` 的清单只传末端目录。摘要用已核定的 `wall-time/summary.json` 或 `time-main/summary.json`，SHA-256 来自评分收据。主清单须有 672² 全部 23 臂、双投影、四片双向的完整接受记录。默认分析末位投影，并回读每批的固定 1 ID、固定 8 ID 和自然生成。加 `--projections last all` 可同时检查全序列投影。
@@ -10,9 +22,13 @@
 source ../E003-real-iad-scorer/env.sh
 cd "$E1"
 export CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+main_leaf="$IVT_RUNS/E001/time/main672-r2"
+wall_summary="$IVT_RUNS/E001/scoring/wall-time/summary.json"
+wall_sha=2dd693d059144fe810ef50768a429ea9ec92999013875a69749f91c68aa50060
 health_dir="$(mktemp -d "$IVT_RUNS/tmp/health-sensitivity.XXXXXXXX")"
 taskset -c 114-116 "$PY" -B health_sensitivity.py \
-  "$main_leaf" "$wall_summary" "$wall_sha" --output "$health_dir/summary.json"
+  "$main_leaf" "$wall_summary" "$wall_sha" --output "$health_dir/summary.json" --projections last all
+health_sha=d7942e27a8090755fcbc44253018e4076d57a05798e853a4b644b594f97391e0
 ```
 
 在输出中取 `aggregates[]` 的 `fixed=0`、`projection=last` 和 `both`。每个候选提供 Full 与候选的 E2E、TTFT 毫秒 P50/P95、候选除以 Full 的比值、生成 ID 数及请求数。固定长度和正反向也可分别查看。`point_comparison.both.crossed_10pct_point` 比较两版 E2E P50 比值处在 0.90 的哪一侧，0.90 计入同一侧。`null` 表示缺少可配对的对照。每个分片方向的尝试号、统计和证据在 `units[]`，包括 launcher、退出摘要、原始所属波次、状态摘要及原拒收原因。
