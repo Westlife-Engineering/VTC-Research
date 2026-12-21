@@ -11,7 +11,7 @@ next_step: 在已冻结的 96 对独立实物上检验相同方向。设计组�
 
 [当前报告](REPORT.md) · [选格与真实缺陷格的空间对照](SELECTION.md) · [两道自动题联合](AUTO-JOINT.md) · [不同训练轮次的问答比较](EPOCHS.md)
 
-[冻结题单](QUESTIONS.md) · [8 图先导](PILOT.md) · [干预](EDITS.md) · [读出](EFFECTS.md) · [独立复核](REVIEW.md)
+[冻结题单](QUESTIONS.md) · [双人核验材料](MANUAL.md) · [8 图先导](PILOT.md) · [干预](EDITS.md) · [读出](EFFECTS.md) · [独立复核](REVIEW.md)
 
 [匹配敏感性](MATCHCHECK.md) · [设计组定容](POWER.md) · [B1 生成校验](GRAPH.md) · [封存组控制](CONTROLS.md)
 
