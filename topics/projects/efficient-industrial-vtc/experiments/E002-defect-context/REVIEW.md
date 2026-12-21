@@ -1,6 +1,6 @@
 # E002 · Real-IAD 封存复核题单
 
-按 [E002 计划 §1–3](PLAN.md) 和[共用协议 §2](../MLLM-EVALUATION.md)预先登记可用选择器、问题、效应方向、子组和判据。设计组、S0 选模和报警校准的证据摘要随预锁定文件固定。取样实现只在 CPU 合成数据上验证。真实复核取样和推理随后按授权执行。
+按 [E002 计划 §1–3](PLAN.md) 和[共用协议 §2](../MLLM-EVALUATION.md)预先登记可用选择器、问题、效应方向、子组和判据。设计组、S0 选模和报警校准的证据摘要随预锁定文件固定。先在 CPU 合成数据上验证取样，再按封存清单执行真实复核。下文保留预锁定和开封的先后记录，实测见文末和[报告](REPORT.md)。
 
 ## 预锁定
 
@@ -130,4 +130,47 @@ CUDA_VISIBLE_DEVICES='' taskset -c 93-94 "$PY" -B check_rosters.py \
     --prelock 9848cbaf2798d15b127c9b45c99a9883f63ac2bb85f8a534ca2522e8043b2e3c \
     --calibration 3ab65ab2c575d1b63607988017c2f3abe38bbd43bd711b6010fcbcd054097146 \
     | cmp - results/review-roster/review-rosters-v2.json
+```
+
+## 2026-12-21 复核收据
+
+`local-measurement` · gpu41 的 48 个分片覆盖 96 对实物，另有一份 [Full 对照运行记录](results/runs/20261221T105612Z-gpu41-0bcc4ab6e3e348e89b36f9e6f65bb7e7.json)。49 份均正常退出，未记录 GPU 冲突。每份的启动命令、Git 版本和产物定位见[运行登记](results/runs.jsonl)。冻结的 61 个程序文件逐一复核通过。切换作业时分支上新增的其他结果不影响这些程序的摘要。
+
+| 范围 | 实际覆盖 | 资源口径 |
+| --- | --- | --- |
+| 三种选择器和 Full，所有适用干预 | 566 题产生 180,130 次初答。32,625 条规定重放的路径各重复三次，97,875 次齐备，无不稳定路径。另有 1,344 次不复用缓存的校验 | 按 48 份运行时长求和约 9.204 GPU·h，单份峰值最大 17.558 GiB |
+| Full 题面对照 | 纯文本 566、配对换图 556、重排选项 374 | 单独约 0.158 GPU·h |
+
+同一张图、多次重放和图捕获均不增加独立实物数。执行路径中 276,277 次图调用和 1,728 次预热覆盖初答与重放。另核对 864 个分片内 eager 布局。这里的用时含诊断开销，不进入 E001 加速表。
+
+下列文件位于 `$IVT_RUNS/E002/analysis/`。前两份名单可从[干预收据](results/receipts/review/evidence.json)的 `jobs[].run_id` 顺序和上面单一对照的文件名还原，按行记录，保留末尾换行。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `review.runs` | `27a01330586f26ceb12158f2abdb84826b9a43ac6c9ae702f5a755cb3eeb1804` |
+| `review-control.runs` | `c037ab7fb86c7dfa47cc31f663c0db091b3072c745c76537050232c7eecfcb9e` |
+| `review.receipts` | `da19098f42cf7fc1ee0ff6e8732150d47488eecadd07c2ee517cd871ee47b78f` |
+| `review-control.receipts` | `a8c419d98c6d8f57d7a31dd738d12a6c0f11e16b4c22b56117125a1a7dc8a21a` |
+| [review/evidence.json](results/receipts/review/evidence.json) | `f4f725e2b20dd6baff173d33861a7368ac1ed692e5546f5505511afe652aebaf` |
+| [review-tight/evidence.json](results/receipts/review-tight/evidence.json) | `b3435bbd841602d7c3ff137d86d985e3f321abfe830f7979e95aea719512e828` |
+| `control-review.json` | `dce157d797ab77cb74d2168d9d22cf9b764229ea9191472a6ad0bf3e6813a2c3` |
+
+以下复算沿用已生成的作业清单。输出放到新目录，保留原件。原机分别使用 `review`、`review-tight` 和 `control-review.json` 作输出名。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+export CUDA_VISIBLE_DEVICES=''
+a="$IVT_RUNS/E002/analysis"
+out=$(mktemp -d "$a/recheck.XXXXXXXX")
+args=(--panel "$IVT_RUNS/E002/real-review" --panel-sha256 9dbe8317b4b1eea71c4d199a172cf20119df60de2c16a4d44a6dbe315c94d0ad
+      --prelock-sha256 9848cbaf2798d15b127c9b45c99a9883f63ac2bb85f8a534ca2522e8043b2e3c
+      --calibration-sha256 3ab65ab2c575d1b63607988017c2f3abe38bbd43bd711b6010fcbcd054097146)
+for mode in effects matchcheck; do
+    "$PY" -B -m diagnostics.receipts "${args[@]}" --runs "$a/review.runs" \
+        --output "$out/$mode" --scope all --analysis "$mode" \
+        --final-sha256 1c7644a088b819288b5350810f60edbe68c4a705fa7aa93efb1510682b893e67
+done
+"$PY" -B -m diagnostics.controlscore "${args[@]}" --original-runs "$a/review.runs" \
+    --control-runs "$a/review-control.runs" --output "$out/control-review.json"
 ```
