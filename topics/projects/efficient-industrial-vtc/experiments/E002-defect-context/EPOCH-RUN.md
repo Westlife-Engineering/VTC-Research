@@ -46,3 +46,26 @@ Python 入口 `diagnostics.epoch_probe.load_jobs([(job_id, exit_sha256), ...])` 
 ## 真实分片检查
 
 2026-12-21 北京时间，gpu41 的 GPU 0 上运行 `"$PY" -B -u -m diagnostics.epoch_probe launch 0 --first-pair 0 --last-pair 4`。源提交 `9b782a6c4b14999dc5b2d1fff16d05fcc3f624ee`，运行目录 `$IVT_RUNS/E002/epoch-design/real-jobs/20261220T230901Z-gpu41-3f9abc88e5b5433cbcb3c7dc9474c61c/`。退出码为零，`exit.json` 的 SHA-256 为 `83cd5134a9883c55662c5af0983fe097013c2590eaa52ef11d7c7fcd250bd520`。用 [verified_job](diagnostics/epoch_io.py) 核验 8 件、24 个问题，初答 600 次、重放 450 次、另有 50 次未缓存复核。后者与缓存路径上一致。监控峰值 18,598,789,120 字节，包含装载、建图和复核共 170.95 秒。此处 `local-measurement` 只用于分片规模和显存核验，同一分片计入完整设计组一次。
+
+## 全量回读
+
+2026-12-21（UTC+8）· gpu41 · `local-measurement`。沿用第一份成功分片，GPU 5 依次执行下列两份分片。三份作业的 [Run 记录一](results/runs/20261220T230901Z-gpu41-3f9abc88e5b5433cbcb3c7dc9474c61c.json)、[二](results/runs/20261221T000127Z-gpu41-28aae90d8d25449f878087a435fd9456.json)、[三](results/runs/20261221T003604Z-gpu41-a73ad5aba0c24e5b830ea06ca624dfd2.json)分别保存退出摘要、权重身份、快照与环境。未接触独立复核实物。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+"$PY" -B -u -m diagnostics.epoch_probe launch 5 --first-pair 4 --last-pair 50
+"$PY" -B -u -m diagnostics.epoch_probe launch 5 --first-pair 50 --last-pair 96
+p="$IVT_RUNS/E002/analysis"
+export CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1
+taskset -c 120-122 "$PY" -B -m diagnostics.epoch_effects \
+  --job 20261220T230901Z-gpu41-3f9abc88e5b5433cbcb3c7dc9474c61c 83cd5134a9883c55662c5af0983fe097013c2590eaa52ef11d7c7fcd250bd520 \
+  --job 20261221T000127Z-gpu41-28aae90d8d25449f878087a435fd9456 9ca2af94ebab0e806a7956cacdc16b4beb9077bc857093a8421f97d437c077d5 \
+  --job 20261221T003604Z-gpu41-a73ad5aba0c24e5b830ea06ca624dfd2 f0eb90b7e13a5193c18d19f3925886257a19acd66193b957fb55912b9143f817 \
+  --design "$p/design/evidence.json" --design-sha256 df7d9e8a1ce24468c065b589f84678330da5dd603514a785821a7e921b6cc2ee \
+  --output "$p/epoch-all"
+```
+
+该命令记录原始目标，复算使用新的输出目录。96 对不同实物共 566 道题，三份作业依次初答 600、6,775、6,775 次。194 道题触发重放，全部 25 路各重放三次，共 14,550 次，另有 200 次未缓存路径对账。3 个作业共 4,104.64 秒，约 1.140 GPU·h，监控峰值最大 17.44 GiB，包含权重加载、建图和未缓存复核。另行执行的 CPU 回读未计入。Full 和逐格第 4 轮两档共 1,698 条逐题生成与主干预逐项对账，首位分数、输出 ID 和文本无差异。194 道重放题未观察到离散读出不稳或首位指纹变化。另 372 道题未触发重放。
+
+[汇总证据](results/epoch-all/evidence.json)的 SHA-256 为 `5c0bf1409b8aacd269a4fc5e6ea5afdb57f3955dd857029ac848d9254d8b0df2`。[绘图来源](results/epoch-charts/sources.json)的 SHA-256 为 `00e391d12c4d24830cf423be60760787c77c0d660beac4b7afeaa1148d39e9c0`。本组只读设计数据，图和统计说明见[检查点结果](EPOCHS.md#四个检查点的实测结果)。
