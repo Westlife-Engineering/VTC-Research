@@ -60,3 +60,11 @@ taskset -c 117-118 "$PY" -B -m unittest discover -s tests -p 'test_matchcheck.py
 专项 9 项、E002 全套 90 项 CPU 测试均通过。测试用合成三路清单和答案检查逐种子范围、同图初次和重放交集、位置真值缺口及空分层，并以合成特征和掩码验证真实编辑清单构造器。真实先导复验复用 [8 件开发组收据](PILOT.md#复验)，将 CPU 汇总命令追加 `--analysis matchcheck` 并换用新输出目录。正式设计组的三路共同分母和效应随完整收据验收。
 
 2026-12-21 · `local-measurement`。gpu41 回读开发先导的 8 个视角和 24 题。与 v1 逐文件核对，覆盖和匹配差两表字节相同，1,902 条单选择器效应保留原值。该批位置题均有真值，198 条共同分层均登记 `insufficient-selectors`。输出在 `$IVT_RUNS/E002/analysis/pilot-u-matchcheck-v2-3bzmwL/matchcheck`，`summary.json` 的 SHA-256 为 `667eb9cc8a32ba9bb2d567d310e988ab3caa0abec09e6d256b568e8b815f8e55`，`evidence.json` 的 SHA-256 为 `96149b7a3df60e49cec18ca208bed6fd5875b6503ad04f13298b6005e6c3bf5a`。
+
+## 全设计组缺题修正与独立回读
+
+2026-12-21，揭封前使用 `design-tight` 导出的剂量表触发 `Missing dose endpoint`。初版逐个遍历实际存在的“对比 × 题型”，同一中间剂量可以在别的范围出现，单独的最大剂量却可能没有任何定位题。逐格 S0、72 行、第二圈的 M=31 只有一件可编辑。三个种子均为 0、1、16、31，原始掩码不满足唯一象限的阈值，题单只有二元和类型。原始设计作业为 `20261220T210158Z-gpu41-688e49562ef5447a937b925a2c92c07b`，`output/db0efeea7b7f624cca04df6dd2257f3c-plan.json.gz`。没有补出任何题目。
+
+[较严匹配入口](diagnostics/matchcheck.py)现按所有工件都有的二元题列举可能的剂量对比，再依题型报告缺真值、缺初答与读出。原算法 SHA-256 为 `840fabd43c2d16d7bcd284824dbbc4d4bcdd810d6b5e6b30e43f877af2087715`，修订后为 `ed3186d63e38b44ae1e32a0ec3f48053bf29cdf7d4ee6e320704b202a57fbc69`。[回归测试](tests/test_matchcheck.py)覆盖仅有二元真值的固定剂量及另一个没有统一剂量的视角。
+
+`local-measurement`　gpu41 的 `$IVT_RUNS/E002/analysis` 下，旧 `design-tight/evidence.json` 为 `1ec74f7adbbbda6739f93c01c8134343f64113e42cb931404a8d804c9fd2fc2f`，新 [design-tight-v2](results/receipts/design-tight-v2/evidence.json) 为 `4689016ceb41f1d6cc5872c4ed37cf65e9593b186f5ec894dee53e7a1d47ee1e`。三份覆盖、共同效应及失衡表逐字节相同。22,244 行原始效应的内容和顺序保持不变。仅新增 4 行空值，分别为全部视角与所属面积组的终点和最后一档步差。合格 1、缺真值 1、缺初答 0、有效 0，较严匹配后合格 0。独立复核回读了该视角的原始清单和题面，核对新旧五张主表 CSV 均逐字节相同。原失败保留在 `design-dose.log`。由 `design-export-v2` 重新汇总的 `design-dose-v2/manifest.json` 为 `4d83c2d0ab72f0859b8e1d5f077a96c5bd2d7c1406204f334058a433e6397cb5`，含 4,824 行端点记录，包含空单元及不同分层，不能当作独立样本数。

@@ -237,8 +237,18 @@ class MatchAnalysis(Analysis):
         self.output["imbalance"](key | imbalance)
 
     def _effect_tables(self, slices):
+        # A maximum dose may occur only on objects with no location/type
+        # question. A shared intermediate dose can still have observations on
+        # other scopes. Enumerate the fixed contrasts from the binary roster
+        # so _effect can report the missing truth for the entire endpoint.
+        tables = dict(self.effects)
+        kinds = sorted({kind for _, kind in self.by_question})
+        for ident, contrast, source in self.effects:
+            if ident[2] in CONTEXT and source == "binary":
+                for kind in kinds:
+                    tables.setdefault((ident, contrast, kind), {})
         for (ident, contrast, kind), outcomes in sorted(
-                self.effects.items(), key=lambda item: (item[0][0], item[0][1].name, item[0][2])):
+                tables.items(), key=lambda item: (item[0][0], item[0][1].name, item[0][2])):
             selector, divisor, name = ident
             designs = self.designs[ident]
             for (visibility, area), roster in sorted(slices.items()):

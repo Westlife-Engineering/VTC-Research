@@ -318,6 +318,23 @@ class MatchCheckTests(unittest.TestCase):
         self.assertEqual(location["status"], "no-common-truth")
         self.assertEqual((location["missing_truth"], location["missing_initial"]), (1, 0))
 
+    def test_exact_dose_with_no_location_truth_still_has_an_endpoint(self):
+        # Only the binary-only view has the same exact dose at all three seeds.
+        items = [_joint_item(0, location=False),
+                 _joint_item(1, overrides={s: {"dose_change_seed": 44} for s in editplan.SELECTORS})]
+        matchcheck.analyze(items, 1., .125, self.output)
+        entries = _load(self.output / "effects.jsonl")
+        key = dict(divisor=8, comparison="context-dose-near1", visibility="visible",
+                   area="all", contrast_role="dose-endpoint", selector="s0")
+        binary = _row(entries, **key, kind="binary")
+        location = _row(entries, **key, kind="location")
+        self.assertEqual(binary["scope"], location["scope"])
+        for subset in ("eligible", "tight"):
+            self.assertEqual(binary[subset]["first"]["n"], 1)
+            stat = location[subset]
+            self.assertEqual((stat["eligible"], stat["missing_truth"], stat["missing_initial"]), (1, 1, 0))
+            self.assertEqual(stat["first"]["n"], 0)
+
     def test_invalid_frozen_delta_aborts_without_publishing(self):
         item = _item(0, "visible", LIMIT)
         row = next(r for r in item["plan"]["trace"] if r["name"] == "background-remove")
