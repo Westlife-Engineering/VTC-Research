@@ -8,6 +8,14 @@
 
 三头各有 140 轮训练日志。第 1–20 轮逐轮验证，第 30–140 轮每十轮一次，共有 32 个验证时点、96 份实测输出。第 24 轮只有训练数据，图表用空值表示未测验证指标。训练时未留存训练集分轮分类指标，不能从训练损失还原。异卡 20 轮重训见[复现记录](ADAPTIVE.md)，不重复计入曲线。
 
+## 同一时点的训练与验证
+
+[交互页](results/curves/view.html)中的「训练与验证对照」允许切换三个头。此时三条线分别为全部训练样本、只取正常件和缺陷可见视角的训练子集、固定设计验证组。横轴仍是实际训练轮次。13 项可选读数包括轮末加权 BCE，以及格级和图级各自的 ACC、平衡准确率、灵敏度、特异度、AUROC 和 AP。未保存权重的轮次留空。「概览」和「损失」的训练 BCE 保留原始在线均值，其他页仍按打分头比较。
+
+![在相同检查点重算三组数据的格级与图级 ACC、图级 AUROC 和 AP。](results/train-replay-figures/accuracy-image.png)
+
+固定阈值下的图级准确率会受训练组的正负比例影响。上图训练全体以缺陷可见的图为正，共 1,365/4,096，虚线子集为 1,365/2,732，验证组为 256/512。见[分母、复算和检查点对应](TRAIN-REPLAY.md)。
+
 ## 哪些格子的损失变大
 
 ![三头验证损失的正格和负格贡献，以及零阈值的图级检出率和特异度。](results/curves/components.png)
@@ -48,7 +56,9 @@ done
 export PYTHONPATH="$HOME/VTC-Research-routing-E006/.tmp/e006/expert/isolated:$PYTHONPATH"
 export IVT_FONTS="$IVT_RUNS/provenance/plot-fonts" MPLCONFIGDIR="$IVT_RUNS/tmp/plot-env"
 "$PY" -B curve_figures.py --root results --out "$out/chart" --fonts "$IVT_FONTS"
-"$PY" -B browser_curves.py --metrics results/curves --training results/s0/training.csv --out "$out/view.html"
+"$PY" -B browser_curves.py --metrics results/curves --training results/s0/training.csv \
+  --replay results/train-replay a9ee9b791cfc0b2f5ac89721284db38b096c54880e036f7b663b59cd8d16b82c \
+  --out "$out/view.html"
 for f in "$out"/chart/*.png "$out/view.html"
 do
     cmp "$f" "results/curves/$(basename "$f")"
