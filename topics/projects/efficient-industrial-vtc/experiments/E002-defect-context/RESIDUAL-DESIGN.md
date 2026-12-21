@@ -20,3 +20,28 @@ CUDA_VISIBLE_DEVICES='' "$PY" -B -m diagnostics.residual_design inspect
 ```
 
 原件根目录为 `$IVT_RUNS/E002/residual-design/real-jobs`。主程序与先导共用同一个 S0 选模清单和共同阈值，见[先导凭据](RESIDUAL.md)。本次输入目录摘要为 `23aef23296a2e2b0ec73b70846a14428c8dfc94c66ac2acdbcd7ab59b6cce256`。局部头权重 SHA-256 为 `c481da4287fe79eb8e6ee542bb8a56caa85f53d08278970a11f11fe84edfac55`，全图头为 `efa1e5d5180d0cc162d4d72bd671a4b609c44c0a11b96c9b76ed148a28585cd4`。
+
+## 三头配对时的追加重放
+
+已有作业中的每次 D 增删，原规则检查同一头内的 Full、原集、目标和匹配臂。三头间的新比较还要看同图、同题、同 K、同操作、同种子和同角色下是否发生翻转。为这一步取三头共同可编辑的所有图，分别检查目标臂和普通臂。逐种子交换数量相同的子集包含于其中。正常假干预仅比较报警。跨头对比不使用问答真值或答题对错来确定重放。
+
+1. 全组 Full 与第 4 轮三个头原始短集按同题、生成序列、位置和完整选项读出，对齐[独立轮次探针](EPOCH-RUN.md)并检查已有的跨头重放。
+2. 对 D 的每组同角色读出检查严格回答、整个生成序列、选项并列、零阈值和共同报警阈值。已在原作业重放的路径逐一核对。先导检查中 180 组有 32 组触发，96 个臂次中 83 个已有重放，13 个需补。该数字只服务重放完整性检查。
+3. [读回程序](residual_readout.py)按题号与留行集合去重。追加请求只含冻结题号、路径标识、行号和预期结果摘要。排除已有完整三次重放的对应臂次，未带入正确答案。[补重放](diagnostics/residual_replay.py)从原图与题面准备输入，每条完整重放三次。用留存副本核对请求摘要，再逐次比对完整结果摘要。原初答保持不动。接口保留不一致的原始回执并拒绝发布有差异的跨头表。
+4. [统计](residual_effects.py)按题型在可用实物内汇总。三组比较使用相同检查点、预算和图内种子。上文定义的配对比较保持原有资格，另列稳定子集。[读回测试](tests/test_residual_readout.py) · [跨头重放测试](tests/test_residual_replay.py) · [分母与干预效果测试](tests/test_residual_effects.py)
+
+以下各输出目录应为新路径。分片表每行按空格列头名、分片号、成功作业 ID 和 `exit.json` 的 SHA-256。四对先导及逐格主表从已登记收据读取。全部实际尝试另由 [Run 登记](../E001-lightweight-routing/REAL-REGISTRY.md)核对。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+CUDA_VISIBLE_DEVICES='' taskset -c 88-90 "$PY" -B residual_readout.py \
+    --runs "$parts" --sha256 "$parts_sha" --output "$queue"
+"$PY" -B -u -m diagnostics.residual_replay launch "$gpu" \
+    --requests "$queue/requests.json" --sha256 "$queue_sha"
+CUDA_VISIBLE_DEVICES='' taskset -c 88-90 "$PY" -B residual_readout.py \
+    --runs "$parts" --sha256 "$parts_sha" --output "$tables" \
+    --release-after-replay "$queue/requests.json" "$queue_sha" "$replay_job" "$exit_sha"
+```
+
+独立 CPU 复核重算了先导 84 个有数据的效果与转移、32 个非空跨头配对差。检查发现，仅比较 Full 与原短集无法发现相同编辑行在不同作业中的连续输出变化。现以同图、同题、相同留行路径为键复核整个原始结果字典，再判断重放。先导 240 次同输入对比含 48 次 Full，均相同，追加清单仍为 13 条。另用分层合成样本复算非退化区间。`d-replays` 只统计原作业的头内路径，跨头补充次数单列在发布凭据的 `cross_head.evidence`。
