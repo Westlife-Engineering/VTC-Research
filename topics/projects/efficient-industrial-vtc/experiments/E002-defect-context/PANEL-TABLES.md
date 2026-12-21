@@ -4,7 +4,7 @@
 
 ## 分批导出
 
-[分批程序](panel_release.py)从已核定的[干预聚合](EXHIBIT.md)和自动题同图结果复算。只读 CPU，输出目录每次新建。设计组使用 `design-export`、`design-joint`。复核组改为各自已登记的同源输入。移除与选模重叠的一整对时使用 `design-clean-export`，该项只输出预定敏感性所需的表。所有 SHA-256 均为命令中所指输入的已核定摘要。
+[分批程序](panel_release.py)从已核定的[干预聚合](EXHIBIT.md)和自动题同图结果复算。只读 CPU，输出目录每次新建。设计组使用 `design-export-v2`、`design-joint`。复核组改为各自已登记的同源输入。移除与选模重叠的一整对时使用 `design-clean-export`，该项只输出预定敏感性所需的表。所有 SHA-256 均为命令中所指输入的已核定摘要。
 
 ```bash
 source ../E003-real-iad-scorer/env.sh
@@ -12,7 +12,7 @@ cd "$E2"
 export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
 p="$IVT_RUNS/E002/analysis"
 taskset -c 110-112 "$PY" -B panel_release.py \
-  --tables "$p/design-export" --sha256 "$exhibit_sha" \
+  --tables "$p/design-export-v2" --sha256 "$exhibit_sha" \
   --joint "$p/design-joint" --joint-sha256 "$joint_evidence_sha" \
   --output "$p/design-tables"
 taskset -c 110-112 "$PY" -B panel_release.py \
@@ -42,7 +42,7 @@ taskset -c 110-112 "$PY" -B decision_tables.py \
   --prelock "$IVT_RUNS/E002/review-prelock.json" "$prelock_sha" \
   --design "$p/design-tables" "$design_tables_sha" --clean "$p/design-clean-tables" "$clean_tables_sha" \
   --clean-receipts "$p/design-disjoint" "$disjoint_sha" \
-  --design-primary "$p/design-maincheck" "$design_primary_sha" \
+  --design-primary "$p/design-maincheck-v2" "$design_primary_sha" \
   --review "$p/review-tables" "$review_tables_sha" --review-primary "$p/review-maincheck" "$review_primary_sha" \
   --controls "$control_file" "$control_sha" --output "$p/decisions"
 ```
@@ -62,7 +62,7 @@ export IVT_FONTS="$IVT_RUNS/provenance/plot-fonts"
 export MPLCONFIGDIR="$IVT_RUNS/tmp/plot-env"
 taskset -c 101-103 "$PY" -B panel_figures.py \
   --panel "$p/design-tables" "$design_tables_sha" \
-  --primary "$p/design-maincheck" "$design_primary_sha" \
+  --primary "$p/design-maincheck-v2" "$design_primary_sha" \
   --geometry "$p/design-geom" "$geometry_evidence_sha" \
   --fonts "$IVT_FONTS" --output "$p/design-figures"
 ```
@@ -84,3 +84,19 @@ taskset -c 101-103 "$PY" -B panel_figures.py \
 | `quick3-panel-figs-v3/sources.json` | `253729fdbd8445032ce6dd060db6af0daeb840d82fb021a8ea88591995a21963` |
 
 复核修正后的生产入口用合成 4 对删为 3 对、24 道题删为 18 道走通了 48 格读出。去重批次、校准、作业清单、分母、源收据或原表任何一处被改写时均拒绝。追加核对去重收据对应的 `receipts.py` 和三份效果分析程序与预锁一致。另见[选格缺题核验](SELECTION.md#可复算凭据)。改用 `quick3-geom-v2` 配合 `quick3-pr-v3` 和 `quick3-maincheck-v5` 画图，三图逐字节不变。`quick3-panel-figs-v4/sources.json` 摘要为 `f193b3d0562cd8f505db5d78c1ca33423dd2729d32683617a27effa005b1bc07`。
+
+## 设计组登记
+
+`local-measurement`　2026-12-21，gpu41。`p=$IVT_RUNS/E002/analysis`。按[受理作业逐题回读](EFFECTS.md#运行设计组与复核组分析)执行。四个模式效果、较严匹配、功效、去重分别落在 `design`、`design-tight-v2`、`design-power`、`design-disjoint`。E001 对照清单 `$IVT_RUNS/E001/scoring/design-v1-runs.txt`。较严匹配首版和剂量汇总的[更正记录](MATCHCHECK.md#全设计组缺题修正与独立回读)同时保留。
+
+| 相对 p 的文件 | SHA-256 | 入库结果 |
+|---|---|---|
+| `design-export-v2/manifest.json` | `b76c48597827d0b59c1ea593b7faa2bd14f2b2e1f4cde164acba4a3e84b7d2e4` | 全部范围与逐剂量详表留 gpu41 |
+| `design-clean-export/manifest.json` | `7605ae485f478e2ebbfd65f4e03b0313676f0c1a0b64178d19a437df960c01db` | 仅去重敏感性 |
+| `design-joint/evidence.json` | `16d7b8ce1b58a9f1a8cce28d4cdd5f17f3db9b959261c7f7ae147b5aff94a48b` | [两道自动题同图](results/design-panel/joint-01.csv) |
+| `design-tables/summary.json` | `4cea00a3b760fd302833ef89ff35463ae72db1f3d1eb778448f554eea63d6a3b` | [96 对实物](results/design-panel/summary.json) |
+| `design-clean-tables/summary.json` | `c89c2eac0316d3743db48805b4e0f7aa753c331a707b3130021a136d1fd42d72` | [95 对实物](results/design-disjoint/summary.json) |
+| `design-geom/evidence.json` | `ed611a15a457682fd6a50e9106c2a94d5d791a3b6e343b97fb9b93538df21ae3` | [选格与答案](results/design-geometry/evidence.json) |
+| `design-maincheck-v2/summary.json` | `d90477f65e06d983485977ddfd20909f34822a5c42ec01a49bc1b0a50a1f2ba1` | [主比较](results/design-primary/summary.json) |
+| `design-figures/sources.json` | `e31b6e3ad9faeeb3295dd9f7f240410e67c474ea1ca95cbae7c4131c5940072a` | [三张图](results/design-figures/sources.json) |
+| `design-cases/evidence.json` | `b5012731c42beeed64ef02c6eb4f39c3bcb2921fa2e42f56d3b1a184c02ecbae` | [预定哈希取例](results/design-cases/cases.md) |

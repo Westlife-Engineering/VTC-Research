@@ -12,7 +12,7 @@
   "artifacts": {
     "design": {"path": "/run/E002/real-design/summary.json", "sha256": "<design-summary-sha256>"},
     "selection": {"path": "/run/E002/analysis/design/evidence.json", "sha256": "<design-evidence-sha256>"},
-    "matchcheck": {"path": "/run/E002/analysis/design-tight/evidence.json", "sha256": "<matching-evidence-sha256>"},
+    "matchcheck": {"path": "/run/E002/analysis/design-tight-v2/evidence.json", "sha256": "<matching-evidence-sha256>"},
     "power": {"path": "/run/E002/analysis/design-power/evidence.json", "sha256": "<power-evidence-sha256>"},
     "timing_source": {"path": "/run/E001/scoring/wall-planning/summary.json", "sha256": "<design-timing-sha256>"},
     "timing_power": {"path": "/run/E001/scoring/time-power-v2/summary.json", "sha256": "<timing-power-sha256>"},
@@ -20,7 +20,7 @@
     "calibration": {"path": "/run/E002/calibration.json", "sha256": "<calibration-sha256>"},
     "criteria": {"path": "/src/E002-defect-context/review_hypotheses.json", "sha256": "<criteria-sha256>"},
     "decision_program": {"path": "/src/E002-defect-context/diagnostics/primary_summary.py", "sha256": "<code-sha256>"},
-    "primary_summary": {"path": "/run/E002/analysis/design-maincheck/summary.json", "sha256": "<deletion-and-background-sha256>"},
+    "primary_summary": {"path": "/run/E002/analysis/design-maincheck-v2/summary.json", "sha256": "<deletion-and-background-sha256>"},
     "joint_planning": {"path": "/run/E002/analysis/design-primary-power.json", "sha256": "<planning-sha256>"}
   },
   "selectors": ["uniform", "visionselector", "s0"],
@@ -84,8 +84,8 @@ export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1
 p="$IVT_RUNS/E002/analysis"
 taskset -c 108-110 "$PY" -B -m diagnostics.primary_summary \
   --effects "$p/design" --sha256 "$effects_sha" \
-  --match "$p/design-tight" --match-sha256 "$match_sha" \
-  --output "$p/design-maincheck"
+  --match "$p/design-tight-v2" --match-sha256 "$match_sha" \
+  --output "$p/design-maincheck-v2"
 ```
 
 `primary` 给出视角数、三种子编辑资格、缺题、可比数、稳定数、三种子平均的改对和改错数、主区间、稳定及较严匹配点值。改对和改错可为三分之一的倍数。效应为目标减匹配，原始单位 0–1。`primary-classes` 显示零、一和多件的来源，`primary-matching` 按实际交换量和其余编辑范围给出残差。`background-coverage` 列全 3 × 2 × 2 × 2 格，无共同对比、无完整读出和无稳定读出分别登记。定长合并行不再累加进各精确范围。`background-groups` 按同家族、起点、K、题型、实际范围、阶段对接两批，跨批取键的并集，缺行按缺测。初答与稳定完全相同时共用初答行，稳定数为零时不推断。分层范围未在两批同时出现时不判断重复。
@@ -115,3 +115,19 @@ taskset -c 108-110 "$PY" -B -m diagnostics.primary_summary \
 `estimate`　若每个学习起点和预算的真实定位准确率均下降 5 个百分点，按本次设计组的经验分布模拟，每类 4 件可见时，单批四个区间都支持方向的频率为 9.0%（模拟误差区间 6.1%–13.1%）。每类 32 件为 81.6%（76.4%–85.9%）。该假设下当前规模对小效应把握不足。保持已有的每类最多 4 对封存复核安排，按实物独立检验同规模的方向，保留缺项和未确定。扩样曲线复用了有限实物，不能定出正式验收规模。[联合模拟](results/review-lock/design-primary-power.json) · [E001 时延先决材料](../E001-lightweight-routing/LATENCY-POWER.md) · [绘图入口](PLANNING-FIGURE.md)
 
 ![四个主定位比较在给定效应下的单批支持频率与按类候选实物数。](results/review-lock/e002-primary-planning.png)
+
+## 复核名册与实物隔离
+
+`local-measurement`　北京时间 08:21，从 GitHub 读回 `f4677bba1064a4820370a8375d83842402d67054` 和[预锁文件](results/review-lock/prelock.json)，核对来源及 SHA-256，在 gpu41 执行一次 `sample`（CPU 89–91）。[复核名册摘要](results/review-roster/summary.json) SHA-256 为 `9dbe8317b4b1eea71c4d199a172cf20119df60de2c16a4d44a6dbe315c94d0ad`，原件在 `$IVT_RUNS/E002/real-review/summary.json`。24 个训练品类每类可见、正常各 4 件，共 96 对，缺额 0。二元 192 题、类型 192 题、象限 182 题，另有 10 件无唯一象限真值。纯文本 566 题、换图 556 题、重排 374 题，合计 1,496 个对照请求。换图少 10 题的原因是配对另一侧没有定位真值。
+
+[实物隔离复算](check_rosters.py)按实际训练和验证缓存清单、原材料目录及三套评估清单逐项交叉核对。复核组与 4,096 个训练视角、512 个验证视角、240 张正常校准图和 192 张设计图的视角 ID、实物连通组、实物 ID、源文件 SHA-256、解码 RGB SHA-256 交集全为空。训练品类相同。验证与设计间已知的一个正常实物重合是不同视角，设计组另报去掉整对后的读数。复核图像逐张解码核验；48 个分片各含两对、不拆分配对。结果见[重叠计数](results/review-roster/review-rosters-v2.json)，SHA-256 为 `cd61f576230a844a8b40994be362339887c5c1e532849080b9fc7059ca39c504`。
+
+```bash
+source ../E003-real-iad-scorer/env.sh
+cd "$E2"
+CUDA_VISIBLE_DEVICES='' taskset -c 93-94 "$PY" -B check_rosters.py \
+    --review 9dbe8317b4b1eea71c4d199a172cf20119df60de2c16a4d44a6dbe315c94d0ad \
+    --prelock 9848cbaf2798d15b127c9b45c99a9883f63ac2bb85f8a534ca2522e8043b2e3c \
+    --calibration 3ab65ab2c575d1b63607988017c2f3abe38bbd43bd711b6010fcbcd054097146 \
+    | cmp - results/review-roster/review-rosters-v2.json
+```

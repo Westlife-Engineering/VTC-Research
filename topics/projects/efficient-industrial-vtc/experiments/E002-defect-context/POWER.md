@@ -119,3 +119,11 @@ taskset -c 90-92 "$PY" -B -m diagnostics.power_primary \
 ```
 
 `power_sha` 取全设计组功效证据登记值。先导复算将上面的输入依次替换为 `design-quick.runs`、同一 E001 清单和 `quick3-power/evidence.json`（`7f7e7d01be475c10032513c57b25528bc7c18fcd71550e4f690170d3492728bf`），指定 `--scope quick`，输出 `quick3-primary-v2.json`（`fb5a14e69b031db8308619ef717fb40e5d4d3fb29aa0d1d4bffa8bae18f7c76b`）。先导每类仅一件可见图，四格均无可用区间。独立合成检查另用 48 件、12 类、四格资格不同的夹具，四格联合与嵌入六列的逐项边际相符。
+
+## 实际设计组的可比范围与独立核验
+
+`estimate`　gpu41 全设计组以 [47 份原作业](results/receipts/design-power/evidence.json)按冻结的四格列序重建资格。VisionSelector 192/72 与逐格 S0 192/72 可比数为 78、63、86、78，四格共同有 58 件。每格保留自身合格分母，重抽针对共同实物名册，每个抽中的个体同时影响所有合格的列。将四列单独通过概率相乘会丢掉相关性。
+
+独立复算从原始 758 份压缩记录重建资格与严格初答。假设真实差均为 −5 个百分点，原配额 256 次中四列各有 74、74、108、156 次支持负向，全部同向 23 次。每类 32 件时对应 244、218、252、256 次，全部同向 209 次。两组边际和合取均与[原始推演](results/review-lock/design-primary-power.json)一致。[图表与结论边界](REVIEW.md#2026-12-21-揭封前登记)
+
+[设计组摘要](results/design-power/summary.json)同时列出各项源表的字节数及散列。[操作比较](results/design-power/comparisons.csv)、[现有分母](results/design-power/observed.csv)、[联合](results/design-power/joint.csv)和[题型配额](results/design-power/question_quotas.csv)入库。逐个假设和规模的其余七个 CSV 在 `$IVT_RUNS/E002/analysis/design-power-export`。原始功效收据为 `9e079bad54da5e351a2ad63cf96ef929eaa0b7641215cbc6635bdb3751b81338`，导出摘要为 `2c215e29375be43799b0c2396ef0a6d1ffbc8958b5385ad341fccc60695468a4`。
