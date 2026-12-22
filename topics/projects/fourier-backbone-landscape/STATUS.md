@@ -6,10 +6,12 @@ execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
 updated: "2026-12-22"
 title: "Fourier 压缩主干全景"
-next_step: "审阅 E009 两库配对结果，决定是否用独立产品批次复核。E008 长训继续暂缓。"
+next_step: "按 E009 计划补测 MMAD 三任务 11 配置。E008 长训继续暂缓。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
+
+**2026-12-22 · 当前安排** [E009 补充计划](experiments/E009-industrial-ad/PLAN.md) 仅覆盖 MMAD 异常判别、缺陷分类和定位。11 个配置待执行，先前两库阶段已经结束。
 
 **当前处置 · 2026-12-22** [E009 已完成](experiments/E009-industrial-ad/REPORT.md)。同为 256 行，VisA 上 P61 相对 Fourier 微小检出净增 81 张、误报多 7 张。MVTec AD 净增 10 张、误报多 2 张，微小召回差区间跨零。待决定是否另取独立批次复核。E008 长训继续暂缓。
 

@@ -2,9 +2,9 @@
 experiment_id: E009
 topic_id: fourier-backbone-landscape
 title: Qwen2.5-VL-3B 工业异常检测与 256 token 压缩
-stage: Tier 3 单轮完成，bounded-repro-verified
+stage: 两库单图已完成，MMAD 补测待执行
 finding: "VisA 上 P61 比 Fourier 净多检出 81 张微小缺陷，误报多 7 张。MVTec AD 的微小召回差区间跨零。"
-next_step: 审阅配对证据，决定是否在独立批次复核
+next_step: 按 PLAN.md 补测 MMAD 三任务 11 配置，尚未运行
 ---
 
 # Qwen2.5-VL-3B 工业异常检测与 256 token 压缩
