@@ -1,0 +1,925 @@
+{
+  "acceptance": {
+    "bank": 844,
+    "calibration_scores": 59040,
+    "diagnostics": 13727,
+    "forecasts_missing": 0,
+    "intervals": 5520,
+    "main_rows": 12,
+    "max_abs_error_pp": {
+      "fpr_pct": 8.881784197001252e-16,
+      "macro_ap_pct": 4.263256414560601e-14,
+      "macro_auroc_pct": 4.263256414560601e-14,
+      "recall_at_5fpr_pct": 1.4210854715202004e-14,
+      "recall_pct": 7.105427357601002e-15,
+      "tiny_recall_at_5fpr_pct": 1.4210854715202004e-14,
+      "tiny_recall_pct": 7.105427357601002e-15
+    },
+    "paired_order": true,
+    "partial_intervals": 83,
+    "product_methods": 162,
+    "smoke": 4,
+    "test_scores": 23322
+  },
+  "artifact_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2",
+  "attempts": [
+    {
+      "detail": "test_routing.py not yet available",
+      "log": "check-1.log",
+      "stage": "check-1",
+      "status": "failed"
+    },
+    {
+      "log": "smoke-1.log",
+      "source": "preflight-serial",
+      "stage": "serial smoke",
+      "status": "passed"
+    },
+    {
+      "comparison": "preflight.json",
+      "log": "smoke-2.log",
+      "stage": "partitioned smoke",
+      "status": "passed"
+    },
+    {
+      "detail": "user authorized expansion, kept 13817 scores",
+      "log": "evaluate.log",
+      "outputs": "initial-four",
+      "stage": "four GPUs",
+      "status": "incomplete"
+    },
+    {
+      "log": "expanded.log",
+      "placement": "*/{cal,test}/shards.json",
+      "stage": "expanded pool",
+      "status": "passed"
+    }
+  ],
+  "command": [
+    "python run.py --phase check --config resolved.json",
+    "python run.py --phase smoke --config resolved.json",
+    "python preflight.py",
+    "python run.py --phase evaluate --config resolved.json",
+    "python -u parallel.py",
+    "bash score.sh"
+  ],
+  "config_hash": "afd3d00d30627dc9d4000e8eb7f4eddfb836d1fbc329a02edf2dfb47c481bcfe",
+  "dataset_revision": {
+    "MVTec": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+    "VisA": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362"
+  },
+  "environment": {
+    "analysis": "analysis-freeze.txt",
+    "expert": "expert-freeze.txt",
+    "inference": "pip-freeze.txt",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140 + S2Prune.diff"
+  },
+  "evaluator_revision": "E009 analysis.py + E006 stats_bootstrap6.py at base, SHA256 dcae1e0a59efa0284cf83c82b463243f0d95c42f699f5f9ca5943986a4ccb5a4",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "84bd85e34c4f5112056c2bcc73055482183ba39338dce88af7d091d1c519fabc",
+      "size_bytes": 31150283,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/decisions.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "b14d96995669557038cb2bff9ffa473922b3095d94d1f3bbe737f40e39cd0a29",
+      "size_bytes": 253,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/expanded.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "35841201aae48efe3ec78b8d3cc564134c1db94790e413e64c86fa5537ea1d31",
+      "size_bytes": 443,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/independent-check.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "5772ce998149fc75f2573c3f6ed3b2b68d975c1dce675f706d8cc6e8fbedec10",
+      "size_bytes": 62128032,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/joined.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "afd3d00d30627dc9d4000e8eb7f4eddfb836d1fbc329a02edf2dfb47c481bcfe",
+      "size_bytes": 4016,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/resolved.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b3403e19de8b472c1dcb186b93bd107830834c7e5e80bba42ead2c9db650df18",
+      "size_bytes": 13600591,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/samples.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "79720ae5f5d1e0e9a539d6a10a5271fd6faec3e0862e7f8c54907b1db4224b3d",
+      "size_bytes": 1013,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/source.sha256"
+    }
+  ],
+  "evidence_bytes": 3579746223,
+  "experiment_id": "E009",
+  "git_commit": "4abc7300ab36e9f0c161b59f9b2d28ed59b04982",
+  "gpu_hours": 5.465182652539677,
+  "hardware": "gpu41 RTX 3090 24 GiB, 4 then up to 8 independent BF16 SDPA workers",
+  "inventory_sha256": "707c1554a7d4df92725782821b31f6f30cfce22d463941c3cfe92c5e049f8558",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "Vanilla",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 72.98677942794279
+    },
+    {
+      "arm": "Vanilla",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 77.64454815499938
+    },
+    {
+      "arm": "Vanilla",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 24.792243767313018
+    },
+    {
+      "arm": "Vanilla",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 33.75
+    },
+    {
+      "arm": "Vanilla",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 3.8461538461538463
+    },
+    {
+      "arm": "Vanilla",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 36.56756854256854
+    },
+    {
+      "arm": "Vanilla",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 28.99353647276085
+    },
+    {
+      "arm": "Fourier",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 71.62247662266226
+    },
+    {
+      "arm": "Fourier",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 77.37052559088691
+    },
+    {
+      "arm": "Fourier",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 23.407202216066484
+    },
+    {
+      "arm": "Fourier",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 31.0
+    },
+    {
+      "arm": "Fourier",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 3.8461538461538463
+    },
+    {
+      "arm": "Fourier",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 37.186210317460315
+    },
+    {
+      "arm": "Fourier",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 29.371454953172403
+    },
+    {
+      "arm": "DivPrune",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 70.71601485148516
+    },
+    {
+      "arm": "DivPrune",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 74.8158843027106
+    },
+    {
+      "arm": "DivPrune",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 22.85318559556787
+    },
+    {
+      "arm": "DivPrune",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 31.416666666666664
+    },
+    {
+      "arm": "DivPrune",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 4.677754677754678
+    },
+    {
+      "arm": "DivPrune",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 33.22754629629629
+    },
+    {
+      "arm": "DivPrune",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 26.051092643890428
+    },
+    {
+      "arm": "AP",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 72.41080720572057
+    },
+    {
+      "arm": "AP",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 77.42196775672544
+    },
+    {
+      "arm": "AP",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 25.90027700831025
+    },
+    {
+      "arm": "AP",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 34.333333333333336
+    },
+    {
+      "arm": "AP",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 3.5343035343035343
+    },
+    {
+      "arm": "AP",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 38.8874007936508
+    },
+    {
+      "arm": "AP",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 31.456437145495315
+    },
+    {
+      "arm": "DINO",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 73.34185506050605
+    },
+    {
+      "arm": "DINO",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 78.26329503037633
+    },
+    {
+      "arm": "DINO",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 28.254847645429365
+    },
+    {
+      "arm": "DINO",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 35.41666666666667
+    },
+    {
+      "arm": "DINO",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 3.7422037422037424
+    },
+    {
+      "arm": "DINO",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 39.620221560846566
+    },
+    {
+      "arm": "DINO",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 32.45677241348986
+    },
+    {
+      "arm": "P61",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 77.77737623762376
+    },
+    {
+      "arm": "P61",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 81.51267605954916
+    },
+    {
+      "arm": "P61",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 34.62603878116344
+    },
+    {
+      "arm": "P61",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 41.91666666666667
+    },
+    {
+      "arm": "P61",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 4.5738045738045745
+    },
+    {
+      "arm": "P61",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 42.44525462962963
+    },
+    {
+      "arm": "P61",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "VisA",
+      "unit": "percent",
+      "value": 34.62988611880579
+    },
+    {
+      "arm": "Vanilla",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 80.62397415856668
+    },
+    {
+      "arm": "Vanilla",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 90.64154413139669
+    },
+    {
+      "arm": "Vanilla",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 48.78048780487805
+    },
+    {
+      "arm": "Vanilla",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 47.2972972972973
+    },
+    {
+      "arm": "Vanilla",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 4.282655246252676
+    },
+    {
+      "arm": "Vanilla",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 53.77484101748807
+    },
+    {
+      "arm": "Vanilla",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 55.74525745257453
+    },
+    {
+      "arm": "Fourier",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 81.06172905438366
+    },
+    {
+      "arm": "Fourier",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 91.16399987023401
+    },
+    {
+      "arm": "Fourier",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 48.78048780487805
+    },
+    {
+      "arm": "Fourier",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 48.092209856915744
+    },
+    {
+      "arm": "Fourier",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 4.282655246252676
+    },
+    {
+      "arm": "Fourier",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 52.978934817170106
+    },
+    {
+      "arm": "Fourier",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 51.768292682926834
+    },
+    {
+      "arm": "DivPrune",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 78.13476837807222
+    },
+    {
+      "arm": "DivPrune",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 88.90692084993279
+    },
+    {
+      "arm": "DivPrune",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 46.34146341463415
+    },
+    {
+      "arm": "DivPrune",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 43.24324324324324
+    },
+    {
+      "arm": "DivPrune",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 3.640256959314775
+    },
+    {
+      "arm": "DivPrune",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 51.19437504731623
+    },
+    {
+      "arm": "DivPrune",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 56.71544715447153
+    },
+    {
+      "arm": "AP",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 78.70977185051319
+    },
+    {
+      "arm": "AP",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 89.57227015354049
+    },
+    {
+      "arm": "AP",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 45.52845528455284
+    },
+    {
+      "arm": "AP",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 44.753577106518286
+    },
+    {
+      "arm": "AP",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 5.139186295503212
+    },
+    {
+      "arm": "AP",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 50.019276629570754
+    },
+    {
+      "arm": "AP",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 52.73170731707317
+    },
+    {
+      "arm": "DINO",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 79.19599296822075
+    },
+    {
+      "arm": "DINO",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 89.86304472227712
+    },
+    {
+      "arm": "DINO",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 48.78048780487805
+    },
+    {
+      "arm": "DINO",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 46.10492845786963
+    },
+    {
+      "arm": "DINO",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 3.640256959314775
+    },
+    {
+      "arm": "DINO",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 51.72098569157393
+    },
+    {
+      "arm": "DINO",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 53.2520325203252
+    },
+    {
+      "arm": "P61",
+      "name": "macro_auroc_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 81.82970173336537
+    },
+    {
+      "arm": "P61",
+      "name": "macro_ap_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 90.77045378806054
+    },
+    {
+      "arm": "P61",
+      "name": "tiny_recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 56.91056910569105
+    },
+    {
+      "arm": "P61",
+      "name": "recall_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 48.48966613672496
+    },
+    {
+      "arm": "P61",
+      "name": "fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 4.710920770877944
+    },
+    {
+      "arm": "P61",
+      "name": "recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 55.08346581875993
+    },
+    {
+      "arm": "P61",
+      "name": "tiny_recall_at_5fpr_pct",
+      "source": "results/main_results.csv",
+      "split": "test",
+      "task": "MVTec",
+      "unit": "percent",
+      "value": 61.764227642276424
+    }
+  ],
+  "model_revision": {
+    "compressor": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+    "dino": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "fourier": "efa34af7f4a8a63503d700e5e8595235960f8a67",
+    "vanilla": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+  },
+  "parent_run_ids": [],
+  "resources": {
+    "basis": "worker windows incl both smoke checks, initial four use dispatch window",
+    "elapsed_including_preflight_s": 3227.8559789657593,
+    "execution_to_score_s": 3876.1608695983887,
+    "peak_gpus": 8,
+    "prefix_peak_missing": 4,
+    "process_gpu_hours": 5.465182652539677,
+    "quality_wall_s": 3047.1942105293274
+  },
+  "run_id": "20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2",
+  "samples": "resolved.json / datasets, samples.jsonl",
+  "snapshot_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2/source",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/main_results.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/evidence_inventory.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/devices.csv"
+  ],
+  "split": [
+    "bank",
+    "cal",
+    "test"
+  ],
+  "status": "passed",
+  "working_tree_hash": "79720ae5f5d1e0e9a539d6a10a5271fd6faec3e0862e7f8c54907b1db4224b3d"
+}

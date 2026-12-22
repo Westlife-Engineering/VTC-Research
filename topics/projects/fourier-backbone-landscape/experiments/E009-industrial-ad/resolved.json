@@ -1,0 +1,106 @@
+{
+  "run_id": "20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2",
+  "root": "/home/zengzx/vtc-runs/fourier-industrial-ad/E009/20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2",
+  "base": "4abc7300ab36e9f0c161b59f9b2d28ed59b04982",
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "host": "gpu41",
+  "round": 1,
+  "start": "2026-12-22T14:03:06+08:00",
+  "hard_seconds": 21600,
+  "check_seconds": 10800,
+  "disk_gib": 30,
+  "methods": [
+    "Vanilla",
+    "Fourier",
+    "DivPrune",
+    "AP",
+    "DINO",
+    "P61"
+  ],
+  "keep": 256,
+  "ratio": "2/3",
+  "seed": 42,
+  "replicates": 2000,
+  "prompt": "Does this image show a defective product or surface? Answer yes or no only.",
+  "transform": "RGB direct PIL bicubic 672x672",
+  "precision": "BF16",
+  "attention": "sdpa",
+  "batch": 1,
+  "scorer": "FP32 log_softmax first answer Yes - No (Python floats)",
+  "answer_ids": [
+    9454,
+    2753
+  ],
+  "alarm": "score > sorted(cal)[ceil(.95*n)-1] per product & arm",
+  "vanilla": "/home/zengzx/vtc-assets/models-by-rev/Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b8",
+  "fourier": "/home/zengzx/vtc-assets/models-by-rev/whyisverysmart/Fourier-Qwen2.5-VL-3B-0.67@efa34af7f4a8",
+  "upstream": "/home/zengzx/vtc-envs/e007-train/lib/python3.10/site-packages",
+  "bare": "/home/zengzx/vtc-runs/fourier-llava/bootstrap-20261203T220955-TGO8hR/sources/Fourier-Compressor.git",
+  "revisions": {
+    "vanilla": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "fourier": "efa34af7f4a8a63503d700e5e8595235960f8a67",
+    "compressor": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+    "dino": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "model_lock": "0891b0b28432285fc9a8661585ae45c4032bcf6554889204f0a00ea9d87d6e36",
+  "data_lock": "bff4c6217e488ce30c491f58a0f8d4233f4acc5d863db6be9bb84c0ca38d7589",
+  "manifest_root": "/home/zengzx/VTC-Research-routing-E006/.tmp/e006/inputs",
+  "datasets": {
+    "VisA": {
+      "roles": {
+        "bank": {
+          "n": 384,
+          "identity": "404b35bbd450e10718a6e0385c62f902d70c920e52196b20c5fc91a858effa6e",
+          "ids": "9d69ad7732428d2aa1387e890cfbfd4eefd45ecf241b1cae79aefd91ac363d2c"
+        },
+        "cal": {
+          "n": 6932,
+          "identity": "f9e782789e8440ac3223224e0f61ff55c34d87678fa1074da996bbfdb6accb73",
+          "ids": "f46f75b7f540231d581fc38d28379673d981583464353d12ffb9325abe7de905"
+        },
+        "test": {
+          "n": 2162,
+          "identity": "132b903d7e5ea09fcce33ba44a6cd965f2d589d3a04b044cd075c939d35e158d",
+          "ids": "47b3a98b5a33a5112a97cafa447dc861df731708abfe8d3460244a9a713b7f81"
+        }
+      },
+      "revision": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+      "manifest": "c72db38084ed806c8ee38dfb81ecbc33401b404eb14e4c6149ac3d958ccbc6fb",
+      "smoke": [
+        "VisA/candle/Data/Images/Normal/0852.JPG",
+        "VisA/candle/Data/Images/Normal/0189.JPG"
+      ]
+    },
+    "MVTec": {
+      "roles": {
+        "bank": {
+          "n": 460,
+          "identity": "679923f14cd0f7e0e4cf9344bfa373a819966a97a02f8dc47fa4b4516ed0bd82",
+          "ids": "7ae073433959e719a38b96ec1853e2b8448b5ac1ac343595c1aa479c27a11ef3"
+        },
+        "cal": {
+          "n": 2908,
+          "identity": "0e36834177be4366d8f699ccec8bce70c851cb4a05836de2894c6433417721d2",
+          "ids": "015bf76f3fee7cfb737b2840e6c324603add8756580b1a357b11e044b2012c92"
+        },
+        "test": {
+          "n": 1725,
+          "identity": "e86153983726f4fac377029fede407abb86d336d33f14de940be0838b44cc007",
+          "ids": "a28d885218546b89ded081c3c4c888ae845492207e841ccb5fe04bc095f5d55e"
+        }
+      },
+      "revision": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+      "manifest": "1605f0855db70dfb482e4a6722b004947c342ef8a5b39f0acac260e9df605e23",
+      "smoke": [
+        "MVTec/bottle/train/good/131.png",
+        "MVTec/bottle/train/good/145.png"
+      ]
+    }
+  },
+  "analysis": "/home/zengzx/VTC-Research-routing/.tmp/ivr/analysis/bin/python"
+}

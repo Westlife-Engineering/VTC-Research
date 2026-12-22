@@ -1,17 +1,17 @@
 ---
 topic_id: "fourier-backbone-landscape"
 category: "project"
-status: "active"
+status: "pending"
 execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
 updated: "2026-12-22"
 title: "Fourier 压缩主干全景"
-next_step: "按 E009 计划适配 3B 和 256 行预算，E008 长训继续暂缓。"
+next_step: "审阅 E009 两库配对结果，决定是否用独立产品批次复核。E008 长训继续暂缓。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
 
-**当前处置 · 2026-12-22** [E009 计划](experiments/E009-industrial-ad/PLAN.md) 已确认。仅 VisA 与 MVTec AD，Vanilla 576 行与五种 256 行配置。未启动计算。E008 长训继续暂缓。
+**当前处置 · 2026-12-22** [E009 已完成](experiments/E009-industrial-ad/REPORT.md)。同为 256 行，VisA 上 P61 相对 Fourier 微小检出净增 81 张、误报多 7 张。MVTec AD 净增 10 张、误报多 2 张，微小召回差区间跨零。待决定是否另取独立批次复核。E008 长训继续暂缓。
 
 **历史诊断** 研究者于 2026-12-06 结束本轮诊断。正式报告的主表采用原版方法，RefCOCO 依标准 UNC val 及原图坐标评分。位置映射、A1 和 ScienceQA 裁剪变体单独记录。
 
