@@ -2,6 +2,7 @@
 
 截至 2026-12-22 · 以下为本机实测（`local-measurement`）。
 
+- **正常参考对异常判别和定位的影响不同。** MMAD 四来源三任务中，Fourier 加入完整参考后判别提高 1.43 个百分点，定位下降 2.57 个百分点。参考也压到 256 行后，相对完整参考的均分差为 +1.27 [0.80, 1.70] 个百分点。双图 Fourier 512 行与单图 Vanilla 576 行的均分差为 −0.12 [−0.82, 0.57]，图数、权重与视觉计算均不同。锁定版 MMAD 官方重评分和 E001 主解析在全部 196,493 条作答上一致。[E009 MMAD 三任务](experiments/E009-industrial-ad/MMAD-REPORT.md)
 - **工业微小缺陷的总检出数会掩盖逐图变化。** Qwen2.5-VL-3B 在 672² 上从 Vanilla 576 行换成官方 Fourier 256 行，VisA 微小组丢失 72 张、救回 62 张，MVTec AD 丢失与救回各 11 张。两库误报数均与各自 Vanilla 相同。相同 256 行的 P61 在 VisA 比 Fourier 多检出 81/722，误报多 7/962。MVTec AD 的微小召回差区间跨零。两库均为既有测试集，Fourier 微调和 P61 正常库同时影响比较。[E009 主表、配对区间与频域诊断](experiments/E009-industrial-ad/REPORT.md)
 - **Fourier 压缩对读字和定位的影响不同。** Qwen2.5-VL-3B 和 LLaVA-1.5-7B 压缩后的 DocVQA 得分都下降。LLaVA 从 576 压到 144 个视觉 token，DocVQA ANLS 从 21.45 降到 17.39，同一对模型在标准 RefCOCO UNC val 的定位准确率却从 74.64% 升到 80.09%。[Qwen 配对结果](experiments/E001-qwen-fourier-reproduction/STAGE-2A-REPORT.md) · [LLaVA 原版对照](experiments/E003-llava-baseline-comparison/DIAGNOSTICS-REPORT-GPU39.md)
 - **LLaVA 13B 复现了 F144 在场景文字问答的下降，异形文字的增益收至持平。** 576→144 时，场景问答在 7B 和 13B 均下降 8.0 pp（各净少答对 16/200 题），异形文字从 7B 的 +4.0 pp（净增 2/50 题）收至 13B 的 0.0 pp（1 道变对、1 道变错）。13B 原版异形文字为 42/50，距满分 8 题。单题即 2 pp。范围限于这两套官方发布系统和所测题类。[7B / 13B 对比表](experiments/E002-llava-fourier-budget-sweep/REPORT.md#7b--13b-质量对照) · [逐题证据与代表例](experiments/E006-llava-13b-ocrbench/REPORT.md)
