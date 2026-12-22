@@ -1,17 +1,19 @@
 ---
 topic_id: "fourier-backbone-landscape"
 category: "project"
-status: "pending"
+status: "active"
 execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
-updated: "2026-12-22"
+updated: "2026-12-23"
 title: "Fourier 压缩主干全景"
-next_step: "审阅 E009 七任务中的参考图收益、定位损失和覆盖关联。E008 长训继续暂缓。"
+next_step: "E010 环境已准备，等待启动授权。E008 长训继续暂缓。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
 
-**2026-12-22 · 当前处置** [E009 MMAD 七任务完成](experiments/E009-industrial-ad/MMAD7-REPORT.md)。11 组各 39,670 题，原三项预测全部复用。Fourier 双图各 256 行得 68.35%，比完整参考高 0.65 个百分点。相对无参考描述提高 3.45、定位下降 1.46 个百分点。缺陷选格覆盖与作答存在任务差异，频域诊断尚不能解释参考压缩的收益。
+**2026-12-23 · 当前处置** [E010 五频带定位计划](experiments/E010-defect-frequency-localization/PLAN.md) 已确认。gpu41 权重与数据已核验，实验未运行。缺陷面积分组留待后续。
+
+**2026-12-22 · E009** [E009 MMAD 七任务完成](experiments/E009-industrial-ad/MMAD7-REPORT.md)。11 组各 39,670 题，原三项预测全部复用。Fourier 双图各 256 行得 68.35%，比完整参考高 0.65 个百分点。相对无参考描述提高 3.45、定位下降 1.46 个百分点。缺陷选格覆盖与作答存在任务差异，频域诊断尚不能解释参考压缩的收益。
 
 **前轮 · 2026-12-22** [E009 MMAD 补测和官方重评分已完成](experiments/E009-industrial-ad/MMAD-REPORT.md)。11 组各 17,863 题，官方与 E001 主解析逐题一致。Fourier 压缩参考图后三任务均分提高 1.27 个百分点，双图 512 行与单图 Vanilla 576 行的均分差区间跨零。待审阅判别收益与定位损失。
 
