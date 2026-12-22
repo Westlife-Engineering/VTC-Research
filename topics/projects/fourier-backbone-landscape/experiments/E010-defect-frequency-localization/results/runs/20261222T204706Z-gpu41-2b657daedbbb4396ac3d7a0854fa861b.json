@@ -1,0 +1,583 @@
+{
+  "acceptance": {
+    "area_groups": false,
+    "auc_ap_sklearn_checks": 540420,
+    "bootstrap": 2000,
+    "exclusions": {
+      "all positive": 15,
+      "empty mask": 34
+    },
+    "execution_milestone": "small-scale-eval-done",
+    "gpu_empty_verified": true,
+    "groups": 17159,
+    "images": 54042,
+    "latest_run": "passed",
+    "product_rows": 420,
+    "recorded_zero_exit_codes": 2,
+    "response_maps": 540420,
+    "seed": 42,
+    "shards": 6758,
+    "unrecorded_exit_codes": 6,
+    "worker_complete": 8
+  },
+  "artifact_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/",
+  "attempts": [
+    {
+      "log": "logs/initial_busy.log",
+      "stage": "idle check",
+      "status": "busy, zero dispatch"
+    },
+    {
+      "log": "logs/coord.log",
+      "note": "Removed standby on request mid-run. Only 2 exit codes in coordinator log. All eight worker logs have completion markers. Verified all shards and IDs.",
+      "stage": "smoke and full inference",
+      "status": "passed",
+      "workers": "logs/gpu*.log"
+    }
+  ],
+  "command": [
+    "source ~/vtc-envs/e010/env.sh && export R=/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 BASE=/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T203609Z-gpu41-8efcbf21927445c6a0660e8610d5d7a7",
+    "bash \"$R/launch.sh\" (tmux e010_idle, started before preparation)",
+    "\"$E010_ANALYSIS\" -u \"$R/src/extension.py\"",
+    "touch \"$R/go\"",
+    "bash run_extra.sh --follow (tmux e010_analysis)",
+    "cd \"$R/analysis\" && PYTHONPATH=\"$R/src\" \"$E010_ANALYSIS\" \"$R/replot/plot.py\""
+  ],
+  "config_hash": "4cb81a5e5a0baebfc23bb3d2d8cf86a0fcd125f2ca7732e13c7c593ae209db3d",
+  "dataset_revision": {
+    "images": {
+      "GoodsAD": 1659,
+      "KSDD2": 110,
+      "MVTec-LOCO": 979,
+      "Real-IAD": 51294
+    },
+    "samples": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/inputs.json",
+    "sha256": "d6cba08d8f962f805facfb1a99e15ad29ed3e020e68048e90d6b07554f05d069",
+    "source": "archives.sha256, original pixel masks only",
+    "split": "test anomalies with both positive and negative cells"
+  },
+  "environment": "Python 3.10.18, PyTorch 2.4.1+cu121, Transformers 4.49.0, FP32 eager no TF32, encoder.freeze and analysis.freeze",
+  "evaluator_revision": "sha256:fd707b3bfb613413b4e52a41d384ce9cc92a5e5cbad48cf7e0b99ca3a83f9d32 / sklearn 1.7.2, bootstrap f2e1ccd43b169605865c5a10ca3d48b53bd2255e827701d38c4c82a195234192",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "4cb81a5e5a0baebfc23bb3d2d8cf86a0fcd125f2ca7732e13c7c593ae209db3d",
+      "size_bytes": 2150,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/config.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "d6cba08d8f962f805facfb1a99e15ad29ed3e020e68048e90d6b07554f05d069",
+      "size_bytes": 36703559,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/inputs.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "6e973c67b5f228d2c86650feb1bb33ea42fb72cec7569da67ac558fd0a2b693a",
+      "size_bytes": 50367644,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/gt.npz"
+    },
+    {
+      "retention": "key",
+      "sha256": "740e402625ac8cc00bc4912fabd40c953ec10fa0ab687dc1642536f7e61621b5",
+      "size_bytes": 38940,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/invalid.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "41e14fd739277a44d013a6c5af2677a0cf1cb633fd0c92b4646c98420264aec3",
+      "size_bytes": 114244024,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/scores.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "b99e2ed78dc3cc96618555b98da0143523fea6f379a97ec18872f12c5465c8c7",
+      "size_bytes": 1537,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/src.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "43c2a651c2a11203edfaa8b08d43767e667f9b8c17a0d906a556ea89285fd238",
+      "size_bytes": 898814,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/output.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "586a9f5eada78e808302a820ca3f16d96248f113f8e111e90d03763ca0e7807b",
+      "size_bytes": 1569,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/logs.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+      "size_bytes": 1090,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/encoder.freeze"
+    },
+    {
+      "retention": "key",
+      "sha256": "a003d03a12922684069c4d4d45cdebef33e1abc75c6b302ac17606ca51bd7bd6",
+      "size_bytes": 532,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/analysis.freeze"
+    },
+    {
+      "retention": "key",
+      "sha256": "53b44bfbce0405dc617df00b97fb52f693ced8bac6be0ff13166c383b6514080",
+      "size_bytes": 640,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/cards.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "8d01a63a6fa29213759a1d0a775d00a5faff3272d5cd97b38795c7876c8129ba",
+      "size_bytes": 97187,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/draws-KSDD2.npz"
+    },
+    {
+      "retention": "key",
+      "sha256": "cdf8a61915775e55904fde97c7f9b0268534c0db13536cd02e186b280c759640",
+      "size_bytes": 982644,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/draws-GoodsAD.npz"
+    },
+    {
+      "retention": "key",
+      "sha256": "aeabb9763daa2390048205bb8b320872290338a35352b6cc058c6b3e7c947322",
+      "size_bytes": 860008,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/draws-MVTec-LOCO.npz"
+    },
+    {
+      "retention": "key",
+      "sha256": "933465f7616282d1e641c92abb5216a787c2fbfe231023b3f4614f380ce97d22",
+      "size_bytes": 23900668,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/draws-Real-IAD.npz"
+    },
+    {
+      "retention": "key",
+      "sha256": "7f55b3adb63a556f8e51d25ecc9fe3a0eae82d145cbc7137d8cd1253c8f96859",
+      "size_bytes": 3416,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/archives.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "f7f6ce23dcd1227232be6ed544750e82ab70fdecb9eaff5469584a9c5ef7f1c3",
+      "size_bytes": 488,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/before.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "dd9ed745a65c8674340afbb8c4d2de3cefc5e13373674f917e741204b7d90244",
+      "size_bytes": 472,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/standby.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "d367d82e729cfd04bd43214d8a7a77558a56371d55a83f13706e91837a764b85",
+      "size_bytes": 480,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/worker_only.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/after.csv"
+    }
+  ],
+  "experiment_id": "E010",
+  "git_commit": "2f4193cd78230fb3db008db7806c095e3bf59d22",
+  "gpu_hours": 1.2551092,
+  "gpu_hours_scope": "sum from start to worker complete, excluding teardown; inclusive variant starts at standby",
+  "hardware": "gpu41, 8 x RTX 3090 24 GiB, driver 620.70.06, cards.csv, rank to UUID in logs/g*.log",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "DINO k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.76805172
+    },
+    {
+      "arm": "DINO k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.70258225
+    },
+    {
+      "arm": "DINO k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.388765566
+    },
+    {
+      "arm": "DINO k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.434180454
+    },
+    {
+      "arm": "DINO k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.415635721
+    },
+    {
+      "arm": "CLIP k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.819674497
+    },
+    {
+      "arm": "CLIP k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.512758643
+    },
+    {
+      "arm": "CLIP k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.419998951
+    },
+    {
+      "arm": "CLIP k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.405558977
+    },
+    {
+      "arm": "CLIP k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "KSDD2",
+      "unit": "fraction",
+      "value": 0.373297785
+    },
+    {
+      "arm": "DINO k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.6750715
+    },
+    {
+      "arm": "DINO k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.705577871
+    },
+    {
+      "arm": "DINO k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.572265133
+    },
+    {
+      "arm": "DINO k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.555519893
+    },
+    {
+      "arm": "DINO k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.629905057
+    },
+    {
+      "arm": "CLIP k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.645347419
+    },
+    {
+      "arm": "CLIP k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.506650834
+    },
+    {
+      "arm": "CLIP k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.466965673
+    },
+    {
+      "arm": "CLIP k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.439791841
+    },
+    {
+      "arm": "CLIP k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "GoodsAD",
+      "unit": "fraction",
+      "value": 0.473477853
+    },
+    {
+      "arm": "DINO k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.651166019
+    },
+    {
+      "arm": "DINO k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.676529432
+    },
+    {
+      "arm": "DINO k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.534349698
+    },
+    {
+      "arm": "DINO k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.591699934
+    },
+    {
+      "arm": "DINO k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.62566125
+    },
+    {
+      "arm": "CLIP k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.602043984
+    },
+    {
+      "arm": "CLIP k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.525219087
+    },
+    {
+      "arm": "CLIP k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.482290852
+    },
+    {
+      "arm": "CLIP k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.484381157
+    },
+    {
+      "arm": "CLIP k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "MVTec-LOCO",
+      "unit": "fraction",
+      "value": 0.505015689
+    },
+    {
+      "arm": "DINO k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.62369781
+    },
+    {
+      "arm": "DINO k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.743651554
+    },
+    {
+      "arm": "DINO k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.623244119
+    },
+    {
+      "arm": "DINO k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.63238398
+    },
+    {
+      "arm": "DINO k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.689789977
+    },
+    {
+      "arm": "CLIP k=1-4",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.676993856
+    },
+    {
+      "arm": "CLIP k=5-9",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.532727506
+    },
+    {
+      "arm": "CLIP k=10-14",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.485020078
+    },
+    {
+      "arm": "CLIP k=15-19",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.476061425
+    },
+    {
+      "arm": "CLIP k=20-23",
+      "name": "Token-AUROC",
+      "source": "results/extra/summary.csv",
+      "split": "test-anomaly",
+      "task": "Real-IAD",
+      "unit": "fraction",
+      "value": 0.497885322
+    }
+  ],
+  "model_revision": {
+    "CLIP": "ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+    "DINO": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c"
+  },
+  "parent_run_ids": [
+    "20261222T203609Z-gpu41-8efcbf21927445c6a0660e8610d5d7a7"
+  ],
+  "run_id": "20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b",
+  "snapshot_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E010/20261222T204706Z-gpu41-2b657daedbbb4396ac3d7a0854fa861b/src.sha256",
+  "standby_inclusive_gpu_hours": 1.3393903,
+  "status": "passed",
+  "working_tree_hash": "b99e2ed78dc3cc96618555b98da0143523fea6f379a97ec18872f12c5465c8c7"
+}

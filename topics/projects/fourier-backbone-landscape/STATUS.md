@@ -6,12 +6,14 @@ execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
 updated: "2026-12-23"
 title: "Fourier 压缩主干全景"
-next_step: "E010 环境已准备，等待启动授权。E008 长训继续暂缓。"
+next_step: "E010 六库主实验已完成，审阅频带定位与 AP 分歧。面积分组和 E008 长训暂缓。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
 
-**2026-12-23 · 当前处置** [E010 五频带定位计划](experiments/E010-defect-frequency-localization/PLAN.md) 已确认。gpu41 权重与数据已核验，实验未运行。缺陷面积分组留待后续。
+**2026-12-23 · 当前处置** [E010 六库主实验已完成](experiments/E010-defect-frequency-localization/REPORT.md)。两套冻结编码器各评价 56,500 张有效异常图。低频在 12 个模型与数据集组合的平均 AUROC 均高于随机排序。DINOv2 中低频在 LOCO 上相对低频提高 AUROC、降低 AP。先审阅差异与反例，面积分组和 E008 长训继续暂缓。
+
+**前轮 · 2026-12-23** [E010 五频带定位计划](experiments/E010-defect-frequency-localization/PLAN.md) 已确认。gpu41 权重与数据已核验，实验未运行。缺陷面积分组留待后续。
 
 **2026-12-22 · E009** [E009 MMAD 七任务完成](experiments/E009-industrial-ad/MMAD7-REPORT.md)。11 组各 39,670 题，原三项预测全部复用。Fourier 双图各 256 行得 68.35%，比完整参考高 0.65 个百分点。相对无参考描述提高 3.45、定位下降 1.46 个百分点。缺陷选格覆盖与作答存在任务差异，频域诊断尚不能解释参考压缩的收益。
 

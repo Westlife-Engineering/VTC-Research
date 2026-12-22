@@ -1,6 +1,6 @@
 # 哪些空间频率能定位工业缺陷？
 
-2026-12-23 · E010 · 计划已确认，Tier 3 仅完成环境准备，实验未运行。实验独立于 [E009](../E009-industrial-ad/MMAD7-REPORT.md)。
+2026-12-23 · E010 · 以下为原定两库协议。环境准备后获 Tier 3 启动授权，随后追加四库。执行结论见[报告](REPORT.md)。实验独立于 [E009](../E009-industrial-ad/MMAD7-REPORT.md)。
 
 **核心问题**　在同一张异常图内，某频带的空间响应越强，位置越可能与真实缺陷重合吗？分别观察五个频带，检查两种视觉编码器、两个数据集的结论是否一致。不预设高频最优。
 
@@ -40,7 +40,7 @@
 
 ## 资源与执行边界
 
-目标 gpu41。用户不设 GPU 张数或墙钟上限。当前仅授权准备环境，用户占位进程保持原样。等待用户通知启动，届时核查实时占用和磁盘，按用户交接安排用卡。执行端保存解析后的配置、实际命令、版本和证据。分析入口尚待实现。
+目标 gpu41。用户不设 GPU 张数或墙钟上限。环境准备时仅授权静态准备，保留原占位进程。后续获准在 gpu41 自主完成主实验，先识别本人占位、部署后台协调和异常恢复，再交接空闲设备。最后一个 GPU 任务完成即释放。执行端保存解析后的配置、实际命令、版本和证据。
 
 ### gpu41 离线环境
 
@@ -60,6 +60,15 @@ source ~/vtc-envs/e010/env.sh
 | E010_CLIP | [openai/clip-vit-large-patch14-336](https://huggingface.co/openai/clip-vit-large-patch14-336/tree/ce19dc912ca5cd21c8a653c79e251e808ccabcd1) · revision ce19dc912ca5cd21c8a653c79e251e808ccabcd1 · pytorch_model.bin SHA-256 c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801 |
 | E010_MANIFEST | E009 单图 samples.jsonl，SHA-256 b3403e19de8b472c1dcb186b93bd107830834c7e5e80bba42ead2c9db650df18。取 split=test 且 label=1 的 2,458 个唯一 ID。只复用原图和掩码，重建 336 几何，忽略旧 672 变换、预测与特征 |
 
-2026-12-23 静态核验。Hugging Face 直连超时，DINOv2 经 hf-mirror 固定修订下载，按 LFS SHA-256 和两个配置的 Git blob ID 核验。CLIP 复用缓存并核对内容哈希。两套预处理器、Dinov2Model 和 CLIPVisionModel 已在 CPU 离线加载，视觉参数无缺失和形状冲突，CLIP 的文本与跨模态投影等非视觉主干参数不使用。2,458 对图片和掩码逐文件哈希均匹配。未跑模型前向或实验预检。
+2026-12-23 静态核验。Hugging Face 直连超时，DINOv2 经 hf-mirror 固定修订下载，按 LFS SHA-256 和两个配置的 Git blob ID 核验。CLIP 复用缓存并核对内容哈希。两套预处理器、Dinov2Model 和 CLIPVisionModel 已在 CPU 离线加载，视觉参数无缺失和形状冲突，CLIP 的文本与跨模态投影等非视觉主干参数不使用。2,458 对图片和掩码逐文件哈希均匹配。该准备节点尚未跑模型前向或实验预检。
 
 执行时先将整幅图缩放到 336×336，两个处理器都显式关闭二次 resize 和 center crop，沿用各自的 rescale 与 normalize。DINO 默认裁剪至 224，务必覆盖。校验位置插值和 24×24 patch 网格，读取最后一层 block 输出并去 CLS，避免误取池化向量。两套环境可以通过无损数组分片衔接，保留逐图 ID 和轴顺序。运行前复核临时路径仍然有效。
+
+
+## 2026-12-23 追加授权与口径
+
+在原两库结果之后追加 KSDD2、GoodsAD、MVTec LOCO 和 Real-IAD，限 gpu41 已下载资源。沿用上述模型、输入、DCT、指标、重抽与排除规则。独立 Run 保存，原两库样本和统计不改变。四库只读测试图及像素标注，按库报告，不增加面积分组。
+
+- KSDD2 以测试集非空 GT 判定异常，按图归组。GoodsAD 与 MVTec LOCO 取本地 MMAD 发布包中原有的 test 和 ground_truth 目录，不读 QA、框或问答清单。按 test 非 good 目录判定异常，LOCO 将同图的所有标注取并集并按图归组。
+- GoodsAD 使用产品类别内文件名第一个下划线前的编号作为保守的分组代理，未确认该编号对应同一物理实例。Real-IAD 使用标准 realiad_jsons 下的 test 列表，排除 anomaly_class 为 OK 的视角。以产品、缺陷类型和样件目录联合归组，保留同件的所有有效视角。
+- 在同一批次上连续前向两模型。首批包含四库各一张，验收后即计入全量。后续设备从共享批次队列取任务，写入完整输出并校验后才标记完成。模型与数据校验、脚本入口见[执行记录](README.md)。
