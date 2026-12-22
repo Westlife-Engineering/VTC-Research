@@ -1,0 +1,1074 @@
+{
+  "acceptance": {
+    "arms": 11,
+    "extra_option_detections": 297,
+    "generated_length_histogram": {
+      "2": 250379,
+      "3": 183892,
+      "4": 524,
+      "5": 1060,
+      "6": 234,
+      "7": 167,
+      "8": 114
+    },
+    "images": 8366,
+    "max_abs_error_pp": 4.263256414560601e-14,
+    "max_reuse": 24,
+    "new": 239877,
+    "official": {
+      "compared_scores": 440,
+      "exact_option_echo": 27,
+      "forms": {
+        "dropped": 0,
+        "fuzzy_matches": 0,
+        "letter": 250379,
+        "period": 183892,
+        "unoffered": 0,
+        "with_text": 2099
+      },
+      "initial_different": 21,
+      "label_disagreements": 0,
+      "max_absolute_difference_pp": 2.842170943040401e-14,
+      "multiple": 27,
+      "official_requests": 436370,
+      "parent": "20261222T100645Z-gpu41-f9eefbb838724ae3b3d77a774a971c47",
+      "score_id": "20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9"
+    },
+    "paired_order": true,
+    "paired_rows": 2000,
+    "questions_per_arm": 39670,
+    "references": 3554,
+    "regenerated_responses": 436370,
+    "requests": 436370,
+    "reused": 196493,
+    "reused_references": 1868,
+    "smoke_requests": 253,
+    "task_rows": 880,
+    "tasks": {
+      "Anomaly Detection": 8297,
+      "Defect Analysis": 4782,
+      "Defect Classification": 4688,
+      "Defect Description": 4710,
+      "Defect Localization": 4878,
+      "Object Analysis": 9160,
+      "Object Classification": 3155
+    },
+    "valid_bootstrap_draws": 2000
+  },
+  "artifact_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9",
+  "attempts": [
+    {
+      "log": "smoke.log",
+      "stage": "smoke",
+      "status": "passed"
+    },
+    {
+      "log": "smoke-dct.log",
+      "stage": "DCT import name collision",
+      "status": "failed"
+    },
+    {
+      "log": "smoke-dct-2.log",
+      "stage": "DCT smoke reference call count",
+      "status": "failed"
+    },
+    {
+      "log": "parity.json",
+      "stage": "DCT on/off parity",
+      "status": "passed"
+    },
+    {
+      "log": "evaluate.log",
+      "stage": "full inference",
+      "status": "passed"
+    },
+    {
+      "log": "mask.log",
+      "stage": "LOCO full-field mask guard",
+      "status": "failed"
+    },
+    {
+      "log": "mask-2.log",
+      "stage": "separate full-field masks",
+      "status": "passed"
+    },
+    {
+      "log": "official.log",
+      "stage": "official scoring",
+      "status": "passed"
+    }
+  ],
+  "command": [
+    "python extend.py /home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9",
+    "bash evaluate.sh check",
+    "E009_MMAD_CFG=extended.json python run.py smoke --devices 0 1 --fourier 1 --suffix smoke-all",
+    "E009_MMAD_CFG=extended.json python run.py smoke --devices 0 --fourier 1 --suffix smoke-dct",
+    "python diagnostic.py /home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9",
+    "E009_MMAD_CFG=extended.json python verify.py --smoke smoke-dct smoke-all",
+    "bash launch7.sh --devices 0 1 2 3 4 5 6 7 --fourier 2",
+    "python masks.py",
+    "bash score7.sh",
+    "python contrasts7.py",
+    "python tables7.py"
+  ],
+  "config_hash": "8b78de1c79f375b49e9fe5aaa4e23a12439a06da20787fdcfacd4f692888ee64",
+  "dataset_revision": "13e5c0e403fb9c9a09babfab20027bc03736fb97",
+  "environment": {
+    "analysis": "analysis-freeze.txt + official.json",
+    "inference": "pip-freeze.txt",
+    "s2prune": "de3e6d497bc03e286c29fd79a3e443d76864a140 + parent S2Prune.diff"
+  },
+  "evaluator_revision": {
+    "MMAD": "49db95b39b49acd344c7b915d0b422b09d303102",
+    "e001": "c44f9d0a329554699c62da10532c73555bbc0fcf",
+    "stats_sha256": "618562ac4eb0a718ba78eecfea72562a9fac7f50b1a86ae70b39cab53f9cfdd2"
+  },
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "aa41836b65be6d0ee37b231293f6c2c6b97e3db8be29f957a634992694f1a937",
+      "size_bytes": 4193,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/accepted.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "91b6e46a1175026435856851279d2c25c363da732050a0302248472dcd91e0a5",
+      "size_bytes": 1538,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/combined/accepted.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "d6607131afe41b41248e64ec8c68131bd08763f04216fadfd7c25f37e7125b93",
+      "size_bytes": 2464949,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/combined/features.csv"
+    },
+    {
+      "retention": "key",
+      "sha256": "4b5a0fb0eefdd387f7df323dc9206eda60184a05fae951c50f59f6ec75864da7",
+      "size_bytes": 303,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/combined/independent-audit.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "55b42c4ecd12e37e4bf6b72791581d196bf7c44b5c79cedf220cac04bdb4f588",
+      "size_bytes": 505,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/comparison.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7bb0281e9ea2bc3b81cb4f2acd8176a8eb80a10272adc203f466853147f8ae07",
+      "size_bytes": 4673,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/data-lock.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "8b78de1c79f375b49e9fe5aaa4e23a12439a06da20787fdcfacd4f692888ee64",
+      "size_bytes": 3105,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/extended.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "fa138ae8b747691db9e10347342e84814bede1b4051ca26aaa8d2deaf77b2e2a",
+      "size_bytes": 3139,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/final-source.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "c72ebbd533306233e1f616c6844750b1be4c77967f87cdfa4d537f974097dbc5",
+      "size_bytes": 2439,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/formal-source.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "34eabea30d4c94f5ff5ad12d35f5ed392848811964cf04f8630837ea394effb9",
+      "size_bytes": 15656441,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/manifest.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "44566ece250b8c27440121c426f794e310c4facec63835fd6b00803a11a84dcb",
+      "size_bytes": 726,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/mask-audit.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "544b2c3bfcc1ed5841a795abca3f9d9369a72050010402b0a32c755f23c3e75b",
+      "size_bytes": 2444624,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/masks.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "c7a40239271142915ac94fe1f5da82927a94cb2bbde796304b5feb1cfdaff371",
+      "size_bytes": 131,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/parity.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "1b6268f5ace92db89f8de5fc251929a1c620b3f96ab8d68837dfbb3c6bf3e6f8",
+      "size_bytes": 3502,
+      "state": "available",
+      "uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/validated.json"
+    }
+  ],
+  "evidence_bytes": 2195070042,
+  "experiment_id": "E009",
+  "git_commit": "73fa464086e9fc39dd3840fea65d7f3b61ecf51c",
+  "gpu_hours": 12.866184290515053,
+  "hardware": "gpu41, RTX 3090 24 GiB, BF16 SDPA B1 TF32 off",
+  "inventory_sha256": "b482507e9e77d3d193f70d5eb30c67d9c2f6dab29ff4f8f453e76282c0dd2066",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 59.77733548875221
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 46.87214498202506
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 53.92308042906413
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 64.23400307282341
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 79.95949841372645
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 88.0438321555717
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 81.82103286628839
+    },
+    {
+      "arm": "Z-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 67.80441820117878
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 62.29295965454526
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 46.9713168482279
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 53.24655346824313
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 68.03959957502728
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 81.26264686062777
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 88.14423947434821
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 83.14722175737396
+    },
+    {
+      "arm": "O-V",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 69.01493394834193
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 59.52606816189187
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 45.20023187292318
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 53.24946139062276
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 63.098368767953914
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 80.04254918042905
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 88.97669232352308
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.20314091774732
+    },
+    {
+      "arm": "Z-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 67.47093037358445
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 60.95635576578352
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 44.75905845381712
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 50.683230271682156
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 65.43305271182817
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 80.81977682858124
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 88.81875494527647
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.44153585521646
+    },
+    {
+      "arm": "O-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 67.70168069031216
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 62.384558243158374
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 46.028158936195936
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 51.79254519072047
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 66.54464297196822
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 81.08120141982332
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 88.19934487491537
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.45400601534683
+    },
+    {
+      "arm": "C-F",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 68.35492252173265
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 58.63058944153714
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 45.89401676939431
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 52.143832541385734
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 64.43545252920667
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 80.20775650788633
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 85.75933931515921
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 81.32781925903414
+    },
+    {
+      "arm": "Z-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 66.91411519480052
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 60.72435731156439
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 45.745127243848856
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 49.78796169703179
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 67.2558941854225
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 81.32867841946444
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 87.64469095043134
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.46690183789485
+    },
+    {
+      "arm": "O-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 67.85051594937974
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 60.47459689817558
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 46.075388128954756
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 51.51568324920264
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 66.71032795200954
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 81.13382265386012
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 86.76561073826069
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.22493316471514
+    },
+    {
+      "arm": "C-D",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 67.8429089693112
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 57.98932704307735
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 44.20810211030828
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 49.59330256039619
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 64.65355306332361
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 79.82759905960384
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 87.16771729160193
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 80.93927872694007
+    },
+    {
+      "arm": "Z-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 66.3398399793216
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 59.07717990818773
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 43.1012825316128
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 47.5268007555856
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 65.88203101745663
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 80.81217790414912
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 87.64896949448163
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 82.20462794385216
+    },
+    {
+      "arm": "O-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 66.60758136504651
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Anomaly Detection",
+      "unit": "percent",
+      "value": 60.13320186758468
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Classification",
+      "unit": "percent",
+      "value": 43.32298202867717
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Localization",
+      "unit": "percent",
+      "value": 48.65741996716177
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Description",
+      "unit": "percent",
+      "value": 66.80271312103046
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Defect Analysis",
+      "unit": "percent",
+      "value": 80.9018753898064
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Classification",
+      "unit": "percent",
+      "value": 87.27123661938289
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "Object Analysis",
+      "unit": "percent",
+      "value": 81.72882385666638
+    },
+    {
+      "arm": "C-S",
+      "name": "source_macro_accuracy",
+      "source": "results/mmad7/task_results.csv",
+      "split": "MMAD seven tasks",
+      "task": "MMAD seven-task mean",
+      "unit": "percent",
+      "value": 66.97403612147284
+    }
+  ],
+  "model_revision": {
+    "compressor": "3e30ffa8dd24fde54f1326cacf217529344f6a16",
+    "fourier": "efa34af7f4a8a63503d700e5e8595235960f8a67",
+    "selector": "ac2d08a1957b6154bd8bd77c273e55055d71d7d6",
+    "vanilla": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+  },
+  "parent_run_ids": [
+    "20261222T100645Z-gpu41-f9eefbb838724ae3b3d77a774a971c47",
+    "20261222T122928Z-gpu41-9f8db710532c40b583e36534c51abe9d",
+    "20261222T060543Z-gpu41-01c70517a1844a30a35d5587a7ce77b2"
+  ],
+  "resources": {
+    "devices": 8,
+    "full_gpu_h": 12.818270624611113,
+    "full_requests_per_second": 41.51556832055333,
+    "full_window_seconds": 5778.001113891602,
+    "host_worker_gpu_h": 12.866184290515053,
+    "peak_allocated_bytes": 8063954432,
+    "peak_reserved_bytes": 8451522560,
+    "workers": 14
+  },
+  "run_id": "20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9",
+  "samples": "combined/manifest.jsonl",
+  "snapshot_uri": "gpu41:/home/zengzx/vtc-runs/fourier-industrial-ad/E009/mmad/20261222T130626Z-gpu41-47d3a57a774f4f99a06beb5670b923e9/final-source",
+  "source_records": [
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/associations.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/coverage_accuracy.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/earlier_parity.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/evidence.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/exploratory_contrasts.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/initial_sensitivity.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/main_results.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/mask_inventory.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/mask_sensitivity.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/mask_versions.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/memory.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/official_checks.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/official_scores.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/paired_comparison.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/selector_pairs.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/spatial_summary.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/task_results.csv",
+    "topics/projects/fourier-backbone-landscape/experiments/E009-industrial-ad/results/mmad7/workers.csv"
+  ],
+  "split": "MMAD all seven tasks",
+  "status": "passed",
+  "working_tree_hash": "fa138ae8b747691db9e10347342e84814bede1b4051ca26aaa8d2deaf77b2e2a"
+}

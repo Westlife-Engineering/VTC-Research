@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-CFG = Path('resolved.json')
+CFG = Path(os.environ.get('E009_MMAD_CFG', 'resolved.json'))
 GROUPS = ['fourier','base']
 CHUNK = 12
 
@@ -65,7 +65,10 @@ def lock(cfg):
                                'resolved.json','../spectral.py','../routing.py']]
     files += [root/'manifest.jsonl', root/'smoke.jsonl', Path(cfg['head'])]
     assert cfg['manifest_sha256']==sha(root/'manifest.jsonl') and cfg['smoke_sha256']==sha(root/'smoke.jsonl')
-    folder = root/'selector'
+    files.append(CFG)
+    if 'combined_counts' in cfg:
+        files.extend([Path('diagnostic.py'), Path('extend.py')])
+    folder = Path(cfg['head']).parent
     asset = json.loads((folder/'asset-check.json').read_bytes())
     smoke = json.loads((folder/'smoke-gpu7.json').read_bytes())
     assert smoke['head_file_sha256'] == asset['head_file_sha256'] == sha(cfg['head'])
@@ -122,7 +125,11 @@ def worker(cfg, group, phase, folder, tag):
         batch=rows if smoke else rows[i:i+CHUNK]
         with temp.open('x') as f:
             for row in batch:
-                result=host.run_image(row,smoke=smoke)
+                if group == 'fourier' and 'combined_counts' in cfg:
+                    from diagnostic import observe
+                    result = observe(host, row, smoke)
+                else:
+                    result = host.run_image(row,smoke=smoke)
                 assert len(result)==len(row['questions'])*len(ARMS[group])
                 for r in result:
                     assert r['rows']==cfg['visual_rows'][r['arm']]

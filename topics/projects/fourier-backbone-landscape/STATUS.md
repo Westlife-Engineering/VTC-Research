@@ -6,12 +6,14 @@ execution_milestone: "bounded-repro-verified"
 started: "2026-11-30"
 updated: "2026-12-22"
 title: "Fourier 压缩主干全景"
-next_step: "审阅 E009 参考图对判别与定位的不同影响，决定是否另取独立批次。E008 长训继续暂缓。"
+next_step: "审阅 E009 七任务中的参考图收益、定位损失和覆盖关联。E008 长训继续暂缓。"
 ---
 
 # Fourier 压缩主干全景 · 当前状态
 
-**2026-12-22 · 当前处置** [E009 MMAD 补测和官方重评分已完成](experiments/E009-industrial-ad/MMAD-REPORT.md)。11 组各 17,863 题，官方与 E001 主解析逐题一致。Fourier 压缩参考图后三任务均分提高 1.27 个百分点，双图 512 行与单图 Vanilla 576 行的均分差区间跨零。待审阅判别收益与定位损失。
+**2026-12-22 · 当前处置** [E009 MMAD 七任务完成](experiments/E009-industrial-ad/MMAD7-REPORT.md)。11 组各 39,670 题，原三项预测全部复用。Fourier 双图各 256 行得 68.35%，比完整参考高 0.65 个百分点。相对无参考描述提高 3.45、定位下降 1.46 个百分点。缺陷选格覆盖与作答存在任务差异，频域诊断尚不能解释参考压缩的收益。
+
+**前轮 · 2026-12-22** [E009 MMAD 补测和官方重评分已完成](experiments/E009-industrial-ad/MMAD-REPORT.md)。11 组各 17,863 题，官方与 E001 主解析逐题一致。Fourier 压缩参考图后三任务均分提高 1.27 个百分点，双图 512 行与单图 Vanilla 576 行的均分差区间跨零。待审阅判别收益与定位损失。
 
 **前轮 · 2026-12-22** [E009 两库单图已完成](experiments/E009-industrial-ad/REPORT.md)。同为 256 行，VisA 上 P61 相对 Fourier 微小检出净增 81 张、误报多 7 张。MVTec AD 净增 10 张、误报多 2 张，微小召回差区间跨零。待决定是否另取独立批次复核。E008 长训继续暂缓。
 

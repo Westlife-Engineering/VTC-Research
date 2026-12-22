@@ -19,7 +19,7 @@ def progress(root):
     n=[sum(counts[i] for i in group) for group in done]
     total=3*n[0]+8*n[1]
     paired=sum(counts[i] for i in set.intersection(*done))
-    pr=total/196493
+    pr=total/(11*sum(counts))
     return dict(timestamp=datetime.now().astimezone().isoformat(timespec='seconds'),seconds=round(sec),
                 group_questions=dict(zip(GROUPS,n)),fully_paired_questions=paired,requests=total,
                 fraction=round(pr,4),remaining_seconds=round((1-pr)*sec/pr) if pr else None)

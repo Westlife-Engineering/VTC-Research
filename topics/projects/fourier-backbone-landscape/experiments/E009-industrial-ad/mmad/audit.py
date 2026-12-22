@@ -11,7 +11,8 @@ import data
 from run import CFG, lines, sha, dump
 
 
-def inspect(cfg, root, csvdir):
+def inspect(cfg, root, csvdir, *, tasks=data.TASKS, average='MMAD three-task mean',
+            expected=(196493, 640, 440)):
     data._protocol(data.E001_REPO)
     scorer=sys.modules['_e009_verified_e001_mmad.score']
     originals = {im['id']: im for im in lines(data.E001_RUN/'manifest.jsonl')}
@@ -41,14 +42,14 @@ def inspect(cfg, root, csvdir):
             text=decode(key,tuple(rec['generated_ids']))
             assert text==rec['raw_response'] and rec['image_id']==im['id'] and q['id']==rec['id']
             lengths[len(rec['generated_ids'])]+=1
-            extra+=int(q['task']==data.TASKS[0] and len(q['options'])>2)
+            extra+=int(q['task']==tasks[0] and len(q['options'])>2)
             for method,fn in [('fixed',scorer.parse_fixed),('strict_letter',scorer.parse_strict)]:
                 answer=fn(text,q['options'])
                 if method=='fixed':
                     assert rec['parsed']==answer
                 good=answer==q['answer']
                 for src in [im['source'],'ALL']:
-                    for t in [q['task'],'MMAD three-task mean']:
+                    for t in [q['task'],average]:
                         g=(method,src,t)
                         sums[g].update(n=1,correct=good,invalid=answer is None)
                         if good:
@@ -59,14 +60,14 @@ def inspect(cfg, root, csvdir):
             for src in data.SOURCES:
                 parts=[]
                 for s in ['normal','abnormal']:
-                    c=sums[method,src,s,data.TASKS[0]]
+                    c=sums[method,src,s,tasks[0]]
                     parts.append(c['correct']/c['n'])
-                score[arm,method,src,data.TASKS[0]]=50*sum(parts)
-                for t in data.TASKS[1:]:
+                score[arm,method,src,tasks[0]]=50*sum(parts)
+                for t in tasks[1:]:
                     c=sums[method,src,t]
                     score[arm,method,src,t]=100*c['correct']/c['n']
-                score[arm,method,src,'MMAD three-task mean']=sum(score[arm,method,src,t] for t in data.TASKS)/3
-            for t in (*data.TASKS,'MMAD three-task mean'):
+                score[arm,method,src,average]=sum(score[arm,method,src,t] for t in tasks)/len(tasks)
+            for t in (*tasks,average):
                 score[arm,method,'ALL',t]=sum(score[arm,method,src,t] for src in data.SOURCES)/4
         for r in task_table:
             if r['arm']!=arm:
@@ -81,8 +82,8 @@ def inspect(cfg, root, csvdir):
         old=hits.get((b,*g),set())
         assert len(new-old)==int(r['wrong_to_right']) and len(old-new)==int(r['right_to_wrong'])
         max_err=max(max_err,abs(float(r['estimate'])-(score[(a,*g)]-score[(b,*g)])))
-    assert max_err < 1e-10 and extra==27*11 and sum(lengths.values())==196493
-    assert len(changes)==640 and len(task_table)==440
+    assert max_err < 1e-10 and extra==27*11 and sum(lengths.values())==expected[0]
+    assert len(changes)==expected[1] and len(task_table)==expected[2]
     return dict(task_rows=len(task_table),paired_rows=len(changes),max_abs_error_pp=max_err,
                 regenerated_responses=sum(lengths.values()),extra_option_detections=extra,
                 generated_length_histogram=dict(lengths))

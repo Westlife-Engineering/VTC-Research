@@ -51,6 +51,7 @@ class Manifest:
     image_index: np.ndarray
     slots: np.ndarray
     source_index: np.ndarray
+    tasks: tuple = TASKS
 
 
 @dataclass
@@ -106,7 +107,8 @@ def tokens(arm):
     return dict(reference_tokens=reference, query_tokens=query, total_tokens=reference + query)
 
 
-def load_manifest(path, *, locked=True):
+def load_manifest(path, *, locked=True, tasks=TASKS, slots_by_source=EXPECTED_SOURCE_SLOTS,
+                  image_counts_by_source=EXPECTED_IMAGES):
     images = list(jsonl(path))
     seen_images = set()
     questions, image_index, slots, source_index = [], [], [], []
@@ -129,13 +131,13 @@ def load_manifest(path, *, locked=True):
             options = question["options"]
             match = ORDINAL_RE.search(qid)
             if (match is None or qid[:match.start()] != image_id
-                    or int(match[1]) <= last_ordinal or question["task"] not in TASKS
+                    or int(match[1]) <= last_ordinal or question["task"] not in tasks
                     or not isinstance(options, list) or not 2 <= len(options) <= 26
                     or not all(isinstance(option, str) and option for option in options)
                     or question["answer"] not in tuple(option_letters(options))):
                 raise ValueError(f"Invalid or duplicate question: {qid}")
             last_ordinal = int(match[1])
-            task = TASKS.index(question["task"])
+            task = tasks.index(question["task"])
             slot = int(status == "abnormal") if task == 0 else task + 1
             questions.append(question)
             image_index.append(index)
@@ -145,12 +147,12 @@ def load_manifest(path, *, locked=True):
             extra_detection += task == 0 and len(options) > 2
     if not questions:
         raise ValueError("MMAD manifest has no selected questions")
-    observed = {source: tuple(source_slots[source, slot] for slot in range(4)) for source in SOURCES}
-    if locked and (observed != EXPECTED_SOURCE_SLOTS or dict(source_images) != EXPECTED_IMAGES
+    observed = {source: tuple(source_slots[source, slot] for slot in range(len(tasks)+1)) for source in SOURCES}
+    if locked and (observed != slots_by_source or dict(source_images) != image_counts_by_source
                    or extra_detection != 27):
         raise ValueError(f"Manifest differs from locked MMAD image/slot counts: {source_images}, "
                          f"{observed}, {extra_detection} detection questions with extra options")
-    return Manifest(images, questions, np.array(image_index), np.array(slots), np.array(source_index))
+    return Manifest(images, questions, np.array(image_index), np.array(slots), np.array(source_index), tasks)
 
 
 def load_predictions(manifest, directory):
@@ -195,7 +197,7 @@ def load_predictions(manifest, directory):
 
 def image_counts(manifest, predictions):
     """Pack per-image slot denominators and arm/parser numerators for joint draws."""
-    counts = np.zeros((len(manifest.rows), 4, 1 + len(PARSERS) * len(ARM_NAMES)), dtype=np.int32)
+    counts = np.zeros((len(manifest.rows), len(manifest.tasks)+1, 1 + len(PARSERS) * len(ARM_NAMES)), dtype=np.int32)
     key = (manifest.image_index, manifest.slots)
     np.add.at(counts[:, :, 0], key, 1)
     np.add.at(counts[:, :, 1:], key, predictions.correct.reshape(len(manifest.questions), -1))
@@ -242,18 +244,24 @@ def interval(values):
     )
 
 
-def score_tables(manifest, predictions, repetitions=REPS, seed=SEED):
+def score_tables(manifest, predictions, repetitions=REPS, seed=SEED, *,
+                 contrasts=CONTRASTS, average=AVERAGE, columns=None):
+    endpoints = (*manifest.tasks, average)
+    if columns is None:
+        columns = ("detection_pct", "classification_pct", "localization_pct", "three_task_mean_pct")
+    assert len(columns) == len(endpoints)
     missing_arms = [arm for arm, item in predictions.coverage.items() if item["missing_count"]]
     if missing_arms:
         raise ValueError(f"Incomplete evidence for {', '.join(missing_arms)}")
     scores = bootstrap_points(manifest, predictions, repetitions, seed)
     tables = defaultdict(list)
-    slot_mask = dict(zip(TASKS, (manifest.slots < 2, manifest.slots == 2, manifest.slots == 3)))
-    slot_mask[AVERAGE] = np.ones(len(manifest.questions), dtype=bool)
+    slot_mask = {task: (manifest.slots < 2 if i == 0 else manifest.slots == i+1)
+                 for i, task in enumerate(manifest.tasks)}
+    slot_mask[average] = np.ones(len(manifest.questions), dtype=bool)
     extra = np.array([len(q["options"]) > 2 for q in manifest.questions]) & slot_mask[TASKS[0]]
 
     for scope_index, source in enumerate(("ALL", *SOURCES)):
-        sourcing = (slot_mask[AVERAGE] if source == "ALL" else manifest.source_index == scope_index - 1)
+        sourcing = (slot_mask[average] if source == "ALL" else manifest.source_index == scope_index - 1)
         for parser_index, parser in enumerate(PARSERS):
             hit = predictions.correct[:, parser_index, :]
             invalid = predictions.invalid[:, parser_index, :]
@@ -262,14 +270,12 @@ def score_tables(manifest, predictions, repetitions=REPS, seed=SEED):
                     summary = "main_results" if parser == "fixed" else "strict/main_results"
                     tables[summary].append(dict(
                         arm=arm, method=METHODS[arm[-1]], **tokens(arm),
-                        detection_pct=float(scores[0, 0, 0, parser_index, arm_index]),
-                        classification_pct=float(scores[0, 0, 1, parser_index, arm_index]),
-                        localization_pct=float(scores[0, 0, 2, parser_index, arm_index]),
-                        three_task_mean_pct=float(scores[0, 0, 3, parser_index, arm_index]),
+                        **{col: float(scores[0, 0, i, parser_index, arm_index])
+                           for i, col in enumerate(columns)},
                         questions=int(sourcing.sum()), correct=int(hit[:, arm_index].sum()),
                         invalid=int(invalid[:, arm_index].sum()),
                     ))
-                for task_index, task in enumerate(ENDPOINTS):
+                for task_index, task in enumerate(endpoints):
                     included = sourcing & slot_mask[task]
                     draws = scores[:, scope_index, task_index, parser_index, arm_index]
                     row = dict(
@@ -287,11 +293,11 @@ def score_tables(manifest, predictions, repetitions=REPS, seed=SEED):
                         row["extra_options_n"] = int((included & extra).sum())
                     tables["task_results"].append(row)
 
-            for family, candidate, reference in CONTRASTS:
+            for family, candidate, reference in contrasts:
                 c, r = (ARM_NAMES.index(arm) for arm in (candidate, reference))
                 candidate_hit = hit[:, c]
                 reference_hit = hit[:, r]
-                for task_index, task in enumerate(ENDPOINTS):
+                for task_index, task in enumerate(endpoints):
                     included = sourcing & slot_mask[task]
                     both = int((included & candidate_hit & reference_hit).sum())
                     wins = int((included & candidate_hit & ~reference_hit).sum())
@@ -299,8 +305,8 @@ def score_tables(manifest, predictions, repetitions=REPS, seed=SEED):
                     n = int(included.sum())
                     if wins - losses != ((candidate_hit & included).sum() - (reference_hit & included).sum()):
                         raise ValueError("paired correct counts do not reconcile")
-                    endpoints = scores[:, scope_index, task_index, parser_index]
-                    difference = endpoints[:, c] - endpoints[:, r]
+                    task_draws = scores[:, scope_index, task_index, parser_index]
+                    difference = task_draws[:, c] - task_draws[:, r]
                     tables["paired_comparison"].append(dict(
                         source=source, parser=parser, comparison=family, candidate=candidate,
                         reference=reference, task=task, n=n,
@@ -337,7 +343,7 @@ def write_csvs(directory, tables):
         target = directory / f"{name}.csv"
         target.parent.mkdir(parents=True, exist_ok=True)
         with atomic_text(target) as handle:
-            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
 

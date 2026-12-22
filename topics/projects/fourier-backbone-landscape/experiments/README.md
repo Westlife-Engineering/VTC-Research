@@ -14,6 +14,6 @@
 | E006 | [LLaVA-1.5-13B GQA 复现与 OCRBench 规模对照](E006-llava-13b-ocrbench/README.md) | GQA 与 OCRBench 1,000 题已验收 | 13B OCRBench 全量从 337 降至 310，六类纯文字识别合计持平。 | 本轮已完成，详见结果与逐题证据。 |
 | E007 | [Vicuna-13B 两阶段训练 Fourier-256 与 Fourier-64](E007-llava-13b-finetune/README.md) | Tier 3 准备就绪（模型、全量数据与训练环境已验收，短跑与训练待验收） | — | 在 gpu41 4×3090 完成 256 档 20 步短跑验收，并衔接正式 Stage 1/2 微调。 |
 | E008 | [Qwen2.5-VL-3B 全参 Fourier 三预算微调](E008-qwen25vl-3b-fourier-finetune/README.md) | 已暂缓（gpu41 短跑、全量数据与 3B 断点闭环已验收；待高阶大显存/NVLink 显卡复用） | gpu41 八卡 RTX 3090 无 NVLink（NCCL 2.30 GB/s）下，全参 738K×2 实测 ZeRO-3 65.5 s/步（8.74 天）、ZeRO-2 52.9 s/步（7.07 天）；已修复 transformers 4.51.3 视觉 SDPA 稠密 O(L^2) 掩码（CPU 等价性已验，GPU 提速未复测）。 | 保留完整资产与代码待 A100/H100 等大显存 NVLink 节点启用（推荐 ZeRO-1 + 大微批 + 块对角 SDPA）；当前先在 gpu39 用 Vanilla 与官方 0.67 推进工业基准评测。 |
-| E009 | [Qwen2.5-VL-3B 工业异常检测与 256 token 压缩](E009-industrial-ad/README.md) | 两库单图及 MMAD 三任务 11 配置均已完成，官方重评分通过 | VisA 上 P61 比 Fourier 净多检出 81 张微小缺陷，误报多 7 张。MVTec AD 的微小召回差区间跨零。MMAD 的 Fourier 两图均压缩比只压待检图的三任务均分高 1.27 个百分点。 | 审阅参考图对判别和定位的不同影响，评估是否另取独立批次复核。 |
+| E009 | [Qwen2.5-VL-3B 工业异常检测与 256 token 压缩](E009-industrial-ad/README.md) | 两库单图与 MMAD 七任务 11 配置均已完成，官方评分通过 | VisA 上 P61 比 Fourier 净多检出 81 张微小缺陷，误报多 7 张。MVTec AD 的微小召回差区间跨零。MMAD 双图 Fourier 各 256 行得 68.35%，比保留完整参考高 0.65 个百分点。相对无参考，描述提高 3.45，定位下降 1.46 个百分点。 | 审阅参考图对描述和定位的不同影响，以及缺陷格覆盖的关联边界。 |
 
 <!-- END GENERATED INDEX -->

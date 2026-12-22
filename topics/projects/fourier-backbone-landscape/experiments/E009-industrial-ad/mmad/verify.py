@@ -58,7 +58,7 @@ def reconcile(cfg, folders, smoke):
     arms=cfg['visual_rows']
     qids=[q['id'] for row in rows for q in row['questions']]
     ordered(qids,qids)
-    assert len(qids)==(16 if smoke else 17863)
+    assert len(qids)==(cfg.get('smoke_questions',16) if smoke else sum(cfg['counts'].values()))
     partial=root/('predictions.inprogress-'+str(time.time_ns()))
     counters=Counter()
     timings={g:0. for g in GROUPS}

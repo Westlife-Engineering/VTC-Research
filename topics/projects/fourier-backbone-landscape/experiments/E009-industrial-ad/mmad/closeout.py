@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 WORKTREE=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip())
 CFG_DATA=json.loads(CFG.read_bytes())
 ROOT=Path(CFG_DATA['root'])
-OUT=HERE.parent/'results/mmad'
+OUT=HERE.parent/('results/mmad7' if 'combined_counts' in CFG_DATA else 'results/mmad')
 URI='gpu41:'+str(ROOT)
 
 
@@ -27,6 +27,8 @@ def write(name,records):
 
 
 def resource_rows():
+    num_questions = sum(CFG_DATA['counts'].values())
+    num_images = read('accepted.json')['images']
     workers=[]
     by_group={k:[] for k in GROUPS}
     for p in sorted(ROOT.glob('*/*.receipt.json')):
@@ -42,13 +44,13 @@ def resource_rows():
                             receipt=str(p.relative_to(ROOT))))
     full=[r for r in workers if r['phase']=='blocks']
     for g,ids in by_group.items():
-        assert sorted(ids)==list(range(0,8326,CHUNK))
-        assert sum(r['requests'] for r in full if r['model_group']==g)==17863*(3 if g=='fourier' else 8)
-    assert sum(r['requests'] for r in full)==196493
+        assert sorted(ids)==list(range(0,num_images,CHUNK))
+        assert sum(r['requests'] for r in full if r['model_group']==g)==num_questions*(3 if g=='fourier' else 8)
+    assert sum(r['requests'] for r in full)==num_questions*11
     write('workers.csv',workers)
     span=max(r['end_unix'] for r in full)-min(r['start_unix'] for r in full)
     return dict(workers=len(full),devices=len(set(r['uuid'] for r in full)),
-                full_window_seconds=span,full_requests_per_second=196493/span,
+                full_window_seconds=span,full_requests_per_second=num_questions*11/span,
                 full_gpu_h=sum(r['process_s'] for r in full)/3600,
                 host_worker_gpu_h=sum(r['process_s'] for r in workers)/3600,
                 peak_allocated_bytes=max(r['peak_allocated_bytes'] for r in full),
@@ -67,6 +69,7 @@ def inventory():
 
 def publish():
     cfg=CFG_DATA
+    assert 'combined_counts' not in cfg, 'Use record7.py for the extended run'
     assert lock(cfg)==read('validated.json')['locks']==read('accepted.json')['locks']
     assert sha(CFG)==sha(ROOT/CFG)
     assert read('accepted.json')['total']==196493 and read('validated.json')['total']==176
