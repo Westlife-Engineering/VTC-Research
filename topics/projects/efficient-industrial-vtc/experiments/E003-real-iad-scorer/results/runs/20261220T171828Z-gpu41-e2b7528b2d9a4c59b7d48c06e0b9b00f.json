@@ -1,0 +1,63 @@
+{
+  "acceptance": {
+    "arm": "global",
+    "device_conflict": false,
+    "evidence_scope": "local-measurement: S0 learning/development",
+    "execution_milestone": "small-scale-eval-done",
+    "exit_code": 0,
+    "outcome": "complete",
+    "stage": "extension-fit"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/jobs/20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f",
+  "command": "cd /home/zengzx/VTC-Research-efficient-industrial-vtc/topics/projects/efficient-industrial-vtc/experiments/E003-real-iad-scorer && env CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a IVT_GPU=GPU-0944de37-be30-db09-0684-03a22cc09a0a taskset -c 64-71 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m s0.fit4096 --cache /home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/cache --train-sha256 9b829839c23853274bd40e915165f88df091b66970bd39a887f59bba62261785 --design-sha256 adae936f051dccd2e3580519571e797b4860df244c3108829e1a815d4d5e9ef8 --kind global --out /home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/formal/epoch-080/global --extend-from /home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/formal/epoch-070/global --parent-summary-sha256 3770eaca4130579b998193638c10b5ce38c83439563a640e12f3072861060302",
+  "config_hash": "6d559326b4041b3b312a82934cd287678e4f5843dc86d7092410e4154f0e3b07",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/jobs/20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f/pip.freeze",
+  "evaluator_revision": "topics/projects/efficient-industrial-vtc/experiments/E003-real-iad-scorer/s0/metrics4096.py sha256:9d3894406527887ab7fa987074113d8b58549935b0df400596b73b998c500c59",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f85a4040c291066fc4275e0c805ac077db4e8883399d533ab1f19f4b910607d3",
+      "size_bytes": 943,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/jobs/20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f/exit.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9ef62016acc6a946165ed74f45aefaef0def4a3ca3295e50c377868655c66a32",
+      "size_bytes": 10344,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/formal/epoch-080/global/summary.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "4f82491d903340bf5c1acd0398c2c2518afca365",
+  "gpu_hours": 0.04954031394587623,
+  "hardware": "gpu41 RTX 3090 index 4 (GPU-0944de37-be30-db09-0684-03a22cc09a0a)",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "global",
+      "name": "selection_score",
+      "source": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/jobs/20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f/output.log",
+      "split": "design",
+      "task": "real-iad-s0",
+      "unit": "fraction",
+      "value": 0.9225867671179849
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261220T161230Z-gpu41-3411a2d8d1494bed95f22c7259a782fa",
+    "20261220T160905Z-gpu41-812ae8489f7549e6bb4d23dc6fdf86e2",
+    "20261220T171059Z-gpu41-646d179c10ea4d1caa4091bafa8ac667"
+  ],
+  "run_id": "20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/E003/real-s0/jobs/20261220T171828Z-gpu41-e2b7528b2d9a4c59b7d48c06e0b9b00f/snapshot.json",
+  "source_records": [
+    "topics/projects/efficient-industrial-vtc/experiments/E003-real-iad-scorer/S0-LOCK.md"
+  ],
+  "status": "passed",
+  "wall_seconds": 178.34513020515442,
+  "working_tree_hash": "bdba8ad183e7587004137c941286344e541732428a0ba0481d2a9a5614f7b2c8"
+}

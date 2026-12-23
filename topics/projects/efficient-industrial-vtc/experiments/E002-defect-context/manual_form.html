@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>结构与关系 · 匿名核验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f5;color:#162f42;font:15px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1490px;margin:auto;padding:0 24px}
+header,footer,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding-top:16px;padding-bottom:12px}
+h1{font-size:20px;margin:0}
+h2{font:600 20px/1.4 system-ui,sans-serif;margin:12px 0 14px}
+h3{font-size:15px;margin:14px 0 4px}
+small,p{font-size:14px;color:#476075;margin:6px 0}
+.spacer{flex:1}
+#slot{background:#13374f;color:white;padding:5px 12px;border-radius:6px}
+progress{width:126px;height:9px;accent-color:#107669}
+button,input,select,.import{font:inherit;color:inherit;background:white;border:1px solid #becdd7;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled,.import:hover{background:#e8f5f3;color:#114d44}
+button.active,button.primary{background:#086b60;border-color:#086b60;color:white}
+input[type=text]{width:150px;cursor:text}
+input[type=checkbox]{accent-color:#086b60}
+:focus-visible{outline:3px solid #d47613;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(400px,1fr);gap:18px}
+.panel{padding:16px;background:white;border:1px solid #d2dce2;border-radius:12px}
+#viewer{background:#202a33;overflow:auto;height:min(72vh,calc(100vw * .54 - 42px));margin-top:10px;border-radius:6px}
+#stage{position:relative;width:min(100%,72vh);margin:auto;touch-action:none}
+#stage.full{width:1024px}
+#photo{display:block;width:100%;user-select:none}
+#overlay{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair}
+#stage.peek #overlay{visibility:hidden}
+#stage.peek{touch-action:auto}
+#choices{display:grid;gap:8px}
+#choices button{text-align:left;display:flex;gap:10px;align-items:center;padding:8px 10px}
+#choices b{min-width:28px;display:grid;place-content:center;border-radius:5px;background:#edf2f5;color:#26485e}
+#choices button.active b{background:white;color:#065c54}
+#hints{min-height:48px}
+#hints.ok{color:#087066}
+#evidence button::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;outline:1px solid #35536a;background:var(--role)}
+#evidence .active::before{outline-color:white}
+#skip{max-width:100%}
+#nav{margin-top:14px;padding-top:12px;border-top:1px solid #dbe3e9}
+footer{padding-top:12px;padding-bottom:20px}
+#msg{flex-basis:100%;font-size:14px;margin:0;color:#714318}
+#msg.error{color:#a12426}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}#viewer{height:min(72vh,calc(100vw - 84px))}}
+@media(max-width:620px){main,header,footer{padding-left:10px;padding-right:10px}.panel{padding:10px}#viewer{height:min(72vh,calc(100vw - 42px))}}
+</style>
+</head>
+<body>
+<header>
+  <span id="slot"></span><h1>结构与关系 · 匿名核验</h1><span class="spacer"></span>
+  <progress id="bar"></progress><strong id="count"></strong>
+  <button id="save">保存草稿</button>
+  <button id="load">读入草稿</button><input id="resume" type="file" accept=".json" hidden>
+</header>
+<main>
+  <section class="panel">
+    <div class="row">
+      <select id="go" aria-label="浏览原图"></select><span class="spacer"></span>
+      <button id="peek">隐藏框</button><button id="zoom">原尺寸</button>
+    </div>
+    <div id="viewer"><div id="stage">
+      <img id="photo" alt="待核验的原图" draggable="false">
+      <svg id="overlay" viewBox="0 0 1024 1024" aria-label="在图像上拖动绘制证据框"></svg>
+    </div></div>
+    <p>仅凭原图判断。先选答案，再拖动框出依据。无法确定时，请标记排除原因。</p>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <button id="structure">结构</button><button id="relation">关系</button>
+      <span class="spacer"></span><small id="position"></small>
+    </div>
+    <h2 id="question" lang="en"></h2>
+    <div id="choices" lang="en"></div>
+    <h3>依据区域</h3>
+    <div class="row">
+      <div id="evidence" class="row"></div><span class="spacer"></span>
+      <button id="undo">撤回一框</button>
+    </div>
+    <p id="hints" aria-live="polite"></p>
+    <div class="row">
+      <select id="skip" aria-label="排除原因">
+        <option value="">保留本题</option>
+        <option value="ambiguous">排除 · 多解或参照不唯一</option>
+        <option value="not_visible">排除 · 细节不可辨</option>
+        <option value="options">排除 · 无合适选项</option>
+        <option value="unclear">排除 · 题意不清</option>
+      </select>
+      <button id="clear">重置本题</button>
+    </div>
+    <div class="row" id="nav">
+      <button id="prev">上一题</button><button id="find">找未完成</button><span class="spacer"></span>
+      <button id="next" class="primary">下一题 →</button>
+    </div>
+    <p>用 ← 和 → 切换题目。排除会清空当前题的答案和框，另一题不受影响。</p>
+  </section>
+</main>
+<footer>
+  <label>匿名代号 <input id="who" type="text" autocomplete="off" maxlength="32" placeholder="2–32 位英文或数字"></label>
+  <label><input type="checkbox" id="attest"> 我独立完成核验，未参考他人答案、掩码或模型结果</label>
+  <span class="spacer"></span><button id="send" class="primary">导出核验记录</button>
+  <p id="msg" role="status">本页离线运行，不自动保存。关闭或刷新前请导出草稿。请勿将本页或记录上传到公共平台。</p>
+</footer>
+<script>
+"use strict";
+const kit = __IVT_PAYLOAD__;
+const el = id => document.getElementById(id);
+const byId = new Map(kit.records.map(r=>[r.id,r]));
+const seq = kit.records.flatMap(r=>r.tasks.map(q=>({r,q})));
+const code = /^[A-Za-z0-9_-]{2,32}$/;
+const reasons = ["ambiguous","not_visible","options","unclear"];
+const labels = {structure:"结构依据",reference:"参照部件",defect:"缺陷"};
+const colors = {structure:"#4af2cd",reference:"#63c8ff",defect:"#ffb628"};
+const empty = ()=>({letter:null,reason:null,boxes:[]});
+const L = n=>String.fromCharCode(65+n);
+const fresh = ()=>Object.fromEntries(kit.records.map(r=>[r.id,{structure:empty(),relation:empty()}]));
+let answers = fresh(), index = 0, kind, drag = null, dirty = false;
+const row = (item=seq[index])=>answers[item.r.id][item.q.task];
+const prompt = ()=>seq[index].q;
+const sameKeys = (a,keys)=>a && typeof a==="object" && !Array.isArray(a) &&
+  Object.keys(a).length===keys.length && keys.every(k=>Object.hasOwn(a,k));
+const roles = (q,a)=> q.task==="structure"? ["structure"]:
+  (a.letter && q.options[a.letter.charCodeAt(0)-65]!=="No visible defect"?["reference","defect"]:["reference"]);
+function valid(q,a,partial=false){
+  if(!sameKeys(a,["letter","reason","boxes"])||!Array.isArray(a.boxes)||a.boxes.length>32)return false;
+  if(a.reason!==null)return reasons.includes(a.reason)&&a.letter===null&&a.boxes.length===0;
+  if(a.letter===null)return partial && a.boxes.length===0;
+  if(!q.options.some((_,i)=>a.letter===L(i)))return false;
+  const allowed=roles(q,a);
+  for(const box of a.boxes){
+    if(!sameKeys(box,["kind","xyxy"])||!allowed.includes(box.kind)||!Array.isArray(box.xyxy)||
+       box.xyxy.length!==4||!box.xyxy.every(v=>Number.isInteger(v)&&v>=0&&v<=1024))return false;
+    const [x,y,x2,y2]=box.xyxy;
+    if(x>=x2||y>=y2)return false;
+  }
+  if(a.boxes.filter(b=>b.kind==="reference").length>1)return false;
+  return partial || allowed.every(k=>a.boxes.some(b=>b.kind===k));
+}
+const done = item=>valid(item.q,row(item));
+function message(text,error=false){el("msg").textContent=text;el("msg").classList.toggle("error",error);}
+function changed(){
+  dirty=true;
+  el("attest").checked=false;
+  message("有尚未导出的更改。离开页面前请保存草稿。");
+}
+function button(title,active,click){
+  const b=document.createElement("button");
+  b.textContent=title;
+  b.classList.toggle("active",active);
+  b.setAttribute("aria-pressed",String(active));
+  b.onclick=click;
+  return b;
+}
+function draw(extra=null){
+  el("overlay").replaceChildren();
+  const boxes=extra?[...row().boxes,extra]:row().boxes;
+  for(const b of boxes){
+    const [x,y,x2,y2]=b.xyxy;
+    for(const [stroke,width] of [["#14232e",5],[colors[b.kind],3]]){
+      const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
+      for(const [k,v] of Object.entries({x,y,width:x2-x,height:y2-y,stroke,"stroke-width":width,fill:"none"}))
+        rect.setAttribute(k,v);
+      el("overlay").append(rect);
+    }
+  }
+}
+function pick(letter){
+  const a=row(),q=prompt();
+  a.letter=letter;
+  a.reason=null;
+  a.boxes=a.boxes.filter(b=>roles(q,a).includes(b.kind));
+  kind=undefined;
+  changed();render();
+}
+function render(){
+  const {r,q}=seq[index], a=row(), n=seq.filter(done).length;
+  el("count").textContent=n+" / "+seq.length+" 题";
+  el("bar").max=seq.length;el("bar").value=n;
+  el("position").textContent="第 "+(index+1)+" 题";
+  el("go").selectedIndex=Math.floor(index/2);
+  for(let i=0;i<kit.records.length;i++){
+    const count=seq.slice(2*i,2*i+2).filter(done).length;
+    el("go").options[i].textContent="原图 "+String(i+1).padStart(2,"0")+" / "+kit.records.length+" · "+count+" 题完成";
+  }
+  r.tasks.forEach((item,i)=>{
+    const b=el(item.task), selected=q.task===item.task;
+    b.textContent=(i?"关系":"结构")+(valid(item,answers[r.id][item.task])?" ✓":"");
+    b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));
+  });
+  el("question").textContent=q.stem;
+  el("choices").replaceChildren(...q.options.map((opt,i)=>{
+    const letter=L(i),b=button(opt,a.letter===letter,()=>pick(letter));
+    const tag=document.createElement("b");tag.textContent=letter;b.prepend(tag);return b;
+  }));
+  el("skip").value=a.reason||"";
+  el("undo").disabled=!a.boxes.length;
+  el("prev").disabled=index===0;el("next").disabled=index===seq.length-1;
+  el("find").disabled=n===seq.length;
+  const possible=roles(q,a);
+  const count=k=>a.boxes.filter(b=>b.kind===k).length;
+  if(!possible.includes(kind))kind=possible.find(k=>!count(k))||possible[0];
+  el("evidence").replaceChildren(...possible.map(k=>{
+    const b=button(labels[k]+" "+count(k),kind===k,()=>{kind=k;render();});
+    b.disabled=!a.letter;b.style.setProperty("--role",colors[k]);return b;
+  }));
+  el("hints").classList.toggle("ok",done(seq[index]));
+  el("hints").textContent=a.reason?"本题已标记排除。选择任一答案可恢复。":
+    (!a.letter?"尚未选答案。请按画面方向判断，不确定时不要猜。":
+    (done(seq[index])?"已完成。":"")+(q.task==="structure"?"紧贴作答所需的结构画框，可分多处。":
+       "请用一个框圈出唯一的参照部件，重画会替换原框。"+(possible.length===2?"另框出可见缺陷。":"")+"若方向不明确或参照不唯一，请排除。"));
+  draw();
+}
+function reveal(show){
+  el("stage").classList.toggle("peek",!show);
+  el("peek").textContent=show?"隐藏框":"显示框";
+}
+function go(i){
+  if(i<0||i>=seq.length)return;
+  const changedImage=!el("photo").hasAttribute("src")||seq[i].r!==seq[index].r;
+  index=i;kind=undefined;drag=null;reveal(true);
+  if(changedImage){
+    el("stage").classList.remove("full");el("zoom").textContent="原尺寸";
+    el("viewer").scrollTo(0,0);
+    el("photo").src="data:image/jpeg;base64,"+seq[index].r.jpeg;
+  }
+  render();
+}
+function find(){
+  for(let j=1;j<=seq.length;j++){
+    const i=(index+j)%seq.length;
+    if(!done(seq[i])){go(i);return;}
+  }
+}
+const overlay=el("overlay");
+function point(e){
+  const area=overlay.getBoundingClientRect();
+  const pos=v=>Math.min(1024,Math.max(0,Math.round(v*1024)));
+  return [pos((e.clientX-area.left)/area.width),pos((e.clientY-area.top)/area.height)];
+}
+function frame(e){
+  const [u,v]=drag.xy,[x,y]=point(e);
+  return {kind:drag.kind,xyxy:[Math.min(u,x),Math.min(v,y),Math.max(u,x),Math.max(v,y)]};
+}
+overlay.onpointerdown=e=>{
+  if(drag||e.button!==0||!e.isPrimary||!row().letter||!el("photo").naturalWidth)return;
+  overlay.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,xy:point(e),kind};
+};
+overlay.onpointermove=e=>{if(drag?.id===e.pointerId)draw(frame(e));};
+overlay.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const box=frame(e);drag=null;
+  const a=row(),boxes=a.boxes.filter(b=>box.kind!=="reference"||b.kind!=="reference");
+  boxes.push(box);
+  if(valid(prompt(),{...a,boxes},true)){
+    a.boxes=boxes;kind=undefined;changed();
+  }else message("框须有面积，每题最多 32 个框。",true);
+  render();
+};
+overlay.onlostpointercapture=()=>{drag=null;draw();};
+el("peek").onclick=()=>reveal(el("stage").classList.contains("peek"));
+el("zoom").onclick=()=>{
+  const full=el("stage").classList.toggle("full");
+  el("zoom").textContent=full?"适应窗口":"原尺寸";
+};
+el("skip").onchange=e=>{
+  Object.assign(row(),empty(),{reason:e.target.value||null});kind=undefined;changed();render();
+};
+el("clear").onclick=()=>{Object.assign(row(),empty());kind=undefined;changed();render();};
+el("undo").onclick=()=>{kind=row().boxes.pop()?.kind;changed();render();};
+el("go").onchange=e=>go(e.target.selectedIndex*2);
+el("structure").onclick=()=>go(index-index%2);
+el("relation").onclick=()=>go(index-index%2+1);
+el("prev").onclick=()=>go(index-1);
+el("next").onclick=()=>go(index+1);
+el("find").onclick=find;
+document.addEventListener("keydown",e=>{
+  if(drag||["INPUT","SELECT"].includes(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(["ArrowLeft","ArrowRight"].includes(e.key)){
+    e.preventDefault();go(index+(e.key==="ArrowRight"?1:-1));
+  }
+});
+el("who").oninput=changed;
+function download(final){
+  const reader=el("who").value.trim();
+  if(final&&!seq.every(done)){find();message("请完成全部题目，无法判定时请注明排除原因。",true);return;}
+  if((final||reader)&&!code.test(reader)){message("请用 2–32 位英文字母、数字、下划线或短横线作为代号。",true);el("who").focus();return;}
+  if(final&&!el("attest").checked){message("请确认已独立完成核验。",true);return;}
+  const {schema,batch,slot}=kit;
+  const file=new Blob([JSON.stringify({schema,batch,slot,reader,independent:final,answers})],{type:"application/json"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(file);
+  link.download="pilot-"+slot+"-"+batch.slice(0,8)+(final?"-return":"-draft")+".json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  dirty=false;
+  message("已请求下载"+(final?"核验记录":"草稿")+"，请确认文件已保存后再离开。");
+}
+el("save").onclick=()=>download(false);
+el("send").onclick=()=>download(true);
+el("load").onclick=()=>el("resume").click();
+el("resume").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file)return;
+  try{
+    if(file.size>500000)throw Error();
+    const data=JSON.parse(await file.text());
+    if(!sameKeys(data,["schema","batch","slot","reader","independent","answers"])||
+      data.schema!==kit.schema||data.batch!==kit.batch||data.slot!==kit.slot||data.independent!==false||
+      typeof data.reader!=="string"||(data.reader&&!code.test(data.reader))||
+      !sameKeys(data.answers,[...byId.keys()])||!seq.every(({r,q})=>{
+        const a=data.answers[r.id];
+        return sameKeys(a,["structure","relation"])&&valid(q,a[q.task],true);
+      }))throw Error();
+    if(dirty&&!confirm("用草稿覆盖当前未保存的记录？"))return;
+    answers=data.answers;el("who").value=data.reader;el("attest").checked=false;
+    dirty=false;go(0);if(done(seq[0]))find();message("已恢复草稿。继续前请核对代号和完成题数。");
+  }catch{message("无法读取。请检查表单编号、批次和草稿完整性。",true);}
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+el("slot").textContent="表单 "+kit.slot;
+for(const r of kit.records)el("go").add(new Option());
+go(0);
+</script>
+</body>
+</html>

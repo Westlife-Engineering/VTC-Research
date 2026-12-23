@@ -1,0 +1,48 @@
+{
+  "acceptance": {
+    "joint_qualification": "unavailable",
+    "projection": "last",
+    "rc": 0,
+    "role": "post-score diagnostics",
+    "table_group": "discrimination"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/analysis/20261220T152501Z-gpu41-f81e4ccab1eb4eb593b93f1e96bf3799",
+  "command": "source ./env.sh && CUDA_VISIBLE_DEVICES= taskset -c 121-123 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m ivt.discrimination /home/zengzx/vtc-runs/efficient-industrial-vtc/analysis/20261220T150806Z-gpu41-bd7e706c057242f7a33891e1561b7a18/output /home/zengzx/vtc-runs/efficient-industrial-vtc/analysis/20261220T152501Z-gpu41-f81e4ccab1eb4eb593b93f1e96bf3799/output",
+  "config_hash": "6a2803856d750e77e85e85f8f13f5e46d8af84e64789b568030a2b2a629eb99e",
+  "dataset_revision": "MMAD annotation c219c6b0c8794c017519d398374b72522fe18649d0fbac1bc0c563501de08143",
+  "disk_bytes": 805552,
+  "environment": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/provenance/pip.freeze",
+  "evaluator_revision": "b4435af31a71f400df35c86a3234f6ce1e766d14a4a9bc0b1d866214ce45bdbe:ivt.discrimination",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "3761b0a762c05106820ef0c371b248d579916412a29856a2e7261408252051f8",
+      "size_bytes": 1008,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/analysis/20261220T152501Z-gpu41-f81e4ccab1eb4eb593b93f1e96bf3799/exit.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "4f60b5c09761bc967ff217e335c6bbc1dcf78fa5",
+  "gpu_hours": 0,
+  "hardware": "gpu41 CPU 121-123, CUDA disabled",
+  "kind": "score-only",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261219T200012Z-gpu41-b0bf91e47422404b979514b62a0ade29",
+    "20261220T034809Z-gpu41-28022144838a4930a870f79c0aef910b",
+    "20261220T150806Z-gpu41-bd7e706c057242f7a33891e1561b7a18"
+  ],
+  "run_id": "20261220T152501Z-gpu41-f81e4ccab1eb4eb593b93f1e96bf3799",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/efficient-industrial-vtc/analysis/20261220T152501Z-gpu41-f81e4ccab1eb4eb593b93f1e96bf3799/snapshot.json",
+  "source_records": [
+    "topics/projects/efficient-industrial-vtc/experiments/E001-lightweight-routing/results/evidence/attempts.csv",
+    "topics/projects/efficient-industrial-vtc/experiments/E001-lightweight-routing/results/evidence/waves.csv",
+    "topics/projects/efficient-industrial-vtc/experiments/E001-lightweight-routing/results/discrimination/ranking.csv",
+    "topics/projects/efficient-industrial-vtc/experiments/E001-lightweight-routing/results/discrimination/within-category.csv",
+    "topics/projects/efficient-industrial-vtc/experiments/E001-lightweight-routing/results/discrimination/auc-pairs.csv"
+  ],
+  "status": "passed",
+  "wall_seconds": 26.711469,
+  "working_tree_hash": "b4435af31a71f400df35c86a3234f6ce1e766d14a4a9bc0b1d866214ce45bdbe"
+}
