@@ -5,15 +5,17 @@
 | ID | 实验 | 状态 | 核心结论 | 下一步 |
 | --- | --- | --- | --- | --- |
 | E001 | [工业微小缺陷需要多少分辨率？](E001-resolution-sensitivity/README.md) | P0–P3 已完成 | 保留 M 档。高清直接取样相对放大对照提升像素 AP，微小图召回未可靠提高 | 按计划停止，保留完整曲线和误报边界 |
-| E002 | [哪些频域方法能定位工业微小缺陷？](E002-signal-localization/README.md) | gpu41 已收尾，P0–P3 与扩展已验收 | 固定双窗仅 M 档幅谱白化对梯度通过确认，覆盖提高 7.08 个百分点。按需开窗 0/8 通过。 | 在 gpu39 核验 FP32 与显存，再用开发组检查局部谱和条件正常谱 |
+| E002 | [哪些频域方法能定位工业微小缺陷？](E002-signal-localization/README.md) | gpu41 P0–P3、gpu39 迁移与跨产品复核完成 | M 档固定双窗在旧 P3 仅白化胜梯度，在新 C 仅倍频胜空间残差。未证实优于全部低成本方法或能改善模型报警。 | 停止本批机制搜索。保留简单对照，后续优先评估模型在同预算下缺少的证据 |
 
 <!-- END GENERATED INDEX -->
 
 ## gpu39
 
-**从合并后的 `origin/main` 新建独立分支和工作树。** [E001](E001-resolution-sensitivity/README.md) 和 [E002](E002-signal-localization/README.md) 已在同一基线上。保留原始 [HANDOFF.md](E002-signal-localization/HANDOFF.md) 供查阅设计和参考文献。文中关于从旧分支接手和缺少 E001 源码的说明只适用于合并前的提交。
+**跨产品复核与方法选择。** [分组、条件迭代与停止规则](E002-signal-localization/transfer/DESIGN.md) · [两项正式判断](E002-signal-localization/TRANSFER.md) · [全局研究审查](E002-signal-localization/VALUE.md) · [离线查看](E002-signal-localization/results/value-review.html) · [原始记录与命令](E002-signal-localization/transfer/RUNBOOK.md)
 
-在 gpu39 的仓库根目录确认分支名和路径可用后执行下列命令。目标机尚未实跑。
+**gpu39 已在独立工作树上完成 2080 Ti 迁移。** [执行与精度核对](E002-signal-localization/GPU39.md) · [开发结果](E002-signal-localization/README.md) · [离线表](E002-signal-localization/results/gpu39.html) · [命令与恢复](E002-signal-localization/redistribution/RUNBOOK.md)
+
+**原接手步骤。** 2026-12-26 从合并后的 `origin/main` 版本 `970d749d34b866815169cec7f4c70072fa2914c6` 新建 `codex/e002-gpu39`。[E001](E001-resolution-sensitivity/README.md) 和 [E002](E002-signal-localization/README.md) 已在同一基线上。原始 [HANDOFF.md](E002-signal-localization/HANDOFF.md) 关于旧分支和缺少 E001 源码的说明只适用于合并前的提交。下列命令供追溯，已有该工作树时不用重复创建。
 
 ~~~bash
 git status --short --branch
@@ -25,5 +27,6 @@ cd topics/projects/fourier-anomaly-detection/experiments/E002-signal-localizatio
 python3 -B additional/verify_handoff.py
 ~~~
 
-- **输入。** [E001 的划分规则](E001-resolution-sensitivity/P0.md)、[数据准备代码](E001-resolution-sensitivity/fad/audit.py)和[冻结摘要](E001-resolution-sensitivity/results/p0.lock.json)已合入。E002 引用的 `data.py`、`geometry.py`、`protocol.py` 和 `audit.py` 四份源码哈希一致。原图、掩码、逐图清单和运行缓存仍须在目标机准备。核对[开发输入指纹](E002-signal-localization/results/migration/dev-inputs.csv)及参考顺序，另验掩码。下一轮 RGB 算子不需 Qwen 权重或 E001 推理。
-- **开跑条件。** 上述检查只验证交付文件。按[迁移评估](E002-signal-localization/MIGRATION.md)适配 `sm_75`、路径和调度，保留 FP32 和原有高精度归约，分开查询与像素评分。为[待测候选](E002-signal-localization/redistribution/)补齐调度、评分和验收，建立新的运行记录。保留 gpu41 历史证据与 P3 冻结结论。
+- **输入核对。** [E001 的划分规则](E001-resolution-sensitivity/P0.md)、[数据准备代码](E001-resolution-sensitivity/fad/audit.py)和[冻结摘要](E001-resolution-sensitivity/results/p0.lock.json)已合入。E002 引用的 `data.py`、`geometry.py`、`protocol.py` 和 `audit.py` 四份源码哈希一致。本机用已解压数据复核清单、[开发输入指纹](E002-signal-localization/results/migration/dev-inputs.csv)、掩码和参考顺序。RGB 算子无需 Qwen 权重或 E001 推理。
+- **首批执行范围。** 按[原迁移评估](E002-signal-localization/MIGRATION.md)适配 `sm_75`、路径和调度，保留 FP32 和原有高精度归约，分卡查询与整类像素评分。首批五项研究仅在 P2b 开发组做新增比较，保留 gpu41 历史证据与 P3 冻结结论。
+- **后续独立批次。** Real-IAD 另 27 个产品分为开发 A、筛查 B、冻结复核 C。VisA 随 C 一次评估，MVTec AD 和 KSDD2 仅作压力检查。MVTec AD 2 在此批仅用于排重。后续分析从过往汇总表取数，新增逐图诊断只用 A0 的中档开发数据。下次探索前先做[研究价值审查](E002-signal-localization/value/README.md)，保留停止选项。

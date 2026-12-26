@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>E002 · 双窗定位与信号价值</title>
+<style>
+:root{--paper:#f7f7f3;--ink:#172d3d;--muted:#4a616c;--teal:#046457;--pale:#dcefe7;--orange:#9b4224;--clay:#fae6da;--line:#d5dfdc;--card:#fff;--aux:#3858a0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 "Noto Sans CJK SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112c3b;color:#fff;border-bottom:4px solid #66c4a9}.wrap,main,footer{max-width:1240px;margin:auto;padding:24px 36px}header .wrap{padding-block:28px 23px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#a7d9cb;letter-spacing:.09em;font-weight:600;font-size:12px}
+h1{margin:.44em 0 .26em;font-size:clamp(24px,3vw,35px);line-height:1.36;font-weight:650}
+header p{margin:0;color:#d4e4ea;max-width:900px}.note{font-size:14px;color:var(--muted);margin:.65em 0 1em}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-block:8px}
+button,select{border:1px solid transparent;color:var(--muted);background:#fff;border-radius:5px;padding:9px 13px;font:inherit;font-size:14px;line-height:1.5;cursor:pointer}
+button:hover,select:hover{border-color:#498d81}button[aria-pressed=true]{background:#124e48;color:#fff}
+select{max-width:100%;padding:6px 9px;border:1px solid #99b4af;color:var(--ink)}:focus-visible{outline:3px solid #ca8215;outline-offset:2px}
+.ctrl{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:0 0 18px}label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+h2{font-size:23px;line-height:1.42;margin:0 0 7px}h3{font-size:17px;margin:20px 0 7px}p{margin:5px 0 13px}
+.hint{background:#e9f1f2;padding:12px 18px;border-left:4px solid #346677;border-radius:3px;line-height:1.65;margin:13px 0 18px;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.card{padding:19px 20px;background:#fff;border:1px solid var(--line);border-radius:11px;min-width:0}
+.card h3{margin:0;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;letter-spacing:.01em;background:var(--pale);color:var(--teal);padding:3px 9px;border-radius:4px}.tag.no{background:var(--clay);color:var(--orange)}
+.big{font-size:31px;line-height:1.4;font-weight:650;margin:10px 0 0}.big small{font-size:13px;font-weight:400}
+.up{color:var(--teal)}.down{color:var(--orange)}.subtle{color:var(--muted)}.mute{color:#657783}
+.chart{position:relative;height:20px;overflow:hidden;background:#edf2f2;margin:10px 0 0;border-radius:3px}
+.chart b,.chart i,.chart u{position:absolute}.chart b{top:8px;height:4px;background:#365f9b}.chart i{top:3px;height:14px;width:14px;transform:translateX(-50%);background:#163d72;border-radius:50%}.chart u{top:0;bottom:0;width:1px;background:#8d4b2a}
+.ticks{display:flex;justify-content:space-between;font:12px/1.65 system-ui,sans-serif;margin-bottom:10px;color:var(--muted)}
+.frame{overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fff;max-height:620px;margin:10px 0 15px}table{border-collapse:separate;border-spacing:0;min-width:100%;white-space:nowrap;text-align:right;font-size:14px;line-height:1.48}
+th,td{padding:9px 11px;border-bottom:1px solid #e0e7e5}th{position:sticky;top:0;z-index:1;background:#e7efee;font-size:13px;color:#334d58;font-weight:600}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;font-weight:600;background:#f4f8f7;z-index:1;box-shadow:1px 0 #dfe7e4}
+th:first-child{background:#dfeae8;z-index:2}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#ecf6f4}
+.bar{display:block;min-width:81px;padding:1px 4px;border-radius:2px;background:linear-gradient(to right,#c8e6dc var(--w),transparent var(--w))}
+.split{display:inline-block;width:100px;background:#f0f2f2;height:12px;position:relative;vertical-align:middle;border-radius:2px;margin-right:6px}
+.split:after{position:absolute;left:50%;width:1px;top:0;bottom:0;background:#849798;content:""}.split i{position:absolute;inset-block:0}
+details{padding:11px 0;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding-block:18px 45px}a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:760px){.wrap,main,footer{padding:17px 15px}.row{grid-template-columns:1fr;gap:10px}header .wrap{padding-block:20px}
+nav .wrap{gap:1px}button{padding:7px 9px}td,th{padding:8px}.big{font-size:27px}h2{font-size:20px}.card{padding:14px}.ctrl{gap:8px}.frame{max-height:72vh}table{font-size:13px}.split{width:66px}td:first-child,th:first-child{min-width:104px;max-width:130px;white-space:normal;overflow-wrap:anywhere}.card .range{display:block}h1{font-size:clamp(19px,5.8vw,24px)}}
+@media print{nav,.ctrl{display:none}.frame{max-height:none;overflow:visible}body{font-size:12px;background:white}table{font-size:9px}td,th{padding:3px 4px}.card,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><span>FOURIER ANOMALY DETECTION　/　E002</span><span>本机测量　·　离线查阅</span></div>
+<h1>固定双窗，哪些信号值得保留？</h1>
+<p>固定两窗合计至多占原图 10%。微小缺陷的八连通域至少一半入窗才算覆盖。先看预设比较，再看产品差异、实际代价和模型遗漏。</p></div></header>
+<nav aria-label="研究证据"><div class="wrap" id="tabs"></div></nav>
+<main><div id="title"></div><div class="ctrl" id="controls"></div><section id="content" aria-live="polite"></section></main>
+<footer>数值与结论限于对应输入、参考权限和阶段。离线表不载入外部数据，报告链接需要保留仓库目录。　
+<a href="../TRANSFER.md">跨产品复核</a>　<a href="../VALUE.md">研究判断</a>　<a href="transfer/README.md">迁移表</a>　<a href="value/README.md">全局审查表</a></footer>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), raw=JSON.parse($("source").textContent), D={};
+for(const [k,item] of Object.entries(raw)){
+ if(k==="decisions"){D[k]=item;continue}
+ const [cols,data]=item;
+ D[k]=data.map(a=>Object.fromEntries(cols.map((v,i)=>[v,a[i]])))
+}
+const esc=v=>String(v).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const empty="—", ok=v=>v!==null&&v!==undefined&&v!=="", fixed=(v,n=2)=>ok(v)?Number(v).toFixed(n):empty;
+const pct=v=>ok(v)?fixed(v*100)+"%":empty, pts=v=>ok(v)?(v>0?"+":"")+fixed(v*100):empty;
+const ci=(a,b)=>ok(a)&&ok(b)?"["+pts(a)+", "+pts(b)+"]":empty;
+const bar=v=>ok(v)?'<span class="bar" style="--w:'+Math.max(0,Math.min(100,100*v))+'%">'+pct(v)+'</span>':empty;
+function split(v){
+ if(!ok(v))return empty;
+ const w=Math.min(50,Math.abs(v)*50);
+ return '<span class="split"><i style="left:'+(v>=0?50:50-w)+'%;width:'+w+'%;background:'+(v>=0?"#348978":"#be6339")+'"></i></span>'+pts(v)
+}
+function table(cols,rows,label){
+ if(!rows.length)return '<p class="note">这一组合没有发布的记录。</p>';
+ const head=cols.map(s=>'<th scope="col">'+esc(s)+'</th>').join("");
+ return '<div class="frame" tabindex="0" role="region" aria-label="'+esc(label)+'"><table><thead><tr>'+head+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+r.map(x=>'<td>'+(ok(x)?x:empty)+'</td>').join('')+'</tr>').join("")+'</tbody></table></div>'
+}
+const box=x=>'<div class="hint">'+x+'</div>', note=x=>'<p class="note">'+x+'</p>', h=x=>'<h3>'+x+'</h3>';
+const names={Q01:"Q01 梯度",Q02:"Q02 曲率",Q06:"Q06 色度",Q11:"Q11 白化",Q19:"Q19 空间残差",Harmonic:"Harmonic 倍频"};
+const name=m=>esc(names[m]||m), count=x=>x.toLocaleString("zh-CN");
+const pair=(a,b)=>name(a)+" − "+name(b);
+const short=(a,b)=>esc(a)+(b?" − "+esc(b):"");
+const labs={"C-main":"C · 两库等权","C-real":"C · Real-IAD","C-visa":"C · VisA","C-ad":"C · MVTec AD","C-ksdd2":"C · KSDD2","B-real":"B · Real-IAD","A-real":"A · Real-IAD"};
+const arms={M:"M 中档",L:"L 低档",H:"H 高档",N:"N 原图"};
+const mainPairs=[["Harmonic","Q19"],["Q11","Q01"]];
+const match=(row,a,b)=>row.method===a&&row.control===b;
+function select(k,label,values){
+ let choices=Array.isArray(values)?values.map(x=>[x,x]):Object.entries(values);
+ return '<label>'+esc(label)+'<select id="'+k+'">'+choices.map(([s,t])=>'<option value="'+esc(s)+'">'+esc(t)+'</option>').join("")+'</select></label>'
+}
+function frame(title,caption,controls,action){
+ $("title").innerHTML='<h2>'+title+'</h2>'+note(caption);
+ $("controls").innerHTML=controls;
+ const redraw=()=>{$("content").innerHTML=action()};
+ $("controls").querySelectorAll("select").forEach(s=>s.onchange=redraw);
+ redraw()
+}
+const selectArm=()=>select("arm","输入档位",arms);
+function interval(row){
+ const x=v=>(v+.15)/.30*100;
+ return '<div role="img" aria-label="同时区间和点估计" class="chart"><u style="left:50%"></u><b style="left:'+x(row.lower)+'%;width:'+(x(row.upper)-x(row.lower))+'%"></b><i style="left:'+x(row.delta)+'%"></i></div>'+
+ '<div class="ticks"><span>−15</span><span>0</span><span>+15 点</span></div>'
+}
+function confirmView(){
+ frame("跨产品确认只检验了两个问题","M 档 • Real-IAD 9 类和 VisA 12 类各占一半 • 1,094 张微小图、1,093 组 • 2,000 次整组配对重抽","",()=>{
+ let cards='<div class="row">'+mainPairs.map(([a,b])=>{
+  const d=D.decisions.find(r=>match(r,a,b)), p=D.primary.find(r=>match(r,a,b));
+  return '<article class="card"><h3>'+pair(a,b)+'<span class="tag '+(d.passes?"":"no")+'">'+(d.passes?"通过":"未通过")+'</span></h3>'+
+   '<div class="big">'+pts(d.delta)+' <small>个百分点</small></div>'+pct(p.candidate_mean)+' 对 '+pct(p.opponent_mean)+' <span class="range">同时区间 '+ci(d.lower,d.upper)+'</span>'+interval(d)+
+   'Real-IAD '+pts(d.real)+' 点　/　VisA '+pts(d.visa)+' 点<br>完全漏窗 '+pts(d.miss)+' 点　·　最差留一类 '+pts(d.worst)+' 点<br>改善 '+p.group_increased+' 组　退步 '+p.group_decreased+' 组　持平 '+p.group_tied+' 组</article>'
+ }).join("")+'</div>';
+ return cards+box("两项预留空缺，校正分母仍为四。倍频胜过指定的空间残差，但对错位相位和曲率的普通区间仍跨零。白化在两库方向相反。正式结论只涉及固定双窗。")+
+ '<details><summary>这会改变方法选择吗？</summary><p>目前保留梯度、曲率、色度和白化作低成本对照。倍频相对曲率在 Real 和 VisA 每图多约 8–10 毫秒，合并覆盖差的普通区间仍含零。两项正式比较都不能说明联用模型后的收益。</p><p>在“改进上限”查看五法共同遗漏及无损修复估计。在“实算融合”查看同一双窗预算下的实际增减。在“模型遗漏”区分模型的双窗漏检和未报警。这些诊断均不能用来重选本批方法。</p></details>'+
+ h("换一批产品，结果还稳定吗？")+
+ note("下面固定每个产品的均值，在每库内重抽产品。经验范围反映产品组成变化，不能替代上面的同时区间。数值以百分点计。")+
+ table(["比较","样本","升 / 降 / 平","宏差","中位差","产品重抽 95% 范围"],mainPairs.flatMap(([a,b])=>["C-main","C-real","C-visa","A-real","B-real","C-ad","C-ksdd2"].map(k=>{
+   const v=D.products.find(t=>t.sample===k&&match(t,a,b));
+   return [short(a,b),labs[k],[v.increased,v.decreased,v.tied].join(" / "),pts(v.delta),pts(v.median),ci(v.product_low,v.product_high)]
+ })),"产品构成")+
+ note("A 为开发，B 为筛查。MVTec AD 和 KSDD2 只作压力检查。单产品 KSDD2 有 8 张微小图，不给出产品重抽范围。")+
+ h("更简单的方法是否已经足够？")+
+ note("其余 28 项均为 C 主两库 M 档的探索性对照。普通 95% 区间未作多重校正，仅帮助理解正式结论的范围。")+
+ table(["比较","对照覆盖","差 / 点","普通 95% 区间","改善组","退步组"],D.paired.map(r=>[
+  short(r.method,r.control),pct(r.opponent_mean),pts(r.delta),ci(r.ci_low,r.ci_high),r.group_increased,r.group_decreased
+ ]),"非正式比较")
+ })
+}
+function productView(){
+ frame("各产品的双窗得失","按产品列出预设两对在 M 档的覆盖。条形向右表示改善，向左表示退步，差值按百分点计。",select("sample","阶段与来源",labs),()=>{
+ const [fold,db]=$("sample").value.split("-");
+ const data=D.classes.filter(x=>x.fold===fold&&(db==="main"?["real","visa"].includes(x.db):x.db===db));
+ let keys=[...new Set(data.map(v=>v.db+"/"+v.category))].sort();
+ return table(["产品","微小组","倍频","Q19","倍频 − Q19","Q11","Q01","Q11 − Q01","色度 Q06"],
+ keys.map(k=>{
+ const rr=data.filter(r=>r.db+"/"+r.category===k), m=x=>rr.find(r=>r.method===x).coverage;
+ const diff=(a,b)=>ok(m(a))&&ok(m(b))?split(m(a)-m(b)):empty;
+ return [esc(k),rr[0].tiny_groups,pct(m("Harmonic")),pct(m("Q19")),diff("Harmonic","Q19"),pct(m("Q11")),pct(m("Q01")),diff("Q11","Q01"),pct(m("Q06"))]
+ }),"逐产品差异")+box("未按结果排序。微小组为零的产品留空。MVTec AD 的 grid、screw、zipper 上色度图全部为空，平局仍会选窗。不能用本表按产品挑选部署方法。")
+ })
+}
+function costView(){
+ const single=Object.fromEntries(Object.entries(labs).filter(([k])=>k!=="C-main"));
+ frame("同一张卡上的实际代价","各库独立计时。按每类至多 8 个正常、8 个异常组取一图，同一档及同一阶段内方法使用相同图和物理卡。",select("sample","阶段与来源",single)+selectArm(),()=>{
+  const [fold,db]=$("sample").value.split("-"), arm=$("arm").value;
+  const rows=D.means.filter(r=>r.fold===fold&&r.db===db&&r.arm===arm);
+  const times=D.timing.filter(r=>r.fold===fold&&r.db===db&&r.arm===arm);
+  const geom=D.ties.find(r=>r.fold===fold&&r.db===db);
+  return box("RTX 2080 Ti · "+times[0].gpu+" 号卡 · "+times[0].groups+" 组 · 每图 4 次。P50、P95 单位为毫秒，从已解码 RGB 计至主机开窗，含缩放、传输、响应、回映和双窗，不含解码、校准、AP 或 E001。")+
+   table(["方法","固定覆盖","完全漏窗","P50","P95","微小开窗","按需覆盖","正常误开","像素 AP","按需面积","空响应"],rows.map(r=>{
+    const t=times.find(t=>t.method===r.method);
+    return [name(r.method),bar(r.coverage),pct(r.miss),fixed(t.p50_ms),fixed(t.p95_ms),pct(r.tiny_open),pct(r.gated_coverage),pct(r.false_open),pct(r.ap),pct(r.gated_actual),pct(r.empty)]
+   }),"同卡计时与覆盖")+
+   note("固定两窗实际面积 "+pct(rows[0].actual)+"。按需面积和空响应对全部查询汇总，按需覆盖只对微小图汇总，关窗记零。实际误开率不同。窗口面积不能换算成计算节省。L、H、N 仅作观察。")+
+   (arm==="M"?box("同一批图上，均匀抽取合法双窗的覆盖期望为 "+pct(geom.random_coverage)+"，完全漏窗期望为 "+pct(geom.random_miss)+"。允许看真值并选出一对窗时，几何上限为 "+pct(geom.ceiling)+"。这两个量不使用响应，也没有对应的算子计时。"):"")
+ })
+}
+const studies={P2b:"基础 · 32 法",P2b_controls:"基础 · 机制与参数对照",P2b_ref2:"基础 · 第二张参考",P2b_ref3:"基础 · 第三张参考",P2b_M:"基础 · 固定 M 参考",extension:"分解与参考",frequency:"选带与融合",mechanism:"方向与正常拟合",sifting:"BEMD 复核",dispersion:"分散度与门控",binding:"对应与相位",redistribution:"局部频谱",harmonics:"倍频及正常变化",postmap:"模型分数格后处理",regrid:"同格频带重排"};
+function historyView(){
+ frame("历史方法与对照","E002 的旧开发集。查询、参考数量、输入档位和研究须匹配。重复方法和消融保留原行。",select("study","研究",studies)+selectArm()+select("family","正常参考数",{"any":"全部","none":"单图","one":"一张","four":"四张","many":"十六张"}),()=>{
+  const study=$("study").value,arm=$("arm").value,lim={none:0,one:1,four:4,many:16}[$("family").value];
+  const part=D.atlas.filter(x=>x.study===study&&x.arm===arm), rows=part.filter(x=>lim===undefined||x.normal_refs===lim);
+  if(!part.length)return box("查询和参考同为 M 的结果见基础 32 法。固定 M 参考附表只记录其余三档。");
+  let source=part[0].cohort==="P2b_full"?"完整开发集 · 388 张微小图、212 组":"每类前八组的开发子集 · 175 张微小图、49 组";
+  return box(source+"。本页有 "+rows.length+" 行。P2b 与扩展的相同方法不增加独立证据，尤其注意 Vial 只有一个微小组。")+
+   table(["方法","输入","参考数","参考档","固定覆盖","完全漏窗","AD 2","Real","去 Vial","按需覆盖","正常误开","P50 ms","计时块 · 卡"],rows.map(r=>[
+   name(r.method),esc(r.query),r.normal_refs,r.reference_arm,bar(r.coverage),pct(r.miss),pct(r.a2_coverage),pct(r.real_coverage),pct(r.without_vial_coverage),
+   pct(r.gated_coverage),pct(r.false_open),fixed(r.p50_ms),r.timing_block?esc(r.timing_block)+" · "+esc(String(r.gpu)):empty]),"历史开发方法")+
+   note("gpu39 的局部频谱、倍频及正常变化使用 RTX 2080 Ti，其他历史项来自 gpu41 RTX 3090。同列空白可表示未测或存在多个计时块，不合并跨卡速度。")+
+   h("无需学习或算子的对照")+table(["阶段","位置","覆盖","完全漏窗"],D.geometry.map(r=>[r.stage,({gt:"借助真值定位",random:"20 个随机种子",uniform:"固定位置"})[r.method],bar(r.coverage),pct(r.miss)]),"几何对照")+
+   note("几何对照对应完整旧开发和旧确认样本。真值窗只作参照，不可用于推理。")
+ })
+}
+function fusionView(){
+ frame("多看到的缺陷，能保留下来吗？","旧完整开发集 · 388 张微小图、212 组、784 个域。每种融合实际只选两扇窗，记录改进和退步。",selectArm(),()=>{
+  const arm=$("arm").value, focus=D.fusion.filter(r=>r.arm===arm);
+  return table(["融合方法","同档较强亲本","融合覆盖","覆盖差 / 点","普通 95% 区间","漏窗差 / 点","新增域","丢失域","ΔP50 ms"],focus.map(r=>{
+    const a=D.fusion_changes.find(t=>t.arm===arm&&t.method===r.method&&t.parent===r.strong_parent);
+    return [name(r.method),r.strong_parent?name(r.strong_parent):"并列",bar(r.coverage),pts(r.delta_vs_strong),ci(r.ci_low,r.ci_high),pts(r.miss_delta_vs_strong),a?.fusion_only_hit,a?.parent_only_hit,fixed(a?.delta_p50_ms)]
+  }),"实算融合")+
+  box("四档共 32 项，其中 20 项按区域原数净增，只有 7 项按等权覆盖超过较强亲本。仅 L 档白化加色度求和对较强亲本的普通区间下界为正。该档同卡曲率覆盖 31.87%，P50 为 22.26 ms，组合为 31.40% 和 23.63 ms。曲率的正常误开率较高。")+
+  note("较强亲本按同档覆盖事后标记。原配对区间没有做选择或多重校正。原始域得失不复现宏平均差。同卡分位数之差不代表逐图时延差。")+
+  h("分别对照两种输入信号")+table(["融合方法","对照亲本","亲本独有域","其中牺牲","另一方独有域中获得","总新增域","总丢失域","ΔP95 ms"],D.fusion_changes.filter(t=>t.arm===arm).map(t=>[
+    name(t.method),name(t.parent),t.parent_exclusive,t.exclusive_lost,t.other_exclusive_gained,t.fusion_only_hit,t.parent_only_hit,fixed(t.delta_p95_ms)]),"亲本得失")
+ })
+}
+function modelView(){
+ frame("E001 还缺什么证据？","模型使用第 16 块特征、同档查询和 M 档正常参考。Q 只用查询，R 另用一张同档参考。每套方法独立选两窗。",select("stage","历史样本",{P3:"P3 · 原确认",P2b:"P2b · 原开发"})+selectArm(),()=>{
+ const a=$("arm").value,s=$("stage").value;
+ const data=D.model.filter(t=>t.arm===a&&t.stage===s),first=data[0],n=first.regions;
+ return box("每行 "+n+" 个原始区域。四格按同一区域是否达到半覆盖计数。合并两套窗口可能占到四窗，模型外的独有命中不能直接解释为固定两窗的净收益。")+
+ table(["方法","信号覆盖","模型覆盖","仅信号","仅模型","共同","都未达半域","对模型及全池独有界"],data.map(r=>[
+  name(r.method),bar(r.signal_coverage),bar(r.model_coverage),r.regions_signal_only,r.regions_model_only,r.regions_both,r.regions_neither,r.exclusive_regions_low+" – "+r.exclusive_regions_high
+ ]),"模型和方法的同域对账")+
+ note("前两列是图内按域、再按同源组、类和库等权的比例。四格是未经加权的区域计数。全池限同阶段同档位的已测方法，集合边际只允许给范围。")+
+ box("相对表中全部 "+data.length+" 种信号，模型独有 "+first.model_exclusive_low+"–"+first.model_exclusive_high+" 个区域。把模型也算入，仍有 "+first.uncovered_low+"–"+first.uncovered_high+" 个区域没有任何一法独立覆盖一半。这是集合界，不是置信区间。模型双窗完全漏掉 "+first.model_missed_images+" 张微小图，图级未报警有 "+first.model_tiny_missed+" 张。")+
+ h("模型未报警的微小图与额外误开")+
+ table(["方法","至少接触 / 模型未报图","合格类","合格组","未门控半域覆盖","可增加报警图数界","新增误开图 / 正常","新增误开组 / 正常"],data.map(r=>{
+  const m=D.missed.find(t=>t.stage===s&&t.arm===a&&t.method===r.method);
+  return [name(r.method),m.contact_images+" / "+m.model_missed_images,m.eligible_classes,m.eligible_groups,pct(m.equal_half),r.extra_tiny_low+" – "+r.extra_tiny_high,r.extra_false_opens+" / "+r.normal_images,r.extra_false_groups+" / "+r.normal_groups]
+ }),"模型未报警子集")+
+ note("接触至少一个像素，分母含所有类别。未门控覆盖只对模型漏报至少 5 组的类计算。额外报警和误开按两法任一报警，未固定实际误报率。不能据此认定已经挽回了缺陷。")
+ })
+}
+function gapView(){
+ frame("局部修复最多能改变什么？","只用 A0 的 M 档开发结果 · Real-IAD 的 12 个新产品、503 个微小工件、544 个域。",select("pool","参与方法",{core:"五个代表方法",all16:"全部 16 法"}),()=>{
+  const p=$("pool").value, b=D.headroom.find(r=>r.method_count===(p==="core"?5:16));
+  return table(["假设","覆盖","信息与预算"],[
+   ["固定一个方法",bar(b.fixed),"本子集中单一方法的最高实测均值"],
+   ["知道每个产品成绩",bar(b.by_product),"每类事后选一法，仍用两窗"],
+   ["知道每张图的答案",bar(b.by_image),"每图事后选一整套双窗"],
+   ["每域任一法覆盖",bar(b.union),"多套双窗并集，预算已放宽"]
+  ],"可达范围")+
+  box("即使逐域汇集全部 "+b.method_count+" 法，仍有 "+b.all_uncovered+" / 544 个域没有任何一法独立覆盖一半，其中 "+b.all_zero_contact+" 个域没有任何窗接触。")+
+  h("只修好背景前 1% 召回高但没选中的区域")+
+  table(["方法","实测覆盖","独有域","独有宏占比","高召回域","高召回未覆盖","乐观覆盖"],D.exclusive.filter(r=>r.pool===p).map(r=>[
+   name(r.method),bar(r.coverage),r.unique,pct(r.unique_macro),r.high,r.high_without_half,bar(r.high_repaired)
+  ]),"乐观修复")+
+  note("假设把同图背景前 1% 召回至少一半的未覆盖域全部改为成功，已有命中全部保留。需要真值，也未证明存在满足双窗约束的实现。")+
+  h("五种代表方法两两比较")+
+  note("每行 503 张微小图、544 个区域。左胜、右胜、平按图内域覆盖率比较。最后三列借助真值，无法直接用作部署成绩。")+
+  table(["左法 − 右法","左胜 / 右胜 / 平","仅左 / 仅右域","升 / 降 / 平产品","覆盖差 / 点","较强单法","按产品挑","按图挑","按域并集"],D.alternatives.map(r=>{
+    const a=D.headroom.find(t=>t.pool===r.method+"+"+r.control);
+    return [short(r.method,r.control),[r.gained,r.lost,r.tied].join(" / "),r.left+" / "+r.right,
+      [r.positive,r.negative,r.tied_products].join(" / "),pts(r.delta),pct(a.fixed),pct(a.by_product),pct(a.by_image),pct(a.union)]
+   }),"五法的十个配对")+
+  h("五法共同失败发生在哪里？")+table(["层次","产品","图 / 域","共同未达半域","全无接触","Q01","Q06","Q11","Q19","倍频"],D.structure.map(r=>[
+   desc(r),r.products,r.images+" / "+r.regions,pct(r.shared_gap),pct(r.no_contact),...[r.Q01,r.Q06,r.Q11,r.Q19,r.Harmonic].map(pct)]),"五法条件分层")+
+  note("结构表始终针对五法。贴边、形状、是否多域和面积依赖标注。分层可重复包含同一图，按受支持产品求均值。")
+ })
+}
+function desc(r){
+ const labels={shape:"形态",edge:"触边",multiple:"多域",very_small:"前景小于 0.05%",high_texture:"高纹理",category:"产品",all:"全部"};
+ const levels={"False":"否","True":"是",0:"否",1:"是",elongated:"长条",compact:"紧凑",all:""};
+ return labels[r.attribute]+"　"+esc(levels[r.level]??r.level)
+}
+function reliabilityView(){
+ const probes={texture:"全图亮度纹理",contrast:"亮度对比度",direction:"方向集中度",chromatic:"色度邻差比",cal_rank:"正常校准分位",hot_mass:"入窗热点占比",agreement:"五法窗一致性"};
+ frame("推理时能否判断哪个信号可信？","A0 开发描述，未训练路由。先分产品，再比较两张图。0.5 表示没有排序，低于 0.5 表示方向相反。",select("target","问题",{relative:"同图两法的相对输赢",any_half:"单法至少覆盖一域",any_contact:"单法至少接触一像素"})+
+  select("support","产品纳入条件",{three:"两侧至少各 3 张",one:"两侧至少各 1 张"})+select("cue","无标签读数",probes),()=>{
+   const question=$("target").value,k=$("cue").value,min=$("support").value==="three"?3:1;
+   const panel=D.concordance.filter(t=>t.target===question&&t.min_each===min&&t.cue===k);
+   const material={native:"原图",M_RGB:"M 档 RGB",one_map:"一张响应图",two_maps:"两法响应图",five_maps:"所有五法的响应图"};
+   const n=panel[0], budget=material[n.requires]+(n.calibration_normals?"及同产品 32 张正常校准图的分数":"");
+   const rel=question==="relative";
+   let out=box("计算需要"+budget+"。"+(rel?"取左法胜出的图和右法胜出的图配对。输入图特征直接比较，方法读数按左减右。平局图只列数，不参与配对。":"取成功图与未成功图配对，成功的标准由上方所选问题定义。")+"以下计数仅含满足两侧支持条件的产品。")+
+    table([rel?"左法 − 右法":"方法","产品 / 12","正 / 反 / 平图","秩一致率","高 / 低 / 等于 0.5","留一产品范围"],panel.map(r=>[
+    short(r.method,r.control),r.products+" / 12",[r.left,r.right,r.tied].join(" / "),fixed(r.average,3),[r.above,r.below,r.equal].join(" / "),ok(r.omit_low)?fixed(r.omit_low,3)+" – "+fixed(r.omit_high,3):empty]),"同产品内排序");
+   if(["contrast","direction","chromatic"].includes(k)&&question!=="any_contact"){
+    const list=D.calibration_trends.filter(t=>t.cue===k&&Boolean(t.control)===rel);
+    out+=h("若只用每个产品的正常校准图描述它呢？")+note("每产品 32 张正常图的特征中位数，与产品级平均覆盖"+(rel?"差":"")+"的 Spearman 相关。使用 12 个产品，不按上面的胜负图数筛选。此处目标为平均覆盖比例。")+
+    table(["比较","跨产品相关","留一最小","留一最大"],list.map(r=>[short(r.method,r.control),fixed(r.rho,3),fixed(r.omit_low,3),fixed(r.omit_high,3)]),"跨产品相关")
+   }
+   return out+note("这些是事后秩统计，没有搜索阈值、翻转方向或替换窗口。排除平局后的方向一致不保证在全部查询上取得净收益，也未测增加这些读数的耗时。")
+ })
+}
+const tabs=[["正式判定",confirmView],["产品得失",productView],["覆盖与代价",costView],["历史对照",historyView],["实算融合",fusionView],["模型遗漏",modelView],["改进上限",gapView],["可靠性",reliabilityView]];
+function change(i){
+ document.querySelectorAll("nav button").forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ tabs[i][1]()
+}
+tabs.forEach(([label],i)=>{
+ const b=document.createElement("button");
+ b.type="button"; b.textContent=label;b.onclick=()=>change(i);$("tabs").append(b)
+});
+change(0);
+</script></body></html>

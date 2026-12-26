@@ -1,6 +1,6 @@
-# 分辨率、局部细节和微小缺陷报警
+# 工业微小缺陷的分辨率、报警与频域定位
 
-2026-12-26 · [当前状态](STATUS.md) · [E001 报告](experiments/E001-resolution-sensitivity/REPORT.md) · [交互查看](experiments/E001-resolution-sensitivity/results/explorer.html) · [复核表](experiments/E001-resolution-sensitivity/results/README.md)
+2026-12-27 · [当前状态](STATUS.md) · [E001 报告](experiments/E001-resolution-sensitivity/REPORT.md) · [E001 交互查看](experiments/E001-resolution-sensitivity/results/explorer.html) · [E001 复核表](experiments/E001-resolution-sensitivity/results/README.md) · [E002 报告与结果](experiments/E002-signal-localization/README.md) · [全局审查](experiments/E002-signal-localization/VALUE.md)
 
 ## 在这套评分器上保留中档
 
@@ -20,3 +20,44 @@ E001 冻结 Qwen2.5-VL-7B 的第 16 块，逐格匹配一张中档正常参考�
 **可复用边界。** 两库分别检验跨类和同类留出，不合并解释为单一迁移效应。Real-IAD 仅有 1024 版俯视图，确认正例 192 张均曾用于 E010。A2 历史暴露未知，公开数据经镜像取得并完成逐图审计，未获得厂商压缩包摘要。[数据核验](experiments/E001-resolution-sensitivity/P0.md)
 
 **研究解释（workspace-inference）。** 对于后续细节恢复主张，应同时给出同网格对照、微小漏检的双向变化和误报成本。E001 没有检验 Fourier 或其他频域算子，不据此宣称频域增强有效或无效。
+
+## E002 首次确认的范围
+
+E001 按图判断能否报警。E002 读取当前档位整张图，用原图上两个不重叠的窗评价定位，名义总面积 10%。微小区域有至少一半像素入窗才算覆盖，整张图的缺陷前景均未入窗才算完全漏窗。先在图内、场景或工件组内汇总，再按类和库等权。按需开窗在未触发时把覆盖记为零。[定位协议](experiments/E002-signal-localization/PLAN.md#window) · [统计规则](experiments/E002-signal-localization/STATISTICS.md)
+
+**gpu41 冻结复核（local-measurement）。** 固定双窗八项比较只有 M 档幅谱白化 Q11 对梯度 Q01 通过。覆盖从 18.70% 提到 25.78%，差 +7.08 个百分点，95% 同时区间为 [+0.08, +14.51]。Q11 仍有 67.99% 的等权完全漏窗率，在 Real-IAD 上比 Q01 高 1.13 个百分点。按需开窗 0/8 通过。保留 Q11 作为固定预算下的定位候选，不能把它的覆盖增益换算成图像报警收益。[逐类证据](experiments/E002-signal-localization/results/P3/DETAILS.md) · [八项判定](experiments/E002-signal-localization/results/P3/comparisons.csv)
+
+## gpu39 的开发研究解释了哪些失败
+
+[2080 Ti 核验](experiments/E002-signal-localization/GPU39.md)保留原尺寸、精度与参考数。以下为 P2b 开发组的本机实测（local-measurement）。926 张查询中，388 张微小图来自 212 组，共 784 个区域。四档均独立取自原图。开发区间为 2,000 次整组配对重抽的 95% 百分位区间，多次使用同一批样本，未做多重比较校正。以下点差单位为百分点。
+
+| 问题 | 开发结果与边界 |
+|---|---|
+| 新频域读出能胜过强对照吗？ | [局部低频和条件正常谱](experiments/E002-signal-localization/REDISTRIBUTION.md)与[倍频和正常变化](experiments/E002-signal-localization/HARMONICS.md)各有三个主方法。各自四档的 12 项均未同时通过指定和同权限最强对照，固定与按需合计各 0/24。 |
+| 平均背景排序能代表定位吗？ | M 档条件谱交叉 K16xCross 对同路径的 K16xRaw，同图背景胜率高 1.66，背景前 1% 召回低 2.37，双窗覆盖差 −2.39 [−4.77, −0.10]，找回 16 区、丢失 39 区。[配对排序](experiments/E002-signal-localization/results/redistribution/tables/ranking_paired.csv.gz) · [进退计数](experiments/E002-signal-localization/results/redistribution/transitions.csv) |
+| 改选窗或打破同分能否改变结果？ | Q11 的[局部择峰和行列扣除](experiments/E002-signal-localization/AGGREGATION.md)共 0/8 通过。按[均匀同分次序](experiments/E002-signal-localization/TIES.md)取期望，六个主方法仍为 0/24。对原先最强对照，即使分别按图取最有利和最不利的选择，仍有 19 项的覆盖差上界低于零。 |
+| 更多开窗是否意味着更准？ | [MVTec AD 2 同场景光照](experiments/E002-signal-localization/ILLUMINATION.md)中，40 个方法和档位组合里有 34 个在非标准光下同时增加正常误开和微小图开窗，其中 30 个的固定覆盖也下降。四类共 27 个正常组和 35 个微小组，Vial 只有一个微小组。 |
+
+**研究解释（workspace-inference）。** 在当前开发图上，双窗几何允许同时覆盖的区域数上限为 743/784。以 M 档 Q11 的联合选窗为例，实际覆盖 146 个区域。其余数量缺口中，几何限制占 41，保持当前热点总分最优占 587，最优解内同分选择占 10。上限用到了标注，仅用于诊断。最大的缺口同时受响应图和选窗目标影响，尚不能拆分各自贡献。[几何定义](experiments/E002-signal-localization/ties/GEOMETRY.md) · [数值分解](experiments/E002-signal-localization/TIES.md)
+
+这五项研究未重新打开 P3 做方法比较。它们支持停止在这批开发图上反复筛选相近变体，不排除其他频域方法在独立场景中有效，也没有验证下游模型或路由收益。[开发比较表](experiments/E002-signal-localization/results/gpu39.html) · [原始证据入口](experiments/E002-signal-localization/results/README.md)
+
+## 换产品后，有一项新确认
+
+[跨产品复核](experiments/E002-signal-localization/TRANSFER.md)在 2080 Ti 上保留原计算精度。Real-IAD 另 27 个产品按 12、6、9 类分成开发、筛查、复核。VisA 12 类随末组一次评估，两库各占一半，库内产品等权。主比较共 1,094 张微小图、1,093 组。MVTec AD 和 KSDD2 另作压力检查。部分目标图有项目内历史暴露，不能作外部盲测。以下为本机实测（local-measurement）。
+
+- **正式比较。** 开发改动 RingPhase 未晋级，保留两个空位。[M 档固定双窗两项](experiments/E002-signal-localization/results/transfer/primary.csv)仍按预留四项给出 95% 同时区间。倍频 Harmonic 相对空间残差 Q19 高 6.22 点 [+1.09, +11.49]，完全漏窗率少 5.54 点，通过。白化 Q11 相对梯度 Q01 高 4.04 点 [−0.03, +8.51]，Real-IAD 高 15.94 点、VisA 低 7.85 点，未通过。旧 P3 的确认仍限于原产品和比较。
+- **能否改变方法选择。** 倍频对 Q19 在 21 个产品上 13 升、7 降、1 平，改为按产品重抽时，描述性范围为 [−2.71, +14.47]。对简单曲率 Q02 和错位相位的差分别为 +1.72 [−0.98, +4.53] 与 +0.82 [−2.83, +4.28]，均为未校正区间。[同卡 P50](experiments/E002-signal-localization/results/transfer/timing.csv)在两库分别比曲率多 8.44 与 9.56 ms。未证实优于低成本替代，也无法单独归因给正确相位对应。
+
+## 全局审查改变了哪些优先级
+
+[全局报告](experiments/E002-signal-localization/VALUE.md)复用历史发布表，额外逐图诊断只用 A0 中档开发组，不另行开封 C 的逐图结果。下列为描述性复算（local-measurement），决策为研究判断（workspace-inference）。
+
+| 问题 | 证据与适用边界 |
+|---|---|
+| 最近的失败值得单修吗 | A0 上把白化 36 个高响应漏域无损找回，宏覆盖从 23.56% 到 29.66%，仍低于色度的 31.00%。五种信号共同遗漏 190/544 个域，其中 141 个在五法上都没有达到高响应标准。极小前景与长条域的情况不同，不能只优化已有热点。[分层](experiments/E002-signal-localization/VALUE.md#shared) |
+| 能否在推理时判断可靠性 | 12 个开发产品上，正常图方向集中度和梯度相对空间残差的产品覆盖差呈正相关。在同产品内，查询自身方向集中度的秩一致率只有 0.541。用两法入窗热点占比比较色度和空间残差，具备足够胜负样本的 9 类为 0.652，代价是先跑两法。未验证路由收益。[无标签诊断](experiments/E002-signal-localization/VALUE.md#reliability) |
+| 独有命中能兑现吗 | 旧开发的 32 项双窗融合相对较强单法，有 20 项原始域数净增、7 项宏覆盖净增、27 项 P50 更慢。唯一普通区间下界为正的一项，固定覆盖和耗时点估计仍不及简单曲率，但正常误开较低。[实算得失](experiments/E002-signal-localization/VALUE.md#fusion) |
+| 模型是否还需要这些信号 | 旧 P3 M 的 551 个域上，白化与模型双窗分别独有 49、192 个。相对模型和另四法，白化仍独有的界为 4–49，能保证的 4 个集中在 Walnuts 同一场景。现有数据不能证明在原有两窗内替换一窗能减少下游错误。[逐域与报警对账](experiments/E002-signal-localization/VALUE.md#model) |
+
+**研究取舍。** 保留简单信号与几何对照，低分辨率倍频、四参考分带和可靠性线索只作有条件的后续问题。停止在现有数据上按局部失败继续调参。若确有下游任务，先检验相同预算下能否净减少模型错误。每次拟开展新机制探索前，按[审查清单](experiments/E002-signal-localization/value/README.md)对比沿用、简化、换信号、换问题和停止。
