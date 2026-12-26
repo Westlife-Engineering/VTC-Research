@@ -4,6 +4,7 @@
 
 ## 核心入口
 
+- [E002 哪些频域方法能定位工业微小缺陷？](experiments/E002-signal-localization/EXPLORATION.md) · [原实验](experiments/E002-signal-localization/REPORT.md) · [开发与确认全表](experiments/E002-signal-localization/results/README.md) · [gpu39 交接](experiments/E002-signal-localization/HANDOFF.md)
 - [E001 工业微小缺陷需要多少分辨率？](experiments/E001-resolution-sensitivity/PLAN.md) · [实验索引](experiments/README.md) · [当前状态](STATUS.md)
 - [分辨率与代码核查](literature/RESOLUTION-REVIEW.md) · [频域与信号处理综述](literature/LITERATURE.md)
 - [文献调研计划（交 GPT 执行）](literature/GPT-LITERATURE-REVIEW-PLAN.md)
