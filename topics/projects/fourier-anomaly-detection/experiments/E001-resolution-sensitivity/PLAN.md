@@ -1,6 +1,6 @@
 # E001　工业微小缺陷需要多少分辨率？
 
-**评审稿 · 2026-12-25 · Tier 2 静态准备 · 未执行**　[课题](../../README.md) · [分辨率综述](../../literature/RESOLUTION-REVIEW.md) · [数据与划分](#data) · [评分与选档](#select) · [实现和排险](#impl)
+**执行版 · 2026-12-25 · Tier 3 · 冻结协议**　[课题](../../README.md) · [分辨率综述](../../literature/RESOLUTION-REVIEW.md) · [数据与划分](#data) · [评分与选档](#select) · [实现和排险](#impl)
 
 ## 首轮要看什么
 
@@ -103,7 +103,7 @@ Does the second image show a defective product or surface? Answer Yes or No only
 
 ## 6　实现入口和必须先排掉的坑
 
-**静态核对范围。** 2026-12-25 核对官方模型卡、Transformers v4.49.0 与[仓库基线 8be43645613902da13275b6482a7358d49aabaf5](https://github.com/Westlife-Engineering/VTC-Research/tree/8be43645613902da13275b6482a7358d49aabaf5/topics/projects)。[Qwen2.5-VL-7B-Instruct 固定修订](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5)，按[既有模型锁](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/ivt/spec.py)核验模型、词表、处理器、提示模板、分片及索引。目标环境 Torch 2.4.1+cu121、Transformers 4.49.0、BF16、SDPA、eval、inference_mode、batch 1。实际安装文件哈希与上游 diff 归档。以下仅核对相关核心路径，新增实现、数据清单与显存尚未运行核验。
+**静态核对范围。** 2026-12-25 核对官方模型卡、Transformers v4.49.0 与[仓库基线 8be43645613902da13275b6482a7358d49aabaf5](https://github.com/Westlife-Engineering/VTC-Research/tree/8be43645613902da13275b6482a7358d49aabaf5/topics/projects)。[Qwen2.5-VL-7B-Instruct 固定修订](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5)，按[既有模型锁](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/ivt/spec.py)核验模型、词表、处理器、提示模板、分片及索引。目标环境 Torch 2.4.1+cu121、Transformers 4.49.0、BF16、SDPA、eval、inference_mode、batch 1。实际安装文件哈希与上游 diff 归档。下表保留初审时的风险。实际版本与 P0 复核见[准备报告](PREPARATION.md)，GPU 显存与内核见[实测记录](REPORT.md)。
 
 | 位置 | 实现时的改动与验收 |
 |---|---|
@@ -115,11 +115,11 @@ Does the second image show a defective product or surface? Answer Yes or No only
 
 ## 7　运行顺序、计时与交付
 
-| 阶段 | 拟执行范围与停点（全部 unverified） |
+| 阶段 | 执行范围与验收 |
 |---|---|
 | P0 数据与形状 | 按官方发布和[已有资产约定](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/REALBANK.md)定位两库，保存 A2 官方来源、文件清单及 SHA-256，Real-IAD 固定 6713deac4c5fb286c2139b2d674258a25af5ddde。逐件校验划分、图片、GT 和映射，冻结参考及确认名单。预先输出每类实际阳性、微小组数与形状。隔离失败不进下一步 |
 | P1 流程检查 | 三个首轮类各取开发排序首张正常图和首张微小图，无微小图时取首张异常图。按 P2a 的档位核验几何回环、方图 S/M 一致、H/U 同形、异网格检索、校准和原图 AP。测耗时、显存与临时盘，估算 P2a 预算。只验流程 |
-| P2a 首轮看效果 | 用 Sheet Metal、Fabric、bottle_cap 已冻结的全部开发样本及其校准图。仅第 16 块 L/M/H/U，Sheet Metal 加 S，按 §4.2 复核参考尺度。交付逐类配对表和耗时曲线后停。其余开发类和确认集不读成绩 |
+| P2a 首轮看效果 | 用 Sheet Metal、Fabric、bottle_cap 已冻结的全部开发样本及其校准图。仅第 16 块 L/M/H/U，Sheet Metal 加 S，按 §4.2 复核参考尺度。先生成逐类配对表和耗时曲线并验收，随后进入 P2b。首轮不读其余开发类或确认成绩 |
 | P2b 完整开发 | 先检查最大 N 档显存、双图位置、各层回排及 AP 重采样开销，再补齐七类 §4 与 §5。复用同配置的首轮结果，新增读层需重新前向。冻结选档再进确认 |
 | P3 确认 | A2 另四类和 Real-IAD 留出工件评估入选档及冻结对照，报告完整曲线与配对差值。到此停止 |
 
@@ -128,10 +128,20 @@ Does the second image show a defective product or surface? Answer Yes or No only
 - 视觉判分从内存 RGB 到主机图分，参考常驻，只挂第 16 块但跑完整视觉塔。图分耗时不含热图还原，另列读盘、建库、冷启动及复用 1/10/100 次摊销。
 - 语言判分从内存 RGB 到主机首位 Yes/No 分差，两图在线编码。自然短答另计到 EOS 或上限。
 
-**待批限额。** P0–P1 建议一轮、单卡、上限 2 GPU·h、墙钟 3 小时、额外磁盘 10 GiB。P2a 按小试估算另定限额，P2b、P3 待看完首轮再决定。各阶段均未授权，80% 预警、100% 停止。特征按图流式处理，原像素排序临时文件按类重建。派发前按 GitHub 同步实验 ID 与实现并核对两端提交。
+**本次授权与暂停点。** 2026-12-25 获准在 gpu41 连续执行 P0 至 P3，使用空闲卡，未设卡数、时间或磁盘额度。原建议的 P0–P1 试行额度及 P2a 后等待复批已被本次授权覆盖。CPU 准备完成后依指示暂停。用户于同日唤醒并确认开始执行，按[运行手册](RUNBOOK.md)手动启动。各阶段仍验收并保留独立证据。数据隔离、数值和配置检查失败时先排障，不自动跳过。研究范围变更另行确认。仅在 gpu41 当前工作树实施，无跨机同步。
+
+**执行资源调整，2026-12-26。** P2b 首位计时完成后，按用户最新安排把后续 GPU 工作限定在 gpu41 的 0 号卡。CPU 评分按可用资源拆分独立读出，使用原评分函数，并在同一批开发图上核对完整输出。实施、等值验收与恢复见[执行手册](RUNBOOK.md)。研究问题、图像、档位、评分和选档规则保持冻结。
+
+**执行口径补充。** 以下选择在读取任何质量成绩前固定。形状、清单及各阶段输入见 [P0 锁](results/p0.lock.json)。
+
+- P1、计时按组哈希排序，组内优先标准光，再按文件名，计时不重复取同一组。P1 每类取一正常、一微小图并使用完整校准集。开发与确认共用相同角色规则。方图 S 与 M 验证一致后合并。完整视觉实验的非方图补齐 S。换参考用不同正常工件的 M 档，比较 M、H 查询，仅在完整开发中进行。
+- 原图 GT 用非零像素。连通域用 8 邻域，外环用欧氏半径 5 像素的圆盘膨胀后去掉所有缺陷。U 的最近邻标注仅用于消失诊断，依次经过 M、H 两次缩放。阈值、召回与定位均保留原图 GT。
+- 视觉注意力在原 Q/K/V 和原布尔掩码前各加单例批次轴，输出去该轴。所有档及语言内的视觉塔统一启用。原因是原三维调用不满足本机融合 SDPA 的输入要求。完整原序列、注意力连接、BF16 与 SDPA 保持不变，不按图像分块。数学后端做等值验收，另记实际派发内核和舍入差。单卡 OOM 释放缓存、重试一次，N/Half 同尺寸持续失败单列缺测。主臂失败停止验收。
+- 固定 checkpoint 的 tokenizer 渲染原模板，显式传入图片编号选项，避免处理器丢弃该参数。贪心短答保留原配置的 repetition_penalty=1.05，禁采样。首位分差取无惩罚 logits。语言无热图，低档的独立复核用图像 AP，视觉选档和确认仍用像素 AP。
+- 开发在七类中按指标取共同有效类等权。确认先逐库类等权，再两库等权。速度按同阶段共同计时样本的全部正式重复取 P50，同速比较实际平均行数。配对重采样用 seed 42 加库名与类名的稳定哈希建立独立随机流，同类各臂和指标共用组权重。像素 AP 直方图仅用于第 16 块固定 M 参考的 L/M/H/U 重采样，超差时用全量精确组加权。P2b 的开销预检使用 P2a 已有 Fabric M 网格。
 
 **证据。** 每次运行按[复现规范](../../../../../protocols/reproducibility.md)登记 Run / attempt、父记录、完整命令、环境与配置指纹、样本和参考哈希。原始网格分数、首位 logits、预测、阈值、耗时、异常与日志存执行端独立目录。仓库保留逐类汇总、配对差值、支持集敏感性、曲线、失败清单与证据定位。因缺失臂造成的非共同样本另表列出。评分修正在原预测上建 score-only 记录。[公平评测](../../../../../protocols/benchmark-evaluation.md) · [时延规范](../../../../../protocols/latency-measurement.md)
 
-**审阅记录。** 原小试只验流程，已将效果判断独立放在 P2a。小样本阈值、零错误区间、参考失配和像素排序分别按 §4–5 处理，资源开销待验证。
+**审阅记录。** 原小试只验流程，已将效果判断独立放在 P2a。小样本阈值、零错误区间、参考失配和像素排序分别按 §4–5 处理，资源开销按阶段实测。
 
-**当前状态。** 既有代码核心路径静态核对，资源 requirements-listed，新运行 not-run，最近结果 n/a。计划本身不含可执行脚本。实施前还需完成清单构建、双图独立预处理、分层读出和配对统计，核验实现版本后记录实际命令。
+**证据入口。** [数据核验](P0.md) · [CPU 实现核验](PREPARATION.md) · [GPU 运行报告](REPORT.md) · [课题状态](../../STATUS.md)。

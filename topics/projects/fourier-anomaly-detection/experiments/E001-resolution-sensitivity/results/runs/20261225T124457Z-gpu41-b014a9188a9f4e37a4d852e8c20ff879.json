@@ -1,0 +1,156 @@
+{
+  "acceptance": {
+    "calibration": 398,
+    "confirm": 926,
+    "dev": 926,
+    "duplicate_sets": 0,
+    "gpu_used": false,
+    "readback": 2283,
+    "references": 33,
+    "retained": 2283,
+    "source_images": 19249,
+    "stage": "P0 data"
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879",
+  "attempts": [
+    {
+      "attempt": "20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-1",
+      "elapsed_seconds": 224.0,
+      "end_utc": "2026-12-25T12:51:01Z",
+      "exit_code": 0,
+      "log": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-1/run.log",
+      "stage": "source audit",
+      "start_utc": "2026-12-25T12:47:17Z",
+      "workers": 4
+    },
+    {
+      "attempt": "20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-2",
+      "elapsed_seconds": 3.0,
+      "end_utc": "2026-12-25T12:51:28Z",
+      "exit_code": 0,
+      "log": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-2/run.log",
+      "stage": "freeze",
+      "start_utc": "2026-12-25T12:51:25Z",
+      "workers": 1
+    },
+    {
+      "attempt": "20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-3",
+      "elapsed_seconds": 130.0,
+      "end_utc": "2026-12-25T12:54:56Z",
+      "exit_code": 0,
+      "log": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/attempt-3/run.log",
+      "stage": "full readback",
+      "start_utc": "2026-12-25T12:52:46Z",
+      "workers": 2
+    }
+  ],
+  "command": [
+    "cd /home/zengzx/VTC-Research/topics/projects/fourier-anomaly-detection/experiments/E001-resolution-sensitivity\nenv CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 ionice -c 2 -n 7 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m fad.audit_sources --assets /home/zengzx/vtc-assets/datasets/industrial --output /home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/source-audit --workers 4",
+    "cd /home/zengzx/VTC-Research/topics/projects/fourier-anomaly-detection/experiments/E001-resolution-sensitivity\nenv CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 ionice -c 2 -n 7 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m fad.audit --source-audit /home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/source-audit --output /home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen --historical-runs /home/zengzx/vtc-runs",
+    "cd /home/zengzx/VTC-Research/topics/projects/fourier-anomaly-detection/experiments/E001-resolution-sensitivity\nenv CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 ionice -c 2 -n 7 /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -u -m fad.audit_verify --frozen /home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen --workers 2"
+  ],
+  "config_hash": "79e002f723ce5f45d99afa7b0409eb64baeabaf37ad94548f764e022461c86b4",
+  "dataset_revision": {
+    "a2_source": "13d63d8faa94304202a19f2c832474e72bcd4893a7c035ae3e6fe00681e8ef68",
+    "manifest": "1e6036696de82592c79fb371f28b7bfb4a45df0123e3726b4da4dc6413180ab8",
+    "real": "6713deac4c5fb286c2139b2d674258a25af5ddde"
+  },
+  "environment": {
+    "pip_freeze": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/pip-freeze.txt",
+    "python": "3.10.18",
+    "sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14"
+  },
+  "evaluator_revision": "3c4e6f9aa9c2858a56002faffec4c39c880c9c973062416556a52caff5b30e9d",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "02581bfb9b2b3e9a7a4260ee60b7fce053644959011753f16947b731fedd8954",
+      "size_bytes": 1170,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "dd34770e6222de744038ccc29227a92861e77138a7ef2dcfcaaa0db834f0a51e",
+      "size_bytes": 5510,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/run.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "16e1ac0b1dde5e7a6f7d8bb3f7d2404755321409c5b23213a3cb6e9ca3eca23f",
+      "size_bytes": 4806,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/SHA256SUMS"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "76ea8a1f94172523a86293e538f0869260c2df47",
+  "gpu_hours": 0,
+  "hardware": "gpu41 AMD EPYC 7742 CPU, CUDA hidden",
+  "kind": "analysis",
+  "metrics": [
+    {
+      "name": "source_images",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 19249
+    },
+    {
+      "name": "retained",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 2283
+    },
+    {
+      "name": "dev",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 926
+    },
+    {
+      "name": "confirm",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 926
+    },
+    {
+      "name": "calibration",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 398
+    },
+    {
+      "name": "references",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 33
+    },
+    {
+      "name": "duplicate_sets",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 0
+    },
+    {
+      "name": "readback",
+      "source": "/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/frozen/lock.json",
+      "split": "P0",
+      "task": "data",
+      "value": 2283
+    }
+  ],
+  "model_revision": "n/a (source audit)",
+  "parent_run_ids": [],
+  "run_id": "20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/fad-e001/p0/20261225T124457Z-gpu41-b014a9188a9f4e37a4d852e8c20ff879/source",
+  "status": "passed",
+  "working_tree_hash": "0c8a911a2d7076f9045ca0fc8008fd87519c5606765aaa13ff7122a992de7896"
+}
