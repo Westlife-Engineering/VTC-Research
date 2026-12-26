@@ -6,10 +6,12 @@ status: active
 execution_milestone: bounded-repro-verified
 started: '2026-12-25'
 updated: '2026-12-26'
-next_step: 保留 E001 的 M 档基线和 E002 的固定双窗候选。在 gpu39 从 main 新建分支，核验 FP32 后继续开发集研究。
+next_step: gpu39 接续 E002 的 FP32 开发验证。gpu41 待启动 E003 自适应贪心路由的骨架消融和自主迭代。
 ---
 
 # 状态
+
+**[E003 自适应贪心路由](experiments/E003-recursive-routing/README.md)** 已登记，等待研究者在 gpu41 发出启动指令。执行里程碑 `not-run`，资源 `unchecked`，最近运行 `n/a`。按图弹性和贪心是研究核心，频域算子按证据取舍。以下 E002 的范围只约束其自身后续研究。
 
 2026-12-26 · **E001 和 E002 均已在 gpu41 完成 P0–P3。** E001 的微小图召回率按图判断是否报警。E002 的固定窗覆盖率按区域判断是否至少一半入窗。两者分母不同，不能直接比较百分比。
 
