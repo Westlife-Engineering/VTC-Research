@@ -1,0 +1,708 @@
+{
+  "acceptance": {
+    "cells": 1176,
+    "contrasts": 764,
+    "evidence_sha256": "b82f5207d206512e614f396d29aa13c9c06525a41c4d08f8c94f26063ab479d6",
+    "outcome": "passed",
+    "p3_used": false,
+    "paired_groups": 212,
+    "protocol": "8db3fcca37bb6a1b337d19cc13594542e57426699762335218f1387052647d85",
+    "scope": "P2b development only",
+    "timed_calls": 69888
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0",
+  "authored_source_sha256": {
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/harmonics/PLAN.md": "b216b54ee22e84e32b6a03b9bbb2a7a6cb9d3d5500ab09e908578e5be3c171b6",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/redistribution/real-release.tsv": "09e400b65c60055e16d3f5031f39cf4757369529959702de53b0b2c6aebdd8ef",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/redistribution/requirements-gpu39.txt": "1e1cd509137d9dca849a4d50f16d0d6986d049a8eab483d7e7d19c5ec03f1293",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/contrasts.csv": "7a1aa1d9e356da78b4bee7763a5979778d30a3c2e221ffb36e1a585806f2c922",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/decision.csv": "2357dd9d0b84b91a556f9e0a5ec067bb9a62577e9e1e511768520c59655a9480",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/evidence.json": "b82f5207d206512e614f396d29aa13c9c06525a41c4d08f8c94f26063ab479d6",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/focal.csv": "ebdbddc69c8924e2a604df4ac3311b867864452b0d2fbfc531235b29c019424f",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv": "1612a7d5eb26ed8068ea4650378ce1335f15d58c02ecd75e585337600ac56360",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/memory.csv": "550dee93e2809c6b3f41ede46520a85ab30b35c0c6c316df1c2d1e6f1ffc3d2d",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/ranking_macro.csv": "3adfaee3bee74288844e2a1bad0405e1cd084ca7b9787f9e2c5aa3e9400e0238",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/strongest.csv": "56cc6a42b52f6db7b6cc03874032f3de3d4b15cfee98ff23cbafe5de699bb58c",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/timing.csv": "65b26eeb4f03485e2ba78f28f3888e29d89cd43600852f8f7dd7a4f8f42e0774"
+  },
+  "command": {
+    "attempts": {
+      "analysis-1": 0,
+      "export-1": 0,
+      "holdout-1": 0,
+      "lock-1": 0,
+      "monitor-1": 0,
+      "pilot-1": 0,
+      "prelock-1": 0,
+      "prepare-1": 0,
+      "probe-1": 0,
+      "quality-1": 0,
+      "release-1": 0,
+      "score-1": 0,
+      "stress-1": 0,
+      "timer-1": 0,
+      "verify-quality-1": 0,
+      "verify-timer-1": 0
+    },
+    "directory": "/home/zengzx/VTC-Research-e002-gpu39/topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization",
+    "entry": "redistribution/run.sh",
+    "exact_arguments": "logs/<attempt>.command",
+    "log_root": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0/logs"
+  },
+  "config_hash": "8db3fcca37bb6a1b337d19cc13594542e57426699762335218f1387052647d85",
+  "dataset_revision": {
+    "bank": 112,
+    "calibration": 234,
+    "datasets": [
+      "MVTec AD 2",
+      "Real-IAD 1024 C1"
+    ],
+    "dev_inputs": "8b4eea4bc7a4711e1a21000180dcb5c0f188030c92752d660c011782cf61e43f",
+    "domains": 784,
+    "geometry": "ee7204f3df86eee9faca6f9ca11d5b93c37bcca66ffce4f71d53cc94dded675f",
+    "groups": 471,
+    "inventory": "13d63d8faa94304202a19f2c832474e72bcd4893a7c035ae3e6fe00681e8ef68",
+    "manifest": "1e6036696de82592c79fb371f28b7bfb4a45df0123e3726b4da4dc6413180ab8",
+    "matrix": "e9639899a8b27700d5f7705c03606c8f400b75808215ee5720fc56d74adbf67a",
+    "queries": 926,
+    "real_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+    "split": "P2b dev",
+    "tiny": 388,
+    "tiny_groups": 212
+  },
+  "elapsed_s": 3017.926402,
+  "environment": {
+    "freeze": "1e1cd509137d9dca849a4d50f16d0d6986d049a8eab483d7e7d19c5ec03f1293",
+    "libraries": {
+      "integrals.so": "a0fc8a7d1a2c0e37860d1ebf6b31f1a1d708ff16a3c1339db7b9c60262c58c79",
+      "nearest.so": "15bbd8c0fa670b845c3e5802f93a1686b20953c38f0a88d496e66a56ed891453"
+    },
+    "nvcc": "11.8.89",
+    "precision": "sm_75 FP32/complex64, exact K16Near FP32 matches, FP64 AP reductions, TF32/AMP disabled.",
+    "python": "3.10.18",
+    "torch": "2.4.1+cu121"
+  },
+  "evaluator_revision": {
+    "additional/resample.py": "5a66454f2b8326f1261436a6a06840101a40bc7955fad51b0a8fc01587052fd8",
+    "expansion/interpret.py": "b19fab12f33119e44207891ba0334082a3cb0447eb4a1305f05bc89663dac109",
+    "expansion/tables.py": "62d04009760c699bf8380d2100fa1105db5aa109ce39cf91ae60a729d02e290d",
+    "harmonics/analysis.py": "c8896f9c47f22097e848c37ca0e2f60b1f57cd7b38890fa048bb4672c36157da",
+    "redistribution/analysis.py": "2255ad617eebcdb316da3344dc37cf9d56855a7cb2214f5a88bffda7818ecd38",
+    "redistribution/pixel.py": "1d2eaac2ca832912ed68a1e4ac323ff938c407a532088a4ec831f9660a75eb38",
+    "redistribution/score.py": "807d535937554887593d577764bca33ae85e6b8b8f50a29994db69a285fb5801",
+    "signalops/integrals.cu": "4939bfc11082ff854ea3f1bff10147685f111d9f7dcde00ce234511fa1533c5b",
+    "signalops/pixels.py": "17db29dcf9e27a7374104bdd589672977529ebfba0e623253760bb99e8d77715",
+    "signalops/statistics.py": "173f6a1201d3dcbe1e8f9e343019326b07f84a7750d060464254e34d62f133ce",
+    "signalops/windows.py": "99e71fbac5d7b38297c6260a595df4eeee14d82b35f2b981e98e66c700230559"
+  },
+  "evidence": [
+    {
+      "entries": 11518,
+      "indexed_bytes": 12373425873,
+      "persistent_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0/archive/20261226T091939Z-gpu39-0fb89580eb3a4b6fa79d80a882d00999/files.json",
+      "retention": "key",
+      "sha256": "a790ffa03fc432f84d290438fd700ff4a80a4183bee3665089ba84af8c79cd4a",
+      "size_bytes": 2178983,
+      "state": "persisted",
+      "uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0/archive/20261226T091939Z-gpu39-0fb89580eb3a4b6fa79d80a882d00999/files.json",
+      "verified_at": "2026-12-26T09:20:10.925821+00:00"
+    },
+    {
+      "retention": "temporary",
+      "state": "cleaned",
+      "uri": "/dev/shm/fad-e002-20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0"
+    }
+  ],
+  "experiment_id": "E002",
+  "failed_commands": {},
+  "failed_task_receipts": [],
+  "git_commit": "970d749d34b866815169cec7f4c70072fa2914c6",
+  "gpu_accounting": "Physical GPU service lifetime including startup, waits and teardown. The initial study includes hardware probes. No reserved devices.",
+  "gpu_hours": 6.264016616013315,
+  "hardware": {
+    "arch": "sm_75",
+    "cards": "NVIDIA GeForce RTX 2080 Ti, 11264 MiB",
+    "cpu": "2 x Intel Xeon Gold 6136, 48 logical CPUs",
+    "driver": "525.105.17",
+    "gpu_uuid": {
+      "0": "GPU-90d3c46a-6ade-7c1a-b006-058e33936920",
+      "1": "GPU-667143e8-1b7f-894d-091a-88417b954470",
+      "2": "GPU-2381ad7f-7fc6-e6d6-cdb4-05cc23b34dc5",
+      "3": "GPU-39335a87-71dc-6d01-7b93-2c1649e0ca8e",
+      "4": "GPU-e60d28b1-6d51-217f-abc6-d792087da0b5",
+      "5": "GPU-c060bfef-7432-7496-a6e5-7848d0ddb446",
+      "6": "GPU-699e1a2d-e94a-72ca-73a0-fda52114ffd7",
+      "7": "GPU-e08d6ca0-3860-95ed-8a46-a1eccfbcd1a6",
+      "8": "GPU-941193d1-909b-7339-6070-1760322ddbee",
+      "9": "GPU-5884d538-1597-aa95-e2c8-70212d85d9ce"
+    },
+    "host": "gpu39"
+  },
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "L/K16Bis",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1164480267219
+    },
+    {
+      "arm": "L/K16Bis",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7597601118266
+    },
+    {
+      "arm": "L/K16Bis",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.004286183406647
+    },
+    {
+      "arm": "L/K16Bis",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01994047619048
+    },
+    {
+      "arm": "L/K16Bis",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.007896841517129
+    },
+    {
+      "arm": "L/K16NearScale",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.2025996843285
+    },
+    {
+      "arm": "L/K16NearScale",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.6782783841756
+    },
+    {
+      "arm": "L/K16NearScale",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01337218915344
+    },
+    {
+      "arm": "L/K16NearScale",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1707115800866
+    },
+    {
+      "arm": "L/K16NearScale",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01923966673975
+    },
+    {
+      "arm": "L/Harmonic",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1827376656846
+    },
+    {
+      "arm": "L/Harmonic",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.6854338164822
+    },
+    {
+      "arm": "L/Harmonic",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.009233821733822
+    },
+    {
+      "arm": "L/Harmonic",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01680871212121
+    },
+    {
+      "arm": "L/Harmonic",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01565889830543
+    },
+    {
+      "arm": "M/K16Bis",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1195484450399
+    },
+    {
+      "arm": "M/K16Bis",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7785748544317
+    },
+    {
+      "arm": "M/K16Bis",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "M/K16Bis",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01934523809524
+    },
+    {
+      "arm": "M/K16Bis",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.007234254420277
+    },
+    {
+      "arm": "M/K16NearScale",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1731145032598
+    },
+    {
+      "arm": "M/K16NearScale",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.6898246615989
+    },
+    {
+      "arm": "M/K16NearScale",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.02186461301045
+    },
+    {
+      "arm": "M/K16NearScale",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.2204004329004
+    },
+    {
+      "arm": "M/K16NearScale",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.02271620119906
+    },
+    {
+      "arm": "M/Harmonic",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1862073365392
+    },
+    {
+      "arm": "M/Harmonic",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.686272536827
+    },
+    {
+      "arm": "M/Harmonic",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.008012820512821
+    },
+    {
+      "arm": "M/Harmonic",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.04484577922078
+    },
+    {
+      "arm": "M/Harmonic",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01429611789946
+    },
+    {
+      "arm": "H/K16Bis",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1064601693172
+    },
+    {
+      "arm": "H/K16Bis",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7909786226318
+    },
+    {
+      "arm": "H/K16Bis",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.003104967948718
+    },
+    {
+      "arm": "H/K16Bis",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.03311011904762
+    },
+    {
+      "arm": "H/K16Bis",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.006618685425678
+    },
+    {
+      "arm": "H/K16NearScale",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1670615432208
+    },
+    {
+      "arm": "H/K16NearScale",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7105540908464
+    },
+    {
+      "arm": "H/K16NearScale",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.02221331908832
+    },
+    {
+      "arm": "H/K16NearScale",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1767113095238
+    },
+    {
+      "arm": "H/K16NearScale",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01494521935274
+    },
+    {
+      "arm": "H/Harmonic",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1846648140415
+    },
+    {
+      "arm": "H/Harmonic",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7124750342996
+    },
+    {
+      "arm": "H/Harmonic",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01408825549451
+    },
+    {
+      "arm": "H/Harmonic",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.05587121212121
+    },
+    {
+      "arm": "H/Harmonic",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01290278706389
+    },
+    {
+      "arm": "N/K16Bis",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1355779632367
+    },
+    {
+      "arm": "N/K16Bis",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.74657578085
+    },
+    {
+      "arm": "N/K16Bis",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.005125661375661
+    },
+    {
+      "arm": "N/K16Bis",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.03927895021645
+    },
+    {
+      "arm": "N/K16Bis",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.006506777358566
+    },
+    {
+      "arm": "N/K16NearScale",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1862732582407
+    },
+    {
+      "arm": "N/K16NearScale",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.6846499714443
+    },
+    {
+      "arm": "N/K16NearScale",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.04720508608277
+    },
+    {
+      "arm": "N/K16NearScale",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.2345170454545
+    },
+    {
+      "arm": "N/K16NearScale",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01118205571092
+    },
+    {
+      "arm": "N/Harmonic",
+      "name": "coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1660686869818
+    },
+    {
+      "arm": "N/Harmonic",
+      "name": "miss",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.7036704708076
+    },
+    {
+      "arm": "N/Harmonic",
+      "name": "gated_coverage",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01910103785104
+    },
+    {
+      "arm": "N/Harmonic",
+      "name": "false_open",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.1039299242424
+    },
+    {
+      "arm": "N/Harmonic",
+      "name": "ap",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+      "split": "P2b-dev",
+      "task": "harmonics",
+      "unit": "fraction",
+      "value": 0.01305905218686
+    }
+  ],
+  "model_revision": "RGB only, no checkpoint",
+  "parent_run_ids": [
+    "20261226T063244Z-gpu39-a762e02d4e2441e7be846ec3750d4b73"
+  ],
+  "run_id": "20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0",
+  "snapshot_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0/source/20261226T091939Z-gpu39-4af6cb6fc0b64f9a85a349b54ede9dc4",
+  "source_records": [
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/harmonics/PLAN.md",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/redistribution/real-release.tsv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/redistribution/requirements-gpu39.txt",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/contrasts.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/decision.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/evidence.json",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/focal.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/main.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/memory.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/ranking_macro.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/strongest.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/timing.csv"
+  ],
+  "start_utc": "2026-12-26T08:29:53+00:00",
+  "status": "passed",
+  "study": "harmonics",
+  "working_tree_hash": "09b21edd22627e66006ce83a7002766c36923914b547e2126d39d3e1a4ff11f9"
+}

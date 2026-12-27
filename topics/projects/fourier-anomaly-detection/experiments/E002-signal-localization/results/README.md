@@ -1,8 +1,35 @@
 # E002 结果入口
 
-[综合判断](../EXPLORATION.md) · [补充交互表](frequency-study.html) · [E001 最终对账](../LATE-CROSS.md) · [迁移评估](../MIGRATION.md) · [交接](../HANDOFF.md)
+[全局判断与取舍](../VALUE.md) · [跨产品确认报告](../TRANSFER.md) · [离线交互表](value-review.html) · [每轮审查要求](../value/README.md)
 
-## 四档主实验
+## gpu39 跨产品迁移与全局判断
+
+| 要回答的问题 | 实测与复核 |
+|---|---|
+| 换产品后能否复现 | [两项正式比较](transfer/primary.csv) · [完整分母与敏感性表](transfer/README.md) · [锁定方案](../transfer/DESIGN.md) · [执行记录](../transfer/RUNBOOK.md) |
+| 旧方法、空间和色度对照是否已够用 | [历史方法与几何参照](value/README.md) · [新产品分库计时](transfer/timing.csv) · [同预算融合的得失](value/fusion_changes.csv) |
+| 哪些缺口值得解决 | [模型与信号](value/model.csv) · [遗漏分层](value/missed.csv) · [无损乐观估计](value/exclusive.csv) · [多方法共同遗漏](value/structure.csv) · [无标签信息的排序能力](value/concordance.csv) · [复核顺序](../value/RUNBOOK.md) |
+
+跨产品批次只在 A 组开发。B 做一次筛查，C 中两库用于预设比较，另外两库只作压力检查。全局汇总没有新增确认比较。离线表可在本地打开，查看不同输入和成本，不能把切换条件后的结果当作独立确认。
+
+[gpu39 开发交互表](gpu39.html) · [gpu41 综合判断](../EXPLORATION.md) · [gpu41 补充交互表](frequency-study.html) · [E001 最终对账](../LATE-CROSS.md) · [原迁移评估](../MIGRATION.md) · [交接](../HANDOFF.md)
+
+## gpu39 的 2080 Ti 开发复核
+
+以下五项简写限于 gpu39 的首批开发研究。跨机检索请用目录名或 Run ID。历史 gpu41 文档中的 D 指 E001 后补对照，H 指相位交叉与对应研究。两机结果分别登记。这里只复用 P2b 开发组，原确认结果见 [P3](P3/DETAILS.md)。
+
+| 问题 | 方法与边界 | 汇总与反例 | 统计复查 | 证据与命令 |
+|---|---|---|---|---|
+| 2080 Ti 能否保持原精度 | [迁移核对](../GPU39.md) | [10 卡测试](redistribution/hardware.csv) · [CPU 对账](redistribution/backend.json) | [跨机汇总](redistribution/all-controls.csv) · [显存](redistribution/memory.csv) | [执行顺序](../redistribution/RUNBOOK.md) |
+| D 局部低频与条件正常谱 | [结论](../REDISTRIBUTION.md) | [主表](redistribution/main.csv) · [背景排序](redistribution/ranking_macro.csv) · [选窗](redistribution/readout-total.csv) | [比较](redistribution/contrasts.csv) · [判定](redistribution/decision.csv) · [计时](redistribution/timing.csv) | [回执](redistribution/evidence.json) · [复查](../redistribution/recheck.py) |
+| H 倍频相位与正常块变化 | [结论](../HARMONICS.md) | [主表](harmonics/main.csv) · [背景排序](harmonics/ranking_macro.csv) · [与 D 比较](harmonics/tables/prior_comparisons.csv.gz) | [比较](harmonics/contrasts.csv) · [判定](harmonics/decision.csv) · [计时](harmonics/timing.csv) | [回执](harmonics/evidence.json) · [复查](../redistribution/recheck.py) |
+| R 固定热点改选窗 | [结论](../AGGREGATION.md) | [主表](aggregation/main.csv) · [行列结构](aggregation/spatial.csv) | [比较](aggregation/contrasts.csv) · [判定](aggregation/decision.csv) | [回执](aggregation/evidence.json) · [复查](../aggregation/recheck.py) |
+| T 同分期望和几何上界 | [结论](../TIES.md) | [主表](ties/main.csv) · [择峰附表](ties/peak_effects.csv) | [比较](ties/contrasts.csv) · [决定有无变化](ties/decision.csv) | [回执](ties/evidence.json) · [复查](../ties/recheck.py) |
+| I 同场景光照与门控 | [结论](../ILLUMINATION.md) | [A2 四类汇总](illumination/main.csv) · [分项](illumination/tables/classes.csv.gz) | [各光照](illumination/contrasts.csv) · [区间与去类](illumination/decision.csv) | [回执](illumination/evidence.json) · [复查](../illumination/recheck.py) |
+
+[离线表](gpu39.html)可在浏览器本地选择研究、输入权限或响应图、候选、对照和分辨率。收录 D、H、R 的同轮配对，另展示 T 中对应的贪心同分期望和双窗几何上界。光照折叠表可另选方法和类别，查看各光照的开关进退和按需覆盖分解。跨轮 K16 比较另查压缩表。T 的上下界是枚举选择的范围。I 的区间只对 A2 的场景平均差计算。三项追加评分未重新推理。所有逐图输出、掩码和密钥留在执行端。[Run 登记](runs)给出命令、物理路径、数据、源码及证据摘要。
+
+## gpu41 四档主实验
 
 [原实验结论](../REPORT.md) · [主实验交互表](explore.html) · [开发矩阵与逐方法曲线](DEVELOPMENT.md) · [复核差值图](P3/confirmation.svg) · [运行与复算](../RUNBOOK.md)
 
@@ -49,6 +76,6 @@ D 是[原冻结比较的 E001 对照](late-cross/spatial.csv)，另列[身份与
 
 表中分数与变化用 0–1 比例，`area`、`hot` 用百分数，`saved_windows` 是每图平均节省的窗数。正文与图件把比例换为百分数，差值为百分点。生成的 Run 指标带独立单位。`miss` 是微小图所有区域都未碰到，`region_miss` 是区域级完全未碰到。`first` 只计算第一窗。`weighted` 是微小图的缺陷像素覆盖比，仍先按图计。
 
-强制双窗和按需开窗分开读。前者会对每张图选两个窗，`false_open` 来自独立校准的后者。随机对照先在图内平均 20 次。带 `draws` 的整数分子与分母包含全部抽签。固定对照和 GT 各只有一次。GT 采用同一贪心规则，不保证全局最优。
+强制双窗和按需开窗分开读。前者会对每张图选两个窗，`false_open` 来自独立校准的后者。gpu41 主实验的随机对照先在图内平均 20 次。带 `draws` 的整数分子与分母包含全部抽签。固定对照和 GT 各只有一次。该 GT 采用同一贪心规则，不保证全局最优。gpu39 的 [T 几何上界](../ties/GEOMETRY.md)另行枚举所有合法窗对，在每图中用标注求可同时覆盖的最大域数，仅供诊断。
 
 图级微小标签由原始 GT 并集定义。主覆盖在每图内对 8 连通区域等权，再对同一场景或工件的图、同类的组、同库的类和两个库逐层等权。由整表累计区域或图数相除得到的比例通常与主指标不同。像素 AP 逐类合并正常与所有异常的原坐标连续分数后计算，I-AUROC 取整幅图分。两项均在类内以原始观察为单位。空白包括不适用、支持不足或未运行，不能当零填写。

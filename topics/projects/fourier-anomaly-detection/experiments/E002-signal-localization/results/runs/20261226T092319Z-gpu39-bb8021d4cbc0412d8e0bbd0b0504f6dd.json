@@ -1,0 +1,564 @@
+{
+  "acceptance": {
+    "at": "20261226T092519Z",
+    "bootstrap_error": 2.220446049250313e-16,
+    "draws": 2000,
+    "eligible": 225,
+    "evidence_sha256": "06910104a2a4c37b62e18a5cfbc8185bf1db64c899c4cfad0a4bf8c7c80bf27b",
+    "execution": {
+      "end": "20261226T092519Z",
+      "seconds": 7.565076112747192,
+      "start": "20261226T092512Z"
+    },
+    "inputs": {
+      "coverage": "D/H greedy 10% grid of top 1% hotspots, scored/images.pkl and scored/regions.pkl",
+      "expected": "T scored/images.pkl expected coverage over uniform greedy tie orders",
+      "score": "D/H accepted anonymous packets, pred.jsonl scores and methods.score",
+      "threshold": "D/H independent normal support scores and thresholds.json"
+    },
+    "p3_used": false,
+    "protocol": "de5425a428c269094e09e1886bc490e3dacbd6fa1cdc6409099280d38d645fe0",
+    "rows": {
+      "classes": 160,
+      "contrasts": 840,
+      "decision": 280,
+      "main": 40
+    },
+    "score": "1c15adc08cb8f65190856b9f002f7e67610833682759971cc5c4e67a4dc61c49",
+    "stage": "tables",
+    "status": "passed",
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd",
+  "authored_source_sha256": {
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/illumination/PLAN.md": "871cf42968e703d9b087556d571a4b0a16ca586c1b718cf67463dee58674a127",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/evidence.json": "b82f5207d206512e614f396d29aa13c9c06525a41c4d08f8c94f26063ab479d6",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/contrasts.csv": "b9750a1512de7fbb9212563c299a347c0f57289f087361f040a25eb3b7fa1dfb",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/decision.csv": "68be12493aec22f3b6580e8a1608d0cbf18f597ba1fca39b1deced424d3b81c5",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/evidence.json": "06910104a2a4c37b62e18a5cfbc8185bf1db64c899c4cfad0a4bf8c7c80bf27b",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv": "dac09acfbb9105d96c42f0f467cd892f7a5e2a7e058feefa57696adaa445db7b",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/redistribution/evidence.json": "b44e1af6ee3cabad2b4f1c8e7e012759c22a3b6f03696c1cc25c596d12ef6bbf",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/ties/evidence.json": "04905adc79eac182e7ba5130083153077626817ed5f387cc68b0415194721df9"
+  },
+  "command": {
+    "attempts": {
+      "analysis-1": 0,
+      "blind-1": 0,
+      "export-1": 0,
+      "lock-1": 0,
+      "monitor-1": 0,
+      "prelock-1": 0,
+      "score-1": 0
+    },
+    "directory": "/home/zengzx/VTC-Research-e002-gpu39/topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization",
+    "entry": "redistribution/run.sh python -m illumination",
+    "exact_arguments": "logs/<attempt>.command",
+    "log_root": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd/logs"
+  },
+  "config_hash": "de5425a428c269094e09e1886bc490e3dacbd6fa1cdc6409099280d38d645fe0",
+  "dataset_revision": {
+    "bank": 112,
+    "calibration": 234,
+    "datasets": [
+      "MVTec AD 2",
+      "Real-IAD 1024 C1"
+    ],
+    "dev_inputs": "8b4eea4bc7a4711e1a21000180dcb5c0f188030c92752d660c011782cf61e43f",
+    "domains": 784,
+    "geometry": "ee7204f3df86eee9faca6f9ca11d5b93c37bcca66ffce4f71d53cc94dded675f",
+    "groups": 471,
+    "inventory": "13d63d8faa94304202a19f2c832474e72bcd4893a7c035ae3e6fe00681e8ef68",
+    "manifest": "1e6036696de82592c79fb371f28b7bfb4a45df0123e3726b4da4dc6413180ab8",
+    "matrix": "e9639899a8b27700d5f7705c03606c8f400b75808215ee5720fc56d74adbf67a",
+    "queries": 926,
+    "real_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+    "split": "P2b dev",
+    "tiny": 388,
+    "tiny_groups": 212
+  },
+  "elapsed_s": 168.40227,
+  "environment": {
+    "device": "cpu",
+    "freeze": "1e1cd509137d9dca849a4d50f16d0d6986d049a8eab483d7e7d19c5ec03f1293",
+    "python": "3.10.18"
+  },
+  "evaluator_revision": "efefe11afeba6bedb2fe7746bfe191be0a972d0d1a334daabc395d6b76606bff",
+  "evidence": [
+    {
+      "entries": 208,
+      "indexed_bytes": 6220874,
+      "persistent_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd/archive/20261226T092607Z-gpu39-0c02c831093c4b8c8e10c5ce550faa0b/files.json",
+      "retention": "key",
+      "sha256": "38776a95b30229c545cb0d7439ffa4bcfbe684c9d0e56699c0d5f9e63657284d",
+      "size_bytes": 42479,
+      "state": "persisted",
+      "uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd/archive/20261226T092607Z-gpu39-0c02c831093c4b8c8e10c5ce550faa0b/files.json",
+      "verified_at": "2026-12-26T09:26:07.399769+00:00"
+    }
+  ],
+  "experiment_id": "E002",
+  "failed_commands": {},
+  "git_commit": "970d749d34b866815169cec7f4c70072fa2914c6",
+  "gpu_hours": 0,
+  "hardware": {
+    "cpu": "2 x Intel Xeon Gold 6136, 48 logical CPUs",
+    "host": "gpu39"
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "H/K16Near",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.238961038961
+    },
+    {
+      "arm": "H/K16Near",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.2627976190476
+    },
+    {
+      "arm": "H/K16Near",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.2439880952381
+    },
+    {
+      "arm": "H/K16Near",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.02931547619048
+    },
+    {
+      "arm": "H/K16xCross",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.006980519480519
+    },
+    {
+      "arm": "H/K16xCross",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.004166666666667
+    },
+    {
+      "arm": "H/K16xCross",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.04205357142857
+    },
+    {
+      "arm": "H/K16xCross",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.004166666666667
+    },
+    {
+      "arm": "H/K16xRaw",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.07537878787879
+    },
+    {
+      "arm": "H/K16xRaw",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.01785714285714
+    },
+    {
+      "arm": "H/K16xRaw",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.03369047619048
+    },
+    {
+      "arm": "H/K16xRaw",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "L/K16Near",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1379329004329
+    },
+    {
+      "arm": "L/K16Near",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1175595238095
+    },
+    {
+      "arm": "L/K16Near",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.1161282467532
+    },
+    {
+      "arm": "L/K16Near",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.06622023809524
+    },
+    {
+      "arm": "L/K16xCross",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.07646103896104
+    },
+    {
+      "arm": "L/K16xCross",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.01458333333333
+    },
+    {
+      "arm": "L/K16xCross",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.04392857142857
+    },
+    {
+      "arm": "L/K16xCross",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.01666666666667
+    },
+    {
+      "arm": "L/K16xRaw",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.06396103896104
+    },
+    {
+      "arm": "L/K16xRaw",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.002083333333333
+    },
+    {
+      "arm": "L/K16xRaw",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.0163244047619
+    },
+    {
+      "arm": "L/K16xRaw",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.015625
+    },
+    {
+      "arm": "M/K16Near",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1743506493506
+    },
+    {
+      "arm": "M/K16Near",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.2017857142857
+    },
+    {
+      "arm": "M/K16Near",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.07770833333333
+    },
+    {
+      "arm": "M/K16Near",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.02842261904762
+    },
+    {
+      "arm": "M/K16xCross",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1272727272727
+    },
+    {
+      "arm": "M/K16xCross",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.01904761904762
+    },
+    {
+      "arm": "M/K16xCross",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.02737689393939
+    },
+    {
+      "arm": "M/K16xCross",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.01488095238095
+    },
+    {
+      "arm": "M/K16xRaw",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1045454545455
+    },
+    {
+      "arm": "M/K16xRaw",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.05714285714286
+    },
+    {
+      "arm": "M/K16xRaw",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.001770833333333
+    },
+    {
+      "arm": "M/K16xRaw",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.003571428571429
+    },
+    {
+      "arm": "N/K16Near",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.2070346320346
+    },
+    {
+      "arm": "N/K16Near",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.2214285714286
+    },
+    {
+      "arm": "N/K16Near",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.09607142857143
+    },
+    {
+      "arm": "N/K16Near",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.06526785714286
+    },
+    {
+      "arm": "N/K16xCross",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.09107142857143
+    },
+    {
+      "arm": "N/K16xCross",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.06607142857143
+    },
+    {
+      "arm": "N/K16xCross",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.02478354978355
+    },
+    {
+      "arm": "N/K16xCross",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.00125
+    },
+    {
+      "arm": "N/K16xRaw",
+      "name": "normal_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.1402597402597
+    },
+    {
+      "arm": "N/K16xRaw",
+      "name": "tiny_open_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.05863095238095
+    },
+    {
+      "arm": "N/K16xRaw",
+      "name": "coverage_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": -0.008382034632035
+    },
+    {
+      "arm": "N/K16xRaw",
+      "name": "gated_delta",
+      "source": "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+      "split": "P2b-dev",
+      "task": "illumination",
+      "unit": "fraction",
+      "value": 0.004821428571429
+    }
+  ],
+  "model_revision": "Frozen integer 1% hotspot grids of registered parents",
+  "parent_run_ids": [
+    "20261226T063244Z-gpu39-a762e02d4e2441e7be846ec3750d4b73",
+    "20261226T082953Z-gpu39-47242328ff3043788be38736ddb84be0",
+    "20261226T092022Z-gpu39-4f04ad022f58436985f4e1fe262b6c35"
+  ],
+  "run_id": "20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd",
+  "snapshot_uri": "/home/zengzx/vtc-runs/fourier-anomaly-detection/E002-signal-localization/20261226T092319Z-gpu39-bb8021d4cbc0412d8e0bbd0b0504f6dd/source/20261226T092502Z-gpu39-b6b69f4c99fe4bbf81b66391abf64a35",
+  "source_records": [
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/illumination/PLAN.md",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/harmonics/evidence.json",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/contrasts.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/decision.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/evidence.json",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/illumination/main.csv",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/redistribution/evidence.json",
+    "topics/projects/fourier-anomaly-detection/experiments/E002-signal-localization/results/ties/evidence.json"
+  ],
+  "start_utc": "2026-12-26T09:23:19+00:00",
+  "status": "passed",
+  "study": "illumination",
+  "working_tree_hash": "7ebadefbfaa974b65a61c816b193e4034f8854531ee1d423c8725869e55a50fe"
+}

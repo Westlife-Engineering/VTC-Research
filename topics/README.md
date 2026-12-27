@@ -9,7 +9,7 @@
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [工业多任务质检的高效视觉压缩](projects/efficient-industrial-vtc/README.md) | 进行中 | 2026-12-19 | 2026-12-21 | small-scale-eval-done | 保留等时缩图与逐格 S0 对照。先核对 32 件实物的结构与关系真值，再估算正式评测需要的样本量。 | [STATUS](projects/efficient-industrial-vtc/STATUS.md) |
-| [Fourier Anomaly Detection](projects/fourier-anomaly-detection/README.md) | 进行中 | 2026-12-25 | 2026-12-27 | bounded-repro-verified | E003 已收束，保留简单与精简两档对照，未见产品复核需独立新协议。 | [STATUS](projects/fourier-anomaly-detection/STATUS.md) |
+| [Fourier Anomaly Detection](projects/fourier-anomaly-detection/README.md) | 进行中 | 2026-12-25 | 2026-12-27 | bounded-repro-verified | E002 跨产品复核与 E003 开发已收束。保留各自对照，后续使用未参与选择的产品独立验证。 | [STATUS](projects/fourier-anomaly-detection/STATUS.md) |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 进行中 | 2026-11-30 | 2026-12-23 | bounded-repro-verified | E010 六库主实验已完成，审阅频带定位与 AP 分歧。面积分组和 E008 长训暂缓。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
 | [工业异常检测的视觉证据与计算分配](projects/industrial-ad-evidence/README.md) | 暂缓 | 2026-12-27 | 2026-12-27 | small-scale-eval-done | E001 初探已收口，暂停新实验。保留按字段补读、跨问复用和可复查的定位作为重开方向 | [STATUS](projects/industrial-ad-evidence/STATUS.md) |
 | [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-20 | bounded-repro-verified | E006 效率补测保留两项缺测。E007、E008 已收尾归档。待研究者定：独立批次（未参与挑选的图）的质量复验，原始分辨率下的第二轮可选对照（固定 192 行预算、覆盖邻域放大、P61 低侧 16 窗），以及正常库检索优化。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
