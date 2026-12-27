@@ -1,0 +1,252 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T09:51:23.925048+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/artifacts.json",
+    "wall_s": 6.042359761893749
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b",
+  "command": "./run --cpu --kind score-only --tag OD02-scoref3 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --parent 20261227T083648Z-gpu39-47742c229a7d49b0b47173bdda5b5484 --parent 20261227T083610Z-gpu39-fae9e2e46e654dc09c01074fb96a4ef7 --parent 20261227T094910Z-gpu39-0bb4534dc537494caf85bb51172cfbbe -- firstlook/score.py",
+  "config_hash": "44c8a6e60e5f938ce2d4fa474292e5b042a205507c90eb33f7d924ddab8eddc8",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:d1c169dea19ee1f45c68156e9d5b35b55e1952c76f5cb0b9d1a98c2249f964dc",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "4b639c7d8eebb4005ecf660f73e9b0f257504c905eb5b725f0af7a836932c1ec",
+      "size_bytes": 1691,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "3a242d7505289eb6548588dc57097ef1affa4e626d1bb82b4664eda3c0cb18b8",
+      "size_bytes": 6142,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ae39dd2c58e336627a1fb2946a262570e5405646e143a0bd3131415fa3cddec9",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "attend.blind",
+      "name": "generated correct",
+      "source": "summary.csv#attend.blind",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 95.0
+    },
+    {
+      "arm": "attend.live",
+      "name": "generated correct",
+      "source": "summary.csv#attend.live",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 144.0
+    },
+    {
+      "arm": "attend.evict",
+      "name": "generated correct",
+      "source": "summary.csv#attend.evict",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 121.0
+    },
+    {
+      "arm": "attend.before",
+      "name": "generated correct",
+      "source": "summary.csv#attend.before",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 95.0
+    },
+    {
+      "arm": "attend.target",
+      "name": "generated correct",
+      "source": "summary.csv#attend.target",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 101.0
+    },
+    {
+      "arm": "attend.other",
+      "name": "generated correct",
+      "source": "summary.csv#attend.other",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 95.0
+    },
+    {
+      "arm": "attend.after",
+      "name": "generated correct",
+      "source": "summary.csv#attend.after",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 96.0
+    },
+    {
+      "arm": "attend.named",
+      "name": "generated correct",
+      "source": "summary.csv#attend.named",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 102.0
+    },
+    {
+      "arm": "attend.read_all",
+      "name": "generated correct",
+      "source": "summary.csv#attend.read_all",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 114.0
+    },
+    {
+      "arm": "ignore.blind",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.blind",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 103.0
+    },
+    {
+      "arm": "ignore.live",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.live",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 153.0
+    },
+    {
+      "arm": "ignore.evict",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.evict",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "arm": "ignore.before",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.before",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 103.0
+    },
+    {
+      "arm": "ignore.target",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.target",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 107.0
+    },
+    {
+      "arm": "ignore.other",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.other",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 103.0
+    },
+    {
+      "arm": "ignore.after",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.after",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 100.0
+    },
+    {
+      "arm": "ignore.named",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.named",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 107.0
+    },
+    {
+      "arm": "ignore.read_all",
+      "name": "generated correct",
+      "source": "summary.csv#ignore.read_all",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 112.0
+    },
+    {
+      "arm": "direct.full",
+      "name": "generated correct",
+      "source": "summary.csv#direct.full",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 150.0
+    },
+    {
+      "arm": "direct.mean",
+      "name": "generated correct",
+      "source": "summary.csv#direct.mean",
+      "split": "mmad",
+      "task": "first look 3B fruit",
+      "unit": "count",
+      "value": 103.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T083648Z-gpu39-47742c229a7d49b0b47173bdda5b5484",
+    "20261227T083610Z-gpu39-fae9e2e46e654dc09c01074fb96a4ef7",
+    "20261227T094910Z-gpu39-0bb4534dc537494caf85bb51172cfbbe"
+  ],
+  "run_id": "20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T095123Z-gpu39-7ee655e2b14c496691c1acd14f59881b/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OD02-scoref3",
+  "working_tree_hash": "d1c169dea19ee1f45c68156e9d5b35b55e1952c76f5cb0b9d1a98c2249f964dc"
+}

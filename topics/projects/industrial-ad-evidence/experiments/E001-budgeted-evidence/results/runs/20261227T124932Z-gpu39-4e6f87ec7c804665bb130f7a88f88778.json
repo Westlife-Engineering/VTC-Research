@@ -1,0 +1,1015 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T12:49:32.925407+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/artifacts.json",
+    "wall_s": 6.525456890463829
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778",
+  "command": "./run --manifest trainfit --split trainfit --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --tag PR01-score7 --cpu --kind score-only --parent 20261227T124404Z-gpu39-36447871424047faae5763f5bf882e9b -- codifference/score.py",
+  "config_hash": "62b63b1afc23b25e62642e104219db54367b05bb97d584ca10198803fc9a4f6c",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:a798986cae316ba2e430bf2176589213c25c9b1fbde91529a2812b2f9d3b24de",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "2b0359b20e38ba69704d6463d707b04d918e9cc69abc8511ab854955712f83bb",
+      "size_bytes": 2089,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "79ddf56192d5f99b7f91570ae615d660eff2d08344dcd603cf32ffb475e61590",
+      "size_bytes": 431,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f7202790dc63b3a4b5418d63e34e66095ba2fcef2e9581b9beddb648bb6477b3",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "F",
+      "name": "copy4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "F",
+      "name": "all4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "F",
+      "name": "four",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "F",
+      "name": "eight",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "F",
+      "name": "false_flip",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 19.0
+    },
+    {
+      "arm": "M",
+      "name": "copy4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "M",
+      "name": "all4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "M",
+      "name": "four",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "M",
+      "name": "eight",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "M",
+      "name": "false_flip",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 8.0
+    },
+    {
+      "arm": "C",
+      "name": "copy4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "C",
+      "name": "all4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "C",
+      "name": "four",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 6.0
+    },
+    {
+      "arm": "C",
+      "name": "eight",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "C",
+      "name": "false_flip",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 9.0
+    },
+    {
+      "arm": "I",
+      "name": "copy4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "I",
+      "name": "all4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "I",
+      "name": "four",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "eight",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "false_flip",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 10.0
+    },
+    {
+      "arm": "A",
+      "name": "copy4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "A",
+      "name": "all4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "A",
+      "name": "four",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 1.0
+    },
+    {
+      "arm": "A",
+      "name": "eight",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "A",
+      "name": "false_flip",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 8.0
+    },
+    {
+      "arm": "X",
+      "name": "copy4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "X",
+      "name": "all4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "X",
+      "name": "four",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "X",
+      "name": "eight",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "X",
+      "name": "false_flip",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 9.0
+    },
+    {
+      "arm": "P",
+      "name": "copy4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "P",
+      "name": "all4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "P",
+      "name": "four",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "P",
+      "name": "eight",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "P",
+      "name": "false_flip",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_same",
+      "unit": "edges",
+      "value": 12.0
+    },
+    {
+      "arm": "F",
+      "name": "copy4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "F",
+      "name": "all4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "F",
+      "name": "four",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 4.0
+    },
+    {
+      "arm": "F",
+      "name": "eight",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "F",
+      "name": "false_flip",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 19.0
+    },
+    {
+      "arm": "M",
+      "name": "copy4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "M",
+      "name": "all4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "M",
+      "name": "four",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "M",
+      "name": "eight",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "M",
+      "name": "false_flip",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 8.0
+    },
+    {
+      "arm": "C",
+      "name": "copy4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "C",
+      "name": "all4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "C",
+      "name": "four",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 1.0
+    },
+    {
+      "arm": "C",
+      "name": "eight",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "C",
+      "name": "false_flip",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 13.0
+    },
+    {
+      "arm": "I",
+      "name": "copy4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "I",
+      "name": "all4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "I",
+      "name": "four",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "eight",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "false_flip",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 7.0
+    },
+    {
+      "arm": "A",
+      "name": "copy4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "A",
+      "name": "all4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "A",
+      "name": "four",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "A",
+      "name": "eight",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "A",
+      "name": "false_flip",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 9.0
+    },
+    {
+      "arm": "X",
+      "name": "copy4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "X",
+      "name": "all4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "X",
+      "name": "four",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 3.0
+    },
+    {
+      "arm": "X",
+      "name": "eight",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "X",
+      "name": "false_flip",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 10.0
+    },
+    {
+      "arm": "P",
+      "name": "copy4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "P",
+      "name": "all4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "P",
+      "name": "four",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 6.0
+    },
+    {
+      "arm": "P",
+      "name": "eight",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "P",
+      "name": "false_flip",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_other",
+      "unit": "edges",
+      "value": 6.0
+    },
+    {
+      "arm": "F",
+      "name": "copy4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "F",
+      "name": "all4",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "F",
+      "name": "four",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 4.0
+    },
+    {
+      "arm": "F",
+      "name": "eight",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "F",
+      "name": "false_flip",
+      "source": "groups.csv#F",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 19.0
+    },
+    {
+      "arm": "M",
+      "name": "copy4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "M",
+      "name": "all4",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "M",
+      "name": "four",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "M",
+      "name": "eight",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "M",
+      "name": "false_flip",
+      "source": "groups.csv#M",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 7.0
+    },
+    {
+      "arm": "C",
+      "name": "copy4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "C",
+      "name": "all4",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "C",
+      "name": "four",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "C",
+      "name": "eight",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "C",
+      "name": "false_flip",
+      "source": "groups.csv#C",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 9.0
+    },
+    {
+      "arm": "I",
+      "name": "copy4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "I",
+      "name": "all4",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "I",
+      "name": "four",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "eight",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "I",
+      "name": "false_flip",
+      "source": "groups.csv#I",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 3.0
+    },
+    {
+      "arm": "A",
+      "name": "copy4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "A",
+      "name": "all4",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "A",
+      "name": "four",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 3.0
+    },
+    {
+      "arm": "A",
+      "name": "eight",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "A",
+      "name": "false_flip",
+      "source": "groups.csv#A",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 9.0
+    },
+    {
+      "arm": "X",
+      "name": "copy4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "X",
+      "name": "all4",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "X",
+      "name": "four",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "X",
+      "name": "eight",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 0.0
+    },
+    {
+      "arm": "X",
+      "name": "false_flip",
+      "source": "groups.csv#X",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 11.0
+    },
+    {
+      "arm": "P",
+      "name": "copy4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "P",
+      "name": "all4",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "P",
+      "name": "four",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 2.0
+    },
+    {
+      "arm": "P",
+      "name": "eight",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 1.0
+    },
+    {
+      "arm": "P",
+      "name": "false_flip",
+      "source": "groups.csv#P",
+      "split": "trainfit",
+      "task": "codifference_font",
+      "unit": "edges",
+      "value": 9.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T124404Z-gpu39-36447871424047faae5763f5bf882e9b"
+  ],
+  "run_id": "20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T124932Z-gpu39-4e6f87ec7c804665bb130f7a88f88778/source",
+  "split": "trainfit",
+  "status": "passed",
+  "tag": "PR01-score7",
+  "working_tree_hash": "a798986cae316ba2e430bf2176589213c25c9b1fbde91529a2812b2f9d3b24de"
+}

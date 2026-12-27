@@ -1,0 +1,11 @@
+# MT · 运行索引
+
+|节点|Run|状态|时长 s|GPU h|
+|---|---|---|---:|---:|
+|MT01-roles|[20261227T070821Z-gpu39-135ad97de6014ed4a97ed740db084fd6](../runs/20261227T070821Z-gpu39-135ad97de6014ed4a97ed740db084fd6.json)|passed|7.2|0.00000|
+|MT01-probe|[20261227T070928Z-gpu39-e4d822e78bf84a75bfe80c040c5ea958](../runs/20261227T070928Z-gpu39-e4d822e78bf84a75bfe80c040c5ea958.json)|passed|25.9|0.00719|
+|MT01-panel|[20261227T071002Z-gpu39-14d615d762c74b0e9ab5ab5bf8deafe7](../runs/20261227T071002Z-gpu39-14d615d762c74b0e9ab5ab5bf8deafe7.json)|passed|276.0|0.07667|
+|MT01-check|[20261227T071049Z-gpu39-6c8d38f7a5f048ab91670499245159a3](../runs/20261227T071049Z-gpu39-6c8d38f7a5f048ab91670499245159a3.json)|passed|6.4|0.00000|
+|MT01-audit|[20261227T071444Z-gpu39-49492e10cdbd47609edb34eacde8f02c](../runs/20261227T071444Z-gpu39-49492e10cdbd47609edb34eacde8f02c.json)|passed|7.0|0.00000|
+
+共 5 个 Run，含失败 0 个，共 0.08386 GPU h。

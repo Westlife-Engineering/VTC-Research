@@ -1,0 +1,512 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:25:15.424700+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/artifacts.json",
+    "wall_s": 8.462021917104721
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11",
+  "command": "./run --cpu --kind score-only --tag MU01-score3-all --parent 20261227T071903Z-gpu39-4c139113ca9f4b2e9936749858718336 --parent 20261227T072103Z-gpu39-bb50c87e5aa94c36a6e2a841e103509a --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad -- identical/grade.py 2",
+  "config_hash": "6de9aeb323769960a8415b29e2dca7b3c7df2f9c105cfdf08f4230b407322ae2",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:df6d970e95bcffc17214494bb92a3db0f4aa7d0c8d096f28f90ba760f4d7c862",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "47c5032c8a3be6e2a4ee99bae855f6b77b57f0fab8e59e738bd09b1a28699494",
+      "size_bytes": 1305,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "d2bbf0297eb487e6d3122effc136d363cdb10e9edee6db3d368ada650879a782",
+      "size_bytes": 228,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f914ad1fff52c7488ae7caf98a831a5a7868c766e1cd48f1dc18f51e19730b5b",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 33.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 30.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 34.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 25.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.all",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.reason",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.describe",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.analysis",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.object",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.class",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "both_orders",
+      "source": "reading.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "3B.mean2",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean2",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "both_orders",
+      "source": "reading.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "3B.grid",
+      "name": "both_orders",
+      "source": "reading.csv#3B.grid",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.tiled",
+      "name": "both_orders",
+      "source": "reading.csv#3B.tiled",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.single",
+      "name": "both_orders",
+      "source": "reading.csv#3B.single",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "both_orders",
+      "source": "reading.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.equaltext.loc",
+      "unit": "count",
+      "value": 3.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T071903Z-gpu39-4c139113ca9f4b2e9936749858718336",
+    "20261227T072103Z-gpu39-bb50c87e5aa94c36a6e2a841e103509a"
+  ],
+  "run_id": "20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072515Z-gpu39-2df760bb9a464b06b6021a9573709f11/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MU01-score3-all",
+  "working_tree_hash": "df6d970e95bcffc17214494bb92a3db0f4aa7d0c8d096f28f90ba760f4d7c862"
+}

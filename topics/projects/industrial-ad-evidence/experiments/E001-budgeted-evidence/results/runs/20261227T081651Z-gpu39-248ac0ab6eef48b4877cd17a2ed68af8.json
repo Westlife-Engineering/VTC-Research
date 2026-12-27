@@ -1,0 +1,423 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T08:16:51.512300+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/artifacts.json",
+    "wall_s": 7.819772195070982
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8",
+  "command": "./run --cpu --kind score-only --tag NH02-score7 --parent 20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99 --parent 20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1 --parent 20261227T080733Z-gpu39-08fb17246bfc4dfa960aeb7c7bd588db --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- reallocateqa/multiscore.py 3",
+  "config_hash": "c6b08aca490aa421e2222b389ef9782f4c5b61c008e3e7d7fdd72a8cefa2924b",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:3b8d4792bfaf0e43263ade79f3a218ab0c4327da52e2c17b43cedea234867b91",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "e3274ef491ebcf0ccf30e04cbe1f66ef72b6a396c90821e6bff34d0109b449bf",
+      "size_bytes": 1427,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "12829b3b19820192c63b3c434955483e945fb3ab45e8110baebc935628a9201a",
+      "size_bytes": 271,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "551d8508b37a3d0efe6f72231daad67837f64317c89374e1bf395d1f49a40770",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.full",
+      "name": "hit",
+      "source": "read.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 445.0
+    },
+    {
+      "arm": "7B.local",
+      "name": "hit",
+      "source": "read.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 442.0
+    },
+    {
+      "arm": "7B.global",
+      "name": "hit",
+      "source": "read.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 448.0
+    },
+    {
+      "arm": "7B.grid",
+      "name": "hit",
+      "source": "read.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 432.0
+    },
+    {
+      "arm": "7B.reference",
+      "name": "hit",
+      "source": "read.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 356.0
+    },
+    {
+      "arm": "7B.mean",
+      "name": "hit",
+      "source": "read.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 425.0
+    },
+    {
+      "arm": "7B.normal",
+      "name": "hit",
+      "source": "read.csv#7B.normal",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 376.0
+    },
+    {
+      "arm": "7B.own.detail",
+      "name": "hit",
+      "source": "read.csv#7B.own.detail",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 446.0
+    },
+    {
+      "arm": "7B.own.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.own.repeat",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 437.0
+    },
+    {
+      "arm": "7B.own.normal",
+      "name": "hit",
+      "source": "read.csv#7B.own.normal",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 362.0
+    },
+    {
+      "arm": "7B.mirror.detail",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.detail",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 433.0
+    },
+    {
+      "arm": "7B.mirror.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.repeat",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 423.0
+    },
+    {
+      "arm": "7B.mirror.normal",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.normal",
+      "split": "mmad",
+      "task": "mmad.group.all",
+      "unit": "count",
+      "value": 367.0
+    },
+    {
+      "arm": "7B.full",
+      "name": "hit",
+      "source": "read.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 206.0
+    },
+    {
+      "arm": "7B.local",
+      "name": "hit",
+      "source": "read.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 202.0
+    },
+    {
+      "arm": "7B.global",
+      "name": "hit",
+      "source": "read.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 197.0
+    },
+    {
+      "arm": "7B.grid",
+      "name": "hit",
+      "source": "read.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 205.0
+    },
+    {
+      "arm": "7B.reference",
+      "name": "hit",
+      "source": "read.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 195.0
+    },
+    {
+      "arm": "7B.mean",
+      "name": "hit",
+      "source": "read.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 202.0
+    },
+    {
+      "arm": "7B.normal",
+      "name": "hit",
+      "source": "read.csv#7B.normal",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 189.0
+    },
+    {
+      "arm": "7B.own.detail",
+      "name": "hit",
+      "source": "read.csv#7B.own.detail",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 198.0
+    },
+    {
+      "arm": "7B.own.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.own.repeat",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 197.0
+    },
+    {
+      "arm": "7B.own.normal",
+      "name": "hit",
+      "source": "read.csv#7B.own.normal",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 187.0
+    },
+    {
+      "arm": "7B.mirror.detail",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.detail",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 201.0
+    },
+    {
+      "arm": "7B.mirror.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.repeat",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 193.0
+    },
+    {
+      "arm": "7B.mirror.normal",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.normal",
+      "split": "mmad",
+      "task": "mmad.group.normal",
+      "unit": "count",
+      "value": 187.0
+    },
+    {
+      "arm": "7B.full",
+      "name": "hit",
+      "source": "read.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 239.0
+    },
+    {
+      "arm": "7B.local",
+      "name": "hit",
+      "source": "read.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 240.0
+    },
+    {
+      "arm": "7B.global",
+      "name": "hit",
+      "source": "read.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 251.0
+    },
+    {
+      "arm": "7B.grid",
+      "name": "hit",
+      "source": "read.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 227.0
+    },
+    {
+      "arm": "7B.reference",
+      "name": "hit",
+      "source": "read.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 161.0
+    },
+    {
+      "arm": "7B.mean",
+      "name": "hit",
+      "source": "read.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 223.0
+    },
+    {
+      "arm": "7B.normal",
+      "name": "hit",
+      "source": "read.csv#7B.normal",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 187.0
+    },
+    {
+      "arm": "7B.own.detail",
+      "name": "hit",
+      "source": "read.csv#7B.own.detail",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 248.0
+    },
+    {
+      "arm": "7B.own.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.own.repeat",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 240.0
+    },
+    {
+      "arm": "7B.own.normal",
+      "name": "hit",
+      "source": "read.csv#7B.own.normal",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 175.0
+    },
+    {
+      "arm": "7B.mirror.detail",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.detail",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 232.0
+    },
+    {
+      "arm": "7B.mirror.repeat",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.repeat",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 230.0
+    },
+    {
+      "arm": "7B.mirror.normal",
+      "name": "hit",
+      "source": "read.csv#7B.mirror.normal",
+      "split": "mmad",
+      "task": "mmad.group.abnormal",
+      "unit": "count",
+      "value": 180.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99",
+    "20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1",
+    "20261227T080733Z-gpu39-08fb17246bfc4dfa960aeb7c7bd588db"
+  ],
+  "run_id": "20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081651Z-gpu39-248ac0ab6eef48b4877cd17a2ed68af8/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NH02-score7",
+  "working_tree_hash": "3b8d4792bfaf0e43263ade79f3a218ab0c4327da52e2c17b43cedea234867b91"
+}

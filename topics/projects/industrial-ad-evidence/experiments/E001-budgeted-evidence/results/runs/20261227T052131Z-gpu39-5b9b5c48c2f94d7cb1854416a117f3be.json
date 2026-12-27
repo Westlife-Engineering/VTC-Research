@@ -1,0 +1,261 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T05:21:31.919255+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/artifacts.json",
+    "wall_s": 24.79351557791233
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be",
+  "command": "./run --tag DINO68e-audit --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 --kind score-only --cpu --parent 20261227T051353Z-gpu39-ad204cde0c7c427482c5c44bbaf16732 --parent 20261227T050745Z-gpu39-2a1dab41bd0847ac93abafa965fed2c3 --parent 20261227T045318Z-gpu39-866cb76655744cb2b33f77311556b35e --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl --split fit/extra/reservoir/trainfit/dev/visibility -- lateexit/schedule_audit.py",
+  "config_hash": "b261d7a99d7fa00a3be2ad23d31c1695193b69c89e61a5cacd02e63aa9a5e5ff",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:2fdf025e34678b7be5b37cf816a449d4f423ec269a6938072fb7eda32b6ea329",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "38a957def57cdc771a87f385b0a2d4837142353902c7b665b384f3e22822da63",
+      "size_bytes": 2339,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b0c14661400c14e87b849ba91eef9e9017937f9988d38082e13c84fc8c73fead",
+      "size_bytes": 1078,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "73281c8ff15d1a5a113ae9069727b739c54a6b78dc17a8c270a3f710d3bb35c1",
+      "size_bytes": 414,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "switch.b11",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.b11",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.014855383399206
+    },
+    {
+      "arm": "switch.map",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.map",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.227806977272726
+    },
+    {
+      "arm": "constant.b11",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.b11",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.82400787055336
+    },
+    {
+      "arm": "constant.map",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.map",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 16.067913950592885
+    },
+    {
+      "arm": "anchor.b11",
+      "name": "mean_ms",
+      "source": "macro.csv#anchor.b11",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.178157593873516
+    },
+    {
+      "arm": "anchor.map",
+      "name": "mean_ms",
+      "source": "macro.csv#anchor.map",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 16.42624375
+    },
+    {
+      "arm": "s672.b11",
+      "name": "mean_ms",
+      "source": "macro.csv#s672.b11",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.347923093873517
+    },
+    {
+      "arm": "constant.b10",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.b10",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.10105099110672
+    },
+    {
+      "arm": "constant.map10",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.map10",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.355209960474308
+    },
+    {
+      "arm": "switch.map10",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.map10",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.773640509881423
+    },
+    {
+      "arm": "wide.map10",
+      "name": "mean_ms",
+      "source": "macro.csv#wide.map10",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.101765509881423
+    },
+    {
+      "arm": "switch.neg",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.neg",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.03625421146245
+    },
+    {
+      "arm": "switch.band",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.250169760869564
+    },
+    {
+      "arm": "switch.random.band",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.random.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 14.42107290118577
+    },
+    {
+      "arm": "switch.always",
+      "name": "mean_ms",
+      "source": "macro.csv#switch.always",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.767493975296441
+    },
+    {
+      "arm": "constant.neg",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.neg",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.849061197628457
+    },
+    {
+      "arm": "constant.band",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.019990532608695
+    },
+    {
+      "arm": "constant.random.band",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.random.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.00183563438735
+    },
+    {
+      "arm": "constant.always",
+      "name": "mean_ms",
+      "source": "macro.csv#constant.always",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 16.599410580039525
+    },
+    {
+      "arm": "anchor.band",
+      "name": "mean_ms",
+      "source": "macro.csv#anchor.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.571178125494072
+    },
+    {
+      "arm": "anchor.random.band",
+      "name": "mean_ms",
+      "source": "macro.csv#anchor.random.band",
+      "split": "six-dev",
+      "task": "DINO68e",
+      "unit": "ms",
+      "value": 15.488223879446641
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T051353Z-gpu39-ad204cde0c7c427482c5c44bbaf16732",
+    "20261227T050745Z-gpu39-2a1dab41bd0847ac93abafa965fed2c3",
+    "20261227T045318Z-gpu39-866cb76655744cb2b33f77311556b35e"
+  ],
+  "run_id": "20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/config.json",
+    "sha256": "68442eb64411f7d400bba10ee4ef1346d56ebeffb21e449b4b488d7ccd5a4610"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T052131Z-gpu39-5b9b5c48c2f94d7cb1854416a117f3be/source",
+  "split": "fit/extra/reservoir/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO68e-audit",
+  "working_tree_hash": "2fdf025e34678b7be5b37cf816a449d4f423ec269a6938072fb7eda32b6ea329"
+}

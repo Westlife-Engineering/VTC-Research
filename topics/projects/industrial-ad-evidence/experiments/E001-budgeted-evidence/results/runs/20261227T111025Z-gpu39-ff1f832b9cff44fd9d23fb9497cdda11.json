@@ -1,0 +1,243 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T11:10:25.079598+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/artifacts.json",
+    "wall_s": 4.889376647770405
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11",
+  "command": "./run --cpu --kind score-only --tag OS01a-exchange --parent 20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0 --parent 20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1 --parent 20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1 -- semanticbudget/shuffle.py",
+  "config_hash": "0815ce4896e63c772b51c2e8d3dbc405abbeb770fedf7a79077eb419aee5b95d",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:4413c9754b723759cb9b97217d5e1e79dd88a8b50d95b655ffe75b65eb1e0afa",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "a960d34c4b85415479c60f61422aa5173102ca2714b86b8a58759c1d5cc65ac8",
+      "size_bytes": 1311,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "0011261f8141f956a6496f484d27f45a25bbed5ecdb9fb2caa467b6a620f644d",
+      "size_bytes": 328,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "semantic",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#semantic",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.14948159439014028
+    },
+    {
+      "arm": "foreign",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#foreign",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.02885126674993471
+    },
+    {
+      "arm": "title",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#title",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.11870372359085246
+    },
+    {
+      "arm": "entry",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#entry",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.10946248709519531
+    },
+    {
+      "arm": "visual",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#visual",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.0898823985581992
+    },
+    {
+      "arm": "scatter",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#scatter",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": -0.022568918874656174
+    },
+    {
+      "arm": "random",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#random",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.02384791969028796
+    },
+    {
+      "arm": "replay",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#replay",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.053749881955548494
+    },
+    {
+      "arm": "replay_foreign",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#replay_foreign",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": -0.0009558455705122246
+    },
+    {
+      "arm": "replay_visual",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#replay_visual",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.0090282068661303
+    },
+    {
+      "arm": "amplify",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#amplify",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.11230100922499604
+    },
+    {
+      "arm": "rotation0",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation0",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.14948159439014028
+    },
+    {
+      "arm": "rotation1",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation1",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.02885126674993471
+    },
+    {
+      "arm": "rotation2",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation2",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.05623556116116086
+    },
+    {
+      "arm": "rotation3",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation3",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.09177081265887128
+    },
+    {
+      "arm": "rotation4",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation4",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.00674476667161093
+    },
+    {
+      "arm": "rotation5",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation5",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": -0.0014749770951668975
+    },
+    {
+      "arm": "rotation6",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation6",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.0569102468371263
+    },
+    {
+      "arm": "rotation7",
+      "name": "self minus same-class coverage",
+      "source": "exchange.csv#rotation7",
+      "split": "mmad",
+      "task": "MMAD handbook",
+      "unit": "fraction",
+      "value": 0.030037733203864936
+    }
+  ],
+  "model_revision": "openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+  "parent_run_ids": [
+    "20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0",
+    "20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1",
+    "20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784"
+  ],
+  "run_id": "20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111025Z-gpu39-ff1f832b9cff44fd9d23fb9497cdda11/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OS01a-exchange",
+  "working_tree_hash": "4413c9754b723759cb9b97217d5e1e79dd88a8b50d95b655ffe75b65eb1e0afa"
+}

@@ -1,0 +1,647 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T22:19:51.745848+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/artifacts.json",
+    "wall_s": 9.668541569262743
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff",
+  "command": "./run --cpu --kind score-only --tag O01-retry --parent 20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365 --parent 20261226T221939Z-gpu39-1d6af789a9164d8fbd2a4fe7a92fc420 --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- contextual/ridge.py",
+  "config_hash": "c2942e7262dc653d274ba00c63a417a8f53771088c30d4c4d86bceb2b534619a",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:bc6e82caa8a7e2f11d3a064ef4da2e64a03a0678d6c8824270235a247d2a5f89",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "5ebdefdda34895c6d561f88002cc4fe994468d0cc923f13d248c44bb65c8b263",
+      "size_bytes": 8671,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "a31ecc2c30d123cfacd03f6ea75300904e3c5176be89085c141a204ca44e17d0",
+      "size_bytes": 1321,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "4e18ef31d673953a02bb9e23aa716fc542cc2a0627ee391559f0e1e22ddeb629",
+      "size_bytes": 1533,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.392.b20.raw",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.43667290354349847
+    },
+    {
+      "arm": "3B.392.b20.global",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.35958747826978227
+    },
+    {
+      "arm": "3B.392.b20.mean",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.47024391044885294
+    },
+    {
+      "arm": "3B.392.b20.demean",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.44115789861226656
+    },
+    {
+      "arm": "3B.392.b20.far",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4788718945154618
+    },
+    {
+      "arm": "3B.392.b20.wrong",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.45499343441189727
+    },
+    {
+      "arm": "3B.392.b20.near",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4418098211179029
+    },
+    {
+      "arm": "3B.392.b20.all",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.48671157269016657
+    },
+    {
+      "arm": "3B.392.b23.raw",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4699378315169876
+    },
+    {
+      "arm": "3B.392.b23.global",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4217207676392782
+    },
+    {
+      "arm": "3B.392.b23.mean",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4553676775003885
+    },
+    {
+      "arm": "3B.392.b23.demean",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.42018839934776214
+    },
+    {
+      "arm": "3B.392.b23.far",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4697668838196433
+    },
+    {
+      "arm": "3B.392.b23.wrong",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.447717499186503
+    },
+    {
+      "arm": "3B.392.b23.near",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4243174308130368
+    },
+    {
+      "arm": "3B.392.b23.all",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b23.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.45025949964863726
+    },
+    {
+      "arm": "3B.672.b20.raw",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.42055675082460225
+    },
+    {
+      "arm": "3B.672.b20.global",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.3419859934207902
+    },
+    {
+      "arm": "3B.672.b20.mean",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5174469364520617
+    },
+    {
+      "arm": "3B.672.b20.demean",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.42930157111321887
+    },
+    {
+      "arm": "3B.672.b20.far",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4894545798398026
+    },
+    {
+      "arm": "3B.672.b20.wrong",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5071835791960064
+    },
+    {
+      "arm": "3B.672.b20.near",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5004226944382703
+    },
+    {
+      "arm": "3B.672.b20.all",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b20.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5016453458975517
+    },
+    {
+      "arm": "3B.672.b23.raw",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5463735245133223
+    },
+    {
+      "arm": "3B.672.b23.global",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4536085875244673
+    },
+    {
+      "arm": "3B.672.b23.mean",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.549522408113822
+    },
+    {
+      "arm": "3B.672.b23.demean",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4705466227980349
+    },
+    {
+      "arm": "3B.672.b23.far",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5512553232970308
+    },
+    {
+      "arm": "3B.672.b23.wrong",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5514382556493691
+    },
+    {
+      "arm": "3B.672.b23.near",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5330444638016077
+    },
+    {
+      "arm": "3B.672.b23.all",
+      "name": "m14",
+      "source": "macro.csv#3B.672.b23.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.560116197784339
+    },
+    {
+      "arm": "7B.392.b20.raw",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6356463035864902
+    },
+    {
+      "arm": "7B.392.b20.global",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5840810452223303
+    },
+    {
+      "arm": "7B.392.b20.mean",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5877102073948451
+    },
+    {
+      "arm": "7B.392.b20.demean",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5732903536571244
+    },
+    {
+      "arm": "7B.392.b20.far",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6185290110826729
+    },
+    {
+      "arm": "7B.392.b20.wrong",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6101681857118356
+    },
+    {
+      "arm": "7B.392.b20.near",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5751002761797995
+    },
+    {
+      "arm": "7B.392.b20.all",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b20.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6142149662431472
+    },
+    {
+      "arm": "7B.392.b23.raw",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6372409330154825
+    },
+    {
+      "arm": "7B.392.b23.global",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.605573411975595
+    },
+    {
+      "arm": "7B.392.b23.mean",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5816055398826069
+    },
+    {
+      "arm": "7B.392.b23.demean",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5719085496758957
+    },
+    {
+      "arm": "7B.392.b23.far",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.6244763921402446
+    },
+    {
+      "arm": "7B.392.b23.wrong",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5970909757131463
+    },
+    {
+      "arm": "7B.392.b23.near",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5585184709215959
+    },
+    {
+      "arm": "7B.392.b23.all",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b23.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.625924051923837
+    },
+    {
+      "arm": "7B.672.b20.raw",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5110808880619282
+    },
+    {
+      "arm": "7B.672.b20.global",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.38258217992871635
+    },
+    {
+      "arm": "7B.672.b20.mean",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.45966710842118585
+    },
+    {
+      "arm": "7B.672.b20.demean",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.3689113563360404
+    },
+    {
+      "arm": "7B.672.b20.far",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4507371349295723
+    },
+    {
+      "arm": "7B.672.b20.wrong",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4599166443748295
+    },
+    {
+      "arm": "7B.672.b20.near",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.4252008407485406
+    },
+    {
+      "arm": "7B.672.b20.all",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b20.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.47712655494765754
+    },
+    {
+      "arm": "7B.672.b23.raw",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.raw",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5232599949210078
+    },
+    {
+      "arm": "7B.672.b23.global",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.global",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.41632750720329864
+    },
+    {
+      "arm": "7B.672.b23.mean",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.mean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5134394404171402
+    },
+    {
+      "arm": "7B.672.b23.demean",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.demean",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.41990894430279874
+    },
+    {
+      "arm": "7B.672.b23.far",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.far",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5216658420787975
+    },
+    {
+      "arm": "7B.672.b23.wrong",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.wrong",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5138462879103444
+    },
+    {
+      "arm": "7B.672.b23.near",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.near",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5190865260204998
+    },
+    {
+      "arm": "7B.672.b23.all",
+      "name": "m14",
+      "source": "macro.csv#7B.672.b23.all",
+      "split": "six-dev",
+      "task": "O01",
+      "unit": "fraction",
+      "value": 0.5166335513077941
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365",
+    "20261226T221939Z-gpu39-1d6af789a9164d8fbd2a4fe7a92fc420"
+  ],
+  "run_id": "20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221951Z-gpu39-ce37b31d9a5448f68011bb5e4f3f03ff/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "O01-retry",
+  "working_tree_hash": "bc6e82caa8a7e2f11d3a064ef4da2e64a03a0678d6c8824270235a247d2a5f89"
+}

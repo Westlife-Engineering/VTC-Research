@@ -1,0 +1,247 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T21:52:46.071317+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/artifacts.json",
+    "wall_s": 11.811001520603895
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa",
+  "command": "./run --cpu --kind score-only --tag C09-score --parent 20261226T214001Z-gpu39-fdaf371e445249ab915c044f8bb68751 --parent 20261226T214028Z-gpu39-218002978fdb4886b4aa2640b4f7d44b --parent 20261226T214028Z-gpu39-7e2d56bfbbec4ffebd33ac3354b78f0e --parent 20261226T214028Z-gpu39-97626532d96649ae9d5102b4fe20e2f3 --parent 20261226T214028Z-gpu39-ba7f29fa81564205a8bfee902390b3df --parent 20261226T214140Z-gpu39-b9d41cc790a94b0ca28b94aeeeb8f273 --parent 20261226T212844Z-gpu39-6e922bf9ed3f4ce5bb05566f7b8cdc7d --manifest trainfit --split extra/trainfit/dev/visibility -- layout/suffix_score.py",
+  "config_hash": "d9343204860ccd6bd74d48c66bcb643f160e6c0ef957538fe81c7d4d835dc7a2",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:ddd3e2a9d96bdd5c6dcf70fbb7f133ea41f2ae599b9abca82b5e1b85f6bfd67e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "68518d6b032184640c077a50e8d2df6fcb6f6818ddf2ecb31b25a6e4487471d7",
+      "size_bytes": 1437,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9df66f5a7a4d55304f644ea145605f3a4766c5d404879eced8ef64ce46a7be08",
+      "size_bytes": 1696,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b1180f2f4a221414fbba550225d2580b6737527e824662c42c3f84ee8168a222",
+      "size_bytes": 1512,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "delta.full",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.full",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.09057049050407354
+    },
+    {
+      "arm": "delta.alone_vision_end",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.alone_vision_end",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.0016351816092812737
+    },
+    {
+      "arm": "delta.omit_vision_end",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.omit_vision_end",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.000817587555840958
+    },
+    {
+      "arm": "delta.average_vision_end",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.average_vision_end",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.0007645985429254614
+    },
+    {
+      "arm": "delta.alone_instruction",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.alone_instruction",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.059502182658328566
+    },
+    {
+      "arm": "delta.omit_instruction",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.omit_instruction",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.05586845527381398
+    },
+    {
+      "arm": "delta.average_instruction",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.average_instruction",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.05772317021132209
+    },
+    {
+      "arm": "delta.alone_template",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.alone_template",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.031522526124189064
+    },
+    {
+      "arm": "delta.omit_template",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.omit_template",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.02625363757617252
+    },
+    {
+      "arm": "delta.average_template",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.average_template",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.030228016472082272
+    },
+    {
+      "arm": "delta.alone_last_input",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.alone_last_input",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.001907710245875425
+    },
+    {
+      "arm": "delta.omit_last_input",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.omit_last_input",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.0037245583655529245
+    },
+    {
+      "arm": "delta.average_last_input",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.average_last_input",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.003383902363594651
+    },
+    {
+      "arm": "delta.order_2",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.order_2",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.0030886681620464766
+    },
+    {
+      "arm": "delta.order_3",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.order_3",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.0028161502248326012
+    },
+    {
+      "arm": "delta.order_4",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.order_4",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.0009992648522521173
+    },
+    {
+      "arm": "delta.nonadditive",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.nonadditive",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": -0.0007267469150382419
+    },
+    {
+      "arm": "delta.instruction_minus_last",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.instruction_minus_last",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.054339267847727434
+    },
+    {
+      "arm": "delta.prefix_minus_last",
+      "name": "vh_logit",
+      "source": "effects.csv#delta.prefix_minus_last",
+      "split": "six-visibility",
+      "task": "C09",
+      "unit": "logit",
+      "value": 0.08493822189264519
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261226T214001Z-gpu39-fdaf371e445249ab915c044f8bb68751",
+    "20261226T214028Z-gpu39-218002978fdb4886b4aa2640b4f7d44b",
+    "20261226T214028Z-gpu39-7e2d56bfbbec4ffebd33ac3354b78f0e",
+    "20261226T214028Z-gpu39-97626532d96649ae9d5102b4fe20e2f3",
+    "20261226T214028Z-gpu39-ba7f29fa81564205a8bfee902390b3df",
+    "20261226T214140Z-gpu39-b9d41cc790a94b0ca28b94aeeeb8f273",
+    "20261226T212844Z-gpu39-6e922bf9ed3f4ce5bb05566f7b8cdc7d"
+  ],
+  "run_id": "20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T215246Z-gpu39-070abad530044040bb9c5fa68b490daa/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "C09-score",
+  "working_tree_hash": "ddd3e2a9d96bdd5c6dcf70fbb7f133ea41f2ae599b9abca82b5e1b85f6bfd67e"
+}

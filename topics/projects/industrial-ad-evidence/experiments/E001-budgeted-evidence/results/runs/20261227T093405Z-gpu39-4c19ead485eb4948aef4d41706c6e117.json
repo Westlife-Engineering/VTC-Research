@@ -1,0 +1,370 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T09:34:05.041756+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/artifacts.json",
+    "wall_s": 8.302708078175783
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117",
+  "command": "./run --cpu --kind score-only --tag NZ01-score7 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --parent 20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907 --parent 20261227T080733Z-gpu39-08fb17246bfc4dfa960aeb7c7bd588db --parent 20261227T092932Z-gpu39-ff366be80e034f2d9f9bef9bc8e9012d --parent 20261227T092932Z-gpu39-b9cfb98aec6c47749fccfd866dde4664 -- surround/score.py",
+  "config_hash": "e0b2e9144526aa7d54edac494f40cae5f210d1306f32b7ad16cdc3c80de939e0",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:6e6e222d7a8df1dd2b052b07d079950689c8dc669b79b86f99e1abf79180144c",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "e24c5f4959d12efae2b1d46db4fc46259da38ae5ee318fd4ebe5f3f8ef575b09",
+      "size_bytes": 1564,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f32851de77dcff8dae733b0863725b4e752dffc5cb9bc6bf9c69bc8d90e297b0",
+      "size_bytes": 620,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "5b1b58e3dfbf68a1c22c2b09e6fe1ae5b00268b51a53ed0bfbfc662cb34da924",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "mean",
+      "name": "carrier answer matches",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 425.0
+    },
+    {
+      "arm": "qq",
+      "name": "carrier answer matches",
+      "source": "read.csv#qq",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 446.0
+    },
+    {
+      "arm": "rr",
+      "name": "carrier answer matches",
+      "source": "read.csv#rr",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 362.0
+    },
+    {
+      "arm": "qr",
+      "name": "carrier answer matches",
+      "source": "read.csv#qr",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 441.0
+    },
+    {
+      "arm": "rq",
+      "name": "carrier answer matches",
+      "source": "read.csv#rq",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 406.0
+    },
+    {
+      "arm": "near",
+      "name": "carrier answer matches",
+      "source": "read.csv#near",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 433.0
+    },
+    {
+      "arm": "control",
+      "name": "carrier answer matches",
+      "source": "read.csv#control",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 354.0
+    },
+    {
+      "arm": "mirror",
+      "name": "carrier answer matches",
+      "source": "read.csv#mirror",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 403.0
+    },
+    {
+      "arm": "outer",
+      "name": "carrier answer matches",
+      "source": "read.csv#outer",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 407.0
+    },
+    {
+      "arm": "bins",
+      "name": "carrier answer matches",
+      "source": "read.csv#bins",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 389.0
+    },
+    {
+      "arm": "peak",
+      "name": "carrier answer matches",
+      "source": "read.csv#peak",
+      "split": "mmad",
+      "task": "surround 7B all",
+      "unit": "count",
+      "value": 431.0
+    },
+    {
+      "arm": "mean",
+      "name": "carrier answer matches",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 223.0
+    },
+    {
+      "arm": "qq",
+      "name": "carrier answer matches",
+      "source": "read.csv#qq",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 248.0
+    },
+    {
+      "arm": "rr",
+      "name": "carrier answer matches",
+      "source": "read.csv#rr",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 175.0
+    },
+    {
+      "arm": "qr",
+      "name": "carrier answer matches",
+      "source": "read.csv#qr",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 247.0
+    },
+    {
+      "arm": "rq",
+      "name": "carrier answer matches",
+      "source": "read.csv#rq",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 204.0
+    },
+    {
+      "arm": "near",
+      "name": "carrier answer matches",
+      "source": "read.csv#near",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 249.0
+    },
+    {
+      "arm": "control",
+      "name": "carrier answer matches",
+      "source": "read.csv#control",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 179.0
+    },
+    {
+      "arm": "mirror",
+      "name": "carrier answer matches",
+      "source": "read.csv#mirror",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 210.0
+    },
+    {
+      "arm": "outer",
+      "name": "carrier answer matches",
+      "source": "read.csv#outer",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 210.0
+    },
+    {
+      "arm": "bins",
+      "name": "carrier answer matches",
+      "source": "read.csv#bins",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 202.0
+    },
+    {
+      "arm": "peak",
+      "name": "carrier answer matches",
+      "source": "read.csv#peak",
+      "split": "mmad",
+      "task": "surround 7B abnormal",
+      "unit": "count",
+      "value": 248.0
+    },
+    {
+      "arm": "mean",
+      "name": "carrier answer matches",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 202.0
+    },
+    {
+      "arm": "qq",
+      "name": "carrier answer matches",
+      "source": "read.csv#qq",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 198.0
+    },
+    {
+      "arm": "rr",
+      "name": "carrier answer matches",
+      "source": "read.csv#rr",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 187.0
+    },
+    {
+      "arm": "qr",
+      "name": "carrier answer matches",
+      "source": "read.csv#qr",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 194.0
+    },
+    {
+      "arm": "rq",
+      "name": "carrier answer matches",
+      "source": "read.csv#rq",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 202.0
+    },
+    {
+      "arm": "near",
+      "name": "carrier answer matches",
+      "source": "read.csv#near",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 184.0
+    },
+    {
+      "arm": "control",
+      "name": "carrier answer matches",
+      "source": "read.csv#control",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 175.0
+    },
+    {
+      "arm": "mirror",
+      "name": "carrier answer matches",
+      "source": "read.csv#mirror",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 193.0
+    },
+    {
+      "arm": "outer",
+      "name": "carrier answer matches",
+      "source": "read.csv#outer",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 197.0
+    },
+    {
+      "arm": "bins",
+      "name": "carrier answer matches",
+      "source": "read.csv#bins",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 187.0
+    },
+    {
+      "arm": "peak",
+      "name": "carrier answer matches",
+      "source": "read.csv#peak",
+      "split": "mmad",
+      "task": "surround 7B normal",
+      "unit": "count",
+      "value": 183.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907",
+    "20261227T080733Z-gpu39-08fb17246bfc4dfa960aeb7c7bd588db",
+    "20261227T092932Z-gpu39-ff366be80e034f2d9f9bef9bc8e9012d",
+    "20261227T092932Z-gpu39-b9cfb98aec6c47749fccfd866dde4664"
+  ],
+  "run_id": "20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T093405Z-gpu39-4c19ead485eb4948aef4d41706c6e117/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NZ01-score7",
+  "working_tree_hash": "6e6e222d7a8df1dd2b052b07d079950689c8dc669b79b86f99e1abf79180144c"
+}

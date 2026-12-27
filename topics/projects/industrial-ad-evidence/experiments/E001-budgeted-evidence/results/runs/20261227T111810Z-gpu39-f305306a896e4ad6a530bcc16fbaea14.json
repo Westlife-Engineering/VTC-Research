@@ -1,0 +1,401 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T11:18:10.471879+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/artifacts.json",
+    "wall_s": 8.88921071588993
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14",
+  "command": "./run --tag OS03-grade --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --parent 20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0 --parent 20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1 --parent 20261226T210445Z-gpu39-51237319774a4706bd7646469b9eb177 --cpu --kind score-only --parent 20261227T111238Z-gpu39-420040b5a2d346e29d3be8c62d47dcca --parent 20261227T111536Z-gpu39-47e67f07c61c4f12bc5118f92b3ead77 --parent 20261227T111536Z-gpu39-e903cacdde1e4fddb0856f1d5a9f5544 --parent 20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784 --parent 20261227T110855Z-gpu39-995a3912eaa443cfb31d0b50d04e5471 -- semantictransfer/score.py",
+  "config_hash": "33ca6ab10070135de1f6a3afb89230f9da6befdbadf076509f7d23ae4ab85a40",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:dc1ac5dcde5036bb8f6aec1887f0d4a633e4e6bfe119e93178890870371f21f4",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "ce057214cac091a7a839e2e2ac93b8294a895473536ed9a9f469cd80adc42a55",
+      "size_bytes": 1700,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "841c6de7b277c279aff46e9d969186902dac14224aba6ed22fef6442258cf27b",
+      "size_bytes": 1300,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ffb89fec5f09c0343a8776fa7cf63326c1a07964fb3d39fb92073628a21771fa",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 22.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 24.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 23.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 22.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 pilot kind",
+      "unit": "count",
+      "value": 21.0
+    },
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 pilot whole",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 47.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 42.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 43.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 41.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 41.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 rest kind",
+      "unit": "count",
+      "value": 42.0
+    },
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 29.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 30.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 rest whole",
+      "unit": "count",
+      "value": 28.0
+    },
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 69.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 66.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 67.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 64.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 63.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 all kind",
+      "unit": "count",
+      "value": 63.0
+    },
+    {
+      "arm": "full",
+      "name": "both orders correct",
+      "source": "answers.csv#full",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 47.0
+    },
+    {
+      "arm": "uniform",
+      "name": "both orders correct",
+      "source": "answers.csv#uniform",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 46.0
+    },
+    {
+      "arm": "semantic",
+      "name": "both orders correct",
+      "source": "answers.csv#semantic",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 46.0
+    },
+    {
+      "arm": "foreign",
+      "name": "both orders correct",
+      "source": "answers.csv#foreign",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "visual",
+      "name": "both orders correct",
+      "source": "answers.csv#visual",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "random",
+      "name": "both orders correct",
+      "source": "answers.csv#random",
+      "split": "mmad",
+      "task": "OS03 all whole",
+      "unit": "count",
+      "value": 45.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0",
+    "20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1",
+    "20261226T210445Z-gpu39-51237319774a4706bd7646469b9eb177",
+    "20261227T111238Z-gpu39-420040b5a2d346e29d3be8c62d47dcca",
+    "20261227T111536Z-gpu39-47e67f07c61c4f12bc5118f92b3ead77",
+    "20261227T111536Z-gpu39-e903cacdde1e4fddb0856f1d5a9f5544",
+    "20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784",
+    "20261227T110855Z-gpu39-995a3912eaa443cfb31d0b50d04e5471"
+  ],
+  "run_id": "20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111810Z-gpu39-f305306a896e4ad6a530bcc16fbaea14/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OS03-grade",
+  "working_tree_hash": "dc1ac5dcde5036bb8f6aec1887f0d4a633e4e6bfe119e93178890870371f21f4"
+}

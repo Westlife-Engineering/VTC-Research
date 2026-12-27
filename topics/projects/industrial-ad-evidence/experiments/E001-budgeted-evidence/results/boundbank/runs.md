@@ -1,0 +1,9 @@
+# DINO15 · 运行登记
+
+|节点|Run|状态|墙时 s|GPU h|
+|---|---|---|---:|---:|
+|DINO15a-896|[20261226T232515Z-gpu39-19218705954b462c92989c39194b12cb](../runs/20261226T232515Z-gpu39-19218705954b462c92989c39194b12cb.json)|passed|72.5|0.02015|
+|DINO15a-784|[20261226T232639Z-gpu39-05df7f18894a45bf8cf7dfc8a5bd3040](../runs/20261226T232639Z-gpu39-05df7f18894a45bf8cf7dfc8a5bd3040.json)|passed|61.0|0.01696|
+|DINO15b-audit|[20261226T232744Z-gpu39-2da8bad797f6444ba14fda7f2fef9821](../runs/20261226T232744Z-gpu39-2da8bad797f6444ba14fda7f2fef9821.json)|passed|8.2|0.00000|
+
+总计 3 个 Run，失败 0，0.03710 GPU h，最长 72.5 s。

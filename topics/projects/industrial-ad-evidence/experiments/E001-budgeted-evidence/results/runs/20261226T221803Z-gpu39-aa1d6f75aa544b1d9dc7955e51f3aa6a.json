@@ -1,0 +1,123 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T22:18:03.021868+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/artifacts.json",
+    "wall_s": 66.14013762027025
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a",
+  "command": "./run --tag P23-lookup --parent 20261226T205733Z-gpu39-1f6d7ffae372458eaa2393968ac237af --parent 20261226T221059Z-gpu39-d03d89d454c64fecadcf0cfe6a917b97 --parent 20261226T221456Z-gpu39-b58515cb659f4354a48f0d08b97dec3e --parent 20261226T221608Z-gpu39-c10a83f8879449939e0458d771006e8c --manifest trainfit --split extra/trainfit/dev/visibility --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- retrieval/online.py",
+  "config_hash": "0dd20891b61cf75d6051ce1a292e94147d1c2ed347569b00ff70801b6bb56d95",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:875cec2ceeef85dd966608553e273cc6aa01d0bba4ac8f7ddcb26fccce8950ae",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "1a18279b3f1dedb291e0b12d0840ea063fda46240a738faca1a6d53618dbfb81",
+      "size_bytes": 1313,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "13d734a3f02b758859cdbafcde29511fa6c7e74851f79742b414f93b1a422283",
+      "size_bytes": 650,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "95029e10a6bd799b579e798d1603be1d3fbf5ee847097f25664094a90fc5f553",
+      "size_bytes": 2074,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.01837226045007507,
+  "hardware": {
+    "driver": "525.105.17",
+    "host": "gpu39",
+    "index": 9,
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "temp_c": 31,
+    "used_mib": 1,
+    "util": 0,
+    "uuid": "GPU-5884d538-1597-aa95-e2c8-70212d85d9ce"
+  },
+  "kind": "inference",
+  "metrics": [
+    {
+      "arm": "full",
+      "name": "lookup_mean",
+      "source": "lookup.csv#full",
+      "split": "six-dev",
+      "task": "P23",
+      "unit": "ms",
+      "value": 1.1103080217391303
+    },
+    {
+      "arm": "r1.k2",
+      "name": "lookup_mean",
+      "source": "lookup.csv#r1.k2",
+      "split": "six-dev",
+      "task": "P23",
+      "unit": "ms",
+      "value": 1.3812927812911726
+    },
+    {
+      "arm": "r1.k4",
+      "name": "lookup_mean",
+      "source": "lookup.csv#r1.k4",
+      "split": "six-dev",
+      "task": "P23",
+      "unit": "ms",
+      "value": 1.0925378537549406
+    },
+    {
+      "arm": "r1.k8",
+      "name": "lookup_mean",
+      "source": "lookup.csv#r1.k8",
+      "split": "six-dev",
+      "task": "P23",
+      "unit": "ms",
+      "value": 0.8862187984189724
+    },
+    {
+      "arm": "r2.k4",
+      "name": "lookup_mean",
+      "source": "lookup.csv#r2.k4",
+      "split": "six-dev",
+      "task": "P23",
+      "unit": "ms",
+      "value": 0.8276476538208168
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T205733Z-gpu39-1f6d7ffae372458eaa2393968ac237af",
+    "20261226T221059Z-gpu39-d03d89d454c64fecadcf0cfe6a917b97",
+    "20261226T221456Z-gpu39-b58515cb659f4354a48f0d08b97dec3e",
+    "20261226T221608Z-gpu39-c10a83f8879449939e0458d771006e8c"
+  ],
+  "run_id": "20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T221803Z-gpu39-aa1d6f75aa544b1d9dc7955e51f3aa6a/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "P23-lookup",
+  "working_tree_hash": "875cec2ceeef85dd966608553e273cc6aa01d0bba4ac8f7ddcb26fccce8950ae"
+}

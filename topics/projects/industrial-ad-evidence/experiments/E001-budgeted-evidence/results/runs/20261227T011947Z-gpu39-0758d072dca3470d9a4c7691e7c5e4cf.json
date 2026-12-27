@@ -1,0 +1,646 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T01:19:47.485965+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/artifacts.json",
+    "wall_s": 6.351663637906313
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf",
+  "command": "./run --cpu --kind score-only --tag DINO26d --parent 20261227T010222Z-gpu39-3b400701a009429ea2fae52084c60f79 --manifest trainfit --split extra/fit/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- subpatch/prioritize.py",
+  "config_hash": "07334f04fd6db7021d1d44789229a2174d1f267f98d52e8f965d2c8bba75679d",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:56a94c98fd06ca1eca5fc89d12d7347996ded1343410998992eb25e8ad144e20",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "7a5d9a7f2133fdf4111c79d136d27c6c74c2ce34514cf08280eb728a63ca3b9c",
+      "size_bytes": 2888,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b941962db503008bf3a8c60bb204084d33d81b4617a4b08f0b38080ac0ea977f",
+      "size_bytes": 533,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "bc6de204b4cf27a4cc6fc64f2fd17777492f796b6888f77e996284f718bd5e71",
+      "size_bytes": 393,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "median.2048.none",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.none",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.42134879002963016
+    },
+    {
+      "arm": "median.2048.all",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.all",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4869455713779971
+    },
+    {
+      "arm": "median.2048.far__100.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.far__100.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.46170283453195554
+    },
+    {
+      "arm": "median.2048.far__200.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.far__200.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.44979275321636436
+    },
+    {
+      "arm": "median.2048.med_grad__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.med_grad__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.48369743259704584
+    },
+    {
+      "arm": "median.2048.med_HR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.med_HR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.43045379709548165
+    },
+    {
+      "arm": "median.2048.med_VH__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.med_VH__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.45547124960480395
+    },
+    {
+      "arm": "median.2048.med_VHR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.med_VHR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.45546244579592404
+    },
+    {
+      "arm": "median.2048.HR_VH__0.1",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.HR_VH__0.1",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.47037285089654085
+    },
+    {
+      "arm": "median.2048.offcenter__0.35",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.offcenter__0.35",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4670024193311731
+    },
+    {
+      "arm": "median.2048.edge__0.5",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.edge__0.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.42137883231556467
+    },
+    {
+      "arm": "median.2048.low_gap__0.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.low_gap__0.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.43980055629538745
+    },
+    {
+      "arm": "median.2048.ambiguous__1.5",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.ambiguous__1.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.42135657423024514
+    },
+    {
+      "arm": "median.2048.margin__1.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.margin__1.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.44181787546154494
+    },
+    {
+      "arm": "median.2048.margin__2.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.margin__2.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4573318077013128
+    },
+    {
+      "arm": "median.2048.margin__4.0",
+      "name": "m14_cover",
+      "source": "macro.csv#median.2048.margin__4.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4746199244647989
+    },
+    {
+      "arm": "HR.2048.none",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.none",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.45757094015854993
+    },
+    {
+      "arm": "HR.2048.all",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.all",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4973129102131641
+    },
+    {
+      "arm": "HR.2048.far__100.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.far__100.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4902291774562639
+    },
+    {
+      "arm": "HR.2048.far__200.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.far__200.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.47815530437574344
+    },
+    {
+      "arm": "HR.2048.med_grad__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.med_grad__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4930696815868434
+    },
+    {
+      "arm": "HR.2048.med_HR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.med_HR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.46333450775979984
+    },
+    {
+      "arm": "HR.2048.med_VH__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.med_VH__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4769886279573469
+    },
+    {
+      "arm": "HR.2048.med_VHR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.med_VHR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.47701327862221055
+    },
+    {
+      "arm": "HR.2048.HR_VH__0.1",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.HR_VH__0.1",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49013118679398926
+    },
+    {
+      "arm": "HR.2048.offcenter__0.35",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.offcenter__0.35",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.47866738197041386
+    },
+    {
+      "arm": "HR.2048.edge__0.5",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.edge__0.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.45760002630453617
+    },
+    {
+      "arm": "HR.2048.low_gap__0.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.low_gap__0.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4690520233326396
+    },
+    {
+      "arm": "HR.2048.ambiguous__1.5",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.ambiguous__1.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4572633306363206
+    },
+    {
+      "arm": "HR.2048.margin__1.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.margin__1.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4737490553362634
+    },
+    {
+      "arm": "HR.2048.margin__2.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.margin__2.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.48460189481707444
+    },
+    {
+      "arm": "HR.2048.margin__4.0",
+      "name": "m14_cover",
+      "source": "macro.csv#HR.2048.margin__4.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49442973642079724
+    },
+    {
+      "arm": "VH.2048.none",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.none",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.460571577909225
+    },
+    {
+      "arm": "VH.2048.all",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.all",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.5003605852093117
+    },
+    {
+      "arm": "VH.2048.far__100.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.far__100.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49533137020536233
+    },
+    {
+      "arm": "VH.2048.far__200.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.far__200.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4821295610202416
+    },
+    {
+      "arm": "VH.2048.med_grad__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.med_grad__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49878523091433147
+    },
+    {
+      "arm": "VH.2048.med_HR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.med_HR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4683576309046043
+    },
+    {
+      "arm": "VH.2048.med_VH__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.med_VH__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4799971053583221
+    },
+    {
+      "arm": "VH.2048.med_VHR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.med_VHR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4800094306907539
+    },
+    {
+      "arm": "VH.2048.HR_VH__0.1",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.HR_VH__0.1",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49152523756299177
+    },
+    {
+      "arm": "VH.2048.offcenter__0.35",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.offcenter__0.35",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4817838727479193
+    },
+    {
+      "arm": "VH.2048.edge__0.5",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.edge__0.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4606014289671699
+    },
+    {
+      "arm": "VH.2048.low_gap__0.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.low_gap__0.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4751736371211798
+    },
+    {
+      "arm": "VH.2048.ambiguous__1.5",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.ambiguous__1.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4603105007613533
+    },
+    {
+      "arm": "VH.2048.margin__1.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.margin__1.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4770439733807159
+    },
+    {
+      "arm": "VH.2048.margin__2.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.margin__2.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.48457372204991783
+    },
+    {
+      "arm": "VH.2048.margin__4.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VH.2048.margin__4.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49461163555161614
+    },
+    {
+      "arm": "VHR.2048.none",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.none",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.45957730358038207
+    },
+    {
+      "arm": "VHR.2048.all",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.all",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.5004647722402042
+    },
+    {
+      "arm": "VHR.2048.far__100.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.far__100.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49509040598524784
+    },
+    {
+      "arm": "VHR.2048.far__200.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.far__200.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4811352886563174
+    },
+    {
+      "arm": "VHR.2048.med_grad__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.med_grad__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49819047339048056
+    },
+    {
+      "arm": "VHR.2048.med_HR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.med_HR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4674177221297464
+    },
+    {
+      "arm": "VHR.2048.med_VH__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.med_VH__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4790602222751206
+    },
+    {
+      "arm": "VHR.2048.med_VHR__0.25",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.med_VHR__0.25",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4790725476075524
+    },
+    {
+      "arm": "VHR.2048.HR_VH__0.1",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.HR_VH__0.1",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49202695581133454
+    },
+    {
+      "arm": "VHR.2048.offcenter__0.35",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.offcenter__0.35",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4811087552112108
+    },
+    {
+      "arm": "VHR.2048.edge__0.5",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.edge__0.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4596071546383269
+    },
+    {
+      "arm": "VHR.2048.low_gap__0.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.low_gap__0.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4748021666930377
+    },
+    {
+      "arm": "VHR.2048.ambiguous__1.5",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.ambiguous__1.5",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4593162264325104
+    },
+    {
+      "arm": "VHR.2048.margin__1.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.margin__1.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4760524808281166
+    },
+    {
+      "arm": "VHR.2048.margin__2.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.margin__2.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.4836977404899314
+    },
+    {
+      "arm": "VHR.2048.margin__4.0",
+      "name": "m14_cover",
+      "source": "macro.csv#VHR.2048.margin__4.0",
+      "split": "six-dev",
+      "task": "DINO26d",
+      "unit": "ratio",
+      "value": 0.49413088527655114
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T010222Z-gpu39-3b400701a009429ea2fae52084c60f79"
+  ],
+  "run_id": "20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011947Z-gpu39-0758d072dca3470d9a4c7691e7c5e4cf/source",
+  "split": "extra/fit/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO26d",
+  "working_tree_hash": "56a94c98fd06ca1eca5fc89d12d7347996ded1343410998992eb25e8ad144e20"
+}

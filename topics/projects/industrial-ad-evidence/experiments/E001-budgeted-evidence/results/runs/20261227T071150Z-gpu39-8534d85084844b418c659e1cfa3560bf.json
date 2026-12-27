@@ -1,0 +1,558 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:11:50.470159+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/artifacts.json",
+    "wall_s": 9.111756399273872
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf",
+  "command": "./run --cpu --kind score-only --tag MQ01-score7 --parent 20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1 --parent 20261227T065632Z-gpu39-3d581582dbeb44748f1441f278596d5b --parent 20261227T070030Z-gpu39-1f1dcb784ea14e0fa32b6cd3ace733c0 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- attentionqa/score.py 3",
+  "config_hash": "908d947abd8c1be7e9ea3d8bd2dd398a04bcf4369a0f789be4ecd2e686c8b82b",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:fd2e6fdc0f0505bbfe0b501d589fd3b0e4b749e86713251aabfc624056dd17ce",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "d29d9f770c9177d6e691f7b74fd1a0250f5caf20399a815c7aec446a1370f8bd",
+      "size_bytes": 1303,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "296352197d73bf8051d4967de0050b8e23c773a484f56d274021ea5ad58bacae",
+      "size_bytes": 275,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "717209f10526c527677746d0ac0e42b683bfde77a940718e7f878c4d016a189e",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 1.3312174479166667
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.9322916666666666
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 1.0369466145833333
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 1.0431315104166667
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.9329427083333334
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 1.0514322916666667
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.7283528645833334
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.9324544270833334
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.96044921875
+    },
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.7364366319444445
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.4507378472222223
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.5323350694444445
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.548068576388889
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.45160590277777785
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.5310329861111112
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.4012586805555555
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.5150824652777778
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.49462890625
+    },
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.9456380208333334
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.5396592881944444
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.6557617187499999
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.6767035590277778
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.5406901041666666
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.634982638888889
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.3942057291666667
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.5685221354166666
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.5596788194444444
+    },
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 1.180881076388889
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.7008463541666666
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.8613823784722223
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.8636610243055557
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.7019856770833334
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.9246419270833334
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.5142144097222222
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.78369140625
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.754611545138889
+    },
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.42919921875
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.34380425347222227
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.4163411458333333
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.4076063368055555
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.34304470486111116
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.45366753472222215
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.29215494791666674
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.4009874131944445
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.37445746527777773
+    },
+    {
+      "arm": "7B.full",
+      "name": "response",
+      "source": "answers.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.9246744791666667
+    },
+    {
+      "arm": "7B.mean",
+      "name": "response",
+      "source": "answers.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.5934678819444444
+    },
+    {
+      "arm": "7B.repeat",
+      "name": "response",
+      "source": "answers.csv#7B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.7005533854166667
+    },
+    {
+      "arm": "7B.raster",
+      "name": "response",
+      "source": "answers.csv#7B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.707834201388889
+    },
+    {
+      "arm": "7B.discount",
+      "name": "response",
+      "source": "answers.csv#7B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.5940538194444444
+    },
+    {
+      "arm": "7B.post",
+      "name": "response",
+      "source": "answers.csv#7B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.7191514756944444
+    },
+    {
+      "arm": "7B.visual",
+      "name": "response",
+      "source": "answers.csv#7B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.4660373263888889
+    },
+    {
+      "arm": "7B.both",
+      "name": "response",
+      "source": "answers.csv#7B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.6401475694444444
+    },
+    {
+      "arm": "7B.half",
+      "name": "response",
+      "source": "answers.csv#7B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.6287651909722223
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1",
+    "20261227T065632Z-gpu39-3d581582dbeb44748f1441f278596d5b",
+    "20261227T070030Z-gpu39-1f1dcb784ea14e0fa32b6cd3ace733c0"
+  ],
+  "run_id": "20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071150Z-gpu39-8534d85084844b418c659e1cfa3560bf/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MQ01-score7",
+  "working_tree_hash": "fd2e6fdc0f0505bbfe0b501d589fd3b0e4b749e86713251aabfc624056dd17ce"
+}

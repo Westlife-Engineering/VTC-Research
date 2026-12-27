@@ -1,0 +1,649 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T03:51:12.007650+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/artifacts.json",
+    "wall_s": 15.694940373301506
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353",
+  "command": "./run --cpu --kind score-only --tag DINO56b --parent 20261227T033109Z-gpu39-2a8e9a0e8eb14fc4934e73368faca9de --parent 20261227T033201Z-gpu39-315f3401ea7e44bb81b7ac75f8d3ac18 --parent 20261227T033320Z-gpu39-5dd0c157b7c14e2cb58a030e1df07132 --parent 20261227T033556Z-gpu39-720bf9adc0804ff1a90eabd15a783151 --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl --split fit/extra/reservoir/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- marginunits/pairing.py",
+  "config_hash": "329306133d537d91f377feca9b8ae850fa1f4440b1392862daadd5dc639a2ca3",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:c251edeeaee1fab7c9d772e14e7c49e0401903959598a5b29b5b12d5d64226fe",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "b6033c94ad640529a261fdfbe9c55fb19e6524c53711a59b696884c68ba5b1bf",
+      "size_bytes": 1437,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "3ec674690d28307af3a09e905d1e8a7085660c168f381857c3a4a7ddf3c32921",
+      "size_bytes": 426,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "3a613bc943a0d183cb93d66931d199d993008dc3f9a803709a118c585e8bd2b9",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "mean.maximum.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.120465538530733
+    },
+    {
+      "arm": "mean.maximum.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.3339099956634187
+    },
+    {
+      "arm": "mean.maximum.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.9759776767326522
+    },
+    {
+      "arm": "mean.maximum.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.3305488473770776
+    },
+    {
+      "arm": "mean.maximum.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.15308415032679695
+    },
+    {
+      "arm": "mean.maximum.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.042990179754885505
+    },
+    {
+      "arm": "mean.maximum.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.142725840336135
+    },
+    {
+      "arm": "mean.maximum.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.maximum.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.7175850191475193
+    },
+    {
+      "arm": "mean.risk.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.15054204752273398
+    },
+    {
+      "arm": "mean.risk.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.05749494416496989
+    },
+    {
+      "arm": "mean.risk.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.30433023161273043
+    },
+    {
+      "arm": "mean.risk.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.24805699779335857
+    },
+    {
+      "arm": "mean.risk.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.2222222222222222
+    },
+    {
+      "arm": "mean.risk.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.12574404761904756
+    },
+    {
+      "arm": "mean.risk.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.3333333333333333
+    },
+    {
+      "arm": "mean.risk.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.risk.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.28497023809523814
+    },
+    {
+      "arm": "mean.signed.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.3286594321263886
+    },
+    {
+      "arm": "mean.signed.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.39322192957290547
+    },
+    {
+      "arm": "mean.signed.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.4505280504923166
+    },
+    {
+      "arm": "mean.signed.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.4741279727934808
+    },
+    {
+      "arm": "mean.signed.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.34981909430438896
+    },
+    {
+      "arm": "mean.signed.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.30576472138972133
+    },
+    {
+      "arm": "mean.signed.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.2165908029878625
+    },
+    {
+      "arm": "mean.signed.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.signed.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.333502435064935
+    },
+    {
+      "arm": "mean.tiny.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.108321324694323
+    },
+    {
+      "arm": "mean.tiny.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.1123358844571147
+    },
+    {
+      "arm": "mean.tiny.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.6132112588402663
+    },
+    {
+      "arm": "mean.tiny.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.8758646903676749
+    },
+    {
+      "arm": "mean.tiny.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.138422035480859
+    },
+    {
+      "arm": "mean.tiny.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.8824296210325622
+    },
+    {
+      "arm": "mean.tiny.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.7213031045751632
+    },
+    {
+      "arm": "mean.tiny.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#mean.tiny.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.6025767635142631
+    },
+    {
+      "arm": "phase.maximum.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.33332588905721955
+    },
+    {
+      "arm": "phase.maximum.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.358952992820492
+    },
+    {
+      "arm": "phase.maximum.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.3527477230752808
+    },
+    {
+      "arm": "phase.maximum.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.19361615810694735
+    },
+    {
+      "arm": "phase.maximum.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.0994835434173661
+    },
+    {
+      "arm": "phase.maximum.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.20051996614496653
+    },
+    {
+      "arm": "phase.maximum.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.1336805555555561
+    },
+    {
+      "arm": "phase.maximum.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.maximum.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.308230739848387
+    },
+    {
+      "arm": "phase.risk.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.48337117230476445
+    },
+    {
+      "arm": "phase.risk.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.5088974722965228
+    },
+    {
+      "arm": "phase.risk.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.5323737385971472
+    },
+    {
+      "arm": "phase.risk.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.510875013837248
+    },
+    {
+      "arm": "phase.risk.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.4791666666666667
+    },
+    {
+      "arm": "phase.risk.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.46562499999999996
+    },
+    {
+      "arm": "phase.risk.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.5277777777777777
+    },
+    {
+      "arm": "phase.risk.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.risk.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.46949404761904767
+    },
+    {
+      "arm": "phase.signed.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.40938482111294555
+    },
+    {
+      "arm": "phase.signed.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.721625231653018
+    },
+    {
+      "arm": "phase.signed.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.42983901677524516
+    },
+    {
+      "arm": "phase.signed.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.6945819129796966
+    },
+    {
+      "arm": "phase.signed.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.29283380018674116
+    },
+    {
+      "arm": "phase.signed.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.7447042540792541
+    },
+    {
+      "arm": "phase.signed.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.08433998599439796
+    },
+    {
+      "arm": "phase.signed.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.signed.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.3329710322357378
+    },
+    {
+      "arm": "phase.tiny.R_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.R_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.3560150948093015
+    },
+    {
+      "arm": "phase.tiny.R_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.R_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.7347306691447769
+    },
+    {
+      "arm": "phase.tiny.R_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.R_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 2.3788919592608853
+    },
+    {
+      "arm": "phase.tiny.R_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.R_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.3910667182794916
+    },
+    {
+      "arm": "phase.tiny.T_center.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.T_center.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.23606734360410853
+    },
+    {
+      "arm": "phase.tiny.T_center.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.T_center.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": -0.17278589466089544
+    },
+    {
+      "arm": "phase.tiny.T_vh.risk",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.T_vh.risk",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 1.1281366713352006
+    },
+    {
+      "arm": "phase.tiny.T_vh.risk_class",
+      "name": "within_gain",
+      "source": "summary.csv#phase.tiny.T_vh.risk_class",
+      "split": "six-dev",
+      "task": "DINO56b",
+      "unit": "items",
+      "value": 0.48767827352386184
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T033109Z-gpu39-2a8e9a0e8eb14fc4934e73368faca9de",
+    "20261227T033201Z-gpu39-315f3401ea7e44bb81b7ac75f8d3ac18",
+    "20261227T033320Z-gpu39-5dd0c157b7c14e2cb58a030e1df07132",
+    "20261227T033556Z-gpu39-720bf9adc0804ff1a90eabd15a783151"
+  ],
+  "run_id": "20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/config.json",
+    "sha256": "68442eb64411f7d400bba10ee4ef1346d56ebeffb21e449b4b488d7ccd5a4610"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035112Z-gpu39-0535a6d2729f40e0bb583f21bea4d353/source",
+  "split": "fit/extra/reservoir/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO56b",
+  "working_tree_hash": "c251edeeaee1fab7c9d772e14e7c49e0401903959598a5b29b5b12d5d64226fe"
+}

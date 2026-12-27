@@ -1,0 +1,1137 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T06:05:32.559486+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/artifacts.json",
+    "wall_s": 4.800666198134422
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8",
+  "command": "./run --cpu --kind score-only --tag MA02-score --parent 20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a --parent 20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc --parent 20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7 --parent 20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4 --parent 20261227T060116Z-gpu39-0f768d036e724b3d8f85fef2a145aa72 --parent 20261227T060121Z-gpu39-7955f27ff9e640b9b509a5646f256f0c --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json --split extra/dev -- localwords/score.py",
+  "config_hash": "942bb17e4d9b6a2204c7e6bc1713ce0cec6721e37bc2065b2676c5b230581784",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:995993597ccf7595cab75ffe4780edba342a7d0aafae90506e7beac116b396ba",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "a300339515902288389c8583d07a2c07f59bc4d36499237a054d24c8a481fe08",
+      "size_bytes": 3011,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "266f0a2f9bc40472c36b1a8f5882d614254ab0e8055f0dc58776dab4b317048f",
+      "size_bytes": 5552,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full",
+      "name": "semantic_gap",
+      "source": "stats.csv#full",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.10788857943923767
+    },
+    {
+      "arm": "Q",
+      "name": "semantic_gap",
+      "source": "stats.csv#Q",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.09477877236681938
+    },
+    {
+      "arm": "N",
+      "name": "semantic_gap",
+      "source": "stats.csv#N",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.013109807072418284
+    },
+    {
+      "arm": "hot.insert",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.08859302505119285
+    },
+    {
+      "arm": "hot.delete",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.08932608136363035
+    },
+    {
+      "arm": "hot.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07486666149118135
+    },
+    {
+      "arm": "hot.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06839231479087685
+    },
+    {
+      "arm": "hot.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006474346700304512
+    },
+    {
+      "arm": "hot.margin",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.08895955320741165
+    },
+    {
+      "arm": "hot.rest",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.01892902623182607
+    },
+    {
+      "arm": "hot.interact",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0007330563124375347
+    },
+    {
+      "arm": "hot.retention",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.03302191794805627
+    },
+    {
+      "arm": "spread.insert",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.03564369167794481
+    },
+    {
+      "arm": "spread.delete",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.016564098654682002
+    },
+    {
+      "arm": "spread.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.03845804270248994
+    },
+    {
+      "arm": "spread.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.03172499493576296
+    },
+    {
+      "arm": "spread.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006733047766727006
+    },
+    {
+      "arm": "spread.margin",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.026103895166313403
+    },
+    {
+      "arm": "spread.rest",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0817846842729242
+    },
+    {
+      "arm": "spread.interact",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0190795930232628
+    },
+    {
+      "arm": "spread.retention",
+      "name": "semantic_gap",
+      "source": "stats.csv#spread.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.06943053673674766
+    },
+    {
+      "arm": "other.insert",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05095028790355907
+    },
+    {
+      "arm": "other.delete",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.026050360915901533
+    },
+    {
+      "arm": "other.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05533473419111641
+    },
+    {
+      "arm": "other.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.051226474525370755
+    },
+    {
+      "arm": "other.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.004108259665745706
+    },
+    {
+      "arm": "other.margin",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.038500324409730315
+    },
+    {
+      "arm": "other.rest",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06938825502950734
+    },
+    {
+      "arm": "other.interact",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.02489992698765758
+    },
+    {
+      "arm": "other.retention",
+      "name": "semantic_gap",
+      "source": "stats.csv#other.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.05255384524812119
+    },
+    {
+      "arm": "hot-spread.margin",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-spread.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06285565804109813
+    },
+    {
+      "arm": "hot-spread.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-spread.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.03640861878869143
+    },
+    {
+      "arm": "hot-spread.insert",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-spread.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.052949333373248024
+    },
+    {
+      "arm": "hot-spread.delete",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-spread.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07276198270894836
+    },
+    {
+      "arm": "hot-other.margin",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-other.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05045922879768128
+    },
+    {
+      "arm": "hot-other.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.019531927300064943
+    },
+    {
+      "arm": "hot-other.insert",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-other.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.037642737147633686
+    },
+    {
+      "arm": "hot-other.delete",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot-other.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06327572044772878
+    },
+    {
+      "arm": "hot_at_other.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot_at_other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07455520122606928
+    },
+    {
+      "arm": "hot_at_other.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot_at_other.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06823138027255557
+    },
+    {
+      "arm": "hot_at_other.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#hot_at_other.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006323820953513682
+    },
+    {
+      "arm": "other_at_hot.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#other_at_hot.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.054420059605096244
+    },
+    {
+      "arm": "other_at_hot.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#other_at_hot.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05069528387938228
+    },
+    {
+      "arm": "other_at_hot.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#other_at_hot.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003724775725713964
+    },
+    {
+      "arm": "reverse_order.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#reverse_order.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.08541288322113855
+    },
+    {
+      "arm": "reverse_order.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#reverse_order.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07702213912939139
+    },
+    {
+      "arm": "reverse_order.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#reverse_order.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.008390744091747088
+    },
+    {
+      "arm": "content.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#content.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.019833534460518974
+    },
+    {
+      "arm": "coords.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#coords.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0003016071604540519
+    },
+    {
+      "arm": "pairing.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#pairing.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0012261348511322814
+    },
+    {
+      "arm": "ordering.short",
+      "name": "semantic_gap",
+      "source": "stats.csv#ordering.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01054622172995711
+    },
+    {
+      "arm": "content.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#content.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.01735096832933972
+    },
+    {
+      "arm": "coords.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#coords.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0001851280638335957
+    },
+    {
+      "arm": "pairing.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#pairing.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0006921251643097054
+    },
+    {
+      "arm": "ordering.Q16",
+      "name": "semantic_gap",
+      "source": "stats.csv#ordering.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.008629824338514534
+    },
+    {
+      "arm": "content.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#content.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0024825661311792644
+    },
+    {
+      "arm": "coords.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#coords.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.00011647909662045688
+    },
+    {
+      "arm": "pairing.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#pairing.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0005340096868225755
+    },
+    {
+      "arm": "ordering.N16",
+      "name": "semantic_gap",
+      "source": "stats.csv#ordering.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0019163973914425733
+    },
+    {
+      "arm": "wrong-full",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-full",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003134395592869961
+    },
+    {
+      "arm": "wrong-Q",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-Q",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.021179478305180393
+    },
+    {
+      "arm": "wrong-N",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-N",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01804508271231045
+    },
+    {
+      "arm": "wrong-hot.insert",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.016386433795549837
+    },
+    {
+      "arm": "wrong-hot.delete",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.015270428572821607
+    },
+    {
+      "arm": "wrong-hot.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01582409241640217
+    },
+    {
+      "arm": "wrong-hot.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.022748128897553302
+    },
+    {
+      "arm": "wrong-hot.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006924036481151123
+    },
+    {
+      "arm": "wrong-hot.margin",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01582843118418573
+    },
+    {
+      "arm": "wrong-hot.rest",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.012694035591315763
+    },
+    {
+      "arm": "wrong-hot.interact",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0011160052227282328
+    },
+    {
+      "arm": "wrong-hot.retention",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.012689696823532205
+    },
+    {
+      "arm": "wrong-spread.insert",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0023586769110272247
+    },
+    {
+      "arm": "wrong-spread.delete",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0036922243527703867
+    },
+    {
+      "arm": "wrong-spread.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0033601630063482104
+    },
+    {
+      "arm": "wrong-spread.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.004660739503157975
+    },
+    {
+      "arm": "wrong-spread.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.008020902509506184
+    },
+    {
+      "arm": "wrong-spread.margin",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0006667737208715804
+    },
+    {
+      "arm": "wrong-spread.rest",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0024676218719983816
+    },
+    {
+      "arm": "wrong-spread.interact",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006050901263797614
+    },
+    {
+      "arm": "wrong-spread.retention",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-spread.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.006494558599218162
+    },
+    {
+      "arm": "wrong-other.insert",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.00355114385029472
+    },
+    {
+      "arm": "wrong-other.delete",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.006849121231101123
+    },
+    {
+      "arm": "wrong-other.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0028143305701943387
+    },
+    {
+      "arm": "wrong-other.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.009182324137306058
+    },
+    {
+      "arm": "wrong-other.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.011996654707500385
+    },
+    {
+      "arm": "wrong-other.margin",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0016489886904032015
+    },
+    {
+      "arm": "wrong-other.rest",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.rest",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.004783384283273161
+    },
+    {
+      "arm": "wrong-other.interact",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.interact",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.010400265081395847
+    },
+    {
+      "arm": "wrong-other.retention",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other.retention",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.005948726163064297
+    },
+    {
+      "arm": "wrong-hot-spread.margin",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-spread.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.015161657463314137
+    },
+    {
+      "arm": "wrong-hot-spread.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-spread.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.019184255422750388
+    },
+    {
+      "arm": "wrong-hot-spread.insert",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-spread.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01874511070657707
+    },
+    {
+      "arm": "wrong-hot-spread.delete",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-spread.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.011578204220051224
+    },
+    {
+      "arm": "wrong-hot-other.margin",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-other.margin",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.017477419874588937
+    },
+    {
+      "arm": "wrong-hot-other.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01863842298659651
+    },
+    {
+      "arm": "wrong-hot-other.insert",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-other.insert",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.012835289945255122
+    },
+    {
+      "arm": "wrong-hot-other.delete",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot-other.delete",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.022119549803922736
+    },
+    {
+      "arm": "wrong-hot_at_other.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot_at_other.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.016058791571276522
+    },
+    {
+      "arm": "wrong-hot_at_other.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot_at_other.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.02251156788473036
+    },
+    {
+      "arm": "wrong-hot_at_other.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-hot_at_other.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0064527763134538405
+    },
+    {
+      "arm": "wrong-other_at_hot.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other_at_hot.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0026465346183961007
+    },
+    {
+      "arm": "wrong-other_at_hot.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other_at_hot.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.009217899146985115
+    },
+    {
+      "arm": "wrong-other_at_hot.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-other_at_hot.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.011864433765381207
+    },
+    {
+      "arm": "wrong-reverse_order.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-reverse_order.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.012624053588303454
+    },
+    {
+      "arm": "wrong-reverse_order.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-reverse_order.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01939744861683908
+    },
+    {
+      "arm": "wrong-reverse_order.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-reverse_order.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006773395028535634
+    },
+    {
+      "arm": "wrong-content.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-content.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.018671874588134567
+    },
+    {
+      "arm": "wrong-coords.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-coords.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 3.3451601538053224e-05
+    },
+    {
+      "arm": "wrong-pairing.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-pairing.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0004024951066725925
+    },
+    {
+      "arm": "wrong-ordering.short",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-ordering.short",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003200038828098719
+    },
+    {
+      "arm": "wrong-content.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-content.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.013429736748996248
+    },
+    {
+      "arm": "wrong-coords.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-coords.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.00013606801125099787
+    },
+    {
+      "arm": "wrong-pairing.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-pairing.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0002009860031438824
+    },
+    {
+      "arm": "wrong-ordering.Q16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-ordering.Q16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003350680280714227
+    },
+    {
+      "arm": "wrong-content.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-content.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.005242137839138318
+    },
+    {
+      "arm": "wrong-coords.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-coords.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.00016951961278905127
+    },
+    {
+      "arm": "wrong-pairing.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-pairing.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.000603481109816475
+    },
+    {
+      "arm": "wrong-ordering.N16",
+      "name": "semantic_gap",
+      "source": "wrong-stats.csv#wrong-ordering.N16",
+      "split": "dev-hard",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0001506414526155068
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a",
+    "20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc",
+    "20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7",
+    "20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4",
+    "20261227T060116Z-gpu39-0f768d036e724b3d8f85fef2a145aa72",
+    "20261227T060121Z-gpu39-7955f27ff9e640b9b509a5646f256f0c"
+  ],
+  "run_id": "20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/config.json",
+    "sha256": "b04ed5cce996b7578d3d4a071afae33299cc13d56ab78947880b6e88230467ae"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060532Z-gpu39-5557cc374cb74344af0dc91008d549f8/source",
+  "split": "extra/dev",
+  "status": "passed",
+  "tag": "MA02-score",
+  "working_tree_hash": "995993597ccf7595cab75ffe4780edba342a7d0aafae90506e7beac116b396ba"
+}

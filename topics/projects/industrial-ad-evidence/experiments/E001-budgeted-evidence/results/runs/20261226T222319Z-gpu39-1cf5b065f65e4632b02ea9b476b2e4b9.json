@@ -1,0 +1,286 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T22:23:19.602234+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/artifacts.json",
+    "wall_s": 3.8574842140078545
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9",
+  "command": "./run --cpu --kind score-only --tag U23-budget --parent 20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73 --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- decision/counterfactual.py",
+  "config_hash": "8e61589b8c2c955e807b8ea464e250d5713a300e00e0569bf1c833f0a2f94d2f",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:a0800f5285c0af150c6771fc253f64b402e205a1a9957c9e1fa10045c92ba5bb",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "656d1ef7e6419107ae12e984e7da070b7f532075f601f39b7c442e7fb638e0de",
+      "size_bytes": 2631,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "31240a9c064ed882a50577d94511a871b2ac5f549ea4aa129966e32082fb46df",
+      "size_bytes": 1239,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "2c4da81b54b66c411007c7fe9f54d2a8962340429a64275e3ab404fc9be73334",
+      "size_bytes": 694,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.clip12_100.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.clip12_100.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 2.3557932345267334
+    },
+    {
+      "arm": "3B.clip12_100.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.clip12_100.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 5.22557823359006
+    },
+    {
+      "arm": "3B.tri12.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.tri12.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 4.914301482383869
+    },
+    {
+      "arm": "3B.tri12.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.tri12.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 16.597197579541486
+    },
+    {
+      "arm": "3B.quad.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.quad.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 1.4285752709469173
+    },
+    {
+      "arm": "3B.quad.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.quad.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 15.116066079679744
+    },
+    {
+      "arm": "3B.four_wide.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.four_wide.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 4.008401636008817
+    },
+    {
+      "arm": "3B.four_wide.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.four_wide.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 10.107259185572309
+    },
+    {
+      "arm": "3B.clip16_50.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.clip16_50.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": -0.6249370100260501
+    },
+    {
+      "arm": "3B.clip16_50.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.clip16_50.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": -2.2210929662060157
+    },
+    {
+      "arm": "3B.tri.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.tri.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 0.18222614508274848
+    },
+    {
+      "arm": "3B.tri.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#3B.tri.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 0.9505955140265763
+    },
+    {
+      "arm": "7B.clip12_100.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.clip12_100.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 4.049073464278044
+    },
+    {
+      "arm": "7B.clip12_100.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.clip12_100.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 18.836386978977472
+    },
+    {
+      "arm": "7B.tri12.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.tri12.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 11.146230641707376
+    },
+    {
+      "arm": "7B.tri12.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.tri12.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 30.411294452680373
+    },
+    {
+      "arm": "7B.quad.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.quad.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 7.000907331311014
+    },
+    {
+      "arm": "7B.quad.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.quad.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 17.89104524872696
+    },
+    {
+      "arm": "7B.four_wide.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.four_wide.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 9.66278710341645
+    },
+    {
+      "arm": "7B.four_wide.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.four_wide.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 16.01656419740566
+    },
+    {
+      "arm": "7B.clip16_50.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.clip16_50.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 2.364436771333549
+    },
+    {
+      "arm": "7B.clip16_50.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.clip16_50.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 7.79536521856552
+    },
+    {
+      "arm": "7B.tri.shuffle.same",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.tri.shuffle.same",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": -0.2871400827065287
+    },
+    {
+      "arm": "7B.tri.shuffle.refit",
+      "name": "micro_difference",
+      "source": "changes.csv#7B.tri.shuffle.refit",
+      "split": "six-dev",
+      "task": "U23",
+      "unit": "objects",
+      "value": 8.379213446345661
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73"
+  ],
+  "run_id": "20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T222319Z-gpu39-1cf5b065f65e4632b02ea9b476b2e4b9/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "U23-budget",
+  "working_tree_hash": "a0800f5285c0af150c6771fc253f64b402e205a1a9957c9e1fa10045c92ba5bb"
+}

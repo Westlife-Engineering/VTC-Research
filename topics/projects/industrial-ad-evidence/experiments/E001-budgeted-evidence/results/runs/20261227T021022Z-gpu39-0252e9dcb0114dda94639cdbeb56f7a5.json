@@ -1,0 +1,613 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T02:10:22.378851+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/artifacts.json",
+    "wall_s": 10.749914672225714
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5",
+  "command": "./run --cpu --kind score-only --tag DINO29f5-784-8x6 --parent 20261227T014203Z-gpu39-0283b02870bd488baa1fcce21c047310 --parent 20261227T020805Z-gpu39-82035742d1e94701b948d93e0f7b8447 --parent 20261227T020712Z-gpu39-b7e2f613a3374ac5994c7737f586da57 --parent 20261227T015649Z-gpu39-c8912a30daaa44dc809b831049749696 --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl --split fit/extra/reservoir/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- reservoir/guard.py 8x6 8x7",
+  "config_hash": "0ad07f70e090fe98de676446d45dc16dd4a3637e4e8a361f3e65bd703f874ccd",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:7efae1fde60737f58048c21347c1660a6148e10669133fed96d75812061933e2",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "3144b0b96d4f0a321ac2a7d1c203d810623b140812bb8efb9b97a8ee4b0c183a",
+      "size_bytes": 2928,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "6bdb1a5a1a6938f86f022888b9b0fa4bfdda7b8e4d3f7304b09b7a3c1f771721",
+      "size_bytes": 1602,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e8381dcf52724095bd812956bd7cc660d0c8ebb4ca29a3c531794b9540d2a9d8",
+      "size_bytes": 316,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "8x6.fixed.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.fixed.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5350498235884712
+    },
+    {
+      "arm": "8x6.first.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.first.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.29972861147631097
+    },
+    {
+      "arm": "8x6.need.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.need.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.41284237003803526
+    },
+    {
+      "arm": "8x6.wide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.wide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4413027466167039
+    },
+    {
+      "arm": "8x6.positive.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.positive.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4579567716570197
+    },
+    {
+      "arm": "8x6.mix.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.mix.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.45799963542044203
+    },
+    {
+      "arm": "8x6.guardVH.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardVH.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.449516486961826
+    },
+    {
+      "arm": "8x6.guardWide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardWide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.45877409354360693
+    },
+    {
+      "arm": "8x6.farWide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.farWide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4572795076915041
+    },
+    {
+      "arm": "8x6.reverse.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.reverse.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.45650504956833915
+    },
+    {
+      "arm": "8x6.fixed.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.fixed.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5816407602557182
+    },
+    {
+      "arm": "8x6.first.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.first.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.3050777858190189
+    },
+    {
+      "arm": "8x6.need.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.need.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4411367012077998
+    },
+    {
+      "arm": "8x6.wide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.wide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4726048912452489
+    },
+    {
+      "arm": "8x6.positive.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.positive.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4966440777126806
+    },
+    {
+      "arm": "8x6.mix.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.mix.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.46048561892942336
+    },
+    {
+      "arm": "8x6.guardVH.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardVH.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4638488756999837
+    },
+    {
+      "arm": "8x6.guardWide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardWide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.47351800491550944
+    },
+    {
+      "arm": "8x6.farWide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.farWide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.48309821935389324
+    },
+    {
+      "arm": "8x6.reverse.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.reverse.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.47006583336780716
+    },
+    {
+      "arm": "8x6.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5640481676631256
+    },
+    {
+      "arm": "8x6.first.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.first.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.30239597235289173
+    },
+    {
+      "arm": "8x6.need.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.need.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4465145119550891
+    },
+    {
+      "arm": "8x6.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4772110970542602
+    },
+    {
+      "arm": "8x6.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.49877443355872275
+    },
+    {
+      "arm": "8x6.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4873236237176624
+    },
+    {
+      "arm": "8x6.guardVH.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardVH.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4796120801977362
+    },
+    {
+      "arm": "8x6.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.48850960447499037
+    },
+    {
+      "arm": "8x6.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.49318785812906046
+    },
+    {
+      "arm": "8x6.reverse.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x6.reverse.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4920018773717325
+    },
+    {
+      "arm": "8x7.fixed.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.fixed.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5441770924817818
+    },
+    {
+      "arm": "8x7.first.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.first.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.33008551546996545
+    },
+    {
+      "arm": "8x7.need.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.need.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.43348958963114453
+    },
+    {
+      "arm": "8x7.wide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.wide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.48131208357759775
+    },
+    {
+      "arm": "8x7.positive.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.positive.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.505775727170605
+    },
+    {
+      "arm": "8x7.mix.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.mix.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4992631651396686
+    },
+    {
+      "arm": "8x7.guardVH.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardVH.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.49827066937593106
+    },
+    {
+      "arm": "8x7.guardWide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardWide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5038927947693506
+    },
+    {
+      "arm": "8x7.farWide.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.farWide.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5132656057271984
+    },
+    {
+      "arm": "8x7.reverse.circle.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.reverse.circle.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5086359760975164
+    },
+    {
+      "arm": "8x7.fixed.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.fixed.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5746852453095007
+    },
+    {
+      "arm": "8x7.first.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.first.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.3531993939145724
+    },
+    {
+      "arm": "8x7.need.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.need.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.45521971051323334
+    },
+    {
+      "arm": "8x7.wide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.wide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5012266634485804
+    },
+    {
+      "arm": "8x7.positive.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.positive.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.521515859484787
+    },
+    {
+      "arm": "8x7.mix.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.mix.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.50899008526705
+    },
+    {
+      "arm": "8x7.guardVH.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardVH.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5079975895033125
+    },
+    {
+      "arm": "8x7.guardWide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardWide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.513619714896732
+    },
+    {
+      "arm": "8x7.farWide.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.farWide.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5282782248138672
+    },
+    {
+      "arm": "8x7.reverse.axis.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.reverse.axis.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5236485951841853
+    },
+    {
+      "arm": "8x7.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5763659175784083
+    },
+    {
+      "arm": "8x7.first.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.first.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.3387762172364938
+    },
+    {
+      "arm": "8x7.need.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.need.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4393574525360849
+    },
+    {
+      "arm": "8x7.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4852416092357141
+    },
+    {
+      "arm": "8x7.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5266364697599383
+    },
+    {
+      "arm": "8x7.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5033154870137766
+    },
+    {
+      "arm": "8x7.guardVH.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardVH.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.502322991250039
+    },
+    {
+      "arm": "8x7.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5079451166434585
+    },
+    {
+      "arm": "8x7.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5171951313853147
+    },
+    {
+      "arm": "8x7.reverse.inverse.2048",
+      "name": "m14_half",
+      "source": "macro.csv#8x7.reverse.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5125655017556328
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T014203Z-gpu39-0283b02870bd488baa1fcce21c047310",
+    "20261227T020805Z-gpu39-82035742d1e94701b948d93e0f7b8447",
+    "20261227T020712Z-gpu39-b7e2f613a3374ac5994c7737f586da57",
+    "20261227T015649Z-gpu39-c8912a30daaa44dc809b831049749696"
+  ],
+  "run_id": "20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/config.json",
+    "sha256": "68442eb64411f7d400bba10ee4ef1346d56ebeffb21e449b4b488d7ccd5a4610"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5/source",
+  "split": "fit/extra/reservoir/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO29f5-784-8x6",
+  "working_tree_hash": "7efae1fde60737f58048c21347c1660a6148e10669133fed96d75812061933e2"
+}

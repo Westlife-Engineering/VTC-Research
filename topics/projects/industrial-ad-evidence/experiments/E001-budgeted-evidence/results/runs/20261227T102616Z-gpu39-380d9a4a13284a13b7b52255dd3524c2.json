@@ -1,0 +1,344 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T10:26:16.088017+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/artifacts.json",
+    "wall_s": 6.107327416539192
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2",
+  "command": "./run --cpu --kind score-only --tag OJ02-grade7 --parent 20261227T101312Z-gpu39-9b838b49f1b1457da61c37b7963dfc4f --parent 20261227T101346Z-gpu39-c3faea71a88e46a4ba00f2ced7eebe4c --parent 20261227T095124Z-gpu39-8c3266eb23d94541b8f2c829a9f62ace --parent 20261227T102425Z-gpu39-87cfbc3cf79b43019380420292aa93dd --parent 20261227T102408Z-gpu39-b94b3f92f96c4d9ab2cfb9087b8ab776 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- unprompted/continue_score.py",
+  "config_hash": "2ca0bd9f11ac00974cad2c5625dfbfc4faeba59e294426308cfc06b081d6870e",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:9573ee1945e2a621f2ec9e5f1b1c85ba842e21882f1cfc3c484cf96f81b59977",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "ea381c062bcf9a12c58c2ff349780490078b78c50ecfecb3662cf19871b6723d",
+      "size_bytes": 1565,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "1dc64b52248faeab4642004612d71e51d7cd236c10d81ab7b7df6ca1965be520",
+      "size_bytes": 415,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "33d1a09ce94f64905b7d1565c1a96afb7651ba543a26d10b13c7221e3c0d9869",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "alone",
+      "name": "correct",
+      "source": "answers.csv#alone",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "joint",
+      "name": "correct",
+      "source": "answers.csv#joint",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "stem_alone",
+      "name": "correct",
+      "source": "answers.csv#stem_alone",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "stem_joint",
+      "name": "correct",
+      "source": "answers.csv#stem_joint",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "neutral",
+      "name": "correct",
+      "source": "answers.csv#neutral",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "uncertain",
+      "name": "correct",
+      "source": "answers.csv#uncertain",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "own",
+      "name": "correct",
+      "source": "answers.csv#own",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "opposite",
+      "name": "correct",
+      "source": "answers.csv#opposite",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "other_kind",
+      "name": "correct",
+      "source": "answers.csv#other_kind",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "arm": "both",
+      "name": "correct",
+      "source": "answers.csv#both",
+      "split": "mmad",
+      "task": "location suffix full",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "alone",
+      "name": "correct",
+      "source": "answers.csv#alone",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "joint",
+      "name": "correct",
+      "source": "answers.csv#joint",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "arm": "stem_alone",
+      "name": "correct",
+      "source": "answers.csv#stem_alone",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "stem_joint",
+      "name": "correct",
+      "source": "answers.csv#stem_joint",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "neutral",
+      "name": "correct",
+      "source": "answers.csv#neutral",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "uncertain",
+      "name": "correct",
+      "source": "answers.csv#uncertain",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "own",
+      "name": "correct",
+      "source": "answers.csv#own",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "opposite",
+      "name": "correct",
+      "source": "answers.csv#opposite",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "arm": "other_kind",
+      "name": "correct",
+      "source": "answers.csv#other_kind",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 19.0
+    },
+    {
+      "arm": "both",
+      "name": "correct",
+      "source": "answers.csv#both",
+      "split": "mmad",
+      "task": "location suffix mean",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "alone",
+      "name": "correct",
+      "source": "answers.csv#alone",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "joint",
+      "name": "correct",
+      "source": "answers.csv#joint",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "stem_alone",
+      "name": "correct",
+      "source": "answers.csv#stem_alone",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "stem_joint",
+      "name": "correct",
+      "source": "answers.csv#stem_joint",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "neutral",
+      "name": "correct",
+      "source": "answers.csv#neutral",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "uncertain",
+      "name": "correct",
+      "source": "answers.csv#uncertain",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "own",
+      "name": "correct",
+      "source": "answers.csv#own",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "opposite",
+      "name": "correct",
+      "source": "answers.csv#opposite",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "other_kind",
+      "name": "correct",
+      "source": "answers.csv#other_kind",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "both",
+      "name": "correct",
+      "source": "answers.csv#both",
+      "split": "mmad",
+      "task": "location suffix blind",
+      "unit": "count",
+      "value": 12.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T101312Z-gpu39-9b838b49f1b1457da61c37b7963dfc4f",
+    "20261227T101346Z-gpu39-c3faea71a88e46a4ba00f2ced7eebe4c",
+    "20261227T095124Z-gpu39-8c3266eb23d94541b8f2c829a9f62ace",
+    "20261227T102425Z-gpu39-87cfbc3cf79b43019380420292aa93dd",
+    "20261227T102408Z-gpu39-b94b3f92f96c4d9ab2cfb9087b8ab776"
+  ],
+  "run_id": "20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T102616Z-gpu39-380d9a4a13284a13b7b52255dd3524c2/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OJ02-grade7",
+  "working_tree_hash": "9573ee1945e2a621f2ec9e5f1b1c85ba842e21882f1cfc3c484cf96f81b59977"
+}

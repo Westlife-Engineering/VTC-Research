@@ -4,13 +4,14 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-## 正式项目（4）
+## 正式项目（5）
 
 | 课题 | 处置 | 立项 | 更新 | 实验里程碑 | 下一步 | 依据 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [工业多任务质检的高效视觉压缩](projects/efficient-industrial-vtc/README.md) | 进行中 | 2026-12-19 | 2026-12-21 | small-scale-eval-done | 保留等时缩图与逐格 S0 对照。先核对 32 件实物的结构与关系真值，再估算正式评测需要的样本量。 | [STATUS](projects/efficient-industrial-vtc/STATUS.md) |
 | [Fourier Anomaly Detection](projects/fourier-anomaly-detection/README.md) | 进行中 | 2026-12-25 | 2026-12-27 | bounded-repro-verified | E003 已收束，保留简单与精简两档对照，未见产品复核需独立新协议。 | [STATUS](projects/fourier-anomaly-detection/STATUS.md) |
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 进行中 | 2026-11-30 | 2026-12-23 | bounded-repro-verified | E010 六库主实验已完成，审阅频带定位与 AP 分歧。面积分组和 E008 长训暂缓。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
+| [工业异常检测的视觉证据与计算分配](projects/industrial-ad-evidence/README.md) | 暂缓 | 2026-12-27 | 2026-12-27 | small-scale-eval-done | E001 初探已收口，暂停新实验。保留按字段补读、跨问复用和可复查的定位作为重开方向 | [STATUS](projects/industrial-ad-evidence/STATUS.md) |
 | [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-20 | bounded-repro-verified | E006 效率补测保留两项缺测。E007、E008 已收尾归档。待研究者定：独立批次（未参与挑选的图）的质量复验，原始分辨率下的第二轮可选对照（固定 192 行预算、覆盖邻域放大、P61 低侧 16 窗），以及正常库检索优化。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
 
 ## 候选方向（5）
@@ -54,6 +55,10 @@ flowchart TD
     ivr["工业视觉 Routing 的证据保留与代价"]
     eiv["工业多任务质检的高效视觉压缩"]
     ivr -.->|复用 E004 配对计时与 E006 成本分析| eiv
+    fad["Fourier Anomaly Detection"]
+    iad["工业异常检测的视觉证据与计算分配"]
+    fad -.->|复用 Real-IAD 开发划分| iad
+    ivr -.->|复用异常判分协议| iad
     coarse["特征级粗压缩与按需局部展开（独立）"]
     hybrid["频域–空间混合压缩"]
     landscape["Fourier 压缩主干全景"]
@@ -93,6 +98,7 @@ flowchart TD
 
 | 关系类型 | 来源 → 去向 | 实际承接内容（与非继承边界） | 证明依据 |
 | --- | --- | --- | --- |
+| **资料复用** | Fourier Anomaly Detection、工业视觉 Routing → 工业异常检测的视觉证据与计算分配 | 复用工件划分与判分协议。独立比较视觉表示、读出和计算分配，频域与路由均可选。 | [工件划分](projects/fourier-anomaly-detection/experiments/E001-resolution-sensitivity/P0.md) · [判分协议](projects/industrial-visual-routing/experiments/E005-divprune-anomaly-routing/PLAN.md) · [项目范围](projects/industrial-ad-evidence/README.md) |
 | **资料复用** | 工业视觉 Routing → 工业多任务质检的高效视觉压缩 | 沿用配对测量与路由开销分解，独立检验共享前缀和多条款需求。旧任务的正常库与评测成绩限原条件。 | [E006 效率实测](projects/industrial-visual-routing/experiments/E006-diversity-anomaly-suppression/efficiency/REPORT.md) · [新项目决定](projects/efficient-industrial-vtc/STATUS.md) |
 | **独立课题（源自总版图）** | 总版图方向 1 → 粗到细 | 独立探索方向 1；归档后团队才另起新题评估方向 5，与频域–空间课题**仅有选题时间先后、无学术继承**，故图中不连边。 | [总版图方向 1](../knowledge/landscapes/2026-vtc-landscape.md) · [归档决定](archive/coarse-to-fine-feature-expansion/history/decisions.md) |
 | **总版图升维** | 总版图方向 5 → 频域–空间 | 原拟查方向 5（无干扰回填+RoPE），前置快检发现纯空间回填拥挤后沿 `framework.md` 升维并与 MLLM 的 Fourier/Braco 线索合流。 | [段 A 契约](archive/freq-spatial-hybrid-vtc/history/decisions.md) |

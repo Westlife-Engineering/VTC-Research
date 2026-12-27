@@ -1,0 +1,438 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T06:10:02.108361+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/artifacts.json",
+    "wall_s": 1.1307183802127838
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0",
+  "command": "./run --cpu --kind score-only --tag MA03-yn-score --parent 20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a --parent 20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc --parent 20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7 --parent 20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4 --parent 20261227T055551Z-gpu39-effd664deb3749f0ac9f40d4d691e959 --parent 20261227T055609Z-gpu39-cf50aa154b6647e78bbc506a2d6fbe25 --parent 20261227T060738Z-gpu39-2965d76256f94c9cabcbb3b7aef8684c --parent 20261227T060744Z-gpu39-ea6fa6f61c2c402ba7af8a9c3b12e35c --parent 20261227T040744Z-gpu39-7391f3b7815042c886d02f36e7f6332e --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json --split extra/dev -- localwords/ynscore.py",
+  "config_hash": "82f6f83d8eacd03e6ad18a235d9570685d1bb779d2bca68ddaa8aa284e0f4728",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:5fc7dff0de2df25ad0fa9e6caff03565f8b43b6fec7b42a443772576d24332c8",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "5a4600ef3a969a3c2c14914086de6c967ef9f295ba4767ab590be703d0358b52",
+      "size_bytes": 1298,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "392f9622c9615c5b7bd608ce2ec13bc90eab66726c3f0c5ff928754cc4a69342",
+      "size_bytes": 1157,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "Q.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.full",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.02921555921470581
+    },
+    {
+      "arm": "Q.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.full",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.06135763755007176
+    },
+    {
+      "arm": "Q.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.full",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0008392779452067547
+    },
+    {
+      "arm": "Q.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.full",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.00022056532536679835
+    },
+    {
+      "arm": "Q.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.hot",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.024179006559064898
+    },
+    {
+      "arm": "Q.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.hot",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05205078334190176
+    },
+    {
+      "arm": "Q.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.hot",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0018729812021342175
+    },
+    {
+      "arm": "Q.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#Q.hot",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.004211911386692087
+    },
+    {
+      "arm": "N.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.full",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.009599031489470293
+    },
+    {
+      "arm": "N.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.full",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.00930636888696099
+    },
+    {
+      "arm": "N.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.full",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.002094200701045811
+    },
+    {
+      "arm": "N.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.full",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.005061034432857121
+    },
+    {
+      "arm": "N.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.hot",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.006222302729797145
+    },
+    {
+      "arm": "N.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.hot",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.004016518325728849
+    },
+    {
+      "arm": "N.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.hot",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003717454119913922
+    },
+    {
+      "arm": "N.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#N.hot",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.005174281067388791
+    },
+    {
+      "arm": "D.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.full",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.03881459070417611
+    },
+    {
+      "arm": "D.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.full",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07066400643703274
+    },
+    {
+      "arm": "D.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.full",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.002933478646252571
+    },
+    {
+      "arm": "D.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.full",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.004840469107490321
+    },
+    {
+      "arm": "D.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.hot",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.030401309288862047
+    },
+    {
+      "arm": "D.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.hot",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.05606730166763061
+    },
+    {
+      "arm": "D.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.hot",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0018444729177797103
+    },
+    {
+      "arm": "D.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#D.hot",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0009623696806967048
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.full",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.04199474081859878
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.full",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.14669946433926692
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.full",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.01818253135842764
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.full",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.010103070331185897
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.hot",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.041756061309111824
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.hot",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.11775166080264758
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.hot",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.013082291699574157
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineQ.hot",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.0037942586385699153
+    },
+    {
+      "arm": "nineD.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.full",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.07064166854594799
+    },
+    {
+      "arm": "nineD.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.full",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.15896547257566995
+    },
+    {
+      "arm": "nineD.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.full",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.0006662405632058315
+    },
+    {
+      "arm": "nineD.full",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.full",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.011475990682532548
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.hot",
+      "split": "dev-all",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.053342816874889246
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.hot",
+      "split": "dev-dual",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.12737715348735085
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.hot",
+      "split": "dev-other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": -0.003178159227235831
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "yes_no_gap",
+      "source": "yn.csv#nineD.hot",
+      "split": "dev-hard_other",
+      "task": "localwords",
+      "unit": "logit",
+      "value": 0.005121139581786908
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a",
+    "20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc",
+    "20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7",
+    "20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4",
+    "20261227T055551Z-gpu39-effd664deb3749f0ac9f40d4d691e959",
+    "20261227T055609Z-gpu39-cf50aa154b6647e78bbc506a2d6fbe25",
+    "20261227T060738Z-gpu39-2965d76256f94c9cabcbb3b7aef8684c",
+    "20261227T060744Z-gpu39-ea6fa6f61c2c402ba7af8a9c3b12e35c",
+    "20261227T040744Z-gpu39-7391f3b7815042c886d02f36e7f6332e"
+  ],
+  "run_id": "20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/config.json",
+    "sha256": "b04ed5cce996b7578d3d4a071afae33299cc13d56ab78947880b6e88230467ae"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T061002Z-gpu39-9b072972409d483b842a99bf1cb3f7e0/source",
+  "split": "extra/dev",
+  "status": "passed",
+  "tag": "MA03-yn-score",
+  "working_tree_hash": "5fc7dff0de2df25ad0fa9e6caff03565f8b43b6fec7b42a443772576d24332c8"
+}

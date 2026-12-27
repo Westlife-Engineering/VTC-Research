@@ -1,0 +1,216 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T09:20:09.673144+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/artifacts.json",
+    "wall_s": 6.766512006521225
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef",
+  "command": "./run --cpu --kind score-only --tag NW01-mm --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --parent 20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907 --parent 20261227T085231Z-gpu39-d0c3afcca30a4ad39b114bcc2e509789 --parent 20261227T091749Z-gpu39-84bc7905ef924356b74762f807a9aebf -- kvbinding/multi_score.py",
+  "config_hash": "4fca07e0e4e1f94f02163a9223a74486b9bef24ec2d80fa5e32661460f3f447e",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:0c08dd8e6d85386425f11f819767ad2e0ab7c2006009029bda16976d06435f33",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "c5d50aa7b7f90e1c2628ea62a618ea31a055c33e4313a5312e1da0631e90472d",
+      "size_bytes": 1562,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "dbe6e78d8493059d2dbdb82ab3331b5727e449e8430e08e32507cd8d8f9b814c",
+      "size_bytes": 390,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "997a57b0db8ebae0b31ec448e186424a0c1640ffbf43751cf34000caf098b8ec",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full.across",
+      "name": "answer",
+      "source": "read.csv#full.across",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 75.0
+    },
+    {
+      "arm": "full.diagonal",
+      "name": "answer",
+      "source": "read.csv#full.diagonal",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 74.0
+    },
+    {
+      "arm": "full.down",
+      "name": "answer",
+      "source": "read.csv#full.down",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 72.0
+    },
+    {
+      "arm": "full.intact",
+      "name": "answer",
+      "source": "read.csv#full.intact",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 84.0
+    },
+    {
+      "arm": "full.joint",
+      "name": "answer",
+      "source": "read.csv#full.joint",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 84.0
+    },
+    {
+      "arm": "full.k",
+      "name": "answer",
+      "source": "read.csv#full.k",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 74.0
+    },
+    {
+      "arm": "full.kv",
+      "name": "answer",
+      "source": "read.csv#full.kv",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 74.0
+    },
+    {
+      "arm": "full.v",
+      "name": "answer",
+      "source": "read.csv#full.v",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 76.0
+    },
+    {
+      "arm": "repeat.across",
+      "name": "answer",
+      "source": "read.csv#repeat.across",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 79.0
+    },
+    {
+      "arm": "repeat.diagonal",
+      "name": "answer",
+      "source": "read.csv#repeat.diagonal",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 77.0
+    },
+    {
+      "arm": "repeat.down",
+      "name": "answer",
+      "source": "read.csv#repeat.down",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 77.0
+    },
+    {
+      "arm": "repeat.intact",
+      "name": "answer",
+      "source": "read.csv#repeat.intact",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 78.0
+    },
+    {
+      "arm": "repeat.joint",
+      "name": "answer",
+      "source": "read.csv#repeat.joint",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 78.0
+    },
+    {
+      "arm": "repeat.k",
+      "name": "answer",
+      "source": "read.csv#repeat.k",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 78.0
+    },
+    {
+      "arm": "repeat.kv",
+      "name": "answer",
+      "source": "read.csv#repeat.kv",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 78.0
+    },
+    {
+      "arm": "repeat.v",
+      "name": "answer",
+      "source": "read.csv#repeat.v",
+      "split": "mmad",
+      "task": "binding MF 7B",
+      "unit": "correct",
+      "value": 77.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907",
+    "20261227T085231Z-gpu39-d0c3afcca30a4ad39b114bcc2e509789",
+    "20261227T091749Z-gpu39-84bc7905ef924356b74762f807a9aebf"
+  ],
+  "run_id": "20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092009Z-gpu39-5f27b2d1537342279f121238b66349ef/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NW01-mm",
+  "working_tree_hash": "0c08dd8e6d85386425f11f819767ad2e0ab7c2006009029bda16976d06435f33"
+}

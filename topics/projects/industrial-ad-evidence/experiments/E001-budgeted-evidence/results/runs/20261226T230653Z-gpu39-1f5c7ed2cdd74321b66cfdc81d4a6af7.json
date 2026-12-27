@@ -1,0 +1,840 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T23:06:53.663413+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/artifacts.json",
+    "wall_s": 10.344800256192684
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7",
+  "command": "./run --cpu --kind score-only --tag X05a-score --parent 20261226T230432Z-gpu39-ea0a4bdf3adb4236affdb95e999b414f --parent 20261226T230507Z-gpu39-cf419a25e2c24a64abd786dbb3c53b19 --parent 20261226T230507Z-gpu39-7c37e60613684f969ae2f9217ca32fdd --parent 20261226T230507Z-gpu39-256d5d27fc384ec8a3e272676023fb37 --parent 20261226T230507Z-gpu39-1be858e98e244ed4943966dd28a75058 --parent 20261226T230507Z-gpu39-cf105cb91ac345febaab0004acdf236c --manifest trainfit --split extra/trainfit/dev/visibility --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- xcontext/fold_score.py",
+  "config_hash": "e35ded4920362a55fab499579e05a6ad10322d9ddfd997608f6330add514377e",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:78c7c658e86cd279accfc94ef29f2dc28ec603e395616552a42446d5e4aeb483",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "eee8d223e125e1f383b6c892de66063bc216dc4cfb98e5e772c0c7f2cca473a5",
+      "size_bytes": 2368,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ee7197db29ab03f7e4d18793b0c0cc661433c20d5767e7519e8f4bc86f9f6701",
+      "size_bytes": 1388,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "384ee287a362d67f746bad7f831ce042616effe7b4b1adc0f3942752164160c9",
+      "size_bytes": 1083,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "cache.b8",
+      "name": "m14",
+      "source": "macro.csv#cache.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4295831937245949
+    },
+    {
+      "arm": "mask.b8",
+      "name": "m14",
+      "source": "macro.csv#mask.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4366988531197759
+    },
+    {
+      "arm": "attenuate.b8",
+      "name": "m14",
+      "source": "macro.csv#attenuate.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4236477956062432
+    },
+    {
+      "arm": "bias.b8",
+      "name": "m14",
+      "source": "macro.csv#bias.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.43300483672627693
+    },
+    {
+      "arm": "own.b8",
+      "name": "m14",
+      "source": "macro.csv#own.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.41987691531538446
+    },
+    {
+      "arm": "direct.b8",
+      "name": "m14",
+      "source": "macro.csv#direct.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.41987691531538096
+    },
+    {
+      "arm": "flat.b8",
+      "name": "m14",
+      "source": "macro.csv#flat.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4129705612776
+    },
+    {
+      "arm": "other.b8",
+      "name": "m14",
+      "source": "macro.csv#other.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.41893732403780737
+    },
+    {
+      "arm": "transfer.b8",
+      "name": "m14",
+      "source": "macro.csv#transfer.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.42272281112456317
+    },
+    {
+      "arm": "own8.b8",
+      "name": "m14",
+      "source": "macro.csv#own8.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.41987691531538446
+    },
+    {
+      "arm": "own16.b8",
+      "name": "m14",
+      "source": "macro.csv#own16.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4295831937245949
+    },
+    {
+      "arm": "transfer8.b8",
+      "name": "m14",
+      "source": "macro.csv#transfer8.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.42272281112456317
+    },
+    {
+      "arm": "transfer16.b8",
+      "name": "m14",
+      "source": "macro.csv#transfer16.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4295831937245949
+    },
+    {
+      "arm": "transfer_mass.b8",
+      "name": "m14",
+      "source": "macro.csv#transfer_mass.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.41092423998097033
+    },
+    {
+      "arm": "transfer_value.b8",
+      "name": "m14",
+      "source": "macro.csv#transfer_value.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4233719510839687
+    },
+    {
+      "arm": "split.b8",
+      "name": "m14",
+      "source": "macro.csv#split.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.414115598442953
+    },
+    {
+      "arm": "split_mask.b8",
+      "name": "m14",
+      "source": "macro.csv#split_mask.b8",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4366988531197759
+    },
+    {
+      "arm": "cache.b12",
+      "name": "m14",
+      "source": "macro.csv#cache.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.45322555420780336
+    },
+    {
+      "arm": "mask.b12",
+      "name": "m14",
+      "source": "macro.csv#mask.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.471203805329456
+    },
+    {
+      "arm": "attenuate.b12",
+      "name": "m14",
+      "source": "macro.csv#attenuate.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.45477583769969465
+    },
+    {
+      "arm": "bias.b12",
+      "name": "m14",
+      "source": "macro.csv#bias.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4653559529226578
+    },
+    {
+      "arm": "own.b12",
+      "name": "m14",
+      "source": "macro.csv#own.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4567676292855532
+    },
+    {
+      "arm": "direct.b12",
+      "name": "m14",
+      "source": "macro.csv#direct.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4567676309225464
+    },
+    {
+      "arm": "flat.b12",
+      "name": "m14",
+      "source": "macro.csv#flat.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4660625810605615
+    },
+    {
+      "arm": "other.b12",
+      "name": "m14",
+      "source": "macro.csv#other.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.47016894759147543
+    },
+    {
+      "arm": "transfer.b12",
+      "name": "m14",
+      "source": "macro.csv#transfer.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4590062181694097
+    },
+    {
+      "arm": "own8.b12",
+      "name": "m14",
+      "source": "macro.csv#own8.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4567676292855532
+    },
+    {
+      "arm": "own16.b12",
+      "name": "m14",
+      "source": "macro.csv#own16.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.45322555420780336
+    },
+    {
+      "arm": "transfer8.b12",
+      "name": "m14",
+      "source": "macro.csv#transfer8.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4590062181694097
+    },
+    {
+      "arm": "transfer16.b12",
+      "name": "m14",
+      "source": "macro.csv#transfer16.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.45322555420780336
+    },
+    {
+      "arm": "transfer_mass.b12",
+      "name": "m14",
+      "source": "macro.csv#transfer_mass.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4544129851050313
+    },
+    {
+      "arm": "transfer_value.b12",
+      "name": "m14",
+      "source": "macro.csv#transfer_value.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4586663934936333
+    },
+    {
+      "arm": "split.b12",
+      "name": "m14",
+      "source": "macro.csv#split.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4567676309225464
+    },
+    {
+      "arm": "split_mask.b12",
+      "name": "m14",
+      "source": "macro.csv#split_mask.b12",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4711618749142393
+    },
+    {
+      "arm": "cache.b16",
+      "name": "m14",
+      "source": "macro.csv#cache.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5224484496975939
+    },
+    {
+      "arm": "mask.b16",
+      "name": "m14",
+      "source": "macro.csv#mask.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5341311041031309
+    },
+    {
+      "arm": "attenuate.b16",
+      "name": "m14",
+      "source": "macro.csv#attenuate.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.48753088426329333
+    },
+    {
+      "arm": "bias.b16",
+      "name": "m14",
+      "source": "macro.csv#bias.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.571437383893898
+    },
+    {
+      "arm": "own.b16",
+      "name": "m14",
+      "source": "macro.csv#own.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5223559973229931
+    },
+    {
+      "arm": "direct.b16",
+      "name": "m14",
+      "source": "macro.csv#direct.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5223559973229931
+    },
+    {
+      "arm": "flat.b16",
+      "name": "m14",
+      "source": "macro.csv#flat.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5187226910347364
+    },
+    {
+      "arm": "other.b16",
+      "name": "m14",
+      "source": "macro.csv#other.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5243774935898823
+    },
+    {
+      "arm": "transfer.b16",
+      "name": "m14",
+      "source": "macro.csv#transfer.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5139486135299128
+    },
+    {
+      "arm": "own8.b16",
+      "name": "m14",
+      "source": "macro.csv#own8.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5387070996327393
+    },
+    {
+      "arm": "own16.b16",
+      "name": "m14",
+      "source": "macro.csv#own16.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5029219055660159
+    },
+    {
+      "arm": "transfer8.b16",
+      "name": "m14",
+      "source": "macro.csv#transfer8.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5368917887910264
+    },
+    {
+      "arm": "transfer16.b16",
+      "name": "m14",
+      "source": "macro.csv#transfer16.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5058244791773124
+    },
+    {
+      "arm": "transfer_mass.b16",
+      "name": "m14",
+      "source": "macro.csv#transfer_mass.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5239225194862905
+    },
+    {
+      "arm": "transfer_value.b16",
+      "name": "m14",
+      "source": "macro.csv#transfer_value.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5205812767702528
+    },
+    {
+      "arm": "split.b16",
+      "name": "m14",
+      "source": "macro.csv#split.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5226103914025491
+    },
+    {
+      "arm": "split_mask.b16",
+      "name": "m14",
+      "source": "macro.csv#split_mask.b16",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5343854981826869
+    },
+    {
+      "arm": "cache.b20",
+      "name": "m14",
+      "source": "macro.csv#cache.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6095398854240561
+    },
+    {
+      "arm": "mask.b20",
+      "name": "m14",
+      "source": "macro.csv#mask.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.565656453352933
+    },
+    {
+      "arm": "attenuate.b20",
+      "name": "m14",
+      "source": "macro.csv#attenuate.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5721704864827517
+    },
+    {
+      "arm": "bias.b20",
+      "name": "m14",
+      "source": "macro.csv#bias.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.621475663561242
+    },
+    {
+      "arm": "own.b20",
+      "name": "m14",
+      "source": "macro.csv#own.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6189718958882438
+    },
+    {
+      "arm": "direct.b20",
+      "name": "m14",
+      "source": "macro.csv#direct.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6190787046468236
+    },
+    {
+      "arm": "flat.b20",
+      "name": "m14",
+      "source": "macro.csv#flat.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6000364799995125
+    },
+    {
+      "arm": "other.b20",
+      "name": "m14",
+      "source": "macro.csv#other.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5920879593691323
+    },
+    {
+      "arm": "transfer.b20",
+      "name": "m14",
+      "source": "macro.csv#transfer.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5950934194318852
+    },
+    {
+      "arm": "own8.b20",
+      "name": "m14",
+      "source": "macro.csv#own8.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6069391190961814
+    },
+    {
+      "arm": "own16.b20",
+      "name": "m14",
+      "source": "macro.csv#own16.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6290315513067303
+    },
+    {
+      "arm": "transfer8.b20",
+      "name": "m14",
+      "source": "macro.csv#transfer8.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6164022738050517
+    },
+    {
+      "arm": "transfer16.b20",
+      "name": "m14",
+      "source": "macro.csv#transfer16.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6099247199099348
+    },
+    {
+      "arm": "transfer_mass.b20",
+      "name": "m14",
+      "source": "macro.csv#transfer_mass.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.605108215738176
+    },
+    {
+      "arm": "transfer_value.b20",
+      "name": "m14",
+      "source": "macro.csv#transfer_value.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5894084486885974
+    },
+    {
+      "arm": "split.b20",
+      "name": "m14",
+      "source": "macro.csv#split.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6190788275975937
+    },
+    {
+      "arm": "split_mask.b20",
+      "name": "m14",
+      "source": "macro.csv#split_mask.b20",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5656979664584822
+    },
+    {
+      "arm": "cache.b23",
+      "name": "m14",
+      "source": "macro.csv#cache.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.6170193768177715
+    },
+    {
+      "arm": "mask.b23",
+      "name": "m14",
+      "source": "macro.csv#mask.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4739977131176116
+    },
+    {
+      "arm": "attenuate.b23",
+      "name": "m14",
+      "source": "macro.csv#attenuate.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5358493618814495
+    },
+    {
+      "arm": "bias.b23",
+      "name": "m14",
+      "source": "macro.csv#bias.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5054595051805006
+    },
+    {
+      "arm": "own.b23",
+      "name": "m14",
+      "source": "macro.csv#own.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5787212307486277
+    },
+    {
+      "arm": "direct.b23",
+      "name": "m14",
+      "source": "macro.csv#direct.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5782588007049827
+    },
+    {
+      "arm": "flat.b23",
+      "name": "m14",
+      "source": "macro.csv#flat.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5492778834094786
+    },
+    {
+      "arm": "other.b23",
+      "name": "m14",
+      "source": "macro.csv#other.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4608865883147258
+    },
+    {
+      "arm": "transfer.b23",
+      "name": "m14",
+      "source": "macro.csv#transfer.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.50815610882318
+    },
+    {
+      "arm": "own8.b23",
+      "name": "m14",
+      "source": "macro.csv#own8.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5833072029105603
+    },
+    {
+      "arm": "own16.b23",
+      "name": "m14",
+      "source": "macro.csv#own16.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5853636974046801
+    },
+    {
+      "arm": "transfer8.b23",
+      "name": "m14",
+      "source": "macro.csv#transfer8.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5946561958435886
+    },
+    {
+      "arm": "transfer16.b23",
+      "name": "m14",
+      "source": "macro.csv#transfer16.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5732452731489154
+    },
+    {
+      "arm": "transfer_mass.b23",
+      "name": "m14",
+      "source": "macro.csv#transfer_mass.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5551324010765171
+    },
+    {
+      "arm": "transfer_value.b23",
+      "name": "m14",
+      "source": "macro.csv#transfer_value.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.48909398263932014
+    },
+    {
+      "arm": "split.b23",
+      "name": "m14",
+      "source": "macro.csv#split.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.5782587999066203
+    },
+    {
+      "arm": "split_mask.b23",
+      "name": "m14",
+      "source": "macro.csv#split_mask.b23",
+      "split": "six-dev",
+      "task": "X05a",
+      "unit": "fraction",
+      "value": 0.4739784503049671
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T230432Z-gpu39-ea0a4bdf3adb4236affdb95e999b414f",
+    "20261226T230507Z-gpu39-cf419a25e2c24a64abd786dbb3c53b19",
+    "20261226T230507Z-gpu39-7c37e60613684f969ae2f9217ca32fdd",
+    "20261226T230507Z-gpu39-256d5d27fc384ec8a3e272676023fb37",
+    "20261226T230507Z-gpu39-1be858e98e244ed4943966dd28a75058",
+    "20261226T230507Z-gpu39-cf105cb91ac345febaab0004acdf236c"
+  ],
+  "run_id": "20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T230653Z-gpu39-1f5c7ed2cdd74321b66cfdc81d4a6af7/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "X05a-score",
+  "working_tree_hash": "78c7c658e86cd279accfc94ef29f2dc28ec603e395616552a42446d5e4aeb483"
+}

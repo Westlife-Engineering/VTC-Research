@@ -1,0 +1,438 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T06:07:44.733980+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/artifacts.json",
+    "wall_s": 1.0450415201485157
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c",
+  "command": "./run --cpu --kind score-only --tag MA03-score --parent 20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a --parent 20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc --parent 20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7 --parent 20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4 --parent 20261227T055551Z-gpu39-effd664deb3749f0ac9f40d4d691e959 --parent 20261227T055609Z-gpu39-cf50aa154b6647e78bbc506a2d6fbe25 --parent 20261227T060525Z-gpu39-7ef7298631724f1b868fa683e42ce7c9 --parent 20261227T060531Z-gpu39-b2592e62d5bc4da3a0d2ed0e424b7578 --parent 20261227T040744Z-gpu39-7391f3b7815042c886d02f36e7f6332e --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json --split extra/dev -- localwords/pairscore.py",
+  "config_hash": "0b21a1d8be7bc91e9408b0edad29da9793ee7cfe54a23a5d11075826d3ea3a29",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:1fdf0a9ce367331338a94826027f3c6a5e6a4ee1058280d425d105694058553a",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "7746480999580e2597da15653108ebb991bc85d8659c8990c3011a3f7c646e3f",
+      "size_bytes": 1302,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "c55d677af608a7303e36be1dd068176a610bad49c02d74e9da66611cb11881e9",
+      "size_bytes": 707,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "Q.full",
+      "name": "good",
+      "source": "pair.csv#Q.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 57.0
+    },
+    {
+      "arm": "Q.full",
+      "name": "macro",
+      "source": "pair.csv#Q.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7950848434719403
+    },
+    {
+      "arm": "Q.hot",
+      "name": "good",
+      "source": "pair.csv#Q.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 57.0
+    },
+    {
+      "arm": "Q.hot",
+      "name": "macro",
+      "source": "pair.csv#Q.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7875753278979086
+    },
+    {
+      "arm": "Q.spread",
+      "name": "good",
+      "source": "pair.csv#Q.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 51.0
+    },
+    {
+      "arm": "Q.spread",
+      "name": "macro",
+      "source": "pair.csv#Q.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7728436438113858
+    },
+    {
+      "arm": "Q.other",
+      "name": "good",
+      "source": "pair.csv#Q.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 52.0
+    },
+    {
+      "arm": "Q.other",
+      "name": "macro",
+      "source": "pair.csv#Q.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7049688662591889
+    },
+    {
+      "arm": "N.full",
+      "name": "good",
+      "source": "pair.csv#N.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 44.0
+    },
+    {
+      "arm": "N.full",
+      "name": "macro",
+      "source": "pair.csv#N.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.46282480959900313
+    },
+    {
+      "arm": "N.hot",
+      "name": "good",
+      "source": "pair.csv#N.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 32.0
+    },
+    {
+      "arm": "N.hot",
+      "name": "macro",
+      "source": "pair.csv#N.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.36017924727602146
+    },
+    {
+      "arm": "N.spread",
+      "name": "good",
+      "source": "pair.csv#N.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 34.0
+    },
+    {
+      "arm": "N.spread",
+      "name": "macro",
+      "source": "pair.csv#N.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.43204376268892397
+    },
+    {
+      "arm": "N.other",
+      "name": "good",
+      "source": "pair.csv#N.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 33.0
+    },
+    {
+      "arm": "N.other",
+      "name": "macro",
+      "source": "pair.csv#N.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.4778653246395182
+    },
+    {
+      "arm": "D.full",
+      "name": "good",
+      "source": "pair.csv#D.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 56.0
+    },
+    {
+      "arm": "D.full",
+      "name": "macro",
+      "source": "pair.csv#D.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7830601298343235
+    },
+    {
+      "arm": "D.hot",
+      "name": "good",
+      "source": "pair.csv#D.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 60.0
+    },
+    {
+      "arm": "D.hot",
+      "name": "macro",
+      "source": "pair.csv#D.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.8212692325595552
+    },
+    {
+      "arm": "D.spread",
+      "name": "good",
+      "source": "pair.csv#D.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 51.0
+    },
+    {
+      "arm": "D.spread",
+      "name": "macro",
+      "source": "pair.csv#D.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7725929983994501
+    },
+    {
+      "arm": "D.other",
+      "name": "good",
+      "source": "pair.csv#D.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 52.0
+    },
+    {
+      "arm": "D.other",
+      "name": "macro",
+      "source": "pair.csv#D.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7203459622814462
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "good",
+      "source": "pair.csv#nineQ.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 52.0
+    },
+    {
+      "arm": "nineQ.full",
+      "name": "macro",
+      "source": "pair.csv#nineQ.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7999070821651467
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "good",
+      "source": "pair.csv#nineQ.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 50.0
+    },
+    {
+      "arm": "nineQ.hot",
+      "name": "macro",
+      "source": "pair.csv#nineQ.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7953301179107631
+    },
+    {
+      "arm": "nineQ.spread",
+      "name": "good",
+      "source": "pair.csv#nineQ.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 44.0
+    },
+    {
+      "arm": "nineQ.spread",
+      "name": "macro",
+      "source": "pair.csv#nineQ.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7333392414037575
+    },
+    {
+      "arm": "nineQ.other",
+      "name": "good",
+      "source": "pair.csv#nineQ.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 45.0
+    },
+    {
+      "arm": "nineQ.other",
+      "name": "macro",
+      "source": "pair.csv#nineQ.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7890362325846197
+    },
+    {
+      "arm": "nineD.full",
+      "name": "good",
+      "source": "pair.csv#nineD.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 56.0
+    },
+    {
+      "arm": "nineD.full",
+      "name": "macro",
+      "source": "pair.csv#nineD.full",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7979010237074754
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "good",
+      "source": "pair.csv#nineD.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 57.0
+    },
+    {
+      "arm": "nineD.hot",
+      "name": "macro",
+      "source": "pair.csv#nineD.hot",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.8427056814153588
+    },
+    {
+      "arm": "nineD.spread",
+      "name": "good",
+      "source": "pair.csv#nineD.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 51.0
+    },
+    {
+      "arm": "nineD.spread",
+      "name": "macro",
+      "source": "pair.csv#nineD.spread",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7499444999444999
+    },
+    {
+      "arm": "nineD.other",
+      "name": "good",
+      "source": "pair.csv#nineD.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "items",
+      "value": 53.0
+    },
+    {
+      "arm": "nineD.other",
+      "name": "macro",
+      "source": "pair.csv#nineD.other",
+      "split": "dev-pit-scratch",
+      "task": "localwords",
+      "unit": "auc",
+      "value": 0.7954429083461342
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T040200Z-gpu39-27fa49bf2dda4b5db27455bc8c29c06a",
+    "20261227T040224Z-gpu39-4db4822ed69b4214bbcfa0b1c12e8bfc",
+    "20261227T030048Z-gpu39-346088e508c5477e9b8ac661805538a7",
+    "20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4",
+    "20261227T055551Z-gpu39-effd664deb3749f0ac9f40d4d691e959",
+    "20261227T055609Z-gpu39-cf50aa154b6647e78bbc506a2d6fbe25",
+    "20261227T060525Z-gpu39-7ef7298631724f1b868fa683e42ce7c9",
+    "20261227T060531Z-gpu39-b2592e62d5bc4da3a0d2ed0e424b7578",
+    "20261227T040744Z-gpu39-7391f3b7815042c886d02f36e7f6332e"
+  ],
+  "run_id": "20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T040732Z-gpu39-4f3bcec4104a4a36b7af7092fee2bce4/summary.json",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/config.json",
+    "sha256": "b04ed5cce996b7578d3d4a071afae33299cc13d56ab78947880b6e88230467ae"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T060744Z-gpu39-23d9fd099f714e94a24dee5417d1b06c/source",
+  "split": "extra/dev",
+  "status": "passed",
+  "tag": "MA03-score",
+  "working_tree_hash": "1fdf0a9ce367331338a94826027f3c6a5e6a4ee1058280d425d105694058553a"
+}

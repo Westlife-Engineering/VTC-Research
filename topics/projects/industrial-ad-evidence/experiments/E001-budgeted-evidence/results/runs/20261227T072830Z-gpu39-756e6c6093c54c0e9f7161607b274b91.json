@@ -1,0 +1,396 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:28:30.017566+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/artifacts.json",
+    "wall_s": 9.685877356678247
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91",
+  "command": "./run --cpu --kind score-only --tag MX01-score3 --parent 20261227T071108Z-gpu39-55230be228784fbc873e1f7944a29744 --parent 20261227T072111Z-gpu39-b0dde4a185dd450a98202564c090b041 --parent 20261227T072558Z-gpu39-588f51983298402a978d7e20ef3e4ed5 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad -- responsefield/approximation.py 3",
+  "config_hash": "645a47fe369cbc2fb07bf108c31a088f6e924a500ed2d889b2c70bb7875f9212",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:a0a9f76fe8bad2b570a9476807895c7b79e1f94dc1c93cced6d75813a071d711",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "86738cc01575e7c5885300fba02517c3a7eabee72d1c2f5713e5ada8bb2cd7db",
+      "size_bytes": 1438,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "0587aa3b38388bb9df0cc3a75a153b6ce8fcec8019a53fe84b30984c52dbc778",
+      "size_bytes": 238,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "47077ad775cf5ec761b77672f30da06ef45856745dbf1e951f202e81f6ec8f52",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": 0.9517777192713179
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": -5.4286497431940175
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": -10.714966650495235
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": -4.127196870590391
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": -2.006748360236929
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.all",
+      "unit": "relative",
+      "value": -3.9309491730303363
+    },
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": 0.9363127663990367
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": -7.957645664666066
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": -13.344941335811894
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": -5.539588774468402
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": -3.6219046145597624
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.ad.bad",
+      "unit": "relative",
+      "value": -4.8763484962551304
+    },
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": 0.9581214782937926
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": -7.114172252066394
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": -12.071758038483631
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": -3.9915044474304304
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": -2.424239921147543
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.class",
+      "unit": "relative",
+      "value": -4.600070819462712
+    },
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": 0.9592226903262094
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": -3.40637352453029
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": -5.100002863993611
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": -2.4751921946277955
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": -0.6882958233178673
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.loc",
+      "unit": "relative",
+      "value": -1.5536008895311206
+    },
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": 0.964387259165303
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": -3.216912507769687
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": -11.207226998120225
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": -2.5584527537738073
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": -0.8813855301976208
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.describe",
+      "unit": "relative",
+      "value": -4.374153926938758
+    },
+    {
+      "arm": "3B.fit",
+      "name": "mask",
+      "source": "estimate.csv#3B.fit",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": 0.9408444021722476
+    },
+    {
+      "arm": "3B.query",
+      "name": "mask",
+      "source": "estimate.csv#3B.query",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": -5.44814476693765
+    },
+    {
+      "arm": "3B.middle",
+      "name": "mask",
+      "source": "estimate.csv#3B.middle",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": -11.850904016066817
+    },
+    {
+      "arm": "3B.normal",
+      "name": "mask",
+      "source": "estimate.csv#3B.normal",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": -6.071246182651522
+    },
+    {
+      "arm": "3B.mean_ends",
+      "name": "mask",
+      "source": "estimate.csv#3B.mean_ends",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": -2.4179159119618516
+    },
+    {
+      "arm": "3B.simpson",
+      "name": "mask",
+      "source": "estimate.csv#3B.simpson",
+      "split": "mmad",
+      "task": "mmad.marginal.reason",
+      "unit": "relative",
+      "value": -4.250571732963964
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T071108Z-gpu39-55230be228784fbc873e1f7944a29744",
+    "20261227T072111Z-gpu39-b0dde4a185dd450a98202564c090b041",
+    "20261227T072558Z-gpu39-588f51983298402a978d7e20ef3e4ed5"
+  ],
+  "run_id": "20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072830Z-gpu39-756e6c6093c54c0e9f7161607b274b91/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MX01-score3",
+  "working_tree_hash": "a0a9f76fe8bad2b570a9476807895c7b79e1f94dc1c93cced6d75813a071d711"
+}

@@ -1,0 +1,7272 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:54:27.804016+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/artifacts.json",
+    "wall_s": 8.52993556112051
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983",
+  "command": "./run --tag MY02-score7 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --cpu --kind score-only --parent 20261227T074910Z-gpu39-2047dace11f14937b732cb2f6d9f0c12 --parent 20261227T073523Z-gpu39-7ff3a1c34d98455fa0f985fc0d77d773 --parent 20261227T074545Z-gpu39-871977459c5646cab7943e6682449dfc -- scalespaceqa/ratio_score.py",
+  "config_hash": "25da35fafbebf70c8397854230fdfa939dc0f927334bc92350ffe9f4fa3ef532",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:e970c2a6d0c390cd73da265421c82e51410764659db22cbcf47988a9e473ce6d",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "a4ea19c57159ebcae920cdf2b3729a84230e771d7a3b09d717dd73cbd4e2b0d3",
+      "size_bytes": 2091,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "59e81766c0e64dde3f74b6bb2927f9dbed095c8985f6278c46f16f7061beccde",
+      "size_bytes": 626,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "aeaaaaddba94ea9a9b77bd840a322815c3f97018a30cf87539f0a5a31f31bba8",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 77.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 1.341108630952381
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 213.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 86.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 44.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 27.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 1.9357142857142857
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 234.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 70.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 35.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 1.3031622023809524
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 211.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 85.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 46.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 32.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 2.115141369047619
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 251.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 64.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 26.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 0.7254092261904762
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 189.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 64.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 0.716220238095238
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 185.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 83.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 39.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 1.572953869047619
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 226.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 84.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 39.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "pairs",
+      "value": 29.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "logit",
+      "value": 1.5338541666666667
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.all",
+      "unit": "answers",
+      "value": 226.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.279296875
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.470703125
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.064453125
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 1.482421875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.060546875
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.01953125
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.8974609375
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "logit",
+      "value": 0.857421875
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.describe",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 18.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 3.626027960526316
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 56.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 18.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 4.4488075657894735
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 56.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 3.3190789473684212
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 60.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 4.486225328947368
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 58.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 15.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 1.8328536184210527
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 51.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 15.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 1.778782894736842
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 52.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 3.5672286184210527
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 57.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "logit",
+      "value": 3.499588815789474
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.analysis",
+      "unit": "answers",
+      "value": 58.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 3.18984375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 33.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 4.13046875
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 36.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 3.6
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 37.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 4.78359375
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 34.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 1.994921875
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 31.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 2.0109375
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 31.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 3.85546875
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 35.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "logit",
+      "value": 3.813671875
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.object",
+      "unit": "answers",
+      "value": 35.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.5746527777777778
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 61.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 1.0741102430555556
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 74.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 23.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.6399739583333334
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 63.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 28.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 1.1119791666666667
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 76.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 18.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.3923611111111111
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 55.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.3938802083333333
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 53.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 29.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.841796875
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 64.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 29.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "logit",
+      "value": 0.8181423611111112
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.class",
+      "unit": "answers",
+      "value": 64.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 23.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.5060763888888888
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 57.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 1.0240885416666667
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 61.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.4020182291666667
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 47.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 27.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 1.1959635416666667
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 75.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.19520399305555555
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 49.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.1955295138888889
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 45.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.6925998263888888
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 62.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "logit",
+      "value": 0.6539713541666666
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.rest.loc",
+      "unit": "answers",
+      "value": 62.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 90.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 37.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 28.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 1.3372093023255813
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 263.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 98.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 51.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 33.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 1.891593992248062
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 284.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 84.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 43.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 32.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 1.294482800387597
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 264.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 98.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 53.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 38.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 2.069252664728682
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 301.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 80.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 0.7347080910852714
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 238.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 79.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 28.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 0.7255026647286822
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 234.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 93.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 46.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 36.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 1.5367914244186047
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 274.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 94.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 46.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "pairs",
+      "value": 35.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "logit",
+      "value": 1.503361191860465
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.all",
+      "unit": "answers",
+      "value": 274.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.359375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.41796875
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.26953125
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.5576171875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.4580078125
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.4599609375
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.517578125
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "logit",
+      "value": 0.4912109375
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.09375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 9.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.08203125
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 11.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": -0.04443359375
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.625
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.0439453125
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.017578125
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.42578125
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 11.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "logit",
+      "value": 0.39599609375
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.describe",
+      "unit": "answers",
+      "value": 10.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 3.8160665760869565
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 70.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 4.829993206521739
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 70.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 18.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 3.5675951086956523
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 74.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 21.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 4.947860054347826
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 72.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 2.016983695652174
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 64.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 1.9639945652173914
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 65.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 3.8916440217391304
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 71.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 20.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "logit",
+      "value": 3.8203125
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.analysis",
+      "unit": "answers",
+      "value": 72.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 3.193359375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 45.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 3.9695870535714284
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 48.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 3.2530691964285716
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 49.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 4.447544642857143
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 46.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 1.7882254464285714
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 41.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 1.7971540178571428
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 41.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 3.595424107142857
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 47.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "logit",
+      "value": 3.5558035714285716
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.object",
+      "unit": "answers",
+      "value": 47.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.47412109375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 66.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 27.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.97109375
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 81.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.582421875
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 71.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 29.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.9767578125
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 80.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.34404296875
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 62.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 21.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.347265625
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 60.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.72470703125
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 69.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "pairs",
+      "value": 5.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "logit",
+      "value": 0.7078125
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.class",
+      "unit": "answers",
+      "value": 69.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.47177734375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 65.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 32.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.9044921875
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 67.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 23.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.38427734375
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 55.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 30.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 1.11416015625
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 83.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 23.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.18515625
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 57.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 22.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.18466796875
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 53.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.5984375
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 68.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 25.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "logit",
+      "value": 0.57099609375
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.all.loc",
+      "unit": "answers",
+      "value": 68.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.3201497395833333
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 50.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.6985677083333333
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 50.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 8.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.2565104166666667
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 53.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 13.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.8684895833333333
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 50.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 0.775390625
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 49.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 15.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 0.76611328125
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 49.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.3785807291666667
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 48.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "pairs",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "logit",
+      "value": 1.3699544270833333
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.all",
+      "unit": "answers",
+      "value": 48.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.359375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.41796875
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.26953125
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.5576171875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.4580078125
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.4599609375
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.517578125
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "logit",
+      "value": 0.4912109375
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.reason",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.091796875
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.306640625
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.1533203125
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.232421875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": 0.02734375
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": 0.015625
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.0458984375
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "logit",
+      "value": -0.0654296875
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.describe",
+      "unit": "answers",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 4.71875
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 6.640625
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 4.748046875
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 7.140625
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 2.8916015625
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 13.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 2.84375
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 13.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 5.4326171875
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "logit",
+      "value": 5.34375
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.analysis",
+      "unit": "answers",
+      "value": 14.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 3.2021484375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 3.5673828125
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 2.3857421875
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 4.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 3.607421875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 1.271484375
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 10.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 1.2626953125
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 10.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 2.9453125
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "logit",
+      "value": 2.9111328125
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.object",
+      "unit": "answers",
+      "value": 12.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.4306640625
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": 0.0439453125
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": 0.064453125
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.240234375
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 4.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.0908203125
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.072265625
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.3291015625
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "logit",
+      "value": -0.28515625
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.class",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "robust",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "four",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s196.p196",
+      "name": "evidence",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": 0.1630859375
+    },
+    {
+      "arm": "s196.p196",
+      "name": "hits",
+      "source": "reading.csv#s196.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full",
+      "name": "sepboth",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 2.0
+    },
+    {
+      "arm": "full",
+      "name": "robust",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "four",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full",
+      "name": "evidence",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": -0.171875
+    },
+    {
+      "arm": "full",
+      "name": "hits",
+      "source": "reading.csv#full",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "sepboth",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "robust",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "four",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 1.0
+    },
+    {
+      "arm": "s392.p392",
+      "name": "evidence",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": 0.224609375
+    },
+    {
+      "arm": "s392.p392",
+      "name": "hits",
+      "source": "reading.csv#s392.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "full784",
+      "name": "sepboth",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "full784",
+      "name": "robust",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "four",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "full784",
+      "name": "evidence",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": 0.3779296875
+    },
+    {
+      "arm": "full784",
+      "name": "hits",
+      "source": "reading.csv#full784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "robust",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "four",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p784",
+      "name": "evidence",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": 0.0947265625
+    },
+    {
+      "arm": "s784.p784",
+      "name": "hits",
+      "source": "reading.csv#s784.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "sepboth",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 3.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "robust",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "four",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "s784.p196",
+      "name": "evidence",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": 0.0869140625
+    },
+    {
+      "arm": "s784.p196",
+      "name": "hits",
+      "source": "reading.csv#s784.p196",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "robust",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "four",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p784",
+      "name": "evidence",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": -0.2490234375
+    },
+    {
+      "arm": "m196.p784",
+      "name": "hits",
+      "source": "reading.csv#m196.p784",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "sepboth",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "robust",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "four",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "arm": "m196.p392",
+      "name": "evidence",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "logit",
+      "value": -0.17578125
+    },
+    {
+      "arm": "m196.p392",
+      "name": "hits",
+      "source": "reading.csv#m196.p392",
+      "split": "mmad",
+      "task": "mmad.my02.pilot.loc",
+      "unit": "answers",
+      "value": 6.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T074910Z-gpu39-2047dace11f14937b732cb2f6d9f0c12",
+    "20261227T073523Z-gpu39-7ff3a1c34d98455fa0f985fc0d77d773",
+    "20261227T074545Z-gpu39-871977459c5646cab7943e6682449dfc"
+  ],
+  "run_id": "20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T075427Z-gpu39-e890ac1325b146d49a0392f4954aa983/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MY02-score7",
+  "working_tree_hash": "e970c2a6d0c390cd73da265421c82e51410764659db22cbcf47988a9e473ce6d"
+}
