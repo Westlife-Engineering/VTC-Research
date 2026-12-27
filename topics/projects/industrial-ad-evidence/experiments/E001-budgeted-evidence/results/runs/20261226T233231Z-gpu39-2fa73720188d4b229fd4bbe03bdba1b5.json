@@ -1,0 +1,773 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T23:32:31.594415+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/artifacts.json",
+    "wall_s": 8.98003214970231
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5",
+  "command": "./run --cpu --kind score-only --tag DINO18-map-336-672 --parent 20261226T225135Z-gpu39-6f2b00517c4a4ad1872592d588cd8488 --parent 20261226T232237Z-gpu39-091b6da4cc6e47a0babebd1197e8137b --manifest trainfit --split extra/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- mapfusion/pair.py 336 672",
+  "config_hash": "732311f1cbdcaaf251ba60cd3467fd875b4dc00948278470c32ade6ba3470ef2",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:fe5500adea4848dc9d75c30b4d18c992912aef3f1465c4300eadc27c1c769557",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "d20cb5813421d61afa4bc4f77107eeb4f0b32f68b4913c91c3a009bef04faf43",
+      "size_bytes": 2763,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7a51d76a8683f85dd56024ff4fd73d54d05010f3b0272f04c42a08c934794453",
+      "size_bytes": 643,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "fd06d86419b1b8da822d885e339e809b56951b00cfefbf2bb52677975b3183a0",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "late.full",
+      "name": "m14",
+      "source": "macro.csv#late.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7421225816189142
+    },
+    {
+      "arm": "late.raw",
+      "name": "m14",
+      "source": "macro.csv#late.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7388970381536263
+    },
+    {
+      "arm": "late.std",
+      "name": "m14",
+      "source": "macro.csv#late.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7318576420569092
+    },
+    {
+      "arm": "onlyHigh.full",
+      "name": "m14",
+      "source": "macro.csv#onlyHigh.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7175752076854888
+    },
+    {
+      "arm": "onlyHigh.raw",
+      "name": "m14",
+      "source": "macro.csv#onlyHigh.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7265462322649863
+    },
+    {
+      "arm": "onlyHigh.std",
+      "name": "m14",
+      "source": "macro.csv#onlyHigh.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7265462322649863
+    },
+    {
+      "arm": "near.50.same.full",
+      "name": "m14",
+      "source": "macro.csv#near.50.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7364134832602324
+    },
+    {
+      "arm": "near.50.same.raw",
+      "name": "m14",
+      "source": "macro.csv#near.50.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7332359627479209
+    },
+    {
+      "arm": "near.50.same.std",
+      "name": "m14",
+      "source": "macro.csv#near.50.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7361549027925979
+    },
+    {
+      "arm": "near.25.same.full",
+      "name": "m14",
+      "source": "macro.csv#near.25.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7325636036586752
+    },
+    {
+      "arm": "near.25.same.raw",
+      "name": "m14",
+      "source": "macro.csv#near.25.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7450106743099069
+    },
+    {
+      "arm": "near.25.same.std",
+      "name": "m14",
+      "source": "macro.csv#near.25.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7407277868070851
+    },
+    {
+      "arm": "nearlimit.50.same.full",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7437466283999489
+    },
+    {
+      "arm": "nearlimit.50.same.raw",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7405969237088098
+    },
+    {
+      "arm": "nearlimit.50.same.std",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.737767185276701
+    },
+    {
+      "arm": "near.50.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7420728375257392
+    },
+    {
+      "arm": "near.50.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7604229151132107
+    },
+    {
+      "arm": "near.50.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7471206229185765
+    },
+    {
+      "arm": "near.25.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7265659792207301
+    },
+    {
+      "arm": "near.25.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7439712542293745
+    },
+    {
+      "arm": "near.25.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7233863254152979
+    },
+    {
+      "arm": "nearlimit.50.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7428155365400047
+    },
+    {
+      "arm": "nearlimit.50.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.741598726931437
+    },
+    {
+      "arm": "nearlimit.50.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7333806977509637
+    },
+    {
+      "arm": "near.50.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7056917798047083
+    },
+    {
+      "arm": "near.50.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7406576433795587
+    },
+    {
+      "arm": "near.50.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#near.50.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7187313088928903
+    },
+    {
+      "arm": "near.25.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7117269825915713
+    },
+    {
+      "arm": "near.25.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.739060032947174
+    },
+    {
+      "arm": "near.25.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#near.25.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.719149901528079
+    },
+    {
+      "arm": "nearlimit.50.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.742857358339709
+    },
+    {
+      "arm": "nearlimit.50.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7408795685071422
+    },
+    {
+      "arm": "nearlimit.50.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7339929790017936
+    },
+    {
+      "arm": "near.50.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#near.50.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7480416419176615
+    },
+    {
+      "arm": "near.50.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#near.50.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7453699497983287
+    },
+    {
+      "arm": "near.50.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#near.50.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7583309820819822
+    },
+    {
+      "arm": "near.25.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#near.25.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7285232815518516
+    },
+    {
+      "arm": "near.25.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#near.25.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7523788030721749
+    },
+    {
+      "arm": "near.25.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#near.25.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7315149335087815
+    },
+    {
+      "arm": "nearlimit.50.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7424993312655942
+    },
+    {
+      "arm": "nearlimit.50.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7417480195668705
+    },
+    {
+      "arm": "nearlimit.50.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#nearlimit.50.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7331262699370492
+    },
+    {
+      "arm": "linear.50.same.full",
+      "name": "m14",
+      "source": "macro.csv#linear.50.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7530155949518557
+    },
+    {
+      "arm": "linear.50.same.raw",
+      "name": "m14",
+      "source": "macro.csv#linear.50.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7448844087915149
+    },
+    {
+      "arm": "linear.50.same.std",
+      "name": "m14",
+      "source": "macro.csv#linear.50.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7529579899201423
+    },
+    {
+      "arm": "linear.50.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7496477847307519
+    },
+    {
+      "arm": "linear.50.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7566486138434653
+    },
+    {
+      "arm": "linear.50.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7410376496841485
+    },
+    {
+      "arm": "linear.50.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.709587171695099
+    },
+    {
+      "arm": "linear.50.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.736161398721331
+    },
+    {
+      "arm": "linear.50.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#linear.50.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7144492665519423
+    },
+    {
+      "arm": "linear.50.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#linear.50.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7534755363542529
+    },
+    {
+      "arm": "linear.50.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#linear.50.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7407702297247919
+    },
+    {
+      "arm": "linear.50.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#linear.50.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7556961569641526
+    },
+    {
+      "arm": "max3.50.same.full",
+      "name": "m14",
+      "source": "macro.csv#max3.50.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7437763960663495
+    },
+    {
+      "arm": "max3.50.same.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.50.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.741181332207387
+    },
+    {
+      "arm": "max3.50.same.std",
+      "name": "m14",
+      "source": "macro.csv#max3.50.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7523755111394137
+    },
+    {
+      "arm": "max3.25.same.full",
+      "name": "m14",
+      "source": "macro.csv#max3.25.same.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7354770200630819
+    },
+    {
+      "arm": "max3.25.same.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.25.same.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7475533539788977
+    },
+    {
+      "arm": "max3.25.same.std",
+      "name": "m14",
+      "source": "macro.csv#max3.25.same.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7390584833230696
+    },
+    {
+      "arm": "max3.50.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.734510596125097
+    },
+    {
+      "arm": "max3.50.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7629917787512851
+    },
+    {
+      "arm": "max3.50.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7334152753571127
+    },
+    {
+      "arm": "max3.25.shiftX.full",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftX.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7241141292847607
+    },
+    {
+      "arm": "max3.25.shiftX.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftX.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7395783931263927
+    },
+    {
+      "arm": "max3.25.shiftX.std",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftX.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7173560089626031
+    },
+    {
+      "arm": "max3.50.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.6572448934653491
+    },
+    {
+      "arm": "max3.50.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7154605312175663
+    },
+    {
+      "arm": "max3.50.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#max3.50.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.6893065021283222
+    },
+    {
+      "arm": "max3.25.shiftY.full",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftY.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7014783062342516
+    },
+    {
+      "arm": "max3.25.shiftY.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftY.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7204678079757699
+    },
+    {
+      "arm": "max3.25.shiftY.std",
+      "name": "m14",
+      "source": "macro.csv#max3.25.shiftY.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7059708735805567
+    },
+    {
+      "arm": "max3.50.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#max3.50.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7604981409419902
+    },
+    {
+      "arm": "max3.50.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.50.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7719425647281213
+    },
+    {
+      "arm": "max3.50.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#max3.50.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7715139374118566
+    },
+    {
+      "arm": "max3.25.opposite.full",
+      "name": "m14",
+      "source": "macro.csv#max3.25.opposite.full",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7278989474407328
+    },
+    {
+      "arm": "max3.25.opposite.raw",
+      "name": "m14",
+      "source": "macro.csv#max3.25.opposite.raw",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7509739564082767
+    },
+    {
+      "arm": "max3.25.opposite.std",
+      "name": "m14",
+      "source": "macro.csv#max3.25.opposite.std",
+      "split": "six-dev",
+      "task": "DINO18",
+      "unit": "ratio",
+      "value": 0.7341947102416566
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261226T225135Z-gpu39-6f2b00517c4a4ad1872592d588cd8488",
+    "20261226T232237Z-gpu39-091b6da4cc6e47a0babebd1197e8137b"
+  ],
+  "run_id": "20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233231Z-gpu39-2fa73720188d4b229fd4bbe03bdba1b5/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO18-map-336-672",
+  "working_tree_hash": "fe5500adea4848dc9d75c30b4d18c992912aef3f1465c4300eadc27c1c769557"
+}

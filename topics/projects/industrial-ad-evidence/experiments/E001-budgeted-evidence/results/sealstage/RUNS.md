@@ -1,0 +1,24 @@
+# DINO54 · 匿名演练运行索引
+
+截至末条登记。所有原件在仓外，以完整运行编号为准。点开登记可查执行命令、父运行、源码、清单与证据摘要。失败和重跑保留各自编号。
+
+| 标签 | 登记，UTC | 状态 | GPU·h |
+|---|---|---|---:|
+| DINO54a-head | [20261227T034731Z … 1a3ce06d](../runs/20261227T034731Z-gpu39-71f692cf56844e8480cc4b771a3ce06d.json) | passed | 0.000000 |
+| DINO54b-export | [20261227T034844Z … 0d8e0867](../runs/20261227T034844Z-gpu39-d34c99a144984d938b2c7bb50d8e0867.json) | passed | 0.000000 |
+| DINO54a2-2 | [20261227T034901Z … aa77b781](../runs/20261227T034901Z-gpu39-5854ecc91da145599e5d877aaa77b781.json) | passed | 0.000000 |
+| DINO54a2-0 | [20261227T034901Z … 80c95b23](../runs/20261227T034901Z-gpu39-d67b727858084ff8b28297cf80c95b23.json) | passed | 0.000000 |
+| DINO54a2-1 | [20261227T034901Z … ac38491f](../runs/20261227T034901Z-gpu39-d854eebe07c44158a0801df7ac38491f.json) | passed | 0.000000 |
+| DINO54a2-3 | [20261227T034901Z … 1298fdf4](../runs/20261227T034901Z-gpu39-dfd8e1c110c843d496b5b5831298fdf4.json) | passed | 0.000000 |
+| DINO54a2-4 | [20261227T034913Z … 4c74a64d](../runs/20261227T034913Z-gpu39-0a7f7eace7844f7d8be229eb4c74a64d.json) | passed | 0.000000 |
+| DINO54a2-7 | [20261227T034913Z … 96c02a44](../runs/20261227T034913Z-gpu39-17594a1f72f44a948ec8d43e96c02a44.json) | passed | 0.000000 |
+| DINO54a2-5 | [20261227T034913Z … e78cba4e](../runs/20261227T034913Z-gpu39-7e603b66f6fa483e94bc6d7be78cba4e.json) | passed | 0.000000 |
+| DINO54a2-6 | [20261227T034913Z … a20f1dc7](../runs/20261227T034913Z-gpu39-8647d419d05f4e4684ff09bda20f1dc7.json) | passed | 0.000000 |
+| DINO54a2-summary | [20261227T035010Z … e88bcb38](../runs/20261227T035010Z-gpu39-1768c74cadbf479ba4ee508be88bcb38.json) | passed | 0.000000 |
+| DINO54c-probe | [20261227T035337Z … 88c486a8](../runs/20261227T035337Z-gpu39-63afd1a5438942b1a211954688c486a8.json) | passed | 0.005397 |
+| DINO54c-live | [20261227T035404Z … 87982a3f](../runs/20261227T035404Z-gpu39-1a1a134f1f7d4ffb846bc82c87982a3f.json) | passed | 0.042145 |
+| DINO54c-dense | [20261227T035816Z … 4cf41795](../runs/20261227T035816Z-gpu39-587ff2ac752949aca8a8f7ae4cf41795.json) | passed | 0.025593 |
+| DINO54d-accept | [20261227T040020Z … 26685771](../runs/20261227T040020Z-gpu39-d1673f598227475ea8882b5526685771.json) | passed | 0.000000 |
+| DINO54e-score | [20261227T040215Z … 2d239a3f](../runs/20261227T040215Z-gpu39-3911c36d564e4136af6d84262d239a3f.json) | passed | 0.000000 |
+
+共 16 条登记，其中 0 条未通过。累计 0.07314 GPU·h。

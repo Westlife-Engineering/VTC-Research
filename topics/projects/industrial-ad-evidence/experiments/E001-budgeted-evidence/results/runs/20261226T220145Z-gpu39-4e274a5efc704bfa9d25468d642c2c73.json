@@ -1,0 +1,648 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T22:01:44.978857+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/artifacts.json",
+    "wall_s": 2.241941012442112
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73",
+  "command": "./run --cpu --kind score-only --tag U22-sequence --parent 20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365 --parent 20261226T210821Z-gpu39-519a00ecece04929b6957811d4b82c74 --parent 20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- decision/sequence.py",
+  "config_hash": "48be46157c5947b48d7d64c1ed6e845fd5446ebf0a7abbab59ac8244e0476694",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:e75dac71bce09e320945a26dd57825acc77ea292ea7038176442345c1fdb5a97",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "67899d562690274758f9914329a495b737ebb780bf7df10199766ac6733ecf85",
+      "size_bytes": 2243,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "871856a7e46f03d8fccca0832d5450b8dc2b9af485f91ffe9cc6f78f33f2838a",
+      "size_bytes": 2951,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9e6974d3b80a8ed4ad73286dcd17249b4e6225d78383e41bf0bd974548e6f8b3",
+      "size_bytes": 771,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.full16_23",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.full16_23",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 23.0
+    },
+    {
+      "arm": "3B.full16_23",
+      "name": "m14",
+      "source": "macro.csv#3B.full16_23",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4493258341308312
+    },
+    {
+      "arm": "3B.clip16_50",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.clip16_50",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 17.563241106719367
+    },
+    {
+      "arm": "3B.clip16_50",
+      "name": "m14",
+      "source": "macro.csv#3B.clip16_50",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.44558679024165787
+    },
+    {
+      "arm": "3B.clip16_100",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.clip16_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 18.766798418972332
+    },
+    {
+      "arm": "3B.clip16_100",
+      "name": "m14",
+      "source": "macro.csv#3B.clip16_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.44195623214188334
+    },
+    {
+      "arm": "3B.tri",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.tri",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 14.91304347826087
+    },
+    {
+      "arm": "3B.tri",
+      "name": "m14",
+      "source": "macro.csv#3B.tri",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.48119064620231705
+    },
+    {
+      "arm": "3B.quad",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.quad",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.567193675889328
+    },
+    {
+      "arm": "3B.quad",
+      "name": "m14",
+      "source": "macro.csv#3B.quad",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.48689978601863154
+    },
+    {
+      "arm": "3B.three_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.three_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 16.624505928853754
+    },
+    {
+      "arm": "3B.three_wide",
+      "name": "m14",
+      "source": "macro.csv#3B.three_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4660267296810687
+    },
+    {
+      "arm": "3B.four_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.four_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 14.857707509881424
+    },
+    {
+      "arm": "3B.four_wide",
+      "name": "m14",
+      "source": "macro.csv#3B.four_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.47513727649431603
+    },
+    {
+      "arm": "3B.jump",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.jump",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 13.308300395256918
+    },
+    {
+      "arm": "3B.jump",
+      "name": "m14",
+      "source": "macro.csv#3B.jump",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4814990317228793
+    },
+    {
+      "arm": "3B.full12_20",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.full12_20",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 20.0
+    },
+    {
+      "arm": "3B.full12_20",
+      "name": "m14",
+      "source": "macro.csv#3B.full12_20",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.567296696845273
+    },
+    {
+      "arm": "3B.clip12_100",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.clip12_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 15.193675889328063
+    },
+    {
+      "arm": "3B.clip12_100",
+      "name": "m14",
+      "source": "macro.csv#3B.clip12_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.5670890345940018
+    },
+    {
+      "arm": "3B.tri12",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.tri12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.735177865612648
+    },
+    {
+      "arm": "3B.tri12",
+      "name": "m14",
+      "source": "macro.csv#3B.tri12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4806999749092132
+    },
+    {
+      "arm": "3B.tri12_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.tri12_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 13.375494071146244
+    },
+    {
+      "arm": "3B.tri12_wide",
+      "name": "m14",
+      "source": "macro.csv#3B.tri12_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.5256921617601428
+    },
+    {
+      "arm": "3B.tri12_short",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.tri12_short",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 10.869565217391305
+    },
+    {
+      "arm": "3B.tri12_short",
+      "name": "m14",
+      "source": "macro.csv#3B.tri12_short",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.42462434633866214
+    },
+    {
+      "arm": "3B.only8",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.only8",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 8.0
+    },
+    {
+      "arm": "3B.only8",
+      "name": "m14",
+      "source": "macro.csv#3B.only8",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.39765665374617926
+    },
+    {
+      "arm": "3B.only12",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.only12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.0
+    },
+    {
+      "arm": "3B.only12",
+      "name": "m14",
+      "source": "macro.csv#3B.only12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4092184850500353
+    },
+    {
+      "arm": "3B.only16",
+      "name": "blocks_mean",
+      "source": "macro.csv#3B.only16",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 16.0
+    },
+    {
+      "arm": "3B.only16",
+      "name": "m14",
+      "source": "macro.csv#3B.only16",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.44579340103579446
+    },
+    {
+      "arm": "7B.full16_23",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.full16_23",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 23.0
+    },
+    {
+      "arm": "7B.full16_23",
+      "name": "m14",
+      "source": "macro.csv#7B.full16_23",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6676432220934267
+    },
+    {
+      "arm": "7B.clip16_50",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.clip16_50",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 17.286561264822133
+    },
+    {
+      "arm": "7B.clip16_50",
+      "name": "m14",
+      "source": "macro.csv#7B.clip16_50",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6628416690066355
+    },
+    {
+      "arm": "7B.clip16_100",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.clip16_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 18.50395256916996
+    },
+    {
+      "arm": "7B.clip16_100",
+      "name": "m14",
+      "source": "macro.csv#7B.clip16_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.667676696524525
+    },
+    {
+      "arm": "7B.tri",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.tri",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 14.515810276679842
+    },
+    {
+      "arm": "7B.tri",
+      "name": "m14",
+      "source": "macro.csv#7B.tri",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6689408043273385
+    },
+    {
+      "arm": "7B.quad",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.quad",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.189723320158103
+    },
+    {
+      "arm": "7B.quad",
+      "name": "m14",
+      "source": "macro.csv#7B.quad",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6625257106340561
+    },
+    {
+      "arm": "7B.three_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.three_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 16.391304347826086
+    },
+    {
+      "arm": "7B.three_wide",
+      "name": "m14",
+      "source": "macro.csv#7B.three_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6696697362482394
+    },
+    {
+      "arm": "7B.four_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.four_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 14.399209486166008
+    },
+    {
+      "arm": "7B.four_wide",
+      "name": "m14",
+      "source": "macro.csv#7B.four_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6717517490816171
+    },
+    {
+      "arm": "7B.jump",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.jump",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.8300395256917
+    },
+    {
+      "arm": "7B.jump",
+      "name": "m14",
+      "source": "macro.csv#7B.jump",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6598175293464115
+    },
+    {
+      "arm": "7B.full12_20",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.full12_20",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 20.0
+    },
+    {
+      "arm": "7B.full12_20",
+      "name": "m14",
+      "source": "macro.csv#7B.full12_20",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6696234596311218
+    },
+    {
+      "arm": "7B.clip12_100",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.clip12_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 15.209486166007904
+    },
+    {
+      "arm": "7B.clip12_100",
+      "name": "m14",
+      "source": "macro.csv#7B.clip12_100",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6840791828557223
+    },
+    {
+      "arm": "7B.tri12",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.tri12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.82213438735178
+    },
+    {
+      "arm": "7B.tri12",
+      "name": "m14",
+      "source": "macro.csv#7B.tri12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6837434584538075
+    },
+    {
+      "arm": "7B.tri12_wide",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.tri12_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 13.557312252964428
+    },
+    {
+      "arm": "7B.tri12_wide",
+      "name": "m14",
+      "source": "macro.csv#7B.tri12_wide",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6832544149796133
+    },
+    {
+      "arm": "7B.tri12_short",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.tri12_short",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 10.877470355731225
+    },
+    {
+      "arm": "7B.tri12_short",
+      "name": "m14",
+      "source": "macro.csv#7B.tri12_short",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6256009825271865
+    },
+    {
+      "arm": "7B.only8",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.only8",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 8.0
+    },
+    {
+      "arm": "7B.only8",
+      "name": "m14",
+      "source": "macro.csv#7B.only8",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.4672654679104234
+    },
+    {
+      "arm": "7B.only12",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.only12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 12.0
+    },
+    {
+      "arm": "7B.only12",
+      "name": "m14",
+      "source": "macro.csv#7B.only12",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.5739325372375758
+    },
+    {
+      "arm": "7B.only16",
+      "name": "blocks_mean",
+      "source": "macro.csv#7B.only16",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "blocks",
+      "value": 16.0
+    },
+    {
+      "arm": "7B.only16",
+      "name": "m14",
+      "source": "macro.csv#7B.only16",
+      "split": "six-dev",
+      "task": "U22",
+      "unit": "fraction",
+      "value": 0.6197510809339914
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365",
+    "20261226T210821Z-gpu39-519a00ecece04929b6957811d4b82c74",
+    "20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a"
+  ],
+  "run_id": "20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T220145Z-gpu39-4e274a5efc704bfa9d25468d642c2c73/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "U22-sequence",
+  "working_tree_hash": "e75dac71bce09e320945a26dd57825acc77ea292ea7038176442345c1fdb5a97"
+}

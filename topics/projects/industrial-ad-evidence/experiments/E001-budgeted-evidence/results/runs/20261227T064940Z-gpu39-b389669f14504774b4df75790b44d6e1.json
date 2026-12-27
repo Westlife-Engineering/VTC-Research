@@ -1,0 +1,206 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T06:49:40.859150+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/artifacts.json",
+    "wall_s": 8.849012982100248
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1",
+  "command": "./run --cpu --kind score-only --tag MF02-joined7 --parent 20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99 --parent 20261227T063839Z-gpu39-e1d7838f8b3c4cd9baca2523f43efac6 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- multitask/exchange_score.py 2",
+  "config_hash": "13476eff66b2d4bf71691e7fcdb09322977fa3942e883d6293885a93eb4d451f",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:68358de83440bda7852bd0294968cde7ba38e54dfd7ff58bc31273e731412bc1",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "ad88770715f6383e4afbd6a858a9ca08f3a482e54d9a34b06a53454071e8c368",
+      "size_bytes": 1177,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ae3c5945d46052eb50aa82cf2b4cff5c8243a471c4de389ab155b18413d29fb1",
+      "size_bytes": 301,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e85f3a6d0bd52f2fb35772d87d6ba28c40d38d05f41128c26159c9c83c37ef5c",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.swaps.ad.bad",
+      "unit": "logit",
+      "value": 0.8656412760416666
+    },
+    {
+      "arm": "7B.mean",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.swaps.ad.bad",
+      "unit": "logit",
+      "value": 0.5428059895833334
+    },
+    {
+      "arm": "7B.mean-full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean-full",
+      "split": "mmad",
+      "task": "mmad.swaps.ad.bad",
+      "unit": "logit",
+      "value": -0.3228352864583333
+    },
+    {
+      "arm": "7B.full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.swaps.class",
+      "unit": "logit",
+      "value": 0.36328125
+    },
+    {
+      "arm": "7B.mean",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.swaps.class",
+      "unit": "logit",
+      "value": 0.2713216145833333
+    },
+    {
+      "arm": "7B.mean-full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean-full",
+      "split": "mmad",
+      "task": "mmad.swaps.class",
+      "unit": "logit",
+      "value": -0.09195963541666667
+    },
+    {
+      "arm": "7B.full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.swaps.loc",
+      "unit": "logit",
+      "value": 0.6239420572916666
+    },
+    {
+      "arm": "7B.mean",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.swaps.loc",
+      "unit": "logit",
+      "value": 0.337890625
+    },
+    {
+      "arm": "7B.mean-full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean-full",
+      "split": "mmad",
+      "task": "mmad.swaps.loc",
+      "unit": "logit",
+      "value": -0.2860514322916667
+    },
+    {
+      "arm": "7B.full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.swaps.describe",
+      "unit": "logit",
+      "value": 0.725830078125
+    },
+    {
+      "arm": "7B.mean",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.swaps.describe",
+      "unit": "logit",
+      "value": 0.422607421875
+    },
+    {
+      "arm": "7B.mean-full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean-full",
+      "split": "mmad",
+      "task": "mmad.swaps.describe",
+      "unit": "logit",
+      "value": -0.30322265625
+    },
+    {
+      "arm": "7B.full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.swaps.reason",
+      "unit": "logit",
+      "value": 0.27392578125
+    },
+    {
+      "arm": "7B.mean",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.swaps.reason",
+      "unit": "logit",
+      "value": 0.19669596354166666
+    },
+    {
+      "arm": "7B.mean-full",
+      "name": "avg_effect",
+      "source": "effects.csv#7B.mean-full",
+      "split": "mmad",
+      "task": "mmad.swaps.reason",
+      "unit": "logit",
+      "value": -0.07722981770833333
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99",
+    "20261227T063839Z-gpu39-e1d7838f8b3c4cd9baca2523f43efac6"
+  ],
+  "run_id": "20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T064940Z-gpu39-b389669f14504774b4df75790b44d6e1/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MF02-joined7",
+  "working_tree_hash": "68358de83440bda7852bd0294968cde7ba38e54dfd7ff58bc31273e731412bc1"
+}

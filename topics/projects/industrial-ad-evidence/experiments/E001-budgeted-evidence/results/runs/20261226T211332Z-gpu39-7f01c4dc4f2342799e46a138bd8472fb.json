@@ -1,0 +1,409 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T21:13:31.997924+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/artifacts.json",
+    "wall_s": 8.543266024440527
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb",
+  "command": "./run --cpu --kind score-only --tag M03-score --parent 20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365 --parent 20261226T210612Z-gpu39-6045b841863847e5a8b450684a12d144 --parent 20261226T210612Z-gpu39-602ebc7e75104b7e96582c214aeb672e --parent 20261226T210803Z-gpu39-c23e7c91f1c94a49913e72f319f3fa12 --parent 20261226T210748Z-gpu39-ca1e0b0ad8ca4a3fb2444dc6814e6b8d --parent 20261226T211035Z-gpu39-e951380243c3448e869ea4dbdd99c9dd --parent 20261226T211011Z-gpu39-2d5fb7d6fd38485cb5522e255d6c5d53 --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- contrast/lm_score.py",
+  "config_hash": "c9a91a19ebe86eabfbea841f57dabb9fb921bba47c68ba14e3a94eb796fb7faa",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:3e8220ea9e03b4c0b116922a4abffbf3537806f1bef229267aeb098e2d754dda",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "ef6bf36a6c7515c16aa824df92f0dd1c679734b15d370b9407142ade5e4835d9",
+      "size_bytes": 2361,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9db68cf766c246cc57d33a22a3eceffb27a705c310a9021d9438693e1245fa30",
+      "size_bytes": 756,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "2d580e9071651607e6c0daf70abbb95a3e5a05b62baa59eb4d7d177fae7e4ee4",
+      "size_bytes": 1641,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.b16",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.b16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8889940002752116
+    },
+    {
+      "arm": "3B.b20",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.b20",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8933518966758918
+    },
+    {
+      "arm": "7B.b16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.b16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.9093517498887206
+    },
+    {
+      "arm": "7B.b20",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.b20",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.9175524376447896
+    },
+    {
+      "arm": "3B.full",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.full",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6194299800878337
+    },
+    {
+      "arm": "3B.uniform",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.uniform",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6010729137824536
+    },
+    {
+      "arm": "3B.3B.hot@16",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.hot@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6928486673826543
+    },
+    {
+      "arm": "3B.3B.hot@49",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.hot@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6663782207931415
+    },
+    {
+      "arm": "3B.3B.mirror@16",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.mirror@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5477309395873298
+    },
+    {
+      "arm": "3B.3B.mirror@49",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.mirror@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5779312048449033
+    },
+    {
+      "arm": "3B.3B.replace",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.replace",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.593649824338749
+    },
+    {
+      "arm": "3B.3B.residual",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.residual",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6730677958624449
+    },
+    {
+      "arm": "3B.3B.difference",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.difference",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6853743031166148
+    },
+    {
+      "arm": "3B.3B.sum16",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.sum16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8727766689570872
+    },
+    {
+      "arm": "3B.3B.sum20",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.3B.sum20",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8803470937825275
+    },
+    {
+      "arm": "3B.direct_pair",
+      "name": "macro_auc",
+      "source": "macro.csv#3B.direct_pair",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8977694767695841
+    },
+    {
+      "arm": "7B.full",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.full",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6967376995362736
+    },
+    {
+      "arm": "7B.uniform",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.uniform",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6134477993049685
+    },
+    {
+      "arm": "7B.3B.hot@16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.hot@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6941712515059845
+    },
+    {
+      "arm": "7B.3B.hot@49",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.hot@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6699501940581546
+    },
+    {
+      "arm": "7B.3B.mirror@16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.mirror@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5825066281063899
+    },
+    {
+      "arm": "7B.3B.mirror@49",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.mirror@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5909641204030253
+    },
+    {
+      "arm": "7B.3B.replace",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.replace",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5660346411726631
+    },
+    {
+      "arm": "7B.3B.residual",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.residual",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6794006129030988
+    },
+    {
+      "arm": "7B.3B.difference",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.difference",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6517780851321979
+    },
+    {
+      "arm": "7B.3B.sum16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.sum16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8541099836712793
+    },
+    {
+      "arm": "7B.3B.sum20",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.3B.sum20",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8653632692119597
+    },
+    {
+      "arm": "7B.7B.hot@16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.hot@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.7124691472454957
+    },
+    {
+      "arm": "7B.7B.hot@49",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.hot@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.7146997130745097
+    },
+    {
+      "arm": "7B.7B.mirror@16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.mirror@16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5534390144027009
+    },
+    {
+      "arm": "7B.7B.mirror@49",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.mirror@49",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5943061449818076
+    },
+    {
+      "arm": "7B.7B.replace",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.replace",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.5812122260265319
+    },
+    {
+      "arm": "7B.7B.residual",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.residual",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.7101923763148522
+    },
+    {
+      "arm": "7B.7B.difference",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.difference",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.6968383851450274
+    },
+    {
+      "arm": "7B.7B.sum16",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.sum16",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.865604170683684
+    },
+    {
+      "arm": "7B.7B.sum20",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.7B.sum20",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.8767619896537084
+    },
+    {
+      "arm": "7B.direct_pair",
+      "name": "macro_auc",
+      "source": "macro.csv#7B.direct_pair",
+      "split": "six-dev",
+      "task": "M03",
+      "unit": "fraction",
+      "value": 0.9200944143211983
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T210500Z-gpu39-7cc7104c9abb43e482cf48586c56e365",
+    "20261226T210612Z-gpu39-6045b841863847e5a8b450684a12d144",
+    "20261226T210612Z-gpu39-602ebc7e75104b7e96582c214aeb672e",
+    "20261226T210803Z-gpu39-c23e7c91f1c94a49913e72f319f3fa12",
+    "20261226T210748Z-gpu39-ca1e0b0ad8ca4a3fb2444dc6814e6b8d",
+    "20261226T211035Z-gpu39-e951380243c3448e869ea4dbdd99c9dd",
+    "20261226T211011Z-gpu39-2d5fb7d6fd38485cb5522e255d6c5d53"
+  ],
+  "run_id": "20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T211332Z-gpu39-7f01c4dc4f2342799e46a138bd8472fb/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "M03-score",
+  "working_tree_hash": "3e8220ea9e03b4c0b116922a4abffbf3537806f1bef229267aeb098e2d754dda"
+}

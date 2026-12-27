@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Single GPU by default. Two locked cards are allowed for sharded quality only.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+unset PYTHONPATH
+exec "$HOME/vtc-envs/fad-e002-gpu39/bin/python" -B -u dispatch.py "$@"

@@ -1,0 +1,612 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:23:13.160483+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/artifacts.json",
+    "wall_s": 8.722080934792757
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946",
+  "command": "./run --cpu --kind score-only --tag MR02-score7 --parent 20261227T071724Z-gpu39-8db4a5600a8945c58e7fbc02b142dc29 --parent 20261227T071108Z-gpu39-55230be228784fbc873e1f7944a29744 --parent 20261227T071740Z-gpu39-ce19ee80a09e46238967e619e6aed695 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- responsefield/score.py 3",
+  "config_hash": "5260473ccbc757ccae4c68e7291d7ffcbf25e32e7013c794bb2d4e69a9f7e1b2",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:187b13f886bbc6d82b5262a11140a30c14ccf5afd78c763580682d5ca2d0c98e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "c7206f80b289db6d6364336646b1e1248baa179fd35fe019669ad36f59d70257",
+      "size_bytes": 1434,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "92fb5b56daa32ad8019a4c0025a8771d4c4501b6d70ad2bed80627072f20f9c2",
+      "size_bytes": 285,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7b6cedb4491b3651e9a00c584db1fe448adc6a234bbe2c6738fe5a7f47935532",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.ad.bad",
+      "name": "relative",
+      "source": "outcome.csv#7B.ad.bad",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.734796290958795
+    },
+    {
+      "arm": "7B.class",
+      "name": "relative",
+      "source": "outcome.csv#7B.class",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.9599520911694185
+    },
+    {
+      "arm": "7B.loc",
+      "name": "relative",
+      "source": "outcome.csv#7B.loc",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.9604719432029756
+    },
+    {
+      "arm": "7B.describe",
+      "name": "relative",
+      "source": "outcome.csv#7B.describe",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.949877463449233
+    },
+    {
+      "arm": "7B.reason",
+      "name": "relative",
+      "source": "outcome.csv#7B.reason",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.7320399955637549
+    },
+    {
+      "arm": "7B.own",
+      "name": "relative",
+      "source": "outcome.csv#7B.own",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.9807520613327253
+    },
+    {
+      "arm": "7B.shared",
+      "name": "relative",
+      "source": "outcome.csv#7B.shared",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.9757056688735569
+    },
+    {
+      "arm": "7B.loo",
+      "name": "relative",
+      "source": "outcome.csv#7B.loo",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.9701127611078705
+    },
+    {
+      "arm": "7B.transfer",
+      "name": "relative",
+      "source": "outcome.csv#7B.transfer",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.8584495912013163
+    },
+    {
+      "arm": "7B.b16",
+      "name": "relative",
+      "source": "outcome.csv#7B.b16",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.930655697319834
+    },
+    {
+      "arm": "7B.oracle_box",
+      "name": "relative",
+      "source": "outcome.csv#7B.oracle_box",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.6879222570934939
+    },
+    {
+      "arm": "7B.random",
+      "name": "relative",
+      "source": "outcome.csv#7B.random",
+      "split": "mmad",
+      "task": "mmad.reapply.add",
+      "unit": "relative",
+      "value": 0.17918341027514206
+    },
+    {
+      "arm": "7B.ad.bad",
+      "name": "relative",
+      "source": "outcome.csv#7B.ad.bad",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.5818145355077914
+    },
+    {
+      "arm": "7B.class",
+      "name": "relative",
+      "source": "outcome.csv#7B.class",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.689119323544586
+    },
+    {
+      "arm": "7B.loc",
+      "name": "relative",
+      "source": "outcome.csv#7B.loc",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.6610528753968001
+    },
+    {
+      "arm": "7B.describe",
+      "name": "relative",
+      "source": "outcome.csv#7B.describe",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.6010883195562184
+    },
+    {
+      "arm": "7B.reason",
+      "name": "relative",
+      "source": "outcome.csv#7B.reason",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.5910398643739088
+    },
+    {
+      "arm": "7B.own",
+      "name": "relative",
+      "source": "outcome.csv#7B.own",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.7750892401752383
+    },
+    {
+      "arm": "7B.shared",
+      "name": "relative",
+      "source": "outcome.csv#7B.shared",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.7273956787177027
+    },
+    {
+      "arm": "7B.loo",
+      "name": "relative",
+      "source": "outcome.csv#7B.loo",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.7125180631405933
+    },
+    {
+      "arm": "7B.transfer",
+      "name": "relative",
+      "source": "outcome.csv#7B.transfer",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.4304271783485063
+    },
+    {
+      "arm": "7B.b16",
+      "name": "relative",
+      "source": "outcome.csv#7B.b16",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.5870444628888135
+    },
+    {
+      "arm": "7B.oracle_box",
+      "name": "relative",
+      "source": "outcome.csv#7B.oracle_box",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.40521844418002906
+    },
+    {
+      "arm": "7B.random",
+      "name": "relative",
+      "source": "outcome.csv#7B.random",
+      "split": "mmad",
+      "task": "mmad.reapply.drop",
+      "unit": "relative",
+      "value": 0.06694787968091753
+    },
+    {
+      "arm": "7B.ad.bad",
+      "name": "relative",
+      "source": "outcome.csv#7B.ad.bad",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.7213931707342607
+    },
+    {
+      "arm": "7B.class",
+      "name": "relative",
+      "source": "outcome.csv#7B.class",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.8829536297874888
+    },
+    {
+      "arm": "7B.loc",
+      "name": "relative",
+      "source": "outcome.csv#7B.loc",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.8758057461152593
+    },
+    {
+      "arm": "7B.describe",
+      "name": "relative",
+      "source": "outcome.csv#7B.describe",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.8419225741083589
+    },
+    {
+      "arm": "7B.reason",
+      "name": "relative",
+      "source": "outcome.csv#7B.reason",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.7241691364272981
+    },
+    {
+      "arm": "7B.own",
+      "name": "relative",
+      "source": "outcome.csv#7B.own",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.931208755760821
+    },
+    {
+      "arm": "7B.shared",
+      "name": "relative",
+      "source": "outcome.csv#7B.shared",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.9073651648101068
+    },
+    {
+      "arm": "7B.loo",
+      "name": "relative",
+      "source": "outcome.csv#7B.loo",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.8964980817165521
+    },
+    {
+      "arm": "7B.transfer",
+      "name": "relative",
+      "source": "outcome.csv#7B.transfer",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.7254028853260068
+    },
+    {
+      "arm": "7B.b16",
+      "name": "relative",
+      "source": "outcome.csv#7B.b16",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.8304304580946589
+    },
+    {
+      "arm": "7B.oracle_box",
+      "name": "relative",
+      "source": "outcome.csv#7B.oracle_box",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.6198417199414128
+    },
+    {
+      "arm": "7B.random",
+      "name": "relative",
+      "source": "outcome.csv#7B.random",
+      "split": "mmad",
+      "task": "mmad.reapply.average",
+      "unit": "relative",
+      "value": 0.13637949231165347
+    },
+    {
+      "arm": "7B.ad.bad",
+      "name": "relative",
+      "source": "outcome.csv#7B.ad.bad",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.6670218498160889
+    },
+    {
+      "arm": "7B.class",
+      "name": "relative",
+      "source": "outcome.csv#7B.class",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8766561900178594
+    },
+    {
+      "arm": "7B.loc",
+      "name": "relative",
+      "source": "outcome.csv#7B.loc",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8871626646129949
+    },
+    {
+      "arm": "7B.describe",
+      "name": "relative",
+      "source": "outcome.csv#7B.describe",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8841817761273084
+    },
+    {
+      "arm": "7B.reason",
+      "name": "relative",
+      "source": "outcome.csv#7B.reason",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.6837609871496111
+    },
+    {
+      "arm": "7B.own",
+      "name": "relative",
+      "source": "outcome.csv#7B.own",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8705619145734906
+    },
+    {
+      "arm": "7B.shared",
+      "name": "relative",
+      "source": "outcome.csv#7B.shared",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8769449058263014
+    },
+    {
+      "arm": "7B.loo",
+      "name": "relative",
+      "source": "outcome.csv#7B.loo",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8444844157259003
+    },
+    {
+      "arm": "7B.transfer",
+      "name": "relative",
+      "source": "outcome.csv#7B.transfer",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8444369780010005
+    },
+    {
+      "arm": "7B.b16",
+      "name": "relative",
+      "source": "outcome.csv#7B.b16",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.8831059212422534
+    },
+    {
+      "arm": "7B.oracle_box",
+      "name": "relative",
+      "source": "outcome.csv#7B.oracle_box",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.683376577999561
+    },
+    {
+      "arm": "7B.random",
+      "name": "relative",
+      "source": "outcome.csv#7B.random",
+      "split": "mmad",
+      "task": "mmad.reapply.short",
+      "unit": "relative",
+      "value": 0.39838528527575545
+    },
+    {
+      "arm": "7B.ad.bad",
+      "name": "relative",
+      "source": "outcome.csv#7B.ad.bad",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.5740625583834176
+    },
+    {
+      "arm": "7B.class",
+      "name": "relative",
+      "source": "outcome.csv#7B.class",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.7568793378425618
+    },
+    {
+      "arm": "7B.loc",
+      "name": "relative",
+      "source": "outcome.csv#7B.loc",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.750837430317407
+    },
+    {
+      "arm": "7B.describe",
+      "name": "relative",
+      "source": "outcome.csv#7B.describe",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.6902798057909255
+    },
+    {
+      "arm": "7B.reason",
+      "name": "relative",
+      "source": "outcome.csv#7B.reason",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.5746064803978221
+    },
+    {
+      "arm": "7B.own",
+      "name": "relative",
+      "source": "outcome.csv#7B.own",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.8128515602507975
+    },
+    {
+      "arm": "7B.shared",
+      "name": "relative",
+      "source": "outcome.csv#7B.shared",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.7759993262820699
+    },
+    {
+      "arm": "7B.loo",
+      "name": "relative",
+      "source": "outcome.csv#7B.loo",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.7598051587270875
+    },
+    {
+      "arm": "7B.transfer",
+      "name": "relative",
+      "source": "outcome.csv#7B.transfer",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.5713062053206153
+    },
+    {
+      "arm": "7B.b16",
+      "name": "relative",
+      "source": "outcome.csv#7B.b16",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.6918430673248767
+    },
+    {
+      "arm": "7B.oracle_box",
+      "name": "relative",
+      "source": "outcome.csv#7B.oracle_box",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.498179204303577
+    },
+    {
+      "arm": "7B.random",
+      "name": "relative",
+      "source": "outcome.csv#7B.random",
+      "split": "mmad",
+      "task": "mmad.reapply.pred",
+      "unit": "relative",
+      "value": 0.12258096101428728
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T071724Z-gpu39-8db4a5600a8945c58e7fbc02b142dc29",
+    "20261227T071108Z-gpu39-55230be228784fbc873e1f7944a29744",
+    "20261227T071740Z-gpu39-ce19ee80a09e46238967e619e6aed695"
+  ],
+  "run_id": "20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T072313Z-gpu39-b8d624a5ccc3472db1c2cc964a9f8946/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MR02-score7",
+  "working_tree_hash": "187b13f886bbc6d82b5262a11140a30c14ccf5afd78c763580682d5ca2d0c98e"
+}

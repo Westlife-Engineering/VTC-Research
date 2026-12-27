@@ -1,0 +1,3404 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T23:10:39.975995+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/artifacts.json",
+    "wall_s": 19.361044336110353
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e",
+  "command": "./run --tag V05-score --cpu --kind score-only --split A2-four-products-public-dev-regular+paired --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056+Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 --dataset MVTec-AD-2@P0-13d63d8f+P2b-ea3732f7 --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/../runs/20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1/a2.jsonl --parent 20261226T205829Z-gpu39-d1da64b871294626b707f5c1f4e2d275 --parent 20261226T230854Z-gpu39-b958212828034676891c503bf2870f5c --parent 20261226T230758Z-gpu39-4f1d8fe464334d8b906759ae35a77041 --parent 20261226T230758Z-gpu39-5a3f1b9560444ae687d3c8142fa97d53 --parent 20261226T230928Z-gpu39-4f33bfe7a1644276a3dbd2c97706492a -- vfive/score.py",
+  "config_hash": "3cbceb4a2b583adf4c4558e4a493784e564df23300c70188bc73765ad206dad8",
+  "dataset_revision": "MVTec-AD-2@P0-13d63d8f+P2b-ea3732f7",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:43ffbcf18248c0e73ad4a82f65bb440e5e00a3ca814e97bfe4c734ed276741d4",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "59269ce34c50ff41989595722eab52b00d64f7645ecf6e05e535e81d5148de0f",
+      "size_bytes": 2090,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7b00c95b551a4bb941fca9f9d77d858e7fe70eb3b402b71ceeb6f72a8ca40733",
+      "size_bytes": 808,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "d6b08fe62068de121a590151bb9c3ae73a72bcfb46f71d60848714c5de0733e3",
+      "size_bytes": 353,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "dino-336-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6111904761904762
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4613568722943722
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4666666666666667
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.41666666666666663
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6974567099567099
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6461241883116883
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.55
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.47619047619047616
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7779545454545455
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7386566558441559
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5166666666666666
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.44494047619047616
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5874458874458873
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45327380952380947
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4666666666666667
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.41666666666666663
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6974567099567099
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6383116883116883
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.55
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.47619047619047616
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7779545454545455
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7386566558441559
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5166666666666666
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.44494047619047616
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6067748917748917
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5155167748917749
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.42410714285714285
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6986147186147186
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6198457792207792
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5666666666666667
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5252976190476191
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.736417748917749
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6428774350649351
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5666666666666667
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5431547619047619
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6082900432900433
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5171401515151515
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.42410714285714285
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6968290043290043
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6228219696969697
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5666666666666667
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5252976190476191
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7379329004329005
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6445008116883117
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5666666666666667
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5431547619047619
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6452380952380953
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5511904761904762
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.1636904761904762
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05844155844155844
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6452380952380953
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5511904761904762
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.1636904761904762
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05844155844155844
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5792965367965368
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4324201839826839
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3666666666666667
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.14583333333333331
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.12094155844155843
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5769155844155844
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4294439935064934
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3666666666666667
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.14583333333333331
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.12094155844155843
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5182251082251081
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4670183982683983
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.17113095238095238
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.045454545454545456
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6712121212121213
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5685470779220779
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5666666666666667
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5044642857142857
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.08571428571428572
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8088419913419913
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7837188852813852
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.65
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5967261904761905
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5856601731601732
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5108157467532467
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6166666666666667
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5267857142857143
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6823160173160174
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6175324675324675
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6488095238095238
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7870454545454546
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7234713203463203
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.75
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7053571428571428
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5898268398268398
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5186282467532467
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6166666666666667
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5267857142857143
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.03571428571428571
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6823160173160174
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6175324675324675
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6488095238095238
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7870454545454546
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7234713203463203
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.75
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7053571428571428
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8034199134199136
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7600311147186147
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5282738095238095
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8500108225108224
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7406047077922079
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6833333333333333
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6473214285714286
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8491450216450216
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.739251893939394
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6833333333333333
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6473214285714286
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7941341991341991
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7488704004329005
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5074404761904762
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8102056277056277
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7656114718614719
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6000000000000001
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5907738095238095
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.8143722943722943
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7734239718614719
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6000000000000001
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5907738095238095
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.022727272727272728
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5236471861471861
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.534185606060606
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3833333333333333
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.13690476190476192
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05844155844155844
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6411363636363636
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45610119047619047
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6000000000000001
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5446428571428572
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07272727272727272
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7640692640692642
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6137987012987013
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7166666666666667
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6502976190476191
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5648484848484848
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5360457251082251
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5833333333333333
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5133928571428572
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.045454545454545456
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6416450216450217
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4166328463203463
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.75
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6711309523809523
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.09545454545454546
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7088203463203463
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5421672077922078
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7666666666666666
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6919642857142857
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "regular",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6169408369408369
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5391910173160173
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.43166666666666664
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.24523809523809526
+    },
+    {
+      "arm": "dino-336-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.09166666666666667
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6973304473304474
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.617978896103896
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.51
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.35773809523809524
+    },
+    {
+      "arm": "dino-336-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.14047619047619048
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.768023088023088
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7379329004329004
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5477777777777777
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.43660714285714286
+    },
+    {
+      "arm": "dino-336-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07938311688311687
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5955050505050505
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5060944264069264
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.43166666666666664
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.24523809523809526
+    },
+    {
+      "arm": "dino-336-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.06785714285714285
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6888888888888889
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.631053841991342
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.51
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.35773809523809524
+    },
+    {
+      "arm": "dino-336-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.15297619047619046
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7637012987012988
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7359916125541125
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5477777777777777
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.43660714285714286
+    },
+    {
+      "arm": "dino-336-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-336-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.06883116883116883
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5845598845598845
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4858495670995671
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4355555555555556
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3782738095238095
+    },
+    {
+      "arm": "dino-392-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.1005952380952381
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6943686868686869
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6445684523809524
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5211111111111112
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4845238095238096
+    },
+    {
+      "arm": "dino-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07932900432900433
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7068326118326119
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.63808170995671
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5988888888888888
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.555952380952381
+    },
+    {
+      "arm": "dino-392-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.12840909090909092
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.585566378066378
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.48612012987012987
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4355555555555556
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3782738095238095
+    },
+    {
+      "arm": "dino-392-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.10892857142857143
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6946212121212121
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.644243777056277
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5211111111111112
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4845238095238096
+    },
+    {
+      "arm": "dino-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07932900432900433
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7068326118326119
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.63808170995671
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5988888888888888
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.555952380952381
+    },
+    {
+      "arm": "dino-392-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-392-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.14090909090909093
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7252597402597403
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.608292748917749
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.44000000000000006
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.17291666666666666
+    },
+    {
+      "arm": "qwen20-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07094155844155844
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7241774891774893
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6070481601731602
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.44000000000000006
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.17291666666666666
+    },
+    {
+      "arm": "qwen20-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07808441558441558
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6567135642135642
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5153882575757575
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.42388888888888887
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.1869047619047619
+    },
+    {
+      "arm": "qwen23-392-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-392-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0663961038961039
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.655021645021645
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5135010822510822
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.42388888888888887
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.1869047619047619
+    },
+    {
+      "arm": "qwen23-392-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-392-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.0788961038961039
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5753210678210678
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5489853896103896
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3516666666666667
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.15416666666666667
+    },
+    {
+      "arm": "dino-672-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.10882034632034632
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6539862914862914
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.538670183982684
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5477777777777778
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4050595238095238
+    },
+    {
+      "arm": "dino-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.12976190476190477
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7227525252525253
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6755681818181819
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6466666666666666
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.587202380952381
+    },
+    {
+      "arm": "dino-672-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.21325757575757576
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6097727272727272
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5544439935064935
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5650000000000001
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3199404761904762
+    },
+    {
+      "arm": "dino-672-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.16666666666666669
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6916810966810968
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6013866341991342
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6633333333333333
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6008928571428571
+    },
+    {
+      "arm": "dino-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.20416666666666666
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7387085137085138
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7190882034632035
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7405555555555555
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7080357142857143
+    },
+    {
+      "arm": "dino-672-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.22575757575757577
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6124675324675324
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5581709956709957
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5650000000000001
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.3199404761904762
+    },
+    {
+      "arm": "dino-672-cell-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-cell-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.16666666666666669
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6901226551226551
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6011093073593073
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6633333333333333
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6008928571428571
+    },
+    {
+      "arm": "dino-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.20416666666666666
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "all_auc",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7390800865800865
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7183915043290042
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7405555555555555
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7080357142857143
+    },
+    {
+      "arm": "dino-672-global-6",
+      "name": "fpr",
+      "source": "summary.csv#dino-672-global-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.22575757575757577
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7415295815295816
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7106737012987013
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5016666666666666
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.47172619047619047
+    },
+    {
+      "arm": "qwen20-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.09999999999999999
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7679040404040404
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7088406385281385
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6388888888888888
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.611904761904762
+    },
+    {
+      "arm": "qwen20-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.08214285714285714
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7665945165945166
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7072781385281385
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6388888888888888
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.611904761904762
+    },
+    {
+      "arm": "qwen20-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#qwen20-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.08214285714285714
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7576118326118326
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7556953463203463
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.47944444444444445
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4458333333333333
+    },
+    {
+      "arm": "qwen23-672-local-2",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.033116883116883114
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7905880230880232
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7690611471861472
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6227777777777778
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5898809523809524
+    },
+    {
+      "arm": "qwen23-672-local-area",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.016233766233766232
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "all_auc",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7903102453102453
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "tiny_auc",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7680938852813852
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "all_hit_rate",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6227777777777778
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5898809523809524
+    },
+    {
+      "arm": "qwen23-672-local-6",
+      "name": "fpr",
+      "source": "summary.csv#qwen23-672-local-6",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.016233766233766232
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5288528138528138
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5313785173160173
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.33444444444444443
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.14523809523809522
+    },
+    {
+      "arm": "dino-896-cell-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-cell-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.07012987012987013
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6152128427128427
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5173430735930735
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5344444444444445
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.2747023809523809
+    },
+    {
+      "arm": "dino-896-local-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-local-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.19653679653679654
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7173088023088022
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6026650432900433
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.665
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.4568452380952381
+    },
+    {
+      "arm": "dino-896-global-2",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-global-2",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.05075757575757575
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5442893217893218
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5186079545454545
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5605555555555556
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.2904761904761905
+    },
+    {
+      "arm": "dino-896-cell-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-cell-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.10822510822510822
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6383513708513708
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.45353760822510825
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.6961111111111111
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5416666666666666
+    },
+    {
+      "arm": "dino-896-local-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-local-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.17878787878787877
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "all_auc",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.7195598845598846
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "tiny_auc",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5904085497835498
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "all_hit_rate",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.726111111111111
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "tiny_hit_rate",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.5416666666666667
+    },
+    {
+      "arm": "dino-896-global-area",
+      "name": "fpr",
+      "source": "summary.csv#dino-896-global-area",
+      "split": "shifted",
+      "task": "V05",
+      "unit": "fraction",
+      "value": 0.09935064935064936
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056+Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261226T205829Z-gpu39-d1da64b871294626b707f5c1f4e2d275",
+    "20261226T230854Z-gpu39-b958212828034676891c503bf2870f5c",
+    "20261226T230758Z-gpu39-4f1d8fe464334d8b906759ae35a77041",
+    "20261226T230758Z-gpu39-5a3f1b9560444ae687d3c8142fa97d53",
+    "20261226T230928Z-gpu39-4f33bfe7a1644276a3dbd2c97706492a"
+  ],
+  "run_id": "20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1/a2.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/config.json",
+    "sha256": "872e665cf01aab6a4f2d6260cd09386d465844a3cf711877ecff8aa5e6c3b63d"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T231040Z-gpu39-fa5b66b1eb2d4a5faa19dfd0b926942e/source",
+  "split": "A2-four-products-public-dev-regular+paired",
+  "status": "passed",
+  "tag": "V05-score",
+  "working_tree_hash": "43ffbcf18248c0e73ad4a82f65bb440e5e00a3ca814e97bfe4c734ed276741d4"
+}

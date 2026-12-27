@@ -1,0 +1,395 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T08:05:49.724430+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/artifacts.json",
+    "wall_s": 8.62812827900052
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590",
+  "command": "./run --cpu --kind score-only --tag NH01-score7 --parent 20261227T072657Z-gpu39-c9acf1d2f92247efb559f63a4e1667cc --parent 20261227T075750Z-gpu39-da17618ba6774434b4420563e6384c81 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- reallocateqa/auto_score.py 2",
+  "config_hash": "b7f5408bf5b79ebff36e7f878eb8d61a707f4b2d30f464b5c0e48ff729a3c397",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:1c7a717ed20fcd36a57cdf47466df509aad5c578ad1ed957bd2bb02cd2697415",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "cc661ceeda2ac3eea89453f559f44406e29289efc6a5673b16a437b83cdbf855",
+      "size_bytes": 1299,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "85bf6242f45e8ce10e854ca5a3169328ac05759187b5c3f11ff2ccef4c2fd2cd",
+      "size_bytes": 241,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b2fccee0710943853e9488c6445206ccdb066dcad6b3c43aebda845d57761789",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full",
+      "name": "correct",
+      "source": "read.csv#full",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 284.0
+    },
+    {
+      "arm": "mean2",
+      "name": "correct",
+      "source": "read.csv#mean2",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 283.0
+    },
+    {
+      "arm": "grid",
+      "name": "correct",
+      "source": "read.csv#grid",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 257.0
+    },
+    {
+      "arm": "post",
+      "name": "correct",
+      "source": "read.csv#post",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 272.0
+    },
+    {
+      "arm": "mean",
+      "name": "correct",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 264.0
+    },
+    {
+      "arm": "random",
+      "name": "correct",
+      "source": "read.csv#random",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 259.0
+    },
+    {
+      "arm": "reconstruct.own",
+      "name": "correct",
+      "source": "read.csv#reconstruct.own",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 259.0
+    },
+    {
+      "arm": "reconstruct.switch",
+      "name": "correct",
+      "source": "read.csv#reconstruct.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 262.0
+    },
+    {
+      "arm": "anomaly.own",
+      "name": "correct",
+      "source": "read.csv#anomaly.own",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 291.0
+    },
+    {
+      "arm": "anomaly.switch",
+      "name": "correct",
+      "source": "read.csv#anomaly.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 258.0
+    },
+    {
+      "arm": "weighted.own",
+      "name": "correct",
+      "source": "read.csv#weighted.own",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 270.0
+    },
+    {
+      "arm": "weighted.switch",
+      "name": "correct",
+      "source": "read.csv#weighted.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.all",
+      "unit": "count",
+      "value": 270.0
+    },
+    {
+      "arm": "full",
+      "name": "correct",
+      "source": "read.csv#full",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 166.0
+    },
+    {
+      "arm": "mean2",
+      "name": "correct",
+      "source": "read.csv#mean2",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 159.0
+    },
+    {
+      "arm": "grid",
+      "name": "correct",
+      "source": "read.csv#grid",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 143.0
+    },
+    {
+      "arm": "post",
+      "name": "correct",
+      "source": "read.csv#post",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 149.0
+    },
+    {
+      "arm": "mean",
+      "name": "correct",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 141.0
+    },
+    {
+      "arm": "random",
+      "name": "correct",
+      "source": "read.csv#random",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 136.0
+    },
+    {
+      "arm": "reconstruct.own",
+      "name": "correct",
+      "source": "read.csv#reconstruct.own",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 142.0
+    },
+    {
+      "arm": "reconstruct.switch",
+      "name": "correct",
+      "source": "read.csv#reconstruct.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 143.0
+    },
+    {
+      "arm": "anomaly.own",
+      "name": "correct",
+      "source": "read.csv#anomaly.own",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 168.0
+    },
+    {
+      "arm": "anomaly.switch",
+      "name": "correct",
+      "source": "read.csv#anomaly.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 139.0
+    },
+    {
+      "arm": "weighted.own",
+      "name": "correct",
+      "source": "read.csv#weighted.own",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 155.0
+    },
+    {
+      "arm": "weighted.switch",
+      "name": "correct",
+      "source": "read.csv#weighted.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.abnormal",
+      "unit": "count",
+      "value": 151.0
+    },
+    {
+      "arm": "full",
+      "name": "correct",
+      "source": "read.csv#full",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 118.0
+    },
+    {
+      "arm": "mean2",
+      "name": "correct",
+      "source": "read.csv#mean2",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 124.0
+    },
+    {
+      "arm": "grid",
+      "name": "correct",
+      "source": "read.csv#grid",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 114.0
+    },
+    {
+      "arm": "post",
+      "name": "correct",
+      "source": "read.csv#post",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 123.0
+    },
+    {
+      "arm": "mean",
+      "name": "correct",
+      "source": "read.csv#mean",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 123.0
+    },
+    {
+      "arm": "random",
+      "name": "correct",
+      "source": "read.csv#random",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 123.0
+    },
+    {
+      "arm": "reconstruct.own",
+      "name": "correct",
+      "source": "read.csv#reconstruct.own",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 117.0
+    },
+    {
+      "arm": "reconstruct.switch",
+      "name": "correct",
+      "source": "read.csv#reconstruct.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 119.0
+    },
+    {
+      "arm": "anomaly.own",
+      "name": "correct",
+      "source": "read.csv#anomaly.own",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 123.0
+    },
+    {
+      "arm": "anomaly.switch",
+      "name": "correct",
+      "source": "read.csv#anomaly.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 119.0
+    },
+    {
+      "arm": "weighted.own",
+      "name": "correct",
+      "source": "read.csv#weighted.own",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 115.0
+    },
+    {
+      "arm": "weighted.switch",
+      "name": "correct",
+      "source": "read.csv#weighted.switch",
+      "split": "mmad",
+      "task": "mmad.allocate.normal",
+      "unit": "count",
+      "value": 119.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T072657Z-gpu39-c9acf1d2f92247efb559f63a4e1667cc",
+    "20261227T075750Z-gpu39-da17618ba6774434b4420563e6384c81"
+  ],
+  "run_id": "20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T080549Z-gpu39-f3cb76d76bca49f8b23f3105df2a3590/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NH01-score7",
+  "working_tree_hash": "1c7a717ed20fcd36a57cdf47466df509aad5c578ad1ed957bd2bb02cd2697415"
+}

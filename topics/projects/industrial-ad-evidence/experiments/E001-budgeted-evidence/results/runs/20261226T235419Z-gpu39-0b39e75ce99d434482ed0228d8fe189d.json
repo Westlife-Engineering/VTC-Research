@@ -1,0 +1,795 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T23:54:19.850111+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/artifacts.json",
+    "wall_s": 13.575283959507942
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d",
+  "command": "./run --cpu --kind score-only --tag ALIAS3b-audit --parent 20261226T235137Z-gpu39-01cb125c432844e488038eb042eab988 --parent 20261226T235137Z-gpu39-07e25e5ad6ec42cb9ee635ab2fbd68ad --parent 20261226T235137Z-gpu39-09c629db5ff24ddc8b628a37f0e11795 --parent 20261226T235137Z-gpu39-48e1df101b9940bc9dcf12189f14eb31 --parent 20261226T235137Z-gpu39-e56f0188523e4957b3998d2d0466ddd2 --parent 20261226T235137Z-gpu39-edbf7e02c882467790b5c502b9d73782 --manifest trainfit --split extra/trainfit-only --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- samplingnull/signed_score.py",
+  "config_hash": "1cc52445cc0625a379531fba0214dd9de80707812c3670cdd3bc086f285325bd",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:a4f6a901cc12af9e180ebddb94d039d92d2f9a0d604a8eca142eea1f1b04b24f",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "a0638f9a1d9f3ddc7b8b2028550feb1c686a61a9eafd5d7e2fbc15b10285eadc",
+      "size_bytes": 3151,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7d98c290fc026fb427b990746a2ed368ddd12e1716adb1ec77231677b8a2d4e5",
+      "size_bytes": 1782,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "972cfeb5b4def3e227f125375419234c2ed86b5951a54a543040ce59791ccc8b",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "resize.b9.far32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.034895833333333334
+    },
+    {
+      "arm": "resize.b9.far32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.12638888888888888
+    },
+    {
+      "arm": "resize.b9.far32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.024131944444444445
+    },
+    {
+      "arm": "resize.b9.far32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.10902777777777778
+    },
+    {
+      "arm": "resize.b9.far32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.036111111111111115
+    },
+    {
+      "arm": "resize.b9.far32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.08480902777777778
+    },
+    {
+      "arm": "resize.b9.far32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.0012152777777777778
+    },
+    {
+      "arm": "resize.b9.far32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.far32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.04157986111111111
+    },
+    {
+      "arm": "resize.b9.g2.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.03689236111111111
+    },
+    {
+      "arm": "resize.b9.g2.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.13428819444444443
+    },
+    {
+      "arm": "resize.b9.g2.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.02378472222222222
+    },
+    {
+      "arm": "resize.b9.g2.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.10217013888888889
+    },
+    {
+      "arm": "resize.b9.g2.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.038107638888888885
+    },
+    {
+      "arm": "resize.b9.g2.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.10026041666666667
+    },
+    {
+      "arm": "resize.b9.g2.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.0012152777777777778
+    },
+    {
+      "arm": "resize.b9.g2.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b9.g2.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.034027777777777775
+    },
+    {
+      "arm": "resize.b12.far32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.00920138888888889
+    },
+    {
+      "arm": "resize.b12.far32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.031684027777777776
+    },
+    {
+      "arm": "resize.b12.far32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.004427083333333334
+    },
+    {
+      "arm": "resize.b12.far32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.02352430555555556
+    },
+    {
+      "arm": "resize.b12.far32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.009635416666666665
+    },
+    {
+      "arm": "resize.b12.far32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.03072916666666667
+    },
+    {
+      "arm": "resize.b12.far32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.0004340277777777778
+    },
+    {
+      "arm": "resize.b12.far32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.far32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.0009548611111111129
+    },
+    {
+      "arm": "resize.b12.g2.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.02621527777777778
+    },
+    {
+      "arm": "resize.b12.g2.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.04340277777777777
+    },
+    {
+      "arm": "resize.b12.g2.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.008159722222222221
+    },
+    {
+      "arm": "resize.b12.g2.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.029513888888888885
+    },
+    {
+      "arm": "resize.b12.g2.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.02777777777777778
+    },
+    {
+      "arm": "resize.b12.g2.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.03550347222222222
+    },
+    {
+      "arm": "resize.b12.g2.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.0015625000000000003
+    },
+    {
+      "arm": "resize.b12.g2.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#resize.b12.g2.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.007899305555555555
+    },
+    {
+      "arm": "crop.b9.far32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.016579861111111108
+    },
+    {
+      "arm": "crop.b9.far32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.013715277777777783
+    },
+    {
+      "arm": "crop.b9.far32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.0013888888888888885
+    },
+    {
+      "arm": "crop.b9.far32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.02378472222222223
+    },
+    {
+      "arm": "crop.b9.far32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.032725694444444446
+    },
+    {
+      "arm": "crop.b9.far32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.07265624999999999
+    },
+    {
+      "arm": "crop.b9.far32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.01614583333333333
+    },
+    {
+      "arm": "crop.b9.far32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.far32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.05894097222222222
+    },
+    {
+      "arm": "crop.b9.g2.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.01284722222222222
+    },
+    {
+      "arm": "crop.b9.g2.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.024999999999999998
+    },
+    {
+      "arm": "crop.b9.g2.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.015798611111111107
+    },
+    {
+      "arm": "crop.b9.g2.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.04774305555555555
+    },
+    {
+      "arm": "crop.b9.g2.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.06050347222222222
+    },
+    {
+      "arm": "crop.b9.g2.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.09791666666666667
+    },
+    {
+      "arm": "crop.b9.g2.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.047656250000000004
+    },
+    {
+      "arm": "crop.b9.g2.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.g2.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.07291666666666667
+    },
+    {
+      "arm": "crop.b9.source32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.020920138888888887
+    },
+    {
+      "arm": "crop.b9.source32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.052517361111111105
+    },
+    {
+      "arm": "crop.b9.source32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.014322916666666666
+    },
+    {
+      "arm": "crop.b9.source32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.010329861111111114
+    },
+    {
+      "arm": "crop.b9.source32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.025868055555555557
+    },
+    {
+      "arm": "crop.b9.source32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.06536458333333334
+    },
+    {
+      "arm": "crop.b9.source32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.004947916666666667
+    },
+    {
+      "arm": "crop.b9.source32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b9.source32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.012847222222222227
+    },
+    {
+      "arm": "crop.b12.far32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.05546874999999999
+    },
+    {
+      "arm": "crop.b12.far32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.13767361111111112
+    },
+    {
+      "arm": "crop.b12.far32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.057465277777777775
+    },
+    {
+      "arm": "crop.b12.far32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.1434895833333333
+    },
+    {
+      "arm": "crop.b12.far32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.01154513888888889
+    },
+    {
+      "arm": "crop.b12.far32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.026388888888888892
+    },
+    {
+      "arm": "crop.b12.far32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.06701388888888889
+    },
+    {
+      "arm": "crop.b12.far32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.far32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.1640625
+    },
+    {
+      "arm": "crop.b12.g2.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.07387152777777778
+    },
+    {
+      "arm": "crop.b12.g2.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.11666666666666665
+    },
+    {
+      "arm": "crop.b12.g2.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.07204861111111112
+    },
+    {
+      "arm": "crop.b12.g2.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.1256076388888889
+    },
+    {
+      "arm": "crop.b12.g2.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.006076388888888888
+    },
+    {
+      "arm": "crop.b12.g2.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.02760416666666667
+    },
+    {
+      "arm": "crop.b12.g2.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.06779513888888888
+    },
+    {
+      "arm": "crop.b12.g2.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.g2.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.14427083333333332
+    },
+    {
+      "arm": "crop.b12.source32.constant.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.constant.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.05182291666666667
+    },
+    {
+      "arm": "crop.b12.source32.constant.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.constant.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.17317708333333334
+    },
+    {
+      "arm": "crop.b12.source32.halves.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.halves.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.05130208333333333
+    },
+    {
+      "arm": "crop.b12.source32.halves.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.halves.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.1831597222222222
+    },
+    {
+      "arm": "crop.b12.source32.constant.blocks.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.constant.blocks.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": 0.0026909722222222244
+    },
+    {
+      "arm": "crop.b12.source32.constant.blocks.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.constant.blocks.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.0032986111111111154
+    },
+    {
+      "arm": "crop.b12.source32.blocks.scramble.24",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.blocks.scramble.24",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.054513888888888896
+    },
+    {
+      "arm": "crop.b12.source32.blocks.scramble.48",
+      "name": "global_gain",
+      "source": "macro.csv#crop.b12.source32.blocks.scramble.48",
+      "split": "six-trainfit",
+      "task": "ALIAS3b",
+      "unit": "difference",
+      "value": -0.16987847222222222
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261226T235137Z-gpu39-01cb125c432844e488038eb042eab988",
+    "20261226T235137Z-gpu39-07e25e5ad6ec42cb9ee635ab2fbd68ad",
+    "20261226T235137Z-gpu39-09c629db5ff24ddc8b628a37f0e11795",
+    "20261226T235137Z-gpu39-48e1df101b9940bc9dcf12189f14eb31",
+    "20261226T235137Z-gpu39-e56f0188523e4957b3998d2d0466ddd2",
+    "20261226T235137Z-gpu39-edbf7e02c882467790b5c502b9d73782"
+  ],
+  "run_id": "20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T235419Z-gpu39-0b39e75ce99d434482ed0228d8fe189d/source",
+  "split": "extra/trainfit-only",
+  "status": "passed",
+  "tag": "ALIAS3b-audit",
+  "working_tree_hash": "a4f6a901cc12af9e180ebddb94d039d92d2f9a0d604a8eca142eea1f1b04b24f"
+}

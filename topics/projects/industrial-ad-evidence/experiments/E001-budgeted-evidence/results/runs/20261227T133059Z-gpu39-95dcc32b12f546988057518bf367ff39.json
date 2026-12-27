@@ -1,0 +1,611 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T13:30:59.141165+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/artifacts.json",
+    "wall_s": 1.1654349453747272
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39",
+  "command": "./run --cpu --kind score-only --tag RF01-score --parent 20261227T132446Z-gpu39-08ab82a6d98749fdb06cbda429c54251 --parent 20261227T132519Z-gpu39-3ce245f209f141cb8f4b9109401c3093 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- referral/score.py pilot",
+  "config_hash": "03016c1e9e008df35d8ce83f2d79cd10d3f418a6b13c89e15616f546ded21960",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:71ce30175d0a599c3f7b75b92d9db956495f0e4d24c6bb4a6255e54437f8f3cc",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "2a2bca530ea6da8bffba84899f2633b37928d4aa5dac728b5e844be715aa12b2",
+      "size_bytes": 1438,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "843208a80f83af623cd725eba1dc498896330d359e2d8c069d434d0860b53e9f",
+      "size_bytes": 9069,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "own.F_full",
+      "name": "panel",
+      "source": "quality.csv#own.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 34.0
+    },
+    {
+      "arm": "own.F_full",
+      "name": "hit",
+      "source": "quality.csv#own.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "arm": "own.F_full",
+      "name": "wrong",
+      "source": "quality.csv#own.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "own.F_full",
+      "name": "panel_scene",
+      "source": "quality.csv#own.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "own.F_full",
+      "name": "hit_scene",
+      "source": "quality.csv#own.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "own.F_mean",
+      "name": "panel",
+      "source": "quality.csv#own.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 38.0
+    },
+    {
+      "arm": "own.F_mean",
+      "name": "hit",
+      "source": "quality.csv#own.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "own.F_mean",
+      "name": "wrong",
+      "source": "quality.csv#own.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "own.F_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#own.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "own.F_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#own.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "own.M_full",
+      "name": "panel",
+      "source": "quality.csv#own.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 34.0
+    },
+    {
+      "arm": "own.M_full",
+      "name": "hit",
+      "source": "quality.csv#own.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 20.0
+    },
+    {
+      "arm": "own.M_full",
+      "name": "wrong",
+      "source": "quality.csv#own.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "own.M_full",
+      "name": "panel_scene",
+      "source": "quality.csv#own.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "own.M_full",
+      "name": "hit_scene",
+      "source": "quality.csv#own.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "own.M_mean",
+      "name": "panel",
+      "source": "quality.csv#own.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 38.0
+    },
+    {
+      "arm": "own.M_mean",
+      "name": "hit",
+      "source": "quality.csv#own.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "own.M_mean",
+      "name": "wrong",
+      "source": "quality.csv#own.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "own.M_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#own.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "own.M_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#own.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.F_full",
+      "name": "panel",
+      "source": "quality.csv#peer.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 30.0
+    },
+    {
+      "arm": "peer.F_full",
+      "name": "hit",
+      "source": "quality.csv#peer.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "peer.F_full",
+      "name": "wrong",
+      "source": "quality.csv#peer.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "peer.F_full",
+      "name": "panel_scene",
+      "source": "quality.csv#peer.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "peer.F_full",
+      "name": "hit_scene",
+      "source": "quality.csv#peer.F_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.F_mean",
+      "name": "panel",
+      "source": "quality.csv#peer.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 33.0
+    },
+    {
+      "arm": "peer.F_mean",
+      "name": "hit",
+      "source": "quality.csv#peer.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "arm": "peer.F_mean",
+      "name": "wrong",
+      "source": "quality.csv#peer.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "peer.F_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#peer.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.F_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#peer.F_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.M_full",
+      "name": "panel",
+      "source": "quality.csv#peer.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 32.0
+    },
+    {
+      "arm": "peer.M_full",
+      "name": "hit",
+      "source": "quality.csv#peer.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "peer.M_full",
+      "name": "wrong",
+      "source": "quality.csv#peer.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "peer.M_full",
+      "name": "panel_scene",
+      "source": "quality.csv#peer.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "peer.M_full",
+      "name": "hit_scene",
+      "source": "quality.csv#peer.M_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.M_mean",
+      "name": "panel",
+      "source": "quality.csv#peer.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 34.0
+    },
+    {
+      "arm": "peer.M_mean",
+      "name": "hit",
+      "source": "quality.csv#peer.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "peer.M_mean",
+      "name": "wrong",
+      "source": "quality.csv#peer.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "peer.M_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#peer.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "peer.M_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#peer.M_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "name_full",
+      "name": "panel",
+      "source": "quality.csv#name_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 35.0
+    },
+    {
+      "arm": "name_full",
+      "name": "hit",
+      "source": "quality.csv#name_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "arm": "name_full",
+      "name": "wrong",
+      "source": "quality.csv#name_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "name_full",
+      "name": "panel_scene",
+      "source": "quality.csv#name_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "name_full",
+      "name": "hit_scene",
+      "source": "quality.csv#name_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "name_mean",
+      "name": "panel",
+      "source": "quality.csv#name_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 36.0
+    },
+    {
+      "arm": "name_mean",
+      "name": "hit",
+      "source": "quality.csv#name_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 6.0
+    },
+    {
+      "arm": "name_mean",
+      "name": "wrong",
+      "source": "quality.csv#name_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "name_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#name_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "name_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#name_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "side_full",
+      "name": "panel",
+      "source": "quality.csv#side_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 60.0
+    },
+    {
+      "arm": "side_full",
+      "name": "hit",
+      "source": "quality.csv#side_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 26.0
+    },
+    {
+      "arm": "side_full",
+      "name": "wrong",
+      "source": "quality.csv#side_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 1.0
+    },
+    {
+      "arm": "side_full",
+      "name": "panel_scene",
+      "source": "quality.csv#side_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "side_full",
+      "name": "hit_scene",
+      "source": "quality.csv#side_full",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 2.0
+    },
+    {
+      "arm": "side_mean",
+      "name": "panel",
+      "source": "quality.csv#side_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 57.0
+    },
+    {
+      "arm": "side_mean",
+      "name": "hit",
+      "source": "quality.csv#side_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "side_mean",
+      "name": "wrong",
+      "source": "quality.csv#side_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "side_mean",
+      "name": "panel_scene",
+      "source": "quality.csv#side_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "side_mean",
+      "name": "hit_scene",
+      "source": "quality.csv#side_mean",
+      "split": "pilot",
+      "task": "refer",
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T132446Z-gpu39-08ab82a6d98749fdb06cbda429c54251",
+    "20261227T132519Z-gpu39-3ce245f209f141cb8f4b9109401c3093"
+  ],
+  "run_id": "20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T133059Z-gpu39-95dcc32b12f546988057518bf367ff39/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "RF01-score",
+  "working_tree_hash": "71ce30175d0a599c3f7b75b92d9db956495f0e4d24c6bb4a6255e54437f8f3cc"
+}

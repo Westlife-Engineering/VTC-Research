@@ -1,0 +1,452 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:48:05.767634+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/artifacts.json",
+    "wall_s": 6.437952276319265
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e",
+  "command": "./run --tag NC01-check --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --parent 20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907 --parent 20261227T062201Z-gpu39-3623649b98db4c90b194de89428bb8bb --parent 20261227T074619Z-gpu39-1215aaac0a2d43298f2c0c85777b7a5e --parent 20261227T074655Z-gpu39-f9f33ecbb0cb4688a4dbcb7d824029e7 --parent 20261227T074434Z-gpu39-3a9f3832fd474317abb91069f00f067d --kind score-only --cpu -- prequestion/grade.py",
+  "config_hash": "1c36a43d029f23b943cd86de0ab0786a7857a5179124c978c5292cb5898d7f95",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:accf0aba77f6e96cbc21c9948d5578ae08a7b0928808eaf6115e97b925289bba",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "53dde45ad1a15fd02a815de80936f8f37aeafad9f5ee6527edd507d80c601312",
+      "size_bytes": 1943,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "efd60228ad2b2e22fb3212cf7b6c1a1e491bd70a595ff606efbdf900e6af1d83",
+      "size_bytes": 201,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f72493e90fa4ecc65e882646e001d9a941c592fd24787bf22c505de63866d6fa",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "anchored.check.full.own",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.check.full.ref",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.check.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.check.mean.own",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.check.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.check.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.check.none.blank",
+      "name": "hit",
+      "source": "answers.csv#anchored.check.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "anchored.plain.full.own",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.plain.full.ref",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.plain.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "anchored.plain.mean.own",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.plain.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.plain.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "anchored.plain.none.blank",
+      "name": "hit",
+      "source": "answers.csv#anchored.plain.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "live.check.full.own",
+      "name": "hit",
+      "source": "answers.csv#live.check.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 10.0
+    },
+    {
+      "arm": "live.check.full.ref",
+      "name": "hit",
+      "source": "answers.csv#live.check.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "live.check.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#live.check.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.check.mean.own",
+      "name": "hit",
+      "source": "answers.csv#live.check.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 8.0
+    },
+    {
+      "arm": "live.check.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#live.check.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "live.check.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#live.check.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.check.none.blank",
+      "name": "hit",
+      "source": "answers.csv#live.check.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.plain.full.own",
+      "name": "hit",
+      "source": "answers.csv#live.plain.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 10.0
+    },
+    {
+      "arm": "live.plain.full.ref",
+      "name": "hit",
+      "source": "answers.csv#live.plain.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 5.0
+    },
+    {
+      "arm": "live.plain.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#live.plain.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.plain.mean.own",
+      "name": "hit",
+      "source": "answers.csv#live.plain.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 9.0
+    },
+    {
+      "arm": "live.plain.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#live.plain.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.plain.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#live.plain.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 6.0
+    },
+    {
+      "arm": "live.plain.none.blank",
+      "name": "hit",
+      "source": "answers.csv#live.plain.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 7.0
+    },
+    {
+      "arm": "word.check.full.own",
+      "name": "hit",
+      "source": "answers.csv#word.check.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.full.ref",
+      "name": "hit",
+      "source": "answers.csv#word.check.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#word.check.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.mean.own",
+      "name": "hit",
+      "source": "answers.csv#word.check.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#word.check.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#word.check.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.check.none.blank",
+      "name": "hit",
+      "source": "answers.csv#word.check.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.plain.full.own",
+      "name": "hit",
+      "source": "answers.csv#word.plain.full.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.plain.full.ref",
+      "name": "hit",
+      "source": "answers.csv#word.plain.full.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 0.0
+    },
+    {
+      "arm": "word.plain.full.wrong",
+      "name": "hit",
+      "source": "answers.csv#word.plain.full.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 1.0
+    },
+    {
+      "arm": "word.plain.mean.own",
+      "name": "hit",
+      "source": "answers.csv#word.plain.mean.own",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 1.0
+    },
+    {
+      "arm": "word.plain.mean.ref",
+      "name": "hit",
+      "source": "answers.csv#word.plain.mean.ref",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 1.0
+    },
+    {
+      "arm": "word.plain.mean.wrong",
+      "name": "hit",
+      "source": "answers.csv#word.plain.mean.wrong",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 1.0
+    },
+    {
+      "arm": "word.plain.none.blank",
+      "name": "hit",
+      "source": "answers.csv#word.plain.none.blank",
+      "split": "mmad",
+      "task": "NC01",
+      "unit": "answers",
+      "value": 1.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T061910Z-gpu39-df2e9eb64e3245568fc3ca8894726907",
+    "20261227T062201Z-gpu39-3623649b98db4c90b194de89428bb8bb",
+    "20261227T074619Z-gpu39-1215aaac0a2d43298f2c0c85777b7a5e",
+    "20261227T074655Z-gpu39-f9f33ecbb0cb4688a4dbcb7d824029e7",
+    "20261227T074434Z-gpu39-3a9f3832fd474317abb91069f00f067d"
+  ],
+  "run_id": "20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T074805Z-gpu39-62f8e88ec2874a468a0b97abdc42c89e/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NC01-check",
+  "working_tree_hash": "accf0aba77f6e96cbc21c9948d5578ae08a7b0928808eaf6115e97b925289bba"
+}

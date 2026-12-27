@@ -1,0 +1,647 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T10:08:34.267460+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/artifacts.json",
+    "wall_s": 6.228841532021761
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d",
+  "command": "./run --cpu --kind score-only --tag OG02-transfer --parent 20261227T100730Z-gpu39-9d3e9832d5d444b9bd0ec022b43ae9ad --parent 20261227T100730Z-gpu39-429bfabe7ba44d8f8939cc201c9d9aa2 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- amend/transfer.py",
+  "config_hash": "daf77f147def1c1a1eb87a23e50ae6b92d0f305244f28eea71a1bce75548b994",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:a99aa11c2c48dd4ef9b017988bd894cb8933411ec4f26711ba888dd6351fdec9",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "c08726e54881dd485fb5a6b63bb5a8c470237c41b3e51126b810a7acba6801c6",
+      "size_bytes": 1575,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "72923afb1772bee726ad1f65ae2e4dd99d6b54383f4d82996263c091322248c2",
+      "size_bytes": 319,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "933e2c88b2db4b5cc1ba40811a7b1b36eb95d2609e9640573c2f8905543cea2f",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 3B common",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 3B common",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 3B common",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 3B common",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 3B order",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 3B order",
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 3B order",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 3B order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net_order",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net_order",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net_order",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 3B net_order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 7B common",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 7B common",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 7B common",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 7B common",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 7B order",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 7B order",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 7B order",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 7B order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net_order",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net_order",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net_order",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 3B to 7B net_order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 3B common",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 3B common",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 3B common",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 3B common",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 3B order",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 3B order",
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 3B order",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 3B order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net_order",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net_order",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net_order",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 3B net_order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 7B common",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 7B common",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 7B common",
+      "unit": "count",
+      "value": 13.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 7B common",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net",
+      "unit": "count",
+      "value": 6.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net",
+      "unit": "count",
+      "value": 10.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 7B order",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 7B order",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 7B order",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 7B order",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "same",
+      "name": "direction correct",
+      "source": "direction.csv#same",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net_order",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "others",
+      "name": "direction correct",
+      "source": "direction.csv#others",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net_order",
+      "unit": "count",
+      "value": 9.0
+    },
+    {
+      "arm": "gray",
+      "name": "direction correct",
+      "source": "direction.csv#gray",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net_order",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "zero",
+      "name": "direction correct",
+      "source": "direction.csv#zero",
+      "split": "mmad",
+      "task": "OG02 7B to 7B net_order",
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T100730Z-gpu39-9d3e9832d5d444b9bd0ec022b43ae9ad",
+    "20261227T100730Z-gpu39-429bfabe7ba44d8f8939cc201c9d9aa2"
+  ],
+  "run_id": "20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T100834Z-gpu39-a667254b1e074755b555149a255e464d/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OG02-transfer",
+  "working_tree_hash": "a99aa11c2c48dd4ef9b017988bd894cb8933411ec4f26711ba888dd6351fdec9"
+}

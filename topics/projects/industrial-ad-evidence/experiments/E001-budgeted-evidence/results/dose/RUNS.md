@@ -1,0 +1,93 @@
+# DOSE · 运行记录
+
+[报告](REPORT.md) · [树](TREE.md) · [实现](../../dose/README.md)
+
+所有记录均含启动命令、程序快照、父依赖和仓外证据路径。DOSE1–5 为三塔先导、3B 位姿与窗口、六品真实开发。DOSE6 只复用 DINO26b1 和 C16。DOSE7 在既有 fit 正常上做双编辑，按品分片。DOSE8 冻结显示并核真实开发区域和门槛。DOSE9 保持判决和显示位置不变，核不同像素排序。
+
+| 入口 | 结果 | 用时秒 | GPU 小时 |
+| --- | --- | ---: | ---: |
+| [DOSE1-3B](../runs/20261227T001537Z-gpu39-4e1e3b1e776645fba4019b525c9d3638.json) | passed | 139.36 | 0.0387 |
+| [DOSE1-dino](../runs/20261227T001538Z-gpu39-df2fed9b7ead48ee8da851b3e052d6dc.json) | passed | 60.42 | 0.0168 |
+| [DOSE1-7B](../runs/20261227T001639Z-gpu39-e958dacde05f4caa90ec38e1e4bed0f4.json) | passed | 135.02 | 0.0375 |
+| [DOSE1-check](../runs/20261227T001715Z-gpu39-d45e0d894aff4b09a42b0fff7a9390be.json) | passed | 9.37 | 0.0000 |
+| [DOSE1-score](../runs/20261227T001855Z-gpu39-82c740cc2ce14a90ac60315701b906c3.json) | passed | 15.07 | 0.0000 |
+| [DOSE1-sensitivity](../runs/20261227T001910Z-gpu39-2995964fdea74aedbbc43e8c5d159876.json) | passed | 5.59 | 0.0000 |
+| [DOSE2-3B](../runs/20261227T002045Z-gpu39-23d6c0d212324641b408199dcdc0b5a0.json) | passed | 135.23 | 0.0376 |
+| [DOSE2-7B](../runs/20261227T002046Z-gpu39-44d8017257b74a9392830419dd88e0be.json) | passed | 135.22 | 0.0376 |
+| [DOSE2-pixels](../runs/20261227T002216Z-gpu39-a873d875eb2949179786c019884afab5.json) | passed | 67.52 | 0.0000 |
+| [DOSE2-score](../runs/20261227T002301Z-gpu39-fe0b5864c338436699553b780a03e4b9.json) | passed | 12.94 | 0.0000 |
+| [DOSE2-sensitivity](../runs/20261227T002319Z-gpu39-e59f848582b04c74a495a51db263ab86.json) | passed | 5.82 | 0.0000 |
+| [DOSE2-cross](../runs/20261227T002320Z-gpu39-fd11f1a7df88491c9ce43c20f9a3b4e2.json) | passed | 6.17 | 0.0000 |
+| [DOSE3-raw](../runs/20261227T002725Z-gpu39-b0936f23208e45b39f345ad16650c9fc.json) | passed | 166.27 | 0.0462 |
+| [DOSE3-preP](../runs/20261227T002726Z-gpu39-f409be3e2f764b2094efa7a03fcd00d7.json) | passed | 203.10 | 0.0564 |
+| [DOSE3-preM](../runs/20261227T002726Z-gpu39-bfbe7a0a4af240679ef74ddd9a6dacfe.json) | passed | 201.13 | 0.0559 |
+| [DOSE3-postP](../runs/20261227T002727Z-gpu39-4451e932cee7425287dcb636070bd115.json) | passed | 180.51 | 0.0501 |
+| [DOSE3-rigid-test](../runs/20261227T003009Z-gpu39-a80c59da3dc34c46abb3dd8efbb5395d.json) | passed | 7.83 | 0.0000 |
+| [DOSE3-equalP](../runs/20261227T003017Z-gpu39-34a38a3ca31042b6ab28f9dccd26697c.json) | passed | 178.92 | 0.0497 |
+| [DOSE3-patchP](../runs/20261227T003032Z-gpu39-2e36334d5c3c4a69bf131edf5ead00f7.json) | passed | 181.69 | 0.0505 |
+| [DOSE3-equalM](../runs/20261227T003050Z-gpu39-7b57359d94b743ba8207cd28603c25da.json) | passed | 179.08 | 0.0497 |
+| [DOSE3-postM](../runs/20261227T003053Z-gpu39-fbe1bb06521b4ec1912a419b50399fdb.json) | passed | 179.08 | 0.0497 |
+| [DOSE3-first](../runs/20261227T003109Z-gpu39-75fd658743ef4d3a888a9e1bfdaec367.json) | passed | 20.17 | 0.0000 |
+| [DOSE3-patchM](../runs/20261227T003317Z-gpu39-bbd4a52a5d8e4d72912219b14fd57ee9.json) | passed | 178.69 | 0.0496 |
+| [DOSE3-cellM](../runs/20261227T003350Z-gpu39-5968ae867cc44eac94630c642af60d5a.json) | passed | 177.86 | 0.0494 |
+| [DOSE3-cellP](../runs/20261227T003353Z-gpu39-4bcb6d6a88904549a59e57a51c51850c.json) | passed | 179.11 | 0.0498 |
+| [DOSE3-probe](../runs/20261227T003653Z-gpu39-e2803795bbd144cd9213987f42be995a.json) | passed | 21.30 | 0.0000 |
+| [DOSE3-anchors](../runs/20261227T003653Z-gpu39-1dfe2208db5c4ae78b68c6dd078d723f.json) | passed | 22.10 | 0.0000 |
+| [DOSE3-transport](../runs/20261227T003715Z-gpu39-b40d83e857124a1a834a4bc39ea01d8d.json) | passed | 7.20 | 0.0000 |
+| [DOSE3-leverage](../runs/20261227T003715Z-gpu39-9ce8a3056cdc44f987ed8c02a3517a9b.json) | passed | 6.91 | 0.0000 |
+| [DOSE3-reconcile](../runs/20261227T003723Z-gpu39-48842e8b63a54e1686dcf1d70481e85d.json) | passed | 0.45 | 0.0000 |
+| [DOSE4-mask](../runs/20261227T003953Z-gpu39-0165c757c8134ef0975d7d2fac5eec5b.json) | passed | 123.47 | 0.0343 |
+| [DOSE4-bothP](../runs/20261227T003954Z-gpu39-9e3d0e75bdd84d46862b16b523db91a3.json) | passed | 122.96 | 0.0342 |
+| [DOSE4-earlyP](../runs/20261227T004009Z-gpu39-478e3b9a68624a238193e70420bc938e.json) | passed | 123.85 | 0.0344 |
+| [DOSE4-lateP](../runs/20261227T004009Z-gpu39-73de8d4eb86b481e84794abe0da30917.json) | passed | 124.58 | 0.0346 |
+| [DOSE4-bothM](../runs/20261227T004158Z-gpu39-be86750620b84e15ba09a75315b4bea1.json) | passed | 125.54 | 0.0349 |
+| [DOSE4-order](../runs/20261227T004158Z-gpu39-ef54846f8ba443a099b26262645bbead.json) | passed | 122.68 | 0.0341 |
+| [DOSE4-earlyM](../runs/20261227T004214Z-gpu39-73f29f0bb02f4cda974a6669e4d4abd2.json) | passed | 123.30 | 0.0342 |
+| [DOSE4-lateM](../runs/20261227T004215Z-gpu39-52abf31aed3d4b60b4f8e854a4eadfea.json) | passed | 124.94 | 0.0347 |
+| [DOSE4-score](../runs/20261227T004420Z-gpu39-80fd01f7d56840a4b181ddc919e91bd7.json) | passed | 8.14 | 0.0000 |
+| [DOSE5-larger](../runs/20261227T004630Z-gpu39-ec334c81c28640e584436c3f7bf72a43.json) | passed | 255.17 | 0.0709 |
+| [DOSE5-large](../runs/20261227T004631Z-gpu39-7faf43c6604c410aaf5308299de3f5c0.json) | passed | 198.98 | 0.0553 |
+| [DOSE5-repeat](../runs/20261227T004631Z-gpu39-c78c1c0cdf334bf5b2bc9721b612788b.json) | passed | 121.17 | 0.0337 |
+| [DOSE5-bothP](../runs/20261227T004632Z-gpu39-452af5fbefc74780835753d01a64da3d.json) | passed | 134.52 | 0.0374 |
+| [DOSE5-order](../runs/20261227T004833Z-gpu39-49bb53917c5e418f8dbf545a08567216.json) | passed | 123.39 | 0.0343 |
+| [DOSE5-bothM](../runs/20261227T004847Z-gpu39-fc0ab182cb6348dd8d97705fe3bd3adc.json) | passed | 124.01 | 0.0344 |
+| [DOSE5-score](../runs/20261227T005052Z-gpu39-71c71d83b8414fe2a60c15cb2af37148.json) | passed | 13.35 | 0.0000 |
+| [DOSE5-time](../runs/20261227T005147Z-gpu39-5d6f46a34c644a3dbde7addd768fa4a9.json) | failed | 16.61 | 0.0046 |
+| [DOSE5-time-r1](../runs/20261227T005216Z-gpu39-65243ed8992b42069b02c34500fb3603.json) | passed | 192.88 | 0.0536 |
+| [DOSE5-delete](../runs/20261227T005244Z-gpu39-01192f26118d43bebd2ed5fbc154bff3.json) | passed | 7.29 | 0.0000 |
+| [DOSE5-peak](../runs/20261227T005339Z-gpu39-5118fba142dc4e67af099753b9ba53f9.json) | passed | 8.74 | 0.0024 |
+| [DOSE5-time-check](../runs/20261227T005529Z-gpu39-409eacd4bfce4d75b3c7665d400b92bf.json) | failed | 5.32 | 0.0000 |
+| [DOSE5-time-check-r1](../runs/20261227T005545Z-gpu39-cd05b0f78aa94d0b919652a584bdc9ca.json) | passed | 5.52 | 0.0000 |
+| [DOSE5-retry-link](../runs/20261227T005724Z-gpu39-5fdc90ca9620452e84831ae938535ee7.json) | passed | 0.56 | 0.0000 |
+| [DOSE6-fit](../runs/20261227T014051Z-gpu39-dd6558221ef04d1e9e92e342136fe471.json) | passed | 10.92 | 0.0000 |
+| [DOSE6-plan](../runs/20261227T014133Z-gpu39-e146d80889d54c439f998d80a2e33de9.json) | passed | 0.89 | 0.0000 |
+| [DOSE6-score](../runs/20261227T014221Z-gpu39-70625c33a0f647d191dad340acaa2405.json) | passed | 8.51 | 0.0000 |
+| [DOSE6-trace](../runs/20261227T014336Z-gpu39-870d4e7b2f3b455ba3b59fe5082fe6b3.json) | passed | 0.68 | 0.0000 |
+| [DOSE7-bottle_cap](../runs/20261227T014519Z-gpu39-d51231324ad24636923d96a335fd04af.json) | passed | 24.56 | 0.0068 |
+| [DOSE7-usb_adaptor](../runs/20261227T014542Z-gpu39-2ebd2cfb98164254af6678dbe41894d1.json) | passed | 25.66 | 0.0071 |
+| [DOSE7-end_cap](../runs/20261227T014550Z-gpu39-332744994c674645b30cb77d1d6e5281.json) | passed | 25.53 | 0.0071 |
+| [DOSE7-tape](../runs/20261227T014609Z-gpu39-3ad233045547430ea5ce095985c7a616.json) | passed | 26.13 | 0.0073 |
+| [DOSE7-plastic_plug](../runs/20261227T014616Z-gpu39-8e41a169b4a34ab19efcbae4036ffd1c.json) | passed | 25.41 | 0.0071 |
+| [DOSE7-audiojack](../runs/20261227T014636Z-gpu39-a8a25560456f4c31a64ac1d8e865c41b.json) | passed | 24.61 | 0.0068 |
+| [DOSE7-score](../runs/20261227T014701Z-gpu39-012a38fdbadc4042856f5bbddb1d25f6.json) | passed | 11.92 | 0.0000 |
+| [DOSE7-paired](../runs/20261227T014821Z-gpu39-5f41989503c045ad92595426e8a1dbbd.json) | passed | 1.25 | 0.0000 |
+| [DOSE8-plan](../runs/20261227T015217Z-gpu39-4a5416db295d462b9af9b00ea542891a.json) | failed | 4.04 | 0.0000 |
+| [DOSE8-plan-r1](../runs/20261227T015230Z-gpu39-19b715992f4540298adf1d17dd85a3d1.json) | passed | 4.10 | 0.0000 |
+| [DOSE8-score](../runs/20261227T015332Z-gpu39-5d3cadb119444e698c3b912202cbe32b.json) | passed | 3.27 | 0.0000 |
+| [DOSE8-audit](../runs/20261227T015447Z-gpu39-8257391dc4f24a278b2910f51b5ecc33.json) | passed | 0.89 | 0.0000 |
+| [DOSE8-sweep](../runs/20261227T015634Z-gpu39-ebc6afa1bcfa4561a452e531d3808204.json) | failed | 6.41 | 0.0000 |
+| [DOSE8-sweep-r1](../runs/20261227T015649Z-gpu39-c8912a30daaa44dc809b831049749696.json) | passed | 11.30 | 0.0000 |
+| [DOSE9-mix](../runs/20261227T020204Z-gpu39-0859a6a1330b4b479674fd4da3d7e957.json) | passed | 29.19 | 0.0000 |
+| [DOSE9-VH](../runs/20261227T020205Z-gpu39-89b66f8752724d8cb84fa15bec84f3c7.json) | passed | 17.08 | 0.0000 |
+| [DOSE9-588f](../runs/20261227T020205Z-gpu39-3a1cfb380ecd4e46a8f12f1f9bba8551.json) | passed | 17.16 | 0.0000 |
+| [DOSE9-784f](../runs/20261227T020206Z-gpu39-7a29cc0148644cccbcd3eb4461417a85.json) | passed | 15.54 | 0.0000 |
+| [DOSE9-score](../runs/20261227T020256Z-gpu39-255d60b8f5c34060b4aec6f91a5d528b.json) | passed | 11.43 | 0.0000 |
+| [DOSE9-line-VH](../runs/20261227T020402Z-gpu39-4390c318d6fb4698aa84eab3a9aee794.json) | passed | 15.74 | 0.0000 |
+| [DOSE9-line-mix](../runs/20261227T020402Z-gpu39-741dac285e7649e79f96531ae9b25275.json) | passed | 18.81 | 0.0000 |
+| [DOSE9-line-588f](../runs/20261227T020403Z-gpu39-1db565dd1d0245578fbc494c4fb4781a.json) | passed | 15.79 | 0.0000 |
+| [DOSE9-line-784f](../runs/20261227T020404Z-gpu39-70be07ccdd7a4f27b4ea2b82d6ee704f.json) | passed | 14.28 | 0.0000 |
+| [DOSE9-line-score](../runs/20261227T020422Z-gpu39-34241d024d7849b88590e6a0289077fb.json) | passed | 10.15 | 0.0000 |
+| [DOSE9-law](../runs/20261227T020520Z-gpu39-a0058d25eaf34d0eabcee109278a2703.json) | passed | 20.75 | 0.0000 |
+| [DOSE9-branch](../runs/20261227T020712Z-gpu39-b7e2f613a3374ac5994c7737f586da57.json) | passed | 19.90 | 0.0000 |
+| [DOSE9-range](../runs/20261227T021009Z-gpu39-8137fb3322c74e648074a1f9cc9c1dd3.json) | passed | 0.61 | 0.0000 |
+| 合计 | 80/84 | 最长 255.17 | 1.3693 |

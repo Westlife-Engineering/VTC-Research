@@ -1,0 +1,126 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T21:36:27.789066+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/artifacts.json",
+    "wall_s": 8.098846793174744
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c",
+  "command": "./run --cpu --kind score-only --tag S05r1 --parent 20261226T212635Z-gpu39-35a4074cb52a46139701ad9e63bad143 --parent 20261226T213112Z-gpu39-abe9687bf26a4dce9c6c621cede0e28b --parent 20261226T213553Z-gpu39-dbc50829c11a4336b9b20d9fc8639e95 --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- stability/matched.py",
+  "config_hash": "195e8dfedb7d29e9656d5cc7e1ed52fb5ac00e4bb726086b64e76f11c824563b",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:17ce54a1336c06a301a6be3860b4480b5bfb1203285bb0f77168a217e4c6d4da",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "19e1d9bd5affbedd51e27e0eaa38e5aeefd3e47199ed59ad668e27fd79f52681",
+      "size_bytes": 3377,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "13a52783d7acdabd0bdb67e3feaec9dce932952b366cf671836e2a6a114686fc",
+      "size_bytes": 1208,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "c32870da22da5e5589eb09f259b05ef43fa487423531f4ae3b46841bb8d0bc88",
+      "size_bytes": 1329,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.weights",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#3B.weights",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": -0.01651097720368664
+    },
+    {
+      "arm": "3B.neighborhood",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#3B.neighborhood",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": -0.1489715903464598
+    },
+    {
+      "arm": "3B.geometry",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#3B.geometry",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": -0.023458845432007536
+    },
+    {
+      "arm": "7B.weights",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#7B.weights",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": -0.03474956279922053
+    },
+    {
+      "arm": "7B.neighborhood",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#7B.neighborhood",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": 0.04741284482427418
+    },
+    {
+      "arm": "7B.geometry",
+      "name": "m14_interaction",
+      "source": "matched-shifts.csv#7B.geometry",
+      "split": "six-dev",
+      "task": "S05",
+      "unit": "fraction",
+      "value": -0.013356240238926542
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T212635Z-gpu39-35a4074cb52a46139701ad9e63bad143",
+    "20261226T213112Z-gpu39-abe9687bf26a4dce9c6c621cede0e28b",
+    "20261226T213553Z-gpu39-dbc50829c11a4336b9b20d9fc8639e95"
+  ],
+  "run_id": "20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T213627Z-gpu39-ea63f62b576d4f89abaf5ecc1d2e2a3c/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "S05r1",
+  "working_tree_hash": "17ce54a1336c06a301a6be3860b4480b5bfb1203285bb0f77168a217e4c6d4da"
+}

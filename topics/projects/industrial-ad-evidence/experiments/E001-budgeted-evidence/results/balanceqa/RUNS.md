@@ -1,0 +1,14 @@
+# OA · 运行登记
+
+gpu39。每条登记包含命令、模型与清单版本、父运行、源码快照和仓外原始证据位置。
+
+|标签|运行|状态|秒|GPU·h|
+|---|---|---|---:|---:|
+|OA00-check|[20261227T093128Z-gpu39-01b381cc11024da68a00f63c6cae875e](../runs/20261227T093128Z-gpu39-01b381cc11024da68a00f63c6cae875e.json)|passed|3.2|0.00000|
+|OA00-freeze|[20261227T093208Z-gpu39-f4a3147acd754c2db7e3ead940d88a37](../runs/20261227T093208Z-gpu39-f4a3147acd754c2db7e3ead940d88a37.json)|passed|1.1|0.00000|
+|OA01-read7|[20261227T093338Z-gpu39-30cc1eb2031a443ba661c4952b43006c](../runs/20261227T093338Z-gpu39-30cc1eb2031a443ba661c4952b43006c.json)|failed|32.2|0.01791|
+|OA01-read7-r1|[20261227T093420Z-gpu39-d6e629cfddc342d481a3895ad7b2455a](../runs/20261227T093420Z-gpu39-d6e629cfddc342d481a3895ad7b2455a.json)|passed|140.4|0.07800|
+|OA01-score7|[20261227T093644Z-gpu39-8ab2eebf961e49f49eea3eeb67a300dd](../runs/20261227T093644Z-gpu39-8ab2eebf961e49f49eea3eeb67a300dd.json)|passed|0.8|0.00000|
+|OA01-actions|[20261227T093748Z-gpu39-aec1a86399a5485a81b39f82190679c5](../runs/20261227T093748Z-gpu39-aec1a86399a5485a81b39f82190679c5.json)|passed|0.8|0.00000|
+
+共 6 条登记，合计 0.09591 GPU·h，含失败记录。

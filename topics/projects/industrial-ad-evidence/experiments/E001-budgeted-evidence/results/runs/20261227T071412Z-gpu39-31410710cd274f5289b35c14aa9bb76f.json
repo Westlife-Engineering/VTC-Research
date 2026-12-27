@@ -1,0 +1,478 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:14:12.746605+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/artifacts.json",
+    "wall_s": 8.823825120925903
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f",
+  "command": "./run --cpu --kind score-only --tag MQ02-score3-r1 --parent 20261227T063352Z-gpu39-799d341a0a84435295ca4b37d3638894 --parent 20261227T070850Z-gpu39-8a4d1dad4fde4a4bb661446a56482bae --parent 20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6 --parent 20261227T071344Z-gpu39-04dd791f00c241afb4ac502309101801 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad -- attentionqa/decode_score.py 3",
+  "config_hash": "6ae73124ba4f83560355b8479da73fc38198db4d1574860b968dded940d2c36e",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:b6f91f1c5e6e049f6ccb3345abb1060b0d94f13c06419352a2bda028096701b1",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "732beea67ff926620da9b634a45474a303fd3af0f3d831b00742dd486797df60",
+      "size_bytes": 1434,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "6833c9c9931665e190b38742cbe4919fd0ad2b7f087ada6edc352442fc176687",
+      "size_bytes": 276,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "a8257c96b6e4bdb27831518efcc9e7ea39374a65de554a683af9b21b36720bd8",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.all",
+      "unit": "count",
+      "value": 468.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.all",
+      "unit": "count",
+      "value": 442.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.all",
+      "unit": "count",
+      "value": 449.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.all",
+      "unit": "count",
+      "value": 436.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.all",
+      "unit": "count",
+      "value": 447.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.bad",
+      "unit": "count",
+      "value": 55.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.bad",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.bad",
+      "unit": "count",
+      "value": 63.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.bad",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.bad",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.good",
+      "unit": "count",
+      "value": 36.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.good",
+      "unit": "count",
+      "value": 33.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.good",
+      "unit": "count",
+      "value": 31.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.good",
+      "unit": "count",
+      "value": 43.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.ad.good",
+      "unit": "count",
+      "value": 38.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.class",
+      "unit": "count",
+      "value": 42.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.class",
+      "unit": "count",
+      "value": 38.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.class",
+      "unit": "count",
+      "value": 37.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.class",
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.class",
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.loc",
+      "unit": "count",
+      "value": 43.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.loc",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.loc",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.loc",
+      "unit": "count",
+      "value": 50.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.loc",
+      "unit": "count",
+      "value": 48.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.describe",
+      "unit": "count",
+      "value": 70.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.describe",
+      "unit": "count",
+      "value": 66.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.describe",
+      "unit": "count",
+      "value": 60.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.describe",
+      "unit": "count",
+      "value": 65.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.describe",
+      "unit": "count",
+      "value": 61.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.reason",
+      "unit": "count",
+      "value": 76.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.reason",
+      "unit": "count",
+      "value": 73.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.reason",
+      "unit": "count",
+      "value": 76.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.reason",
+      "unit": "count",
+      "value": 73.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.reason",
+      "unit": "count",
+      "value": 78.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.object",
+      "unit": "count",
+      "value": 42.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.object",
+      "unit": "count",
+      "value": 39.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.object",
+      "unit": "count",
+      "value": 40.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.object",
+      "unit": "count",
+      "value": 39.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.object",
+      "unit": "count",
+      "value": 39.0
+    },
+    {
+      "arm": "3B.full",
+      "name": "correct",
+      "source": "generated.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.readmass.analysis",
+      "unit": "count",
+      "value": 104.0
+    },
+    {
+      "arm": "3B.mean",
+      "name": "correct",
+      "source": "generated.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.readmass.analysis",
+      "unit": "count",
+      "value": 97.0
+    },
+    {
+      "arm": "3B.post",
+      "name": "correct",
+      "source": "generated.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.readmass.analysis",
+      "unit": "count",
+      "value": 94.0
+    },
+    {
+      "arm": "3B.visual",
+      "name": "correct",
+      "source": "generated.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.readmass.analysis",
+      "unit": "count",
+      "value": 95.0
+    },
+    {
+      "arm": "3B.both",
+      "name": "correct",
+      "source": "generated.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.readmass.analysis",
+      "unit": "count",
+      "value": 95.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T063352Z-gpu39-799d341a0a84435295ca4b37d3638894",
+    "20261227T070850Z-gpu39-8a4d1dad4fde4a4bb661446a56482bae",
+    "20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6",
+    "20261227T071344Z-gpu39-04dd791f00c241afb4ac502309101801"
+  ],
+  "run_id": "20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T071412Z-gpu39-31410710cd274f5289b35c14aa9bb76f/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MQ02-score3-r1",
+  "working_tree_hash": "b6f91f1c5e6e049f6ccb3345abb1060b0d94f13c06419352a2bda028096701b1"
+}

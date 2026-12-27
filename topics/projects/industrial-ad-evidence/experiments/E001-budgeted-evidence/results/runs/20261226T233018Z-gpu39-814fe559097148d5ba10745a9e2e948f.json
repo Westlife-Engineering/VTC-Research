@@ -1,0 +1,504 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T23:30:18.480973+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/artifacts.json",
+    "wall_s": 6.446032736450434
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f",
+  "command": "./run --cpu --kind score-only --tag DINO16-rank-retry --parent 20261226T231044Z-gpu39-4e8fc3cac2014e80b8fac95064663634 --parent 20261226T232237Z-gpu39-091b6da4cc6e47a0babebd1197e8137b --parent 20261226T232948Z-gpu39-16f6e238c4fa4aebaf8358f854dc5a5e --manifest trainfit --split extra/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- thresholdless/band.py",
+  "config_hash": "217e4ea6d498f59b3fd1b53f1255eb8286ce4f69948deb9a77188d536686174a",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:6f1bb973959238e502dd4573f30d58c4b961464c2c41b9beb6b1e31da6fb4e33",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "73e33289ab3c187606da7ab3b42ccd4bb69c1e756b5e05eb4e131a2efbdaeb24",
+      "size_bytes": 2760,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "440a9c7828cfef4aa2786c5cc8eb8a6016a8610676b8eea0f33cb2559e9fb4e9",
+      "size_bytes": 845,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "4ed96a8eaef5c4fb6629901cb19fb2b9ebadbad34d6ef193c9f57e347d646897",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "head",
+      "name": "m14",
+      "source": "macro.csv#head",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.6997240151718124
+    },
+    {
+      "arm": "tail",
+      "name": "m14",
+      "source": "macro.csv#tail",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7863369706496833
+    },
+    {
+      "arm": "full.mean",
+      "name": "m14",
+      "source": "macro.csv#full.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.8046029710932552
+    },
+    {
+      "arm": "full.bounded",
+      "name": "m14",
+      "source": "macro.csv#full.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.8062507727146655
+    },
+    {
+      "arm": "train.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#train.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7683734709984424
+    },
+    {
+      "arm": "train.closed.bounded",
+      "name": "m14",
+      "source": "macro.csv#train.closed.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7683734709984424
+    },
+    {
+      "arm": "train.band.mean",
+      "name": "m14",
+      "source": "macro.csv#train.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7711240156607517
+    },
+    {
+      "arm": "train.band.order",
+      "name": "m14",
+      "source": "macro.csv#train.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7689493665030912
+    },
+    {
+      "arm": "x0.band.mean",
+      "name": "m14",
+      "source": "macro.csv#x0.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7772047450122871
+    },
+    {
+      "arm": "x0.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#x0.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7753692330297163
+    },
+    {
+      "arm": "x0.band.order",
+      "name": "m14",
+      "source": "macro.csv#x0.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7687462635951928
+    },
+    {
+      "arm": "x0.band.smooth",
+      "name": "m14",
+      "source": "macro.csv#x0.band.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7554130284689639
+    },
+    {
+      "arm": "x0.risk.mean",
+      "name": "m14",
+      "source": "macro.csv#x0.risk.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7905692172615972
+    },
+    {
+      "arm": "x0.risk.bounded",
+      "name": "m14",
+      "source": "macro.csv#x0.risk.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7887506413713105
+    },
+    {
+      "arm": "x0.risk.order",
+      "name": "m14",
+      "source": "macro.csv#x0.risk.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7905692256233933
+    },
+    {
+      "arm": "x0.risk.smooth",
+      "name": "m14",
+      "source": "macro.csv#x0.risk.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7750705841121657
+    },
+    {
+      "arm": "x05.band.mean",
+      "name": "m14",
+      "source": "macro.csv#x05.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7656040479964493
+    },
+    {
+      "arm": "x05.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#x05.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7651410850334864
+    },
+    {
+      "arm": "x05.band.order",
+      "name": "m14",
+      "source": "macro.csv#x05.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7646159475574507
+    },
+    {
+      "arm": "x05.band.smooth",
+      "name": "m14",
+      "source": "macro.csv#x05.band.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.737041138435122
+    },
+    {
+      "arm": "x05.risk.mean",
+      "name": "m14",
+      "source": "macro.csv#x05.risk.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7761984580974892
+    },
+    {
+      "arm": "x05.risk.bounded",
+      "name": "m14",
+      "source": "macro.csv#x05.risk.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7734648495274637
+    },
+    {
+      "arm": "x05.risk.order",
+      "name": "m14",
+      "source": "macro.csv#x05.risk.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7761362835844164
+    },
+    {
+      "arm": "x05.risk.smooth",
+      "name": "m14",
+      "source": "macro.csv#x05.risk.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7508734106114745
+    },
+    {
+      "arm": "x1.band.mean",
+      "name": "m14",
+      "source": "macro.csv#x1.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7455431103941267
+    },
+    {
+      "arm": "x1.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#x1.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7450625882438544
+    },
+    {
+      "arm": "x1.band.order",
+      "name": "m14",
+      "source": "macro.csv#x1.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7458280910049325
+    },
+    {
+      "arm": "x1.band.smooth",
+      "name": "m14",
+      "source": "macro.csv#x1.band.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7325708288648004
+    },
+    {
+      "arm": "x1.risk.mean",
+      "name": "m14",
+      "source": "macro.csv#x1.risk.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7533914349091179
+    },
+    {
+      "arm": "x1.risk.bounded",
+      "name": "m14",
+      "source": "macro.csv#x1.risk.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7506578263390925
+    },
+    {
+      "arm": "x1.risk.order",
+      "name": "m14",
+      "source": "macro.csv#x1.risk.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7536764155199237
+    },
+    {
+      "arm": "x1.risk.smooth",
+      "name": "m14",
+      "source": "macro.csv#x1.risk.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7421446647375879
+    },
+    {
+      "arm": "q75.band.mean",
+      "name": "m14",
+      "source": "macro.csv#q75.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7562559534647049
+    },
+    {
+      "arm": "q75.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#q75.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.754420441482134
+    },
+    {
+      "arm": "q75.band.order",
+      "name": "m14",
+      "source": "macro.csv#q75.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7487636251910578
+    },
+    {
+      "arm": "q75.band.smooth",
+      "name": "m14",
+      "source": "macro.csv#q75.band.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7286697752908022
+    },
+    {
+      "arm": "q75.risk.mean",
+      "name": "m14",
+      "source": "macro.csv#q75.risk.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7668503635657448
+    },
+    {
+      "arm": "q75.risk.bounded",
+      "name": "m14",
+      "source": "macro.csv#q75.risk.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7650317876754578
+    },
+    {
+      "arm": "q75.risk.order",
+      "name": "m14",
+      "source": "macro.csv#q75.risk.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7671467063160627
+    },
+    {
+      "arm": "q75.risk.smooth",
+      "name": "m14",
+      "source": "macro.csv#q75.risk.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7477944963616062
+    },
+    {
+      "arm": "q875.band.mean",
+      "name": "m14",
+      "source": "macro.csv#q875.band.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.747888744147028
+    },
+    {
+      "arm": "q875.band.bounded",
+      "name": "m14",
+      "source": "macro.csv#q875.band.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7451381994847185
+    },
+    {
+      "arm": "q875.band.order",
+      "name": "m14",
+      "source": "macro.csv#q875.band.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7377812997890748
+    },
+    {
+      "arm": "q875.band.smooth",
+      "name": "m14",
+      "source": "macro.csv#q875.band.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7271396154859375
+    },
+    {
+      "arm": "q875.risk.mean",
+      "name": "m14",
+      "source": "macro.csv#q875.risk.mean",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7584831542480677
+    },
+    {
+      "arm": "q875.risk.bounded",
+      "name": "m14",
+      "source": "macro.csv#q875.risk.bounded",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7557495456780422
+    },
+    {
+      "arm": "q875.risk.order",
+      "name": "m14",
+      "source": "macro.csv#q875.risk.order",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.7561643809140796
+    },
+    {
+      "arm": "q875.risk.smooth",
+      "name": "m14",
+      "source": "macro.csv#q875.risk.smooth",
+      "split": "six-dev",
+      "task": "DINO16",
+      "unit": "ratio",
+      "value": 0.742632449341308
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261226T231044Z-gpu39-4e8fc3cac2014e80b8fac95064663634",
+    "20261226T232237Z-gpu39-091b6da4cc6e47a0babebd1197e8137b",
+    "20261226T232948Z-gpu39-16f6e238c4fa4aebaf8358f854dc5a5e"
+  ],
+  "run_id": "20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T233018Z-gpu39-814fe559097148d5ba10745a9e2e948f/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO16-rank-retry",
+  "working_tree_hash": "6f1bb973959238e502dd4573f30d58c4b961464c2c41b9beb6b1e31da6fb4e33"
+}

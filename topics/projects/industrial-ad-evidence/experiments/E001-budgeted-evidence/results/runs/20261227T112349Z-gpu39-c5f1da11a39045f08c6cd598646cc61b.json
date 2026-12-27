@@ -1,0 +1,220 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T11:23:48.940527+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/artifacts.json",
+    "wall_s": 80.05720742419362
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b",
+  "command": "./run --tag OU02a-position7 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --gpu-count 2 --kind evaluation --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --parent 20261227T111711Z-gpu39-3bb46531e5da43c497bab193f48c0c19 --parent 20261226T210445Z-gpu39-51237319774a4706bd7646469b9eb177 --parent 20261227T112136Z-gpu39-d176060cb71f4d8c9818974b3e3b1437 -- batchrule/position.py 7B",
+  "config_hash": "26f47dcfd9795c622674c8d67cd9b7b25ff5e170c0345cdc8cb1d002b09b5ae4",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:fb0781563ecdb9dfa73fe6da004281986272154ce347fecca83dc433e4a43b69",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "2438e3375611e091df473229fe06a25039a1db7f67ccde1d14897bdd5240dc96",
+      "size_bytes": 1576,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b7a85e18d44842647d8fdd4758acfa87c90f1c329c14a0d1951fc9bc50a67be3",
+      "size_bytes": 1998,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "24070efb3dac4a1742c214abd862d6628324b42d7d6114bfbce56ecd2fd9f398",
+      "size_bytes": 721,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.044476226346774235,
+  "hardware": {
+    "devices": [
+      {
+        "driver": "525.105.17",
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "temp_c": 33,
+        "used_mib": 1,
+        "util": 0,
+        "uuid": "GPU-90d3c46a-6ade-7c1a-b006-058e33936920"
+      },
+      {
+        "driver": "525.105.17",
+        "index": 3,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "temp_c": 52,
+        "used_mib": 1,
+        "util": 0,
+        "uuid": "GPU-39335a87-71dc-6d01-7b93-2c1649e0ca8e"
+      }
+    ],
+    "host": "gpu39",
+    "index": 0,
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "use": "quality only",
+    "uuid": "GPU-90d3c46a-6ade-7c1a-b006-058e33936920,GPU-39335a87-71dc-6d01-7b93-2c1649e0ca8e"
+  },
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "one.0.full",
+      "name": "equal single",
+      "source": "positions.csv#one.0.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "two.0.full",
+      "name": "equal single",
+      "source": "positions.csv#two.0.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "three.0.full",
+      "name": "equal single",
+      "source": "positions.csv#three.0.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.0.full",
+      "name": "equal single",
+      "source": "positions.csv#four.0.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.1.full",
+      "name": "equal single",
+      "source": "positions.csv#four.1.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.2.full",
+      "name": "equal single",
+      "source": "positions.csv#four.2.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.3.full",
+      "name": "equal single",
+      "source": "positions.csv#four.3.full",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "one.0.mean",
+      "name": "equal single",
+      "source": "positions.csv#one.0.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 12.0
+    },
+    {
+      "arm": "two.0.mean",
+      "name": "equal single",
+      "source": "positions.csv#two.0.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "three.0.mean",
+      "name": "equal single",
+      "source": "positions.csv#three.0.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.0.mean",
+      "name": "equal single",
+      "source": "positions.csv#four.0.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.1.mean",
+      "name": "equal single",
+      "source": "positions.csv#four.1.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.2.mean",
+      "name": "equal single",
+      "source": "positions.csv#four.2.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "arm": "four.3.mean",
+      "name": "equal single",
+      "source": "positions.csv#four.3.mean",
+      "split": "mmad",
+      "task": "visual stack identity",
+      "unit": "count",
+      "value": 0.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T111711Z-gpu39-3bb46531e5da43c497bab193f48c0c19",
+    "20261226T210445Z-gpu39-51237319774a4706bd7646469b9eb177",
+    "20261227T112136Z-gpu39-d176060cb71f4d8c9818974b3e3b1437"
+  ],
+  "run_id": "20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T112349Z-gpu39-c5f1da11a39045f08c6cd598646cc61b/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OU02a-position7",
+  "working_tree_hash": "fb0781563ecdb9dfa73fe6da004281986272154ce347fecca83dc433e4a43b69"
+}

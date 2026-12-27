@@ -1,0 +1,28 @@
+# NM · 两个相机与图像长度
+
+截至末条登记。所有原件在仓外，以完整运行编号为准。点开登记可查执行命令、父运行、源码、清单与证据摘要。失败和重跑保留各自编号。
+
+| 标签 | 登记，UTC | 状态 | GPU·h |
+|---|---|---|---:|
+| NM00-camera | [20261227T081827Z … 2e26aa42](../runs/20261227T081827Z-gpu39-6e4c2f30b7eb403e946491af2e26aa42.json) | passed | 0.000000 |
+| NM01-pilot7 | [20261227T082222Z … f3345d6a](../runs/20261227T082222Z-gpu39-05b716baefc741e398c63343f3345d6a.json) | passed | 0.080089 |
+| NM01-pilot3 | [20261227T082222Z … 6b88d3f3](../runs/20261227T082222Z-gpu39-657f9329bb0347838849a6a46b88d3f3.json) | passed | 0.024185 |
+| NM01-pilot-s3 | [20261227T082409Z … 3fa89e59](../runs/20261227T082409Z-gpu39-e113874d7b9f4da0834d76933fa89e59.json) | passed | 0.000000 |
+| NM01-rest3 | [20261227T082454Z … bd5b224f](../runs/20261227T082454Z-gpu39-047533eaa70442588c564d46bd5b224f.json) | passed | 0.036977 |
+| NM01-pilot-s7 | [20261227T082454Z … 700d1cc9](../runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9.json) | passed | 0.000000 |
+| NM01-pilot-s3p | [20261227T082454Z … 075ae0c6](../runs/20261227T082454Z-gpu39-8e29cf4c717f439dbf372b7f075ae0c6.json) | passed | 0.000000 |
+| NM01-rest7 | [20261227T082454Z … 6434d9a0](../runs/20261227T082454Z-gpu39-c370b7a2ac994c51aef24e486434d9a0.json) | passed | 0.122342 |
+| NM01-all-s3 | [20261227T082737Z … b36b18cb](../runs/20261227T082737Z-gpu39-0b096b4a01d74143bfe742a7b36b18cb.json) | passed | 0.000000 |
+| NM01-all-s7 | [20261227T082840Z … db85c1fb](../runs/20261227T082840Z-gpu39-001961ed282d4116b79cf27adb85c1fb.json) | passed | 0.000000 |
+| NM01-all-s3c | [20261227T082903Z … 2578224d](../runs/20261227T082903Z-gpu39-2ec342174e804f57ab7c80612578224d.json) | passed | 0.000000 |
+| NM01-all-s7c | [20261227T082904Z … 26945917](../runs/20261227T082904Z-gpu39-819f5eb584d644569e9a286626945917.json) | passed | 0.000000 |
+| NM02-pilot7 | [20261227T082958Z … 156352b8](../runs/20261227T082958Z-gpu39-0064acfe54dd4564bbaaf9d8156352b8.json) | passed | 0.139741 |
+| NM02-pilot3 | [20261227T082958Z … 12821c5d](../runs/20261227T082958Z-gpu39-70f90f57324c4076af3a975e12821c5d.json) | passed | 0.044733 |
+| NM02-pilot-s3 | [20261227T083257Z … c69989aa](../runs/20261227T083257Z-gpu39-0e4b558027fd47ca92f8a8d0c69989aa.json) | passed | 0.000000 |
+| NM02-pilot-s7 | [20261227T083423Z … 288461bf](../runs/20261227T083423Z-gpu39-403860ff0a804e7d8650db42288461bf.json) | passed | 0.000000 |
+| NM02-rest3 | [20261227T083444Z … b86f0b3d](../runs/20261227T083444Z-gpu39-10cd19acc408408cad18a5f5b86f0b3d.json) | passed | 0.072638 |
+| NM02-rest7 | [20261227T083444Z … d3ab2b7b](../runs/20261227T083444Z-gpu39-ea96b59cc5f141a9bc484f5ed3ab2b7b.json) | passed | 0.225535 |
+| NM02-all-s3 | [20261227T083913Z … c159853f](../runs/20261227T083913Z-gpu39-efa9afe0ac71458ab900f89fc159853f.json) | passed | 0.000000 |
+| NM02-all-s7 | [20261227T084139Z … e6dc2ddd](../runs/20261227T084139Z-gpu39-3eb95643bc0d44889872d498e6dc2ddd.json) | passed | 0.000000 |
+
+共 20 条登记，其中 0 条未通过。累计 0.74624 GPU·h。

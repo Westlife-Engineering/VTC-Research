@@ -1,0 +1,128 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T04:23:12.893147+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/artifacts.json",
+    "wall_s": 10.79089705646038
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d",
+  "command": "./run --cpu --kind evaluation --tag DINO60c3 --parent 20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1 --parent 20261227T030738Z-gpu39-8cf85aac005d412fb85cbb27208ce512 --parent 20261227T031211Z-gpu39-ab54d4e57b36468db6fe2e0b8ccf490b --parent 20261227T042033Z-gpu39-6a73ff75f46b4539abf07ed18fc7693b --parent 20261227T042150Z-gpu39-0b9e866d6b15441aaf6c375f8b7612c1 --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1/a2.jsonl --dataset MVTec-AD-2@P0-13d63d8f+P2b-ea3732f7 --split V05-public-dev-sheet-metal-aspect --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- lighttemplate/shape_score.py",
+  "config_hash": "31ba732b919a88078e9ccc93d9dc37a31972b231a5499ede690fe01ef9d1b055",
+  "dataset_revision": "MVTec-AD-2@P0-13d63d8f+P2b-ea3732f7",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:ca8574ddb4f18a9ffb6f416a890ce3e96205657f147b7494923981b5143fafc9",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "3f216b37b4e154e065c00ea2b24cd40897df43e5c8b2a7656f62804369d2f954",
+      "size_bytes": 1566,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "b92effd34edc092167e6251a2687a8da973dcce3400f218bf5fd9dc2a6f7dd61",
+      "size_bytes": 449,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "fd020f1bb4d79fa9bc085717296ea6ac7643a385d5643b272e57b5d92a4fd414",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "square.regular",
+      "name": "mask_cover",
+      "source": "aspect.csv#square.regular",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.2961595426425545
+    },
+    {
+      "arm": "square.shifted",
+      "name": "mask_cover",
+      "source": "aspect.csv#square.shifted",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.31060137446485336
+    },
+    {
+      "arm": "native.regular",
+      "name": "mask_cover",
+      "source": "aspect.csv#native.regular",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.4324061965993247
+    },
+    {
+      "arm": "native.shifted",
+      "name": "mask_cover",
+      "source": "aspect.csv#native.shifted",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.49207431300819515
+    },
+    {
+      "arm": "reverse.regular",
+      "name": "mask_cover",
+      "source": "aspect.csv#reverse.regular",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.2961928402673577
+    },
+    {
+      "arm": "reverse.shifted",
+      "name": "mask_cover",
+      "source": "aspect.csv#reverse.shifted",
+      "split": "AD2-sheet-metal",
+      "task": "DINO60c3",
+      "unit": "ratio",
+      "value": 0.2945098567046847
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1",
+    "20261227T030738Z-gpu39-8cf85aac005d412fb85cbb27208ce512",
+    "20261227T031211Z-gpu39-ab54d4e57b36468db6fe2e0b8ccf490b",
+    "20261227T042033Z-gpu39-6a73ff75f46b4539abf07ed18fc7693b",
+    "20261227T042150Z-gpu39-0b9e866d6b15441aaf6c375f8b7612c1"
+  ],
+  "run_id": "20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T205051Z-gpu39-cf54d569ddeb4d1db8e16f979d6d16f1/a2.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/config.json",
+    "sha256": "872e665cf01aab6a4f2d6260cd09386d465844a3cf711877ecff8aa5e6c3b63d"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T042312Z-gpu39-5eb38ebb1ff14edf86f8af0efc70c13d/source",
+  "split": "V05-public-dev-sheet-metal-aspect",
+  "status": "passed",
+  "tag": "DINO60c3",
+  "working_tree_hash": "ca8574ddb4f18a9ffb6f416a890ce3e96205657f147b7494923981b5143fafc9"
+}

@@ -1,0 +1,509 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T02:12:51.986125+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/artifacts.json",
+    "wall_s": 6.403223462402821
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2",
+  "command": "./run --cpu --kind score-only --tag DINO29f5-pool --parent 20261227T020950Z-gpu39-729a989c93fa4f2e8065d21b90865a0c --parent 20261227T020950Z-gpu39-a98f2b320bfa41f9933471290fb1186e --parent 20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5 --parent 20261227T021022Z-gpu39-0adf8b3196094a78b7e14f3cc6973b92 --parent 20261227T021022Z-gpu39-28b696db6e1146e69b0f76740912d346 --parent 20261227T021022Z-gpu39-39d441aac94c4a27b3b9f5e504801939 --parent 20261227T021022Z-gpu39-61dfb7063abc45df869e66b0810742a4 --parent 20261227T021022Z-gpu39-910baf0be0674ba4be0219617651834f --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl --split fit/extra/reservoir/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- reservoir/guard_pool.py",
+  "config_hash": "d30c1136858cc765b0b9fc9e76e0a9ce1443bea0c6230212e615eb382f2d38b7",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:3a3703a0d17c4f207439b7c308e9be9246498bc08906dfebac12d09dda6525a5",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "74acdbbd6896fd29d14c5f1513ac92c8b2b015c47e1ac5e9baae3df848197505",
+      "size_bytes": 1563,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "a4d18bf1c37153bcf19cc32a31a71bab6fcc1987dadae867ad0b22d88526267c",
+      "size_bytes": 1157,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "c7e08ae4725ecff577909987da61cb9b854b8bb444ad5962c126b9de5be18508",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "588.original.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5201891542181393
+    },
+    {
+      "arm": "588.original.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.504817963798916
+    },
+    {
+      "arm": "588.original.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5225674233896637
+    },
+    {
+      "arm": "588.original.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5112488464239752
+    },
+    {
+      "arm": "588.original.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5158789827867721
+    },
+    {
+      "arm": "588.original.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.original.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5221170439247935
+    },
+    {
+      "arm": "784.original.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5817560522963106
+    },
+    {
+      "arm": "784.original.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5638757872746326
+    },
+    {
+      "arm": "784.original.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5929652976490608
+    },
+    {
+      "arm": "784.original.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5521023063556783
+    },
+    {
+      "arm": "784.original.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5739796094347448
+    },
+    {
+      "arm": "784.original.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.original.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5818950320095637
+    },
+    {
+      "arm": "588.other8.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4961395488873289
+    },
+    {
+      "arm": "588.other8.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.45329971356388665
+    },
+    {
+      "arm": "588.other8.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.46440744186692157
+    },
+    {
+      "arm": "588.other8.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4632077599537137
+    },
+    {
+      "arm": "588.other8.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.46737003026309193
+    },
+    {
+      "arm": "588.other8.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.other8.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.4709358052468085
+    },
+    {
+      "arm": "784.other8.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5649413550132288
+    },
+    {
+      "arm": "784.other8.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5033453143615558
+    },
+    {
+      "arm": "784.other8.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5222505915712004
+    },
+    {
+      "arm": "784.other8.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5036519259723521
+    },
+    {
+      "arm": "784.other8.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.510257564637894
+    },
+    {
+      "arm": "784.other8.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.other8.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5216400969749575
+    },
+    {
+      "arm": "588.n32.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5461401510417819
+    },
+    {
+      "arm": "588.n32.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5122270577485636
+    },
+    {
+      "arm": "588.n32.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5255251590418721
+    },
+    {
+      "arm": "588.n32.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5027181160553683
+    },
+    {
+      "arm": "588.n32.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5123450679155935
+    },
+    {
+      "arm": "588.n32.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n32.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.529474697545223
+    },
+    {
+      "arm": "784.n32.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.6056281299084751
+    },
+    {
+      "arm": "784.n32.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5748047818257763
+    },
+    {
+      "arm": "784.n32.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5901764239447456
+    },
+    {
+      "arm": "784.n32.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5639446142154665
+    },
+    {
+      "arm": "784.n32.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5701614058464546
+    },
+    {
+      "arm": "784.n32.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n32.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5920524216224358
+    },
+    {
+      "arm": "588.n64.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.567546731795969
+    },
+    {
+      "arm": "588.n64.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5201382491903399
+    },
+    {
+      "arm": "588.n64.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5283250479409173
+    },
+    {
+      "arm": "588.n64.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5142978468336653
+    },
+    {
+      "arm": "588.n64.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5179657480706189
+    },
+    {
+      "arm": "588.n64.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#588.n64.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5471898105556267
+    },
+    {
+      "arm": "784.n64.fixed.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.fixed.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.6168383914086809
+    },
+    {
+      "arm": "784.n64.wide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.wide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5598022660700046
+    },
+    {
+      "arm": "784.n64.positive.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.positive.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5691885900945258
+    },
+    {
+      "arm": "784.n64.mix.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.mix.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5297446861954233
+    },
+    {
+      "arm": "784.n64.guardWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.guardWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5546175994757668
+    },
+    {
+      "arm": "784.n64.farWide.inverse.2048",
+      "name": "m14_half",
+      "source": "main.csv#784.n64.farWide.inverse.2048",
+      "split": "six-dev",
+      "task": "DINO29f5",
+      "unit": "ratio",
+      "value": 0.5868538274352914
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T020950Z-gpu39-729a989c93fa4f2e8065d21b90865a0c",
+    "20261227T020950Z-gpu39-a98f2b320bfa41f9933471290fb1186e",
+    "20261227T021022Z-gpu39-0252e9dcb0114dda94639cdbeb56f7a5",
+    "20261227T021022Z-gpu39-0adf8b3196094a78b7e14f3cc6973b92",
+    "20261227T021022Z-gpu39-28b696db6e1146e69b0f76740912d346",
+    "20261227T021022Z-gpu39-39d441aac94c4a27b3b9f5e504801939",
+    "20261227T021022Z-gpu39-61dfb7063abc45df869e66b0810742a4",
+    "20261227T021022Z-gpu39-910baf0be0674ba4be0219617651834f"
+  ],
+  "run_id": "20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/config.json",
+    "sha256": "68442eb64411f7d400bba10ee4ef1346d56ebeffb21e449b4b488d7ccd5a4610"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T021252Z-gpu39-ccbc64bf38354de0b39edea976d224b2/source",
+  "split": "fit/extra/reservoir/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO29f5-pool",
+  "working_tree_hash": "3a3703a0d17c4f207439b7c308e9be9246498bc08906dfebac12d09dda6525a5"
+}

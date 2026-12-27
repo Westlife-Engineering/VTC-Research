@@ -1,0 +1,217 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T01:09:03.545835+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/artifacts.json",
+    "wall_s": 8.33976149186492
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6",
+  "command": "./run --cpu --kind score-only --tag DINO27d-mixture --parent 20261227T010503Z-gpu39-9b6ed8bf00ae4c7fa7954b2913de91ea --parent 20261227T010603Z-gpu39-03592586dfc1432d9bcb36975e8b7847 --parent 20261227T010603Z-gpu39-9e8f82c99e344a65bc78290b89ab854e --parent 20261227T010603Z-gpu39-a8c5756e93394d85b751b6d2d3a49c0b --manifest trainfit --split extra/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- frontier/mixture.py",
+  "config_hash": "914ef469a97651bb37158f6fccd1d30e67123b1a30798ea73fb1dae64a405a0a",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:f1e15e1e916a2f4d9885ccc4c23a26306e8ad82a3c52a6920ff2d2adaeaa6a93",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "bec8f87220a73b173c743aa79950b4596481758c4eab93b1d30e601889958b96",
+      "size_bytes": 1309,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "03a9df3ad3486deae77656facb81f05d46ca5c6f861712a4bc1f31918cb09ff8",
+      "size_bytes": 1042,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9674a16aea50d7e6fe47ed9ce244c35d99399834e005594f6ff991f0853e3c69",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "single.shape50.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#single.shape50.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 141.76288209183696
+    },
+    {
+      "arm": "single.shape50.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#single.shape50.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 168.69771119969914
+    },
+    {
+      "arm": "single.shape25.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#single.shape25.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 143.84755554253132
+    },
+    {
+      "arm": "single.shape25.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#single.shape25.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 167.89503429694005
+    },
+    {
+      "arm": "layers_far.shape50.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers_far.shape50.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 142.70960444898677
+    },
+    {
+      "arm": "layers_far.shape50.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers_far.shape50.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 167.29788107732224
+    },
+    {
+      "arm": "layers_far.shape25.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers_far.shape25.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 146.4324975527857
+    },
+    {
+      "arm": "layers_far.shape25.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers_far.shape25.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 168.28868892410048
+    },
+    {
+      "arm": "far.shape50.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#far.shape50.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 142.52357165905624
+    },
+    {
+      "arm": "far.shape50.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#far.shape50.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 172.92504705200383
+    },
+    {
+      "arm": "far.shape25.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#far.shape25.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 148.26016786974847
+    },
+    {
+      "arm": "far.shape25.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#far.shape25.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 172.50635098052638
+    },
+    {
+      "arm": "layers.shape50.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers.shape50.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 146.36977870869958
+    },
+    {
+      "arm": "layers.shape50.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers.shape50.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 171.76124727090763
+    },
+    {
+      "arm": "layers.shape25.need",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers.shape25.need",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 144.1163906785489
+    },
+    {
+      "arm": "layers.shape25.positive",
+      "name": "equal_time_micro",
+      "source": "nearest.csv#layers.shape25.positive",
+      "split": "six-dev",
+      "task": "DINO27d",
+      "unit": "expected_count",
+      "value": 173.65514469283625
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T010503Z-gpu39-9b6ed8bf00ae4c7fa7954b2913de91ea",
+    "20261227T010603Z-gpu39-03592586dfc1432d9bcb36975e8b7847",
+    "20261227T010603Z-gpu39-9e8f82c99e344a65bc78290b89ab854e",
+    "20261227T010603Z-gpu39-a8c5756e93394d85b751b6d2d3a49c0b"
+  ],
+  "run_id": "20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T010903Z-gpu39-76f2519e50f84e67a4d4c98512d3caf6/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO27d-mixture",
+  "working_tree_hash": "f1e15e1e916a2f4d9885ccc4c23a26306e8ad82a3c52a6920ff2d2adaeaa6a93"
+}

@@ -1,0 +1,565 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T09:20:25.582387+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/artifacts.json",
+    "wall_s": 6.973502844572067
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d",
+  "command": "./run --tag NT01-score3 --manifest trainfit --split trainfit --model Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 --cpu --kind score-only --parent 20261227T091029Z-gpu39-7f59b847e7054a629e778925dde2279d -- specqa/score.py",
+  "config_hash": "832bf5eb9240818ee1b8db54f5d3005d4b9a0f2345e48d3a4776a4d8a60c7a47",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:65cd046a2bedc1321c46eb91013b2895d3c08a709eb90c81955a147c628c1e77",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "bfc7a47f31a643dbb7114c098e9f456868427bdde11db7eae25e8d1b76fabc85",
+      "size_bytes": 2349,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "9469e3a6c3bb35c6b8e658b94e5727e4a5f26cd4d6f46807b64901ac8caa1092",
+      "size_bytes": 695,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ac9b8711b4dde0f9de0abcd8cd9279f4b8b1a91d14aa0d6fb51bac0172466bb8",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "FF",
+      "name": "direct",
+      "source": "groups.csv#FF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 49.0
+    },
+    {
+      "arm": "FF",
+      "name": "all4",
+      "source": "groups.csv#FF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "FF",
+      "name": "copy4",
+      "source": "groups.csv#FF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 71.0
+    },
+    {
+      "arm": "FF",
+      "name": "external",
+      "source": "groups.csv#FF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 71.0
+    },
+    {
+      "arm": "FF",
+      "name": "score4",
+      "source": "groups.csv#FF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 16.0
+    },
+    {
+      "arm": "FM",
+      "name": "direct",
+      "source": "groups.csv#FM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 46.0
+    },
+    {
+      "arm": "FM",
+      "name": "all4",
+      "source": "groups.csv#FM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "FM",
+      "name": "copy4",
+      "source": "groups.csv#FM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 51.0
+    },
+    {
+      "arm": "FM",
+      "name": "external",
+      "source": "groups.csv#FM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 52.0
+    },
+    {
+      "arm": "FM",
+      "name": "score4",
+      "source": "groups.csv#FM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "FR",
+      "name": "direct",
+      "source": "groups.csv#FR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 41.0
+    },
+    {
+      "arm": "FR",
+      "name": "all4",
+      "source": "groups.csv#FR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "FR",
+      "name": "copy4",
+      "source": "groups.csv#FR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 65.0
+    },
+    {
+      "arm": "FR",
+      "name": "external",
+      "source": "groups.csv#FR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 70.0
+    },
+    {
+      "arm": "FR",
+      "name": "score4",
+      "source": "groups.csv#FR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "MF",
+      "name": "direct",
+      "source": "groups.csv#MF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 40.0
+    },
+    {
+      "arm": "MF",
+      "name": "all4",
+      "source": "groups.csv#MF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "MF",
+      "name": "copy4",
+      "source": "groups.csv#MF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 47.0
+    },
+    {
+      "arm": "MF",
+      "name": "external",
+      "source": "groups.csv#MF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 47.0
+    },
+    {
+      "arm": "MF",
+      "name": "score4",
+      "source": "groups.csv#MF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "MM",
+      "name": "direct",
+      "source": "groups.csv#MM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 39.0
+    },
+    {
+      "arm": "MM",
+      "name": "all4",
+      "source": "groups.csv#MM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "MM",
+      "name": "copy4",
+      "source": "groups.csv#MM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 33.0
+    },
+    {
+      "arm": "MM",
+      "name": "external",
+      "source": "groups.csv#MM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 39.0
+    },
+    {
+      "arm": "MM",
+      "name": "score4",
+      "source": "groups.csv#MM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 17.0
+    },
+    {
+      "arm": "MR",
+      "name": "direct",
+      "source": "groups.csv#MR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 39.0
+    },
+    {
+      "arm": "MR",
+      "name": "all4",
+      "source": "groups.csv#MR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 21.0
+    },
+    {
+      "arm": "MR",
+      "name": "copy4",
+      "source": "groups.csv#MR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 21.0
+    },
+    {
+      "arm": "MR",
+      "name": "external",
+      "source": "groups.csv#MR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 28.0
+    },
+    {
+      "arm": "MR",
+      "name": "score4",
+      "source": "groups.csv#MR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 21.0
+    },
+    {
+      "arm": "RF",
+      "name": "direct",
+      "source": "groups.csv#RF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 36.0
+    },
+    {
+      "arm": "RF",
+      "name": "all4",
+      "source": "groups.csv#RF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "RF",
+      "name": "copy4",
+      "source": "groups.csv#RF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 68.0
+    },
+    {
+      "arm": "RF",
+      "name": "external",
+      "source": "groups.csv#RF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 69.0
+    },
+    {
+      "arm": "RF",
+      "name": "score4",
+      "source": "groups.csv#RF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 9.0
+    },
+    {
+      "arm": "RM",
+      "name": "direct",
+      "source": "groups.csv#RM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 43.0
+    },
+    {
+      "arm": "RM",
+      "name": "all4",
+      "source": "groups.csv#RM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "RM",
+      "name": "copy4",
+      "source": "groups.csv#RM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 35.0
+    },
+    {
+      "arm": "RM",
+      "name": "external",
+      "source": "groups.csv#RM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 43.0
+    },
+    {
+      "arm": "RM",
+      "name": "score4",
+      "source": "groups.csv#RM",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 14.0
+    },
+    {
+      "arm": "RR",
+      "name": "direct",
+      "source": "groups.csv#RR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 41.0
+    },
+    {
+      "arm": "RR",
+      "name": "all4",
+      "source": "groups.csv#RR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "RR",
+      "name": "copy4",
+      "source": "groups.csv#RR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 36.0
+    },
+    {
+      "arm": "RR",
+      "name": "external",
+      "source": "groups.csv#RR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 45.0
+    },
+    {
+      "arm": "RR",
+      "name": "score4",
+      "source": "groups.csv#RR",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 19.0
+    },
+    {
+      "arm": "XF",
+      "name": "direct",
+      "source": "groups.csv#XF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "XF",
+      "name": "all4",
+      "source": "groups.csv#XF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "XF",
+      "name": "copy4",
+      "source": "groups.csv#XF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "XF",
+      "name": "external",
+      "source": "groups.csv#XF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "XF",
+      "name": "score4",
+      "source": "groups.csv#XF",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 12.0
+    },
+    {
+      "arm": "FX",
+      "name": "direct",
+      "source": "groups.csv#FX",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "FX",
+      "name": "all4",
+      "source": "groups.csv#FX",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 11.0
+    },
+    {
+      "arm": "FX",
+      "name": "copy4",
+      "source": "groups.csv#FX",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "FX",
+      "name": "external",
+      "source": "groups.csv#FX",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 24.0
+    },
+    {
+      "arm": "FX",
+      "name": "score4",
+      "source": "groups.csv#FX",
+      "split": "trainfit",
+      "task": "specqa",
+      "unit": "pairs",
+      "value": 11.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T091029Z-gpu39-7f59b847e7054a629e778925dde2279d"
+  ],
+  "run_id": "20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T092025Z-gpu39-cd91c9dd0bd7497283241e0a1a91700d/source",
+  "split": "trainfit",
+  "status": "passed",
+  "tag": "NT01-score3",
+  "working_tree_hash": "65cd046a2bedc1321c46eb91013b2895d3c08a709eb90c81955a147c628c1e77"
+}

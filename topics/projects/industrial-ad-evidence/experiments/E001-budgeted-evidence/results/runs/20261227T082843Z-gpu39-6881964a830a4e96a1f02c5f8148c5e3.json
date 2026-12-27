@@ -1,0 +1,415 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T08:28:43.875110+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/artifacts.json",
+    "wall_s": 9.104887958616018
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3",
+  "command": "./run --cpu --kind score-only --tag NN01-replay --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 --parent 20261227T065006Z-gpu39-72dd3d892462402da0ca14c7db8cdfcc --parent 20261227T064520Z-gpu39-cdf1b697514d4aecaab9ce7caa1f651c --parent 20261227T082637Z-gpu39-21c80316ff6f493487216ffb1619ca3f --parent 20261227T082745Z-gpu39-6dc65c3780b1450cbf2889ea6a5335e7 -- askbudget/replay.py",
+  "config_hash": "38d41d0c0b6566e5c1ed0ca7f89521042f3218f779f908e2779bc79c5f20abe1",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:b4b88fcb677e393505081d3bf64b05da5d04414106c6dbb9da3cbfefc8750c07",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f4817d017473610b1595a50654d9cfc0e67ad4d8f1b9b56bfa041b2b8c8c3cd0",
+      "size_bytes": 1559,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e0649c4ede698667b126be16a3a5cd22069a77b4b780a49992444de1b59bc72c",
+      "size_bytes": 554,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f397c0eee3e880eb52b105cfeebd6adc5ceb28a4cb8e8878605145aee1b018de",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.once49",
+      "name": "correct",
+      "source": "ledger.csv#7B.once49",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 211.0
+    },
+    {
+      "arm": "7B.once98",
+      "name": "correct",
+      "source": "ledger.csv#7B.once98",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 226.0
+    },
+    {
+      "arm": "7B.once196",
+      "name": "correct",
+      "source": "ledger.csv#7B.once196",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 214.0
+    },
+    {
+      "arm": "7B.low_gap",
+      "name": "correct",
+      "source": "ledger.csv#7B.low_gap",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 220.0
+    },
+    {
+      "arm": "7B.entropy",
+      "name": "correct",
+      "source": "ledger.csv#7B.entropy",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 222.0
+    },
+    {
+      "arm": "7B.long",
+      "name": "correct",
+      "source": "ledger.csv#7B.long",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 214.0
+    },
+    {
+      "arm": "7B.always_class",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_class",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 210.0
+    },
+    {
+      "arm": "7B.always_loc",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_loc",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 212.0
+    },
+    {
+      "arm": "7B.always_describe",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_describe",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 211.0
+    },
+    {
+      "arm": "7B.always_reason",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_reason",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 214.0
+    },
+    {
+      "arm": "7B.transfer_gain",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_gain",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 216.0
+    },
+    {
+      "arm": "7B.transfer_error",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_error",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 215.0
+    },
+    {
+      "arm": "7B.transfer_flip",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_flip",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 216.0
+    },
+    {
+      "arm": "7B.transfer_task",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_task",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 216.0
+    },
+    {
+      "arm": "7B.same_gain",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_gain",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 210.0
+    },
+    {
+      "arm": "7B.same_error",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_error",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 213.0
+    },
+    {
+      "arm": "7B.same_flip",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_flip",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 218.0
+    },
+    {
+      "arm": "7B.same_task",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_task",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 214.0
+    },
+    {
+      "arm": "7B.oracle",
+      "name": "correct",
+      "source": "ledger.csv#7B.oracle",
+      "split": "mmad",
+      "task": "mmad.NN01.all",
+      "unit": "count",
+      "value": 233.0
+    },
+    {
+      "arm": "7B.once49",
+      "name": "correct",
+      "source": "ledger.csv#7B.once49",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 160.0
+    },
+    {
+      "arm": "7B.once98",
+      "name": "correct",
+      "source": "ledger.csv#7B.once98",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 172.0
+    },
+    {
+      "arm": "7B.once196",
+      "name": "correct",
+      "source": "ledger.csv#7B.once196",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 164.0
+    },
+    {
+      "arm": "7B.low_gap",
+      "name": "correct",
+      "source": "ledger.csv#7B.low_gap",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 165.0
+    },
+    {
+      "arm": "7B.entropy",
+      "name": "correct",
+      "source": "ledger.csv#7B.entropy",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 168.0
+    },
+    {
+      "arm": "7B.long",
+      "name": "correct",
+      "source": "ledger.csv#7B.long",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 163.0
+    },
+    {
+      "arm": "7B.always_class",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_class",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 160.0
+    },
+    {
+      "arm": "7B.always_loc",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_loc",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 161.0
+    },
+    {
+      "arm": "7B.always_describe",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_describe",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 160.0
+    },
+    {
+      "arm": "7B.always_reason",
+      "name": "correct",
+      "source": "ledger.csv#7B.always_reason",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 163.0
+    },
+    {
+      "arm": "7B.transfer_gain",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_gain",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 167.0
+    },
+    {
+      "arm": "7B.transfer_error",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_error",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 164.0
+    },
+    {
+      "arm": "7B.transfer_flip",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_flip",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 164.0
+    },
+    {
+      "arm": "7B.transfer_task",
+      "name": "correct",
+      "source": "ledger.csv#7B.transfer_task",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 165.0
+    },
+    {
+      "arm": "7B.same_gain",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_gain",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 156.0
+    },
+    {
+      "arm": "7B.same_error",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_error",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 162.0
+    },
+    {
+      "arm": "7B.same_flip",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_flip",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 166.0
+    },
+    {
+      "arm": "7B.same_task",
+      "name": "correct",
+      "source": "ledger.csv#7B.same_task",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 162.0
+    },
+    {
+      "arm": "7B.oracle",
+      "name": "correct",
+      "source": "ledger.csv#7B.oracle",
+      "split": "mmad",
+      "task": "mmad.NN01.no_VisA",
+      "unit": "count",
+      "value": 177.0
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T065006Z-gpu39-72dd3d892462402da0ca14c7db8cdfcc",
+    "20261227T064520Z-gpu39-cdf1b697514d4aecaab9ce7caa1f651c",
+    "20261227T082637Z-gpu39-21c80316ff6f493487216ffb1619ca3f",
+    "20261227T082745Z-gpu39-6dc65c3780b1450cbf2889ea6a5335e7"
+  ],
+  "run_id": "20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082843Z-gpu39-6881964a830a4e96a1f02c5f8148c5e3/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "NN01-replay",
+  "working_tree_hash": "b4b88fcb677e393505081d3bf64b05da5d04414106c6dbb9da3cbfefc8750c07"
+}

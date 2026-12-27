@@ -1,0 +1,327 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T01:17:40.610265+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/artifacts.json",
+    "wall_s": 7.5917894542217255
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c",
+  "command": "./run --cpu --kind score-only --tag DINO27e2c-review --parent 20261227T011642Z-gpu39-9bbe797bf1c7491cb3f922ea5b0633e9 --parent 20261227T011611Z-gpu39-dc497c8a741a43dfbf54619bc83a947b --parent 20261227T010503Z-gpu39-9b6ed8bf00ae4c7fa7954b2913de91ea --parent 20261227T010603Z-gpu39-03592586dfc1432d9bcb36975e8b7847 --parent 20261227T010603Z-gpu39-9e8f82c99e344a65bc78290b89ab854e --parent 20261227T010603Z-gpu39-a8c5756e93394d85b751b6d2d3a49c0b --manifest trainfit --split extra/trainfit/dev --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- productmix/review.py",
+  "config_hash": "d78be979bb7b4438afcd14eb8b5ba80edb34f9c91fd423881db103ba368b3c10",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:00f44669252ec5a6f269b5548374d518681136750ff61258df5cf0b5d21306a4",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "e9b313e2725987e03c12d37f125dc6d719456bf8f6ed56cf56ffae295ff55681",
+      "size_bytes": 1815,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "54850715d147f60e4ecffaea356ac8fac5d5eecaaed1ffe6033d548a8b9c649c",
+      "size_bytes": 881,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "fb7741aee551a4785ab7c513560d8ecfaaa96306f839640003fb405fd625fae3",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "single.common",
+      "name": "expected_micro",
+      "source": "observed.csv#single.common",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 139.86943341432158
+    },
+    {
+      "arm": "single.matched",
+      "name": "expected_micro",
+      "source": "observed.csv#single.matched",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.68621146430493
+    },
+    {
+      "arm": "single.normal",
+      "name": "expected_micro",
+      "source": "observed.csv#single.normal",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.41331944852294
+    },
+    {
+      "arm": "single.others",
+      "name": "expected_micro",
+      "source": "observed.csv#single.others",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 139.67693894087813
+    },
+    {
+      "arm": "single.single",
+      "name": "expected_micro",
+      "source": "observed.csv#single.single",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.0
+    },
+    {
+      "arm": "single.time",
+      "name": "expected_micro",
+      "source": "observed.csv#single.time",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.68621146430493
+    },
+    {
+      "arm": "single.within",
+      "name": "expected_micro",
+      "source": "observed.csv#single.within",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.41331944852294
+    },
+    {
+      "arm": "layers_far.common",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.common",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 141.63902506548857
+    },
+    {
+      "arm": "layers_far.matched",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.matched",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 157.49757498656257
+    },
+    {
+      "arm": "layers_far.normal",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.normal",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 143.26435102963808
+    },
+    {
+      "arm": "layers_far.others",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.others",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 146.79230497267156
+    },
+    {
+      "arm": "layers_far.single",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.single",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 152.0
+    },
+    {
+      "arm": "layers_far.time",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.time",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 157.4975749865626
+    },
+    {
+      "arm": "layers_far.within",
+      "name": "expected_micro",
+      "source": "observed.csv#layers_far.within",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 143.7462848326043
+    },
+    {
+      "arm": "far.common",
+      "name": "expected_micro",
+      "source": "observed.csv#far.common",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 140.6096138449197
+    },
+    {
+      "arm": "far.matched",
+      "name": "expected_micro",
+      "source": "observed.csv#far.matched",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.11055605812376
+    },
+    {
+      "arm": "far.normal",
+      "name": "expected_micro",
+      "source": "observed.csv#far.normal",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.8442125839821
+    },
+    {
+      "arm": "far.others",
+      "name": "expected_micro",
+      "source": "observed.csv#far.others",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 140.42901683607835
+    },
+    {
+      "arm": "far.single",
+      "name": "expected_micro",
+      "source": "observed.csv#far.single",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 150.0
+    },
+    {
+      "arm": "far.time",
+      "name": "expected_micro",
+      "source": "observed.csv#far.time",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 148.11055605812376
+    },
+    {
+      "arm": "far.within",
+      "name": "expected_micro",
+      "source": "observed.csv#far.within",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 150.7723915042879
+    },
+    {
+      "arm": "layers.common",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.common",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 141.1188281593113
+    },
+    {
+      "arm": "layers.matched",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.matched",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 150.7970600191407
+    },
+    {
+      "arm": "layers.normal",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.normal",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 141.79307111556795
+    },
+    {
+      "arm": "layers.others",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.others",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 145.95234037237176
+    },
+    {
+      "arm": "layers.single",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.single",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 151.0
+    },
+    {
+      "arm": "layers.time",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.time",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 150.7970600191407
+    },
+    {
+      "arm": "layers.within",
+      "name": "expected_micro",
+      "source": "observed.csv#layers.within",
+      "split": "six-dev",
+      "task": "DINO27e2",
+      "unit": "expected_count",
+      "value": 141.79307111556795
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T011642Z-gpu39-9bbe797bf1c7491cb3f922ea5b0633e9",
+    "20261227T011611Z-gpu39-dc497c8a741a43dfbf54619bc83a947b",
+    "20261227T010503Z-gpu39-9b6ed8bf00ae4c7fa7954b2913de91ea",
+    "20261227T010603Z-gpu39-03592586dfc1432d9bcb36975e8b7847",
+    "20261227T010603Z-gpu39-9e8f82c99e344a65bc78290b89ab854e",
+    "20261227T010603Z-gpu39-a8c5756e93394d85b751b6d2d3a49c0b"
+  ],
+  "run_id": "20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011740Z-gpu39-b6e087877f5c4326a0dc82fddbf0095c/source",
+  "split": "extra/trainfit/dev",
+  "status": "passed",
+  "tag": "DINO27e2c-review",
+  "working_tree_hash": "00f44669252ec5a6f269b5548374d518681136750ff61258df5cf0b5d21306a4"
+}

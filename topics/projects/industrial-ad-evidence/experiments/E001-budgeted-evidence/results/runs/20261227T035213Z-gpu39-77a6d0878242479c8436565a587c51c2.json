@@ -1,0 +1,329 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T03:52:13.691190+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/artifacts.json",
+    "wall_s": 7.54991277307272
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2",
+  "command": "./run --cpu --kind score-only --tag DINO52c --parent 20261227T034524Z-gpu39-bc44a907ccc04d47aa158e410dcac955 --parent 20261227T035108Z-gpu39-bb1d7db33c1a4a43a10d3bbc01fb2be7 --parent 20261227T034524Z-gpu39-fe107256626d4682bf7601fb23f3149e --parent 20261227T035108Z-gpu39-42ff25aebc9e44f49e5d19f5ee346d8d --parent 20261227T034524Z-gpu39-f70467de4af74d6e99caf963acd1a427 --parent 20261227T035108Z-gpu39-c7be3474b49f444595d4098b1776dc4c --parent 20261227T034524Z-gpu39-950c17652efb49729cc473f3ffa30999 --parent 20261227T035129Z-gpu39-4578f0e5d3814628bbcf92e6cd1fee2b --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl --split fit/extra/reservoir/trainfit/dev/visibility --model facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056 -- reexpand/split_cross.py",
+  "config_hash": "533a8f582de6013af0ec5e59c83c5ecf7b10f7e740cf55f4173f84e031f4530b",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:f38cd2c067ec52b80824738efafe7b820d2ffae040a63ab40505ef1f97bd5add",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "956d4745d8db001cf4d7f5b0755467f64b77262eb65ba675d83d17f240f86fa4",
+      "size_bytes": 1944,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "8e4d69d710a0f09c214a1f40c6cc7621b1b25a488c2676b66fe805d8b73f6560",
+      "size_bytes": 858,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "f5b2bc5d5731febf97d8b643bac4d8960a92d36da0fe2849e5ddc8799f279d4b",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "mean.196.196.single",
+      "name": "R30_half",
+      "source": "all.csv#mean.196.196.single",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 112.60197507505998
+    },
+    {
+      "arm": "mean.196.196.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.196.196.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 112.60175469664743
+    },
+    {
+      "arm": "mean.196.196.disjoint",
+      "name": "R30_half",
+      "source": "all.csv#mean.196.196.disjoint",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 71.89518850734586
+    },
+    {
+      "arm": "mean.98.294.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.98.294.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 102.06316737868461
+    },
+    {
+      "arm": "mean.294.98.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.294.98.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 118.0177475954529
+    },
+    {
+      "arm": "mean.0.392.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.0.392.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 70.35760761635834
+    },
+    {
+      "arm": "mean.392.0.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.392.0.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 87.65372818617182
+    },
+    {
+      "arm": "mean.392.392.single",
+      "name": "R30_half",
+      "source": "all.csv#mean.392.392.single",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 120.79450390121958
+    },
+    {
+      "arm": "mean.392.392.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.392.392.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 121.08336488915451
+    },
+    {
+      "arm": "mean.392.392.disjoint",
+      "name": "R30_half",
+      "source": "all.csv#mean.392.392.disjoint",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 83.23923511910735
+    },
+    {
+      "arm": "mean.196.588.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.196.588.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 109.99531959990601
+    },
+    {
+      "arm": "mean.588.196.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.588.196.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 119.96793896033765
+    },
+    {
+      "arm": "mean.0.784.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.0.784.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 69.49729889420504
+    },
+    {
+      "arm": "mean.784.0.nested",
+      "name": "R30_half",
+      "source": "all.csv#mean.784.0.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 87.38253693333114
+    },
+    {
+      "arm": "phase.196.196.single",
+      "name": "R30_half",
+      "source": "all.csv#phase.196.196.single",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 112.84622131725993
+    },
+    {
+      "arm": "phase.196.196.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.196.196.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 112.84622131725993
+    },
+    {
+      "arm": "phase.196.196.disjoint",
+      "name": "R30_half",
+      "source": "all.csv#phase.196.196.disjoint",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 47.87429056084676
+    },
+    {
+      "arm": "phase.98.294.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.98.294.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 100.14138264471683
+    },
+    {
+      "arm": "phase.294.98.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.294.98.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 114.16845907070152
+    },
+    {
+      "arm": "phase.0.392.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.0.392.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 41.486951850536975
+    },
+    {
+      "arm": "phase.392.0.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.392.0.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 48.780173567184015
+    },
+    {
+      "arm": "phase.392.392.single",
+      "name": "R30_half",
+      "source": "all.csv#phase.392.392.single",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 120.30361928803046
+    },
+    {
+      "arm": "phase.392.392.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.392.392.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 120.30361928803046
+    },
+    {
+      "arm": "phase.392.392.disjoint",
+      "name": "R30_half",
+      "source": "all.csv#phase.392.392.disjoint",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 48.693702995920006
+    },
+    {
+      "arm": "phase.196.588.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.196.588.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 112.0730562988582
+    },
+    {
+      "arm": "phase.588.196.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.588.196.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 118.66348328381366
+    },
+    {
+      "arm": "phase.0.784.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.0.784.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 41.607721439042095
+    },
+    {
+      "arm": "phase.784.0.nested",
+      "name": "R30_half",
+      "source": "all.csv#phase.784.0.nested",
+      "split": "six-dev",
+      "task": "DINO52c",
+      "unit": "items",
+      "value": 50.939078614957396
+    }
+  ],
+  "model_revision": "facebook/dinov2-small@ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "parent_run_ids": [
+    "20261227T034524Z-gpu39-bc44a907ccc04d47aa158e410dcac955",
+    "20261227T035108Z-gpu39-bb1d7db33c1a4a43a10d3bbc01fb2be7",
+    "20261227T034524Z-gpu39-fe107256626d4682bf7601fb23f3149e",
+    "20261227T035108Z-gpu39-42ff25aebc9e44f49e5d19f5ee346d8d",
+    "20261227T034524Z-gpu39-f70467de4af74d6e99caf963acd1a427",
+    "20261227T035108Z-gpu39-c7be3474b49f444595d4098b1776dc4c",
+    "20261227T034524Z-gpu39-950c17652efb49729cc473f3ffa30999",
+    "20261227T035129Z-gpu39-4578f0e5d3814628bbcf92e6cd1fee2b"
+  ],
+  "run_id": "20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T011707Z-gpu39-1fbca6f4baef4dbd83831afe3bc5f750/pool.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/config.json",
+    "sha256": "68442eb64411f7d400bba10ee4ef1346d56ebeffb21e449b4b488d7ccd5a4610"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T035213Z-gpu39-77a6d0878242479c8436565a587c51c2/source",
+  "split": "fit/extra/reservoir/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "DINO52c",
+  "working_tree_hash": "f38cd2c067ec52b80824738efafe7b820d2ffae040a63ab40505ef1f97bd5add"
+}

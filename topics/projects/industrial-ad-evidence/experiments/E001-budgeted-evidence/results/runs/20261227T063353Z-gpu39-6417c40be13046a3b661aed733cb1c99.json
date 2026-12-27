@@ -1,0 +1,575 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T06:33:53.034824+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/artifacts.json",
+    "wall_s": 7.328367352485657
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99",
+  "command": "./run --cpu --kind score-only --tag MF01-combined7 --parent 20261227T062253Z-gpu39-ee7963a44ac74886848d452e552a5624 --parent 20261227T062519Z-gpu39-cb3123bb187542d18615184469a67dda --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- multitask/grade.py 2",
+  "config_hash": "726f1d720a83787a5c98023f5c493bc7fd4d414c9b046c827dfb687ec04fc91e",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:bc3b18817ddf7d6452690dbc307155d1d5b067b98667d1222b6008968fc4bfbd",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "dc0cb01bd2264aa1088968068f078c73e9e778e47c177ccbd50ccd0133c7c4c4",
+      "size_bytes": 1428,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "0cf0843dfb8d4477260df227f568b7fd18afc094951ed041b316fa3457d8d93c",
+      "size_bytes": 283,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "07c2623e119551ac048d8ed54889e88dfa3788e315e8305e957d2af13ebd22c1",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.2604166666666667
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.010416666666666666
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.1875
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.125
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.28125
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.3229166666666667
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.ad.bad",
+      "unit": "fraction",
+      "value": 0.020833333333333332
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9583333333333334
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9791666666666666
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 1.0
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9791666666666666
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9791666666666666
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9375
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.ad.good",
+      "unit": "fraction",
+      "value": 0.9583333333333334
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.3854166666666667
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.3229166666666667
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.375
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.3958333333333333
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.40625
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.4166666666666667
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.class",
+      "unit": "fraction",
+      "value": 0.3229166666666667
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.5
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.2708333333333333
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.4791666666666667
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.4895833333333333
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.4791666666666667
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.5
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.loc",
+      "unit": "fraction",
+      "value": 0.3229166666666667
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.625
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.4166666666666667
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.59375
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.625
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.625
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.625
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.describe",
+      "unit": "fraction",
+      "value": 0.46875
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.71875
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.65625
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.7291666666666666
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.6875
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.7083333333333334
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.75
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.reason",
+      "unit": "fraction",
+      "value": 0.6875
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.9583333333333334
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.8125
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.9375
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.9166666666666666
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.9375
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.9375
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.object",
+      "unit": "fraction",
+      "value": 0.7916666666666666
+    },
+    {
+      "arm": "7B.full",
+      "name": "generated",
+      "source": "tasks.csv#7B.full",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.8382352941176471
+    },
+    {
+      "arm": "7B.reference",
+      "name": "generated",
+      "source": "tasks.csv#7B.reference",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.8014705882352942
+    },
+    {
+      "arm": "7B.grid",
+      "name": "generated",
+      "source": "tasks.csv#7B.grid",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.8235294117647058
+    },
+    {
+      "arm": "7B.mean",
+      "name": "generated",
+      "source": "tasks.csv#7B.mean",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.8161764705882353
+    },
+    {
+      "arm": "7B.local",
+      "name": "generated",
+      "source": "tasks.csv#7B.local",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.8088235294117647
+    },
+    {
+      "arm": "7B.global",
+      "name": "generated",
+      "source": "tasks.csv#7B.global",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.7867647058823529
+    },
+    {
+      "arm": "7B.layout",
+      "name": "generated",
+      "source": "tasks.csv#7B.layout",
+      "split": "mmad",
+      "task": "mmad.dev.analysis",
+      "unit": "fraction",
+      "value": 0.7352941176470589
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T062253Z-gpu39-ee7963a44ac74886848d452e552a5624",
+    "20261227T062519Z-gpu39-cb3123bb187542d18615184469a67dda"
+  ],
+  "run_id": "20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T063353Z-gpu39-6417c40be13046a3b661aed733cb1c99/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MF01-combined7",
+  "working_tree_hash": "bc3b18817ddf7d6452690dbc307155d1d5b067b98667d1222b6008968fc4bfbd"
+}

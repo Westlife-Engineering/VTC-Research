@@ -2,20 +2,72 @@
 experiment_id: E001
 topic_id: industrial-ad-evidence
 title: 哪些工件值得多算，哪些视觉证据值得保留？
-stage: gpu39 海量探索计划已登记
-finding: 待测。考察压缩易损性、正常参照、布局与读出、缺陷可辨别性
-next_step: 并行测同图跨预算收益和等量替换，单个原子实验不超过 30 分钟
+stage: 工业 MLLM 视觉压缩初探已收口
+finding: 描述、定位和按规则行动需要不同证据。按字段补读能救回部分定位，读图层段依赖架构
+next_step: 暂停新实验。保留跨问复用、证据归属与复查成本问题
 ---
 
 # E001 · 哪些工件值得多算，哪些视觉证据值得保留？
 
-把同一正常工件分别改成有缺陷和有正常扰动的版本，研究压缩改变了哪种响应。再用真实工件检验参照、选点布局和读出方式对报警的影响。单个原子实验最多 30 分钟，一次研究尝试可跨任意多次原子实验，累计时长不限。
+[阶段结论与开放问题](../../FINDINGS.md) · [全局研究拓扑](../../TOPOLOGY.md) · [当前状态](../../STATUS.md) · [决策树](TREE.md) · [分支证据](REPORT.md)
 
-1. [gpu39 海量探索计划](PLAN.md)给出尝试的起点和并行方式。执行与复核先看[探索树与回溯记录](TREE.md)。
+**E001 已结束本轮实验。** 先按[全部分支回顾](results/review/README.md)阅读观察、反例和迁移判断。查具体结果可从[编号索引](results/review/COVERAGE.md)、[汇总表](results/overview/README.md)或[终查记录](results/integrity/README.md)进入。以下实现与预算规则说明本阶段怎样开展探索。
+
+<details>
+<summary>展开查找各组实验、对照与实现</summary>
+
+**交付与更新**　[跨模型复查](results/referral/REPORT.md) · [过期撤回](results/retakeupdate/REPORT.md) · [夹具坐标](results/fixtureframe/REPORT.md) · [改签规则](results/juicerule/REPORT.md) · [问哪一项](results/askfield/REPORT.md) · [调拨](results/traybalance/REPORT.md)
+
+**迁移与失效**　[跨模型投影](results/claimkey/REPORT.md) · [技术术语与语种](results/languageshift/REPORT.md) · [键值压缩](results/localresponse/REPORT.md) · [换光选区](results/lightroute/REPORT.md)
+
+**回答的依据和复查**　[缺项拒选](results/absentchoice/REPORT.md) · [置信度与重读价值](results/choiceconfidence/REPORT.md) · [可见标尺](results/gaugeqa/REPORT.md) · [候选与答码](results/valuebind/REPORT.md)
+
+**什么时候需要看图**　[按词读图](results/latejoin/REPORT.md) · [末步读取文字](results/latejoin/RELAY.md) · [工单实测](results/latecost/REPORT.md) · [平移自查](results/framecheck/REPORT.md)
+
+**语义与组装**　[使用影响](results/effectqa/REPORT.md) · [同品两种属性组合](results/composefields/REPORT.md) · [跨件码牌](results/codifference/REPORT.md)
+
+**定位与外观**　[分字段恢复视觉行](results/reportbank/REPORT.md) · [自述能否定位](results/phrasebox/REPORT.md) · [沿线复查](results/traceqa/REPORT.md) · [重读时机](results/reporttime/REPORT.md) · [初检单与纠错](results/priordraft/REPORT.md)
+
+**保留哪一层哪一行**　[读图层段](results/layerbudget/REPORT.md) · [换架构](results/llavadepth/REPORT.md) · [分头取样](results/headphase/REPORT.md) · [语言层实测停算](results/layerexit/REPORT.md) · [正常参考编码](results/referencecodec/REPORT.md)
+
+**两件比较与学习目标**　[隔开多图](results/batchisolate/REPORT.md) · [图间注意力与面积](results/extentmass/REPORT.md) · [大小比较](results/extentqa/REPORT.md) · [按名清点](results/batchname/REPORT.md) · [学习属性分离](results/attributelearn/REPORT.md) · [局部与外围](results/contextinteraction/REPORT.md) · [正常点预测](results/normalside/REPORT.md)
+
+**说明和布局**　[跨架构相反布局](results/leanlayout/REPORT.md) · [手册布局迁移](results/semantictransfer/REPORT.md) · [跨件自述](results/captiontransfer/REPORT.md) · [质量提示](results/qualitycue/REPORT.md)
+
+**操作与共享**　[识别批次规则](results/batchrule/REPORT.md) · [量词核单](results/batchlogic/REPORT.md) · [模拟返修](results/trayproof/REPORT.md) · [位置与通道存储](results/rankwidth/REPORT.md)
+
+**手册和多件归属**　[手册与上下文](results/handbook/REPORT.md) · [选区与图文分差](results/semanticbudget/REPORT.md) · [序列中的工件](results/temporalqa/REPORT.md) · [真实图间边界](results/viewboundary/REPORT.md)
+
+**表达、匹配和补读**　[无选项描述](results/unprompted/REPORT.md) · [可变参照](results/gauge/REPORT.md) · [三图匹配](results/matchref/REPORT.md) · [查询次序](results/queryfields/REPORT.md) · [频域适配](results/spectrumqa/REPORT.md) · [申请补拍](results/retake/REPORT.md)
+
+**属性、核对与对话**　[报告核对](results/amend/REPORT.md) · [同品预报](results/anticipate/REPORT.md) · [正常盘校正](results/normaltray/REPORT.md) · [真实连线](results/wirepath/REPORT.md) · [双槽](results/slotqa/REPORT.md) · [MQT](results/mqtqa/REPORT.md) · [对话删图](results/dialogue/REPORT.md) · [预读](results/firstlook/REPORT.md)
+
+**证据作用范围**　[图间比较](results/specqa/REPORT.md) · [局部明细](results/transplant/REPORT.md) · [仅看重点](results/surround/REPORT.md) · [跨语](results/linguaqa/REPORT.md) · [整盘](results/trayread/REPORT.md) · [正常图学习](results/learnmerge/REPORT.md)
+
+**从读图到工单**　[跨视角选边](results/viewchoice/REPORT.md) · [计数与比较](results/fruitqa/REPORT.md) · [液位](results/liquidqa/REPORT.md) · [补件与取件](results/repairqa/CONTROL.md) · [多问缓存](results/kvreduce/REPORT.md) · [跨模型选择](results/askbudget/LAYOUT.md)
+
+**近期判断**　[输入尺度](results/scalespaceqa/REPORT.md) · [实测代价](results/scaleclock/REPORT.md) · [无框选区](results/reallocateqa/AUTOMATIC.md) · [直接指框](results/pointqa/REPORT.md) · [跨架构](results/crossdensity/REPORT.md) · [图文间距](results/crossdensity/NUMBERING.md) · [批号与工单](results/batchcode/REPORT.md)
+
+**分清读出和内容**　[按题取证或五问共享](results/responsefield/REPORT.md) · [连续与离散干预](results/responsefield/DIFFERENTIAL.md) · [文字读图权重](results/attentionqa/REPORT.md) · [LLaVA 对照](results/crossmass/REPORT.md) · [向量范数](results/normqa/REPORT.md) · [扣除共同偏好](results/offsetqa/REPORT.md) · [双图指配](results/pairingqa/REPORT.md) · [题前缓存](results/prequestion/REPORT.md) · [题在图前](results/causalqa/REPORT.md)
+
+**压缩在哪里发生**　[塔内时机](results/stageqa/REPORT.md) · [两行保留的细节](results/detailqa/REPORT.md) · [正常参照](results/referenceqa/REPORT.md) · [视觉前缀](results/prefixreuse/REPORT.md) · [题面读图](results/textaccess/REPORT.md) · [对话带错](results/carryqa/REPORT.md) · [追加计算](results/revisitqa/REPORT.md)
+
+**多模态入口**　[同图多问](results/multitask/README.md) · [真实位置](results/mirrorqa/REPORT.md) · [无候选描述](results/describepair/REPORT.md) · [跨架构属性](results/binding/REPORT.md) · [两排关系](results/rowlink/REPORT.md) · [局部词](results/localwords/REPORT.md) · [后续工单](results/workorder/REPORT.md) · [证据传播](results/spillover/NATURAL.md) · [双图干扰](results/sharedpair/BOUND.md)
+
+</details>
+
+从受控编辑和真实工件出发，考察工业 MLLM 对不同问题的证据需求。独立视觉路线保留[换库与宽度核查](results/reexpand/AFTER.md)和[入口限制](results/aperture/REPORT.md)等机制线索。单个原子实验最多 30 分钟，一次研究尝试可跨任意多次原子实验，累计时长不限。
+
+1. [阶段报告](REPORT.md) · [复核表与运行来源](results/overview/README.md) · [探索树与回溯记录](TREE.md) · [gpu39 海量探索计划](PLAN.md)
 2. [四个核心想法](../../IDEAS.md)解释研究动机、可组合的对照和目标函数。
 3. [论文与可借鉴的对照](../../literature/visual-evidence.md)标明哪些结论来自其他任务，哪些有工业数据支持。
+4. [单件升级、真实耗时与定位](results/multiscale/REPORT.md) · [小塔实现](smalltower/README.md) · [确认前的角色审计](results/stability/READINESS.md)
+5. [报警与报告位置](results/mapfusion/REPORT.md) · [缩小后不可见的变化](results/samplingnull/REPORT.md) · [编辑剂量](results/dose/REPORT.md) · [记录完整性](results/integrity/README.md)
+6. [正常库与独立门槛](results/reservoir/REPORT.md) · [复核像素与时延](results/reviewpath/REPORT.md) · [位置与报警的反事实](results/intervention/REPORT.md) · [跨域形状对照](results/transfergeometry/SIGNALS.md)
+7. [高清分层选区](results/reexpand/REPORT.md) · [换库与误报](results/reexpand/CALIBRATION.md) · [只查代表](results/reexpand/COMPACT.md) · [扩大参考](results/reexpand/LARGE.md) · [运行链](reexpand/README.md)
+8. [跨层复用](results/mergeheads/REPORT.md) · [按品选档](results/prodmapping/REPORT.md) · [学习逐件收益](results/learnallocation/REPORT.md) · [同位选择对照](results/structuretest/REPORT.md) · [照明反例](results/shiftlight/REPORT.md)
 
-## 先选对照，再确定动作范围
+## 初探时的对照与动作范围
 
 - **最小校验。** gpu39 单张 RTX 2080 Ti 先试原版 Qwen2.5-VL-3B-Instruct、FP16、SDPA、B1、672²。核对原生 Full 与全行重放的首层长度、位置、有限值和首位 Yes、No 的 FP32 对数概率差。实测完整视觉塔作为参照。可按层分卡测质量、拆视觉编码与语言重放或另测 7B。各自重建基线。
 - **工件与产品。** 先核 Real-IAD C1 的 bottle_cap、usb_adaptor 开发工件，排除 mint、usb 等整类留出。按[跨项目角色检查](../../designs/assumptions.md)排除冲突，扩展时另留部分合格产品。正常库、拟合底图、选型、独立校准与复测按工件隔离，同底图衍生样本同组。VisA、MVTec AD 仅用核对过的开发清单。测试掩码只用于事后评分。
@@ -31,7 +83,7 @@ next_step: 并行测同图跨预算收益和等量替换，单个原子实验不
 - **成本。** 小批先查视觉塔、检索、路由和读出耗时，测全量和预置选点的节省空间。392² 的 196 行只作近行数参照。用独立开发批找实测平均耗时最接近的固定方案及保形缩图，冻结后复测。差距较大时给相邻点与曲线。逐图记录输入像素、N、K、K/N、各层工作量、参考与调用次数、实际回退，汇总分布和范围。
 - **正式计时。** 按[计时协议](../../../../../protocols/latency-measurement.md)同卡独占 B1 测相同工件。统一末位或全序列投影，核对内核。每臂预热 10 次，正反序各一遍。内存 RGB 重新编码到主机首分，含探测、门控、查库、追加、被放弃路径和同步。报总时间、算术均值、P50、P95、峰值显存。成本不等时保留实际差值。测速 OOM 留缺，改配置另列。
 
-## 支持大量尝试的实现建议
+## 调度与复现
 
 一条研究尝试可跨多个 Run。按[复现协议](../../../../../protocols/reproducibility.md)保存研究尝试、原子实验、Run、输入和完成范围的对应关系。同一 Run 分段续跑沿用 `run_id`，各段单存日志。独立复验、重评分或研究分叉另建关联 Run。
 
@@ -51,4 +103,4 @@ next_step: 并行测同图跨预算收益和等量替换，单个原子实验不
 
 **本机重建开发清单。** P0 锁中记录了执行端路径。gpu39 若无核验过的清单，按 [real_annotations](../../../fourier-anomaly-detection/experiments/E001-resolution-sensitivity/fad/audit_sources.py) 和 [eligible_groups、ranked_groups、assignments](../../../fourier-anomaly-detection/experiments/E001-resolution-sensitivity/fad/audit.py) 在本机重建。3 参考、32 校准、64 开发正常和 64 开发可见异常为 P0 原始角色数。逐项核对工件、同件其他视角、文件和 RGB 摘要后，另存本项目筛除记录、实际分母、角色表及哈希。
 
-2026-12-27 · Tier 2 设计。文献 partial，代码入口 docs-browsed，资源 requirements-listed，执行 not-run，最近运行 n/a。实验编号与计划经 GitHub 进入共享基线、gpu39 核对同步且收到启动指令后，在独立工作树开始。按[评测协议](../../../../../protocols/benchmark-evaluation.md)固定各次比较的样本、配置和判分路径，用[仓库工具](../../../../../tools/README.md)登记。源码、配置和精简报告归本目录，大文件留在执行端。
+2026-12-27 · 用户授权 Tier 3，gpu39 工作树与同名远端跟踪分支起点均为 `a387cf4028baafab2f3628a5e2b438a6919a00f6`。执行动态见[研究树](TREE.md)，仓外证据根目录为 `~/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence`。每个原子实验用 [run](run) 启动，读取 [dispatch.py](dispatch.py) 中的锁和本机环境配置。按[评测协议](../../../../../protocols/benchmark-evaluation.md)和[登记说明](../../../../../tools/README.md)维护。

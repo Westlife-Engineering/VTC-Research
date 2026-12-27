@@ -1,0 +1,343 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T11:14:43.449326+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/artifacts.json",
+    "wall_s": 8.08174466714263
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652",
+  "command": "./run --cpu --kind score-only --tag OS02-pilotgrade --parent 20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0 --parent 20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1 --parent 20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784 --parent 20261227T110855Z-gpu39-995a3912eaa443cfb31d0b50d04e5471 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model liuhaotian/llava-v1.5-7b@4481d270cc22fd5c4d1bb5df129622006ccd9234+openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1 -- semanticbudget/language_score.py",
+  "config_hash": "02f016d5c57db508e73500250cbe6949829a37ad969e7379b571165d797e692d",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:ed7bcc2d98d2cb3ca3ed874c4c699f5f8c9b26b868a9c385ba85e421c456c284",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "2d709b37fbd2c410a029af9d2bd18e6fff75dd47625c6222d479fdc63654756d",
+      "size_bytes": 1704,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "510e5463647890562ba50abe64ef259a4e4b2d83536156a1a04c7082a668d99b",
+      "size_bytes": 416,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ef0f009213ed8fb1170a160d02707973aa4e11d03a4f8af24d46696d41e493f8",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full.label",
+      "name": "correct both orders",
+      "source": "answers.csv#full.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 18.0
+    },
+    {
+      "arm": "uniform.label",
+      "name": "correct both orders",
+      "source": "answers.csv#uniform.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "semantic.label",
+      "name": "correct both orders",
+      "source": "answers.csv#semantic.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "foreign.label",
+      "name": "correct both orders",
+      "source": "answers.csv#foreign.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "visual.label",
+      "name": "correct both orders",
+      "source": "answers.csv#visual.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "scatter.label",
+      "name": "correct both orders",
+      "source": "answers.csv#scatter.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "random.label",
+      "name": "correct both orders",
+      "source": "answers.csv#random.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "replay.label",
+      "name": "correct both orders",
+      "source": "answers.csv#replay.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "replay_foreign.label",
+      "name": "correct both orders",
+      "source": "answers.csv#replay_foreign.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "replay_visual.label",
+      "name": "correct both orders",
+      "source": "answers.csv#replay_visual.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "amplify.label",
+      "name": "correct both orders",
+      "source": "answers.csv#amplify.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "pre_uniform.label",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_uniform.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "pre_semantic.label",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_semantic.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "pre_foreign.label",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_foreign.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "pre_replay.label",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_replay.label",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "full.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#full.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "uniform.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#uniform.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "semantic.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#semantic.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "foreign.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#foreign.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "visual.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#visual.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "scatter.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#scatter.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "random.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#random.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "replay.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#replay.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "replay_foreign.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#replay_foreign.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "replay_visual.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#replay_visual.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "amplify.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#amplify.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "pre_uniform.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_uniform.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "pre_semantic.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_semantic.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "pre_foreign.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_foreign.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "pre_replay.linked",
+      "name": "correct both orders",
+      "source": "answers.csv#pre_replay.linked",
+      "split": "mmad",
+      "task": "LLaVA manual pilot",
+      "unit": "count",
+      "value": 16.0
+    }
+  ],
+  "model_revision": "liuhaotian/llava-v1.5-7b@4481d270cc22fd5c4d1bb5df129622006ccd9234+openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+  "parent_run_ids": [
+    "20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0",
+    "20261227T110223Z-gpu39-1f0c65bc06e54587af8733b1e19c2aa1",
+    "20261227T110444Z-gpu39-f5c8eb811af549aca736838584ff4784",
+    "20261227T110855Z-gpu39-995a3912eaa443cfb31d0b50d04e5471"
+  ],
+  "run_id": "20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T111443Z-gpu39-38960bb2c8cc4c8b95a13331a395d652/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OS02-pilotgrade",
+  "working_tree_hash": "ed7bcc2d98d2cb3ca3ed874c4c699f5f8c9b26b868a9c385ba85e421c456c284"
+}

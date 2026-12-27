@@ -1,0 +1,181 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T11:44:34.563472+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/artifacts.json",
+    "wall_s": 7.029471587389708
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665",
+  "command": "./run --cpu --kind score-only --tag OV02-pilotgrade --parent 20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0 --parent 20261227T112746Z-gpu39-b95f53a0047044f4a346e89a400df42c --parent 20261227T113917Z-gpu39-57807e8805e5433786342cc67b8290e1 --parent 20261227T113917Z-gpu39-c5fd59f913624356b0a2dfee011f8cb3 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad --model liuhaotian/llava-v1.5-7b@4481d270cc22fd5c4d1bb5df129622006ccd9234+openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- leanlayout/diagnosis.py factor pilot 2",
+  "config_hash": "4d91ded441997e8fbba2479c6bfffc3674d6403a7144bbad488845e5b12ddfe4",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:ec6af90847580e0373b68a3f497643a059a0513f266e73c4bfb4ff707b7fbed4",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "12111a89d7441e82c33245b190f412488b3af7a7fe6af91663327a64bc2798cc",
+      "size_bytes": 1562,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "7617274fb9d8fc2cd063f702a4ad761f746a96bba8354583f9cc53946abf1b98",
+      "size_bytes": 989,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "55025af2a2e450bd760a8070cc5c7d3c0ddb89fb1893ea24698a6da1dc7bc2fc",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0.0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "label.neutral.density",
+      "name": "both models two orders",
+      "source": "common.csv#label.neutral.density",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 7.0
+    },
+    {
+      "arm": "linked.neutral.density",
+      "name": "both models two orders",
+      "source": "common.csv#linked.neutral.density",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 3.0
+    },
+    {
+      "arm": "label.neutral.detail",
+      "name": "both models two orders",
+      "source": "common.csv#label.neutral.detail",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "linked.neutral.detail",
+      "name": "both models two orders",
+      "source": "common.csv#linked.neutral.detail",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "label.neutral.joint",
+      "name": "both models two orders",
+      "source": "common.csv#label.neutral.joint",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 8.0
+    },
+    {
+      "arm": "linked.neutral.joint",
+      "name": "both models two orders",
+      "source": "common.csv#linked.neutral.joint",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 4.0
+    },
+    {
+      "arm": "label.target.density",
+      "name": "both models two orders",
+      "source": "common.csv#label.target.density",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 15.0
+    },
+    {
+      "arm": "linked.target.density",
+      "name": "both models two orders",
+      "source": "common.csv#linked.target.density",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 14.0
+    },
+    {
+      "arm": "label.target.detail",
+      "name": "both models two orders",
+      "source": "common.csv#label.target.detail",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 17.0
+    },
+    {
+      "arm": "linked.target.detail",
+      "name": "both models two orders",
+      "source": "common.csv#linked.target.detail",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "arm": "label.target.joint",
+      "name": "both models two orders",
+      "source": "common.csv#label.target.joint",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "arm": "linked.target.joint",
+      "name": "both models two orders",
+      "source": "common.csv#linked.target.joint",
+      "split": "mmad",
+      "task": "OV factor pilot",
+      "unit": "count",
+      "value": 20.0
+    }
+  ],
+  "model_revision": "liuhaotian/llava-v1.5-7b@4481d270cc22fd5c4d1bb5df129622006ccd9234+openai/clip-vit-large-patch14-336@ce19dc912ca5cd21c8a653c79e251e808ccabcd1+Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T105010Z-gpu39-a1ed4a399ee2481e9b794966592a3ec0",
+    "20261227T112746Z-gpu39-b95f53a0047044f4a346e89a400df42c",
+    "20261227T113917Z-gpu39-57807e8805e5433786342cc67b8290e1",
+    "20261227T113917Z-gpu39-c5fd59f913624356b0a2dfee011f8cb3"
+  ],
+  "run_id": "20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T114434Z-gpu39-efc80dca31b4488a9e476e973405f665/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "OV02-pilotgrade",
+  "working_tree_hash": "ec6af90847580e0373b68a3f497643a059a0513f266e73c4bfb4ff707b7fbed4"
+}

@@ -1,0 +1,719 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T00:49:09.907168+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/artifacts.json",
+    "wall_s": 4.074765417724848
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2",
+  "command": "./run --tag C13b-score --cpu --kind score-only --parent 20261227T004738Z-gpu39-88d6e7e655e54adc8a78d6160310f5ec --parent 20261227T003732Z-gpu39-b684f96520c649e982e3d0ca3b2b9589 --manifest trainfit --split extra/trainfit/dev/visibility -- semanticpair/score_box.py",
+  "config_hash": "83cb78cc143ff9d46bc6fc1588635c4038680b4a854b4eb03eec616772f09c95",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:39853a5c953de9a3cd8c73aed87057e82f68d10edc7cc42cbbd594afec6815e6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "167137a7e5849e3963054cb455f869451d427a2b4c8ac0a89d722960cc87b038",
+      "size_bytes": 1438,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "67f10cdb0e410886fa0653c9c624f1172311aa5d2d723a3609cc30752894ca10",
+      "size_bytes": 2341,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "free16.square",
+      "name": "coverage",
+      "source": "panel.csv#free16.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5792772557190566
+    },
+    {
+      "arm": "free16.wide",
+      "name": "coverage",
+      "source": "panel.csv#free16.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4530675085181048
+    },
+    {
+      "arm": "free16.tall",
+      "name": "coverage",
+      "source": "panel.csv#free16.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4892964469853991
+    },
+    {
+      "arm": "free16.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#free16.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.605466909498243
+    },
+    {
+      "arm": "free16.transpose",
+      "name": "coverage",
+      "source": "panel.csv#free16.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5256002702705622
+    },
+    {
+      "arm": "free16.permuted",
+      "name": "coverage",
+      "source": "panel.csv#free16.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5434242762693055
+    },
+    {
+      "arm": "free16.random",
+      "name": "coverage",
+      "source": "panel.csv#free16.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5309913241820424
+    },
+    {
+      "arm": "first.box.square",
+      "name": "coverage",
+      "source": "panel.csv#first.box.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.537418625022387
+    },
+    {
+      "arm": "first.box.wide",
+      "name": "coverage",
+      "source": "panel.csv#first.box.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4049107093544318
+    },
+    {
+      "arm": "first.box.tall",
+      "name": "coverage",
+      "source": "panel.csv#first.box.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.41689413206650944
+    },
+    {
+      "arm": "first.box.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#first.box.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.537418625022387
+    },
+    {
+      "arm": "first.box.transpose",
+      "name": "coverage",
+      "source": "panel.csv#first.box.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.537418625022387
+    },
+    {
+      "arm": "first.box.permuted",
+      "name": "coverage",
+      "source": "panel.csv#first.box.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.537418625022387
+    },
+    {
+      "arm": "first.box.random",
+      "name": "coverage",
+      "source": "panel.csv#first.box.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4612560394790321
+    },
+    {
+      "arm": "first.peak.square",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5292886505878597
+    },
+    {
+      "arm": "first.peak.wide",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.43484923436589223
+    },
+    {
+      "arm": "first.peak.tall",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.417417718376982
+    },
+    {
+      "arm": "first.peak.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.523886344709504
+    },
+    {
+      "arm": "first.peak.transpose",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.39172333020928857
+    },
+    {
+      "arm": "first.peak.permuted",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.45005676009577766
+    },
+    {
+      "arm": "first.peak.random",
+      "name": "coverage",
+      "source": "panel.csv#first.peak.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.47002243939307464
+    },
+    {
+      "arm": "b16.box.square",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.613296955009453
+    },
+    {
+      "arm": "b16.box.wide",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.45713418181883275
+    },
+    {
+      "arm": "b16.box.tall",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.46312426897002007
+    },
+    {
+      "arm": "b16.box.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.613296955009453
+    },
+    {
+      "arm": "b16.box.transpose",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.613296955009453
+    },
+    {
+      "arm": "b16.box.permuted",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.613296955009453
+    },
+    {
+      "arm": "b16.box.random",
+      "name": "coverage",
+      "source": "panel.csv#b16.box.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5124688158135334
+    },
+    {
+      "arm": "b16.peak.square",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5938443773024954
+    },
+    {
+      "arm": "b16.peak.wide",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4810337186750895
+    },
+    {
+      "arm": "b16.peak.tall",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4762485468178472
+    },
+    {
+      "arm": "b16.peak.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5830523861288415
+    },
+    {
+      "arm": "b16.peak.transpose",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4329706996455445
+    },
+    {
+      "arm": "b16.peak.permuted",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.49569770106749544
+    },
+    {
+      "arm": "b16.peak.random",
+      "name": "coverage",
+      "source": "panel.csv#b16.peak.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5250772559323144
+    },
+    {
+      "arm": "free20.square",
+      "name": "coverage",
+      "source": "panel.csv#free20.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.639771757760347
+    },
+    {
+      "arm": "free20.wide",
+      "name": "coverage",
+      "source": "panel.csv#free20.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5196403430814012
+    },
+    {
+      "arm": "free20.tall",
+      "name": "coverage",
+      "source": "panel.csv#free20.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5204549980320724
+    },
+    {
+      "arm": "free20.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#free20.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.6574972330023844
+    },
+    {
+      "arm": "free20.transpose",
+      "name": "coverage",
+      "source": "panel.csv#free20.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5667161938324872
+    },
+    {
+      "arm": "free20.permuted",
+      "name": "coverage",
+      "source": "panel.csv#free20.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5722514670313816
+    },
+    {
+      "arm": "free20.random",
+      "name": "coverage",
+      "source": "panel.csv#free20.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5665149482752293
+    },
+    {
+      "arm": "b20.box.square",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.615190757582532
+    },
+    {
+      "arm": "b20.box.wide",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.45209720413977506
+    },
+    {
+      "arm": "b20.box.tall",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4632103520454854
+    },
+    {
+      "arm": "b20.box.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.615190757582532
+    },
+    {
+      "arm": "b20.box.transpose",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.615190757582532
+    },
+    {
+      "arm": "b20.box.permuted",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.6139426448497692
+    },
+    {
+      "arm": "b20.box.random",
+      "name": "coverage",
+      "source": "panel.csv#b20.box.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5103081552861265
+    },
+    {
+      "arm": "b20.peak.square",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.6039714308057321
+    },
+    {
+      "arm": "b20.peak.wide",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.48234708398151815
+    },
+    {
+      "arm": "b20.peak.tall",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4745709779840076
+    },
+    {
+      "arm": "b20.peak.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5771266291772643
+    },
+    {
+      "arm": "b20.peak.transpose",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4601582938014449
+    },
+    {
+      "arm": "b20.peak.permuted",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5205255052188987
+    },
+    {
+      "arm": "b20.peak.random",
+      "name": "coverage",
+      "source": "panel.csv#b20.peak.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.5381195865646812
+    },
+    {
+      "arm": "lang.box.square",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4447604482294217
+    },
+    {
+      "arm": "lang.box.wide",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3377136681825839
+    },
+    {
+      "arm": "lang.box.tall",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3495643719903358
+    },
+    {
+      "arm": "lang.box.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4471082667312903
+    },
+    {
+      "arm": "lang.box.transpose",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4438734037475127
+    },
+    {
+      "arm": "lang.box.permuted",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.4445355485836106
+    },
+    {
+      "arm": "lang.box.random",
+      "name": "coverage",
+      "source": "panel.csv#lang.box.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3756698810939647
+    },
+    {
+      "arm": "lang.peak.square",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.44825788954956775
+    },
+    {
+      "arm": "lang.peak.wide",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.wide",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3615428642061718
+    },
+    {
+      "arm": "lang.peak.tall",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.tall",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.35175791820258245
+    },
+    {
+      "arm": "lang.peak.dynamic",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.dynamic",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.43637826437871885
+    },
+    {
+      "arm": "lang.peak.transpose",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.transpose",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3390942733314468
+    },
+    {
+      "arm": "lang.peak.permuted",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.permuted",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.3878061017739836
+    },
+    {
+      "arm": "lang.peak.random",
+      "name": "coverage",
+      "source": "panel.csv#lang.peak.random",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.40238653526391077
+    },
+    {
+      "arm": "uniform.square",
+      "name": "coverage",
+      "source": "panel.csv#uniform.square",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.02994636208554221
+    },
+    {
+      "arm": "uniform.shape",
+      "name": "coverage",
+      "source": "panel.csv#uniform.shape",
+      "split": "dev",
+      "task": "C13",
+      "unit": "fraction",
+      "value": 0.020517359185488415
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T004738Z-gpu39-88d6e7e655e54adc8a78d6160310f5ec",
+    "20261227T003732Z-gpu39-b684f96520c649e982e3d0ca3b2b9589"
+  ],
+  "run_id": "20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T004909Z-gpu39-bb170aaff5d1483da71c0c7196870ec2/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "C13b-score",
+  "working_tree_hash": "39853a5c953de9a3cd8c73aed87057e82f68d10edc7cc42cbbd594afec6815e6"
+}

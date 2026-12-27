@@ -1,0 +1,143 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T08:24:54.908889+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/artifacts.json",
+    "wall_s": 5.585869830101728
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9",
+  "command": "./run --cpu --kind score-only --tag NM01-pilot-s7 --parent 20261227T081827Z-gpu39-6e4c2f30b7eb403e946491af2e26aa42 --parent 20261227T082222Z-gpu39-05b716baefc741e398c63343f3345d6a --manifest-path /home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081827Z-gpu39-6e4c2f30b7eb403e946491af2e26aa42/cameras.jsonl --split dev/visibility --model Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5 -- viewchoice/score.py 1",
+  "config_hash": "af594ef7ee88d7d57d5f33e7f5ce3f456c51a3a728f412ea35798847b41cda72",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:4da710c84ab9ed67218694e99cd997622800c455cacbb70d7cddf069f3591d19",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "3d77eee7eb71d3479b9f384e523e2164c65dbf08b480b1cb658d8032bf5ea7b0",
+      "size_bytes": 1429,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "eab3349d5a7176de81600b35fead9fa08d4ca349cc6b8eec972f4cd901533133",
+      "size_bytes": 641,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "54c377880075c48b97b6cfc3c765531a36d4cd76b984d9fa7c463fc6ab2c02c5",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "full",
+      "name": "pair_delta",
+      "source": "read.csv#full",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.6217830882352942
+    },
+    {
+      "arm": "mean",
+      "name": "pair_delta",
+      "source": "read.csv#mean",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.7513786764705882
+    },
+    {
+      "arm": "split",
+      "name": "pair_delta",
+      "source": "read.csv#split",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.75390625
+    },
+    {
+      "arm": "copy",
+      "name": "pair_delta",
+      "source": "read.csv#copy",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.8275505514705882
+    },
+    {
+      "arm": "split0",
+      "name": "pair_delta",
+      "source": "read.csv#split0",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.6246553308823529
+    },
+    {
+      "arm": "split1",
+      "name": "pair_delta",
+      "source": "read.csv#split1",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.8092830882352942
+    },
+    {
+      "arm": "copy0",
+      "name": "pair_delta",
+      "source": "read.csv#copy0",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.7176011029411765
+    },
+    {
+      "arm": "copy1",
+      "name": "pair_delta",
+      "source": "read.csv#copy1",
+      "split": "dev/visibility",
+      "task": "camera selection 7B",
+      "unit": "logit",
+      "value": 0.8404181985294118
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T081827Z-gpu39-6e4c2f30b7eb403e946491af2e26aa42",
+    "20261227T082222Z-gpu39-05b716baefc741e398c63343f3345d6a"
+  ],
+  "run_id": "20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T081827Z-gpu39-6e4c2f30b7eb403e946491af2e26aa42/cameras.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/config.json",
+    "sha256": "2fc010f325cfb3caec7ebc791202ea30038238075db8ed9b454de155a6b3cd99"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T082454Z-gpu39-0e79b342cae049fc9f2722b9700d1cc9/source",
+  "split": "dev/visibility",
+  "status": "passed",
+  "tag": "NM01-pilot-s7",
+  "working_tree_hash": "4da710c84ab9ed67218694e99cd997622800c455cacbb70d7cddf069f3591d19"
+}

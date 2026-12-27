@@ -1,0 +1,557 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-27T07:07:33.141280+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/artifacts.json",
+    "wall_s": 9.987690724432468
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6",
+  "command": "./run --cpu --kind score-only --tag MQ01-score3 --parent 20261227T064423Z-gpu39-75957093a12b46e9862e28fbedae36d2 --parent 20261227T070030Z-gpu39-2b43cea3b58f41669540fc992449a770 --manifest-path /home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl --split mmad -- attentionqa/score.py 2",
+  "config_hash": "3948720d17a86a12884050a89cdfc6b30b54a6266f55ee65f66e73dfe49aceb9",
+  "dataset_revision": "jiang-cc/MMAD@13e5c0e403fb9c9a09babfab20027bc03736fb97+jam-cc/MMAD@49db95b39b49acd344c7b915d0b422b09d303102",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:e7a3cad581f5420c55f22dab278f98c3ff5c5aba1b5afb03724c59dfae9c0815",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "0bc4cbf497ca7c1481c009ab096191cfeff94b831a879f02fbb4846bb5cb6fd8",
+      "size_bytes": 1303,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "d022b4131e8deaebfbe64e9d04282f910b166acad19d30fc9e18436d917e3ae5",
+      "size_bytes": 212,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "ca8d26397c1f57a4d57646116b486e52ec6d5b3be1e5015fbfd4f71126766c98",
+      "size_bytes": 292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.685546875
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.3466796875
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.4580078125
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.4638671875
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.34814453125
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.4734700520833333
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.25537109375
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.4088541666666667
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.ad.bad",
+      "unit": "logit",
+      "value": 0.3914388020833333
+    },
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3976236979166667
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3048502604166667
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3390299479166667
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3567708333333333
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.30588107638888884
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.36501736111111116
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.23990885416666666
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3382703993055555
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.class",
+      "unit": "logit",
+      "value": 0.3470594618055555
+    },
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.22455512152777776
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.17279730902777776
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.24278428819444442
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.25444878472222227
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.17420789930555558
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.21446397569444445
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.13053385416666666
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.21462673611111108
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.loc",
+      "unit": "logit",
+      "value": 0.20366753472222224
+    },
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.6643880208333334
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.36935763888888884
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.4691297743055556
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.47124565972222215
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.3700086805555555
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.49050564236111116
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.2723524305555555
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.4552951388888889
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.describe",
+      "unit": "logit",
+      "value": 0.41796875
+    },
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.24609374999999992
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.10926649305555554
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.177734375
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.17203776041666666
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.111328125
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.18294270833333334
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.08458116319444443
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.18294270833333334
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.reason",
+      "unit": "logit",
+      "value": 0.15478515625
+    },
+    {
+      "arm": "3B.full",
+      "name": "response",
+      "source": "answers.csv#3B.full",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.4436414930555556
+    },
+    {
+      "arm": "3B.mean",
+      "name": "response",
+      "source": "answers.csv#3B.mean",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.26059027777777777
+    },
+    {
+      "arm": "3B.repeat",
+      "name": "response",
+      "source": "answers.csv#3B.repeat",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.33733723958333334
+    },
+    {
+      "arm": "3B.raster",
+      "name": "response",
+      "source": "answers.csv#3B.raster",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.3436740451388889
+    },
+    {
+      "arm": "3B.discount",
+      "name": "response",
+      "source": "answers.csv#3B.discount",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.26191406250000004
+    },
+    {
+      "arm": "3B.post",
+      "name": "response",
+      "source": "answers.csv#3B.post",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.34527994791666666
+    },
+    {
+      "arm": "3B.visual",
+      "name": "response",
+      "source": "answers.csv#3B.visual",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.19654947916666662
+    },
+    {
+      "arm": "3B.both",
+      "name": "response",
+      "source": "answers.csv#3B.both",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.3199978298611111
+    },
+    {
+      "arm": "3B.half",
+      "name": "response",
+      "source": "answers.csv#3B.half",
+      "split": "mmad",
+      "task": "mmad.multiplicity.all",
+      "unit": "logit",
+      "value": 0.30298394097222225
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "parent_run_ids": [
+    "20261227T064423Z-gpu39-75957093a12b46e9862e28fbedae36d2",
+    "20261227T070030Z-gpu39-2b43cea3b58f41669540fc992449a770"
+  ],
+  "run_id": "20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-assets/datasets/industrial/MMAD/.verification/manifest.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/config.json",
+    "sha256": "7f66fdda6f3d3e8c872dd7f56e6339b00ce26344c823141fe5ae939ec0acd24b"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261227T070733Z-gpu39-c9967923dd4b4f8684d930824666a6f6/source",
+  "split": "mmad",
+  "status": "passed",
+  "tag": "MQ01-score3",
+  "working_tree_hash": "e7a3cad581f5420c55f22dab278f98c3ff5c5aba1b5afb03724c59dfae9c0815"
+}

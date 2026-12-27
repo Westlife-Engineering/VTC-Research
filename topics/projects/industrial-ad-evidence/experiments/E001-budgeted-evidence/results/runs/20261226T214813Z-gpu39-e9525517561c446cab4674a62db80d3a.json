@@ -1,0 +1,503 @@
+{
+  "acceptance": {
+    "atom_limit_s": 1800,
+    "exit_code": 0,
+    "reason": "",
+    "started": "2026-12-26T21:48:13.670541+00:00",
+    "summary_and_log": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/artifacts.json",
+    "wall_s": 1.3896238468587399
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a",
+  "command": "./run --cpu --kind score-only --tag U21-bounded --parent 20261226T210821Z-gpu39-519a00ecece04929b6957811d4b82c74 --parent 20261226T214643Z-gpu39-09fbd4a483b848279488b3721247a716 --manifest trainfit --split extra/trainfit/dev/visibility --model 'Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5' -- decision/bounded.py",
+  "config_hash": "3290c14dea77619cd7350578d4b0e073762d44e6cdcd029aa44aeafc98830078",
+  "dataset_revision": "Real-IAD/Real-IAD@6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "freeze": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/setup/pip-freeze.txt",
+    "pip-freeze.txt": "972431c6d0f4996078ec2d6529adf75423a7071508a898c568e5c6ffb4810dc0",
+    "python": "/home/zengzx/vtc-envs/fourier-llava/env/bin/python",
+    "weights.sha256": "9843616e18816a059dc56e68eb90b9263bd82b340a43be2134fedc22432a2aa0"
+  },
+  "evaluator_revision": "E001 source.json sha256:75316488f51dfe589be0e55cacc53bc1fd57310c64c2ad51699f8eb87a3a330d",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "6b0bd7fde16711ef90fe456b30822368db25ee47f93a73486ec4387157bc099b",
+      "size_bytes": 1979,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/artifacts.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "4f39b97484b911d96d6380ae58c6340b745353d3a21da9f0abb2e82379169919",
+      "size_bytes": 903,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/summary.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "8aed1432ef622002d3b9b20450ed2f22dd7bd5393714a840898c9d7c02b9f467",
+      "size_bytes": 1109,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/stdout.log"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "a387cf4028baafab2f3628a5e2b438a6919a00f6",
+  "gpu_hours": 0,
+  "hardware": {
+    "host": "gpu39",
+    "name": "Intel Xeon Gold 6136",
+    "uuid": ""
+  },
+  "kind": "score-only",
+  "metrics": [
+    {
+      "arm": "3B.392.b20+3B.672.b23/first",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 0.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/first",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.43667290354349847
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/first",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.426125635439361
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/full",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 506.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/full",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5887587160180604
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/full",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5931917211328975
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip25",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 47.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip25",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.517850919963105
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip25",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5027596223674655
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip50",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 94.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip50",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5600406976626796
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip50",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5305918663761802
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip75",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 132.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip75",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5794638628349367
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip75",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5719498910675381
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip100",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 172.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip100",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5862107247696491
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/clip100",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5850217864923747
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft50",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 92.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft50",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5490154193068253
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft50",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5318264342774147
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft100",
+      "name": "calls",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 171.0
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft100",
+      "name": "m14",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5752509960717185
+    },
+    {
+      "arm": "3B.392.b20+3B.672.b23/soft100",
+      "name": "roc05",
+      "source": "macro.csv#3B.392.b20+3B.672.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.5739469862018881
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/first",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 0.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/first",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6197510809339914
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/first",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/first",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6312273057371096
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/full",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 506.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/full",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6676432220934267
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/full",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/full",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6802287581699348
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip25",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 44.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip25",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6528477081518304
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip25",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip25",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6640885984023239
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip50",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 93.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip50",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6628416690066355
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip50",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6802287581699348
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip75",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 140.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip75",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6660356217402112
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip75",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip75",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6802287581699348
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip100",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 181.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip100",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.667676696524525
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/clip100",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/clip100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6802287581699348
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft50",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 88.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft50",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.662498358136553
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft50",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft50",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6753267973856211
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft100",
+      "name": "calls",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "items",
+      "value": 179.0
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft100",
+      "name": "m14",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6664780842943486
+    },
+    {
+      "arm": "7B.392.b16+7B.392.b23/soft100",
+      "name": "roc05",
+      "source": "macro.csv#7B.392.b16+7B.392.b23/soft100",
+      "split": "six-dev",
+      "task": "U21",
+      "unit": "fraction",
+      "value": 0.6833151779230211
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-3B-Instruct@66285546d2b821cf421d4f5eb2576359d3770cd3 + Qwen/Qwen2.5-VL-7B-Instruct@cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261226T210821Z-gpu39-519a00ecece04929b6957811d4b82c74",
+    "20261226T214643Z-gpu39-09fbd4a483b848279488b3721247a716"
+  ],
+  "run_id": "20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a",
+  "samples": {
+    "manifest": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/roles/trainfit.jsonl",
+    "scope": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/config.json",
+    "sha256": "e0b09fdcc0675cb75141972af6db52241799083edd3effbf43cec4b85b206581"
+  },
+  "snapshot_uri": "/home/zengzx/vtc-runs/industrial-ad-evidence/E001-budgeted-evidence/runs/20261226T214813Z-gpu39-e9525517561c446cab4674a62db80d3a/source",
+  "split": "extra/trainfit/dev/visibility",
+  "status": "passed",
+  "tag": "U21-bounded",
+  "working_tree_hash": "75316488f51dfe589be0e55cacc53bc1fd57310c64c2ad51699f8eb87a3a330d"
+}
