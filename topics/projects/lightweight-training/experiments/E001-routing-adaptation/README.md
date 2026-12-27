@@ -1,0 +1,52 @@
+---
+experiment_id: E001
+topic_id: lightweight-training
+title: 轻量适配后，哪些视觉证据仍值得保留？
+stage: Tier 2 · 初步计划待审阅
+finding: 待测。比较路由、适配及两者的交互
+next_step: 核对 Real-IAD 工件角色和强对照，审阅首批探索树
+---
+
+# E001 · 轻量适配后，哪些视觉证据仍值得保留？
+
+[先读计划](PLAN.md) · [造题与训练清单](DATA.md) · [探索树](TREE.md) · [证据与论文](../../literature/training-and-routing.md) · [当前状态](../../STATUS.md)
+
+## 从主线开始实验
+
+经授权同步后，先确认两端仓库、当前分支、HEAD 和未提交改动。GPU41 仅在干净且可快进的工作树上更新 `main`。核对来源提交属于更新后的主线，再从该点新建研究分支。已有研究分支续跑先核对其起点和未提交改动。出现分叉、同名分支或其他人的改动时保留现场，避免覆盖。记录 `base_sha`、运行提交与工作树差异。研究成果按授权经 GitHub 回收。
+
+以下仅为首次交接示例（unverified），逐步核对后再继续。分支名可调整。
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+git fetch origin main
+git switch main
+git merge --ff-only origin/main
+git log -1 --oneline -- topics/projects/lightweight-training/experiments/E001-routing-adaptation/PLAN.md
+git rev-parse HEAD
+git switch -c gpu41/lightweight-training-e001
+```
+
+## 用哪些图，怎样出题
+
+- **首选 GPU41 已有 Real-IAD。** 核对[发布修订和重划分](../../../efficient-industrial-vtc/experiments/E003-real-iad-scorer/DATA.md) `6713deac4c5fb286c2139b2d674258a25af5ddde`。[历史训练池](../../../efficient-industrial-vtc/experiments/E003-real-iad-scorer/results/DATA.md)的 18,499 件来自官方 train 与 test 重新分组，仅用于本项目监督协议。可从旧 S0 清单的 4,096 件中分层取小批。用训练过的 S0 选点时，优先另取它没见过的训练工件，或交叉拟合。
+- **先锁角色后配对。** 同件五视角、重复图、编辑、改问和换序整组分配。训练池内区分预热、产生路由监督和专项训练的曝光，优先在预热没见过的训练件上估动作收益。开发、校准与正常参考各守原角色。按实物键和文件、RGB 哈希核对跨项目复用，保护封存复核、整类留出和 Fourier E003 的 B。公开母库与 MMAD 同源样本排重。
+- **同图多题，每问独立。** 复用[可见性、八类缺陷和象限规则](../../../efficient-industrial-vtc/experiments/E002-defect-context/QUESTIONS.md)。本视角看不见缺陷的异常件单列，不能按整件异常强教该视角报错。类型冲突、位置含糊则跳过相应字段。联合题只组合有真值的字段。双件归属、工单题先用已知事实检查文字推理和答案唯一性。训练与评估换模板，真实、合成分报。
+- **外部观察。** 先用真实工件查异常检出、正常误报和至少一项细粒度能力。出现局部收益或可解释的互补后，再迁移到 [MMAD](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/mmad/README.md)。本轮训练、蒸馏、建库、校准和选型都隔离 MMAD 及其四个母库。旧结果只提供假设，披露历史开发接触，用过的题不能再报未见。首轮不以追平专用分类器为目标。
+
+## 模型、验收与成本
+
+首选 [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5)。先核[本机历史路径](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/RUNBOOK.md)。3B 可筛机制，标签与增益在目标宿主重算。聚焦视觉接口与单次 prefill，生成只服务任务打分。跨轮缓存与 decode 优化留给独立课题。
+
+1. 先验恒等回放、硬选后实际长度、坐标、图像归属、非有限值、梯度与检查点重载。对照同输入逐项核对，确认只有目标模块更新。只缓存冻结部分，键含工件、权重、预处理、层位及精度。记录 Adapter 可训练量、有效训练步、梯度累积、峰值显存和教师调用。
+2. 每批固定权重、题单哈希、选项顺序、预处理、种子、精度、后端、提示和判分器。核对 ID、分片和答案映射，无效回答计错。报告每题型正确率、同件单问均对与联合题正确、两图两序全对、救回与丢失。按实物聚类复查不确定性。正常误报与微小缺陷召回一起看，改模型或底层实现后独立重校准，保留固定阈值读数。
+3. 预算报告每图语言入口的实际行数分布，列查询、参考及附加行。记录视觉塔深度、提取层、查库、压缩和首次回答成本。按[历史设定审查](../../../industrial-ad-evidence/designs/assumptions.md)判断何时补查分辨率、层位、正常库和位置编码。优先选合理工作点，结果反常或排序翻转时抽查最可能改变结论的因素。
+4. 正式提速另锁同一 RTX 3090 独占串行、B1、精度和后端、同输入清单、预热与重复次数。同步计 RGB 到首词，给 P50/P95 及同配置质量，区分冷启动与复用。测速 OOM 留证并停该配置，换配置另建对照。多卡训练与质量评估按实际空闲和显存调度。
+
+## 授权启动后的运行约定
+
+- **大范围、多短实验。** GPU41 共 8 张 RTX 3090 24 GiB，按实际可用卡调度。单个原子实验含保存退出不超过 30 分钟。按实测吞吐切分训练步、数据或候选，保存优化器、调度器、随机状态和采样位置，断点续接。一次尝试可串并联任意多个原子，不设额外卡数、轮数、GPU·h 或总墙钟上限。
+- **占位交接。** 先准备环境、数据、CPU 检查、调度与恢复。确认本人原脚本、锁和卡范围，首个 GPU 作业就绪时由单一调度者释放，复查空卡后立即派发并核验输出。失败、取消、空档或收尾无运行和就绪任务时先恢复并逐卡核实。避开他人任务和正式测速。[历史脚本](../../../fourier-anomaly-detection/experiments/E003-recursive-routing/records/DEADLINE.md) `bash ~/llava_latency_benchmark/benchmark.sh stop` 与 `start` 在本项目均为 unverified。
+- **磁盘与记录。** 各相关挂载点扣除在途与并发峰值后保留至少 30 GB。优先流式、分片和复用，自行回收本实验无依赖且可重建的暂存。关键权重、原始预测、日志与缓存放在仓外独立目录，建议 `~/vtc-runs/lightweight-training/E001-routing-adaptation/`。先核已有资产，确需补充时按授权处理。
+- 按[评测](../../../../../protocols/benchmark-evaluation.md)、[时延](../../../../../protocols/latency-measurement.md)、[复现协议](../../../../../protocols/reproducibility.md)和[登记说明](../../../../../tools/README.md)记录父 Run、命令、配置、修订、样本、资源和原始证据。失败、中断、重评分均留痕。成果只经 GitHub 同步，提交与推送另按授权执行。
