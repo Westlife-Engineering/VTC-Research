@@ -1,0 +1,63 @@
+{
+  "batch": "B01",
+  "round": "R04",
+  "name": "R04s",
+  "stage": "inference",
+  "decision": "records/R04.md",
+  "samples": [
+    "smoke"
+  ],
+  "parents": [
+    "R01"
+  ],
+  "requires": [
+    "R01"
+  ],
+  "max_workers": 6,
+  "reserve_bytes": 500000000,
+  "seed": 42,
+  "arms": [
+    "ag",
+    "recur_j",
+    "recur_t",
+    "recur_2"
+  ],
+  "code": [
+    "RECURSIVE.md",
+    "arm_checks.py",
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "recursive.cpp",
+    "recursive.py",
+    "reuse.py",
+    "route_arms.py",
+    "runio.py",
+    "study.py",
+    "test_recursive.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "build/recursive_v1.so",
+    "logs/recursive_cpu_01.log",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff"
+  ],
+  "k": 192,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": 672,
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": "recursive",
+  "check_arms": true
+}

@@ -1,0 +1,122 @@
+{
+  "batch": "B01",
+  "round": "R108",
+  "name": "R108v",
+  "stage": "geometry",
+  "decision": "records/R108.md",
+  "samples": [
+    "regression"
+  ],
+  "parents": [
+    "R97",
+    "R108s"
+  ],
+  "requires": [
+    "R97",
+    "R108s"
+  ],
+  "max_workers": 8,
+  "reserve_bytes": 100000000,
+  "seed": 42,
+  "arms": [
+    "m108_000",
+    "m108_001",
+    "m108_010",
+    "m108_011",
+    "m108_100",
+    "m108_101",
+    "m108_110",
+    "m108_111"
+  ],
+  "code": [
+    "GEOMETRY_TOWER.md",
+    "configure.py",
+    "designs.py",
+    "frontend.py",
+    "geometry_tower.py",
+    "geometry_verify.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "mosaic_cues.py",
+    "mosaic_tower.py",
+    "mosaic_verify.py",
+    "mosaic_worker.py",
+    "paired.py",
+    "records/R97-gpu.md",
+    "route_arms.py",
+    "runio.py",
+    "stage_geometry.py",
+    "study.py",
+    "test_geometry_tower.py",
+    "test_geometry_verify.py",
+    "test_mosaic_tower.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff"
+  ],
+  "k": 0,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": [
+    336,
+    672
+  ],
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": null,
+  "level": "regression",
+  "repeat_parent": "R108s",
+  "axes": {
+    "m108_000": [
+      0,
+      0,
+      0
+    ],
+    "m108_001": [
+      0,
+      0,
+      1
+    ],
+    "m108_010": [
+      0,
+      1,
+      0
+    ],
+    "m108_011": [
+      0,
+      1,
+      1
+    ],
+    "m108_100": [
+      1,
+      0,
+      0
+    ],
+    "m108_101": [
+      1,
+      0,
+      1
+    ],
+    "m108_110": [
+      1,
+      1,
+      0
+    ],
+    "m108_111": [
+      1,
+      1,
+      1
+    ]
+  }
+}

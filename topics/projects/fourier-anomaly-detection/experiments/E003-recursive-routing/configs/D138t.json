@@ -1,0 +1,94 @@
+{
+  "name": "D138t",
+  "kind": "analysis",
+  "program": "packed_times.py",
+  "decision": "records/R138.md",
+  "parents": [
+    "TA11",
+    "DTA11e"
+  ],
+  "timing": [
+    "TA11"
+  ],
+  "pred": [],
+  "samples": [
+    "latency_A"
+  ],
+  "code": [
+    "PACKED_TIMES.md",
+    "cadence.py",
+    "clock_effects.py",
+    "health.py",
+    "mask_effects.py",
+    "mask_export.py",
+    "mask_plan.py",
+    "packed_plan.py",
+    "paired.py",
+    "records/TA11.md",
+    "reference_tables.py",
+    "review_tables.py",
+    "tables.py",
+    "test_packed_times.py",
+    "timing_paths.py",
+    "timing_schedule.py",
+    "timing_sensitivity.py",
+    "timing_verify.py"
+  ],
+  "arms": [
+    "reuse__r94_11",
+    "packed__Full",
+    "reuse__ag_random_16",
+    "packed__r94_11",
+    "reuse__Full",
+    "packed__ag_random_16"
+  ],
+  "pairs": [
+    [
+      "packed__r94_11",
+      "reuse__r94_11"
+    ],
+    [
+      "packed__Full",
+      "reuse__Full"
+    ],
+    [
+      "packed__ag_random_16",
+      "reuse__ag_random_16"
+    ],
+    [
+      "packed__r94_11",
+      "packed__Full"
+    ],
+    [
+      "packed__r94_11",
+      "packed__ag_random_16"
+    ],
+    [
+      "packed__ag_random_16",
+      "packed__Full"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__Full"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__ag_random_16"
+    ],
+    [
+      "reuse__ag_random_16",
+      "reuse__Full"
+    ]
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "reserve_bytes": 200000000,
+  "outputs": [
+    "summary.json",
+    "decision.csv",
+    "pairs.csv",
+    "sensitivity.csv",
+    "arms.csv",
+    "precedence.csv"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "DTA05f",
+  "kind": "analysis",
+  "program": "overlap_effects.py",
+  "decision": "records/R94.md",
+  "parents": [
+    "TA05",
+    "STA05"
+  ],
+  "timing": [
+    "TA05"
+  ],
+  "pred": [],
+  "samples": [
+    "latency_A"
+  ],
+  "outputs": [
+    "summary.json",
+    "effects.csv",
+    "pairs.csv",
+    "arms.csv",
+    "audit.json"
+  ],
+  "reserve_bytes": 30000000,
+  "code": [
+    "paired.py",
+    "clock_effects.py",
+    "cadence.py",
+    "health.py",
+    "overlap_verify.py",
+    "test_overlap_effects.py",
+    "OVERLAP_EFFECTS.md",
+    "STATS.md",
+    "records/TA00.md"
+  ],
+  "cells": [
+    "r94_00",
+    "r94_10",
+    "r94_01",
+    "r94_11"
+  ],
+  "pairs": [
+    [
+      "r94_00",
+      "r69_mad"
+    ],
+    [
+      "r94_10",
+      "r69_mad"
+    ],
+    [
+      "r94_01",
+      "r69_mad"
+    ],
+    [
+      "r94_11",
+      "r69_mad"
+    ],
+    [
+      "r94_10",
+      "r94_00"
+    ],
+    [
+      "r94_01",
+      "r94_00"
+    ],
+    [
+      "r94_11",
+      "r94_00"
+    ],
+    [
+      "r94_11",
+      "r94_10"
+    ],
+    [
+      "r94_11",
+      "r94_01"
+    ],
+    [
+      "r94_10",
+      "r94_01"
+    ]
+  ],
+  "seed": 42,
+  "resamples": 2000
+}

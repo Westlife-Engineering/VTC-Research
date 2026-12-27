@@ -1,0 +1,44 @@
+{
+  "name": "G21",
+  "kind": "replay",
+  "program": "mixed_actions.py",
+  "arms": [
+    "r21_r8_orig_l",
+    "r21_r8_orig_h",
+    "r21_r8_small_l",
+    "r21_r8_small_h",
+    "r21_r16_orig_l",
+    "r21_r16_orig_h",
+    "r21_r16_small_l",
+    "r21_r16_small_h"
+  ],
+  "decision": "records/R21.md",
+  "parents": [
+    "G06",
+    "G14"
+  ],
+  "pred": [
+    "G06",
+    "G14"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "audit.json"
+  ],
+  "reserve_bytes": 1000000000,
+  "code": [
+    "stage_mixed.py",
+    "binary_inputs.py",
+    "switches.py",
+    "gate_replay.py",
+    "paired.py",
+    "binary_gate.py",
+    "test_mixed_actions.py",
+    "MIXED_ACTIONS.md"
+  ]
+}

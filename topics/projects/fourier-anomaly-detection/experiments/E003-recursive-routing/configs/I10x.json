@@ -1,0 +1,36 @@
+{
+  "name": "I10x",
+  "kind": "analysis",
+  "program": "impact.py",
+  "parents": [
+    "S10x",
+    "R01",
+    "G06",
+    "G10",
+    "G10x"
+  ],
+  "pred": [
+    "R01",
+    "G06",
+    "G10",
+    "G10x"
+  ],
+  "score": "S10x",
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "decision": "records/IMPACT.md",
+  "code": [
+    "paired.py",
+    "tables.py",
+    "test_impact.py"
+  ],
+  "reserve_bytes": 200000000,
+  "outputs": [
+    "flow.csv",
+    "flows_by_product.csv",
+    "flows_by_action.csv",
+    "summary.json"
+  ]
+}

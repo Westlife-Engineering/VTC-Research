@@ -1,0 +1,114 @@
+{
+  "name": "D119",
+  "retry_of": null,
+  "aliases": {
+    "R106": "R106",
+    "D106": "D106",
+    "D116": "D116",
+    "D117": "D117a"
+  },
+  "kind": "analysis",
+  "program": "exit_transfer.py",
+  "decision": "records/D119.md",
+  "parents": [
+    "R106",
+    "D106",
+    "D116",
+    "D117a"
+  ],
+  "pred": [
+    "R106"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "normal_dev"
+  ],
+  "arms": [
+    "P61-160510",
+    "e117_survivor",
+    "e117_union",
+    "e112_p8_both",
+    "e112_p16_both",
+    "e112_p32_both",
+    "e116_d16_L",
+    "e116_d16_rev",
+    "e116_d16_top",
+    "e113_p16"
+  ],
+  "pairs": [
+    [
+      "e117_survivor",
+      "P61-160510"
+    ],
+    [
+      "e117_union",
+      "P61-160510"
+    ],
+    [
+      "e112_p8_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p16_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p32_both",
+      "P61-160510"
+    ],
+    [
+      "e116_d16_L",
+      "P61-160510"
+    ],
+    [
+      "e116_d16_rev",
+      "P61-160510"
+    ],
+    [
+      "e116_d16_top",
+      "P61-160510"
+    ],
+    [
+      "e113_p16",
+      "P61-160510"
+    ],
+    [
+      "e117_survivor",
+      "e117_union"
+    ]
+  ],
+  "primary": [
+    "e117_survivor",
+    "P61-160510"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "direction": "A-normal_dev",
+  "weight": "fixed A common-product normals",
+  "code": [
+    "source_gap.py",
+    "normal_exchange.py",
+    "paired.py",
+    "action_matrix.py",
+    "cascade_exit.py",
+    "cascade_review.py",
+    "quantile_route.py",
+    "quantile_review.py",
+    "one_branch.py",
+    "tail_exit.py",
+    "tables.py",
+    "reference_tables.py",
+    "test_exit_transfer.py",
+    "STATS.md"
+  ],
+  "outputs": [
+    "summary.json",
+    "compact.csv",
+    "products.csv",
+    "leave_one.csv",
+    "paths.csv",
+    "cuts.csv"
+  ],
+  "reserve_bytes": 50000000
+}

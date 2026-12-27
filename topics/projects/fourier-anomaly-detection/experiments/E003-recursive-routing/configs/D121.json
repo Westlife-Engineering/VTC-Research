@@ -1,0 +1,104 @@
+{
+  "name": "D121",
+  "program": "joint_tail.py",
+  "kind": "analysis",
+  "decision": "records/D121.md",
+  "parents": [
+    "D95",
+    "D96",
+    "D112"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "latency_A"
+  ],
+  "code": [
+    "joint_tail_core.py",
+    "test_joint_tail.py",
+    "cascade_review.py",
+    "cascade_exit.py",
+    "tail_review.py",
+    "tail_exit.py",
+    "action_matrix.py",
+    "detector_score.py",
+    "handoff_band.py",
+    "paired.py",
+    "tables.py",
+    "reference_tables.py",
+    "review_tables.py",
+    "STATS.md"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "rules": {
+    "e112_p16_both": "both",
+    "e121_joint_low": "joint_low",
+    "e121_union_low": "union_low",
+    "e121_joint_high": "joint_high"
+  },
+  "pairs": [
+    [
+      "e112_p16_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p16_both",
+      "merger-only"
+    ],
+    [
+      "e121_joint_low",
+      "P61-160510"
+    ],
+    [
+      "e121_joint_low",
+      "merger-only"
+    ],
+    [
+      "e121_union_low",
+      "P61-160510"
+    ],
+    [
+      "e121_union_low",
+      "merger-only"
+    ],
+    [
+      "e121_joint_high",
+      "P61-160510"
+    ],
+    [
+      "e121_joint_high",
+      "merger-only"
+    ],
+    [
+      "e121_joint_low",
+      "e112_p16_both"
+    ],
+    [
+      "e121_union_low",
+      "e112_p16_both"
+    ],
+    [
+      "e121_joint_high",
+      "e112_p16_both"
+    ],
+    [
+      "e121_joint_low",
+      "e121_union_low"
+    ]
+  ],
+  "reserve_bytes": 100000000,
+  "outputs": [
+    "summary.json",
+    "alarms.npz",
+    "quality.csv",
+    "pairs.csv",
+    "products.csv",
+    "omitted.csv",
+    "cost.csv",
+    "cuts.csv",
+    "increment.csv",
+    "admission.csv",
+    "work.csv"
+  ]
+}

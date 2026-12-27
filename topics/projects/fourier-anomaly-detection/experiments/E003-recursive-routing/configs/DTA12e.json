@@ -1,0 +1,86 @@
+{
+  "name": "DTA12e",
+  "kind": "analysis",
+  "program": "timing_sensitivity.py",
+  "decision": "records/TA12.md",
+  "parents": [
+    "TA12"
+  ],
+  "pred": [],
+  "timing": [
+    "TA12"
+  ],
+  "samples": [
+    "latency_A",
+    "latency_warm"
+  ],
+  "code": [
+    "paired.py",
+    "health.py",
+    "clock_effects.py",
+    "cadence.py",
+    "timing_schedule.py",
+    "test_timing_sensitivity.py",
+    "TIMING_SENSITIVITY.md"
+  ],
+  "reserve_bytes": 100000000,
+  "outputs": [
+    "summary.json",
+    "pairs.csv",
+    "warnings.csv",
+    "arms.csv",
+    "events.csv",
+    "audit.json"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "pairs": [
+    [
+      "z139_R_stop21",
+      "r94_11"
+    ],
+    [
+      "z139_R_thin21",
+      "r94_11"
+    ],
+    [
+      "z139_R_stop21",
+      "Full"
+    ],
+    [
+      "z139_R_thin21",
+      "Full"
+    ],
+    [
+      "z139_R_stop21",
+      "z139_R_thin21"
+    ],
+    [
+      "z139_A_stop21",
+      "ag_random_16"
+    ],
+    [
+      "z139_A_thin21",
+      "ag_random_16"
+    ],
+    [
+      "z139_A_stop21",
+      "Full"
+    ],
+    [
+      "z139_A_thin21",
+      "Full"
+    ],
+    [
+      "z139_A_stop21",
+      "z139_A_thin21"
+    ]
+  ],
+  "health_policy": "paired-events-v1",
+  "mask": 232,
+  "filters": [
+    "all",
+    "pass_clean",
+    "image_clean"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "name": "D95",
+  "program": "oracle_review.py",
+  "kind": "analysis",
+  "decision": "records/R95.md",
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "parents": [
+    "R01",
+    "R12",
+    "G06",
+    "G34",
+    "G35",
+    "G66",
+    "V00",
+    "S01",
+    "S12",
+    "S06",
+    "S34",
+    "S35",
+    "S66",
+    "SV00"
+  ],
+  "pred": [
+    "R01",
+    "R12",
+    "G06",
+    "G34",
+    "G35",
+    "G66",
+    "V00"
+  ],
+  "code": [
+    "paired.py",
+    "tables.py",
+    "oracle_core.py",
+    "test_oracle_core.py",
+    "ORACLE_CORE.md",
+    "action_matrix.py",
+    "test_oracle_review.py"
+  ],
+  "arms": [
+    "Full",
+    "P61-160510",
+    "merger-only",
+    "AP192",
+    "fg",
+    "ag",
+    "mean",
+    "A192",
+    "uniform",
+    "X_RO_2_FO",
+    "X_RO_2_LR",
+    "A5_side_3",
+    "X_OO_8_FR",
+    "X_OO_8_FO",
+    "j12_joint",
+    "b6_p_bin",
+    "r34_p_111",
+    "r35_j_local",
+    "r66_typical_uen_mad",
+    "resize616"
+  ],
+  "pools": {
+    "duo": [
+      "X_RO_2_FO",
+      "X_OO_8_FO"
+    ],
+    "trio": [
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3"
+    ],
+    "five": [
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR"
+    ],
+    "jtrio": [
+      "X_RO_2_FO",
+      "j12_joint",
+      "A5_side_3"
+    ],
+    "static": [
+      "uniform",
+      "A192",
+      "mean",
+      "AP192"
+    ],
+    "single": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR",
+      "j12_joint"
+    ],
+    "policy": [
+      "P61-160510",
+      "merger-only",
+      "b6_p_bin",
+      "r34_p_111",
+      "r35_j_local",
+      "r66_typical_uen_mad"
+    ],
+    "broad": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR",
+      "j12_joint",
+      "AP192",
+      "P61-160510",
+      "merger-only",
+      "b6_p_bin",
+      "r34_p_111",
+      "r35_j_local",
+      "r66_typical_uen_mad"
+    ],
+    "size": [
+      "Full",
+      "resize616"
+    ],
+    "cross": [
+      "Full",
+      "resize616",
+      "P61-160510",
+      "merger-only",
+      "uniform",
+      "ag"
+    ]
+  },
+  "real": {
+    "duo": [
+      "b6_p_bin"
+    ],
+    "trio": [
+      "r34_p_111"
+    ],
+    "five": [
+      "P61-160510",
+      "merger-only"
+    ],
+    "jtrio": [
+      "r35_j_local"
+    ]
+  },
+  "seed": 42,
+  "resamples": 2000,
+  "reserve_bytes": 500000000,
+  "outputs": [
+    "summary.json",
+    "matrix.npz",
+    "fronts.csv",
+    "limits.csv",
+    "witnesses.json",
+    "product_bounds.csv",
+    "transitions.csv",
+    "real.csv",
+    "margin.csv",
+    "opportunity.csv",
+    "audit.json",
+    "omission.csv",
+    "use.csv"
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "batch": "B01",
+  "round": "R97",
+  "name": "R97v",
+  "stage": "mosaic",
+  "decision": "records/R97-gpu.md",
+  "samples": [
+    "regression"
+  ],
+  "parents": [
+    "R01",
+    "R00c",
+    "R97s"
+  ],
+  "requires": [
+    "R01",
+    "R00c",
+    "R97s"
+  ],
+  "max_workers": 8,
+  "reserve_bytes": 100000000,
+  "seed": 42,
+  "arms": [
+    "m97_residual",
+    "m97_shift",
+    "m97_blur",
+    "m97_blur_shift",
+    "m97_uniform",
+    "m97_gradient",
+    "m97_chroma",
+    "m97_local",
+    "m97_corner",
+    "m97_coarse",
+    "m97_336",
+    "m97_392"
+  ],
+  "code": [
+    "MOSAIC_CUES.md",
+    "MOSAIC_TOWER.md",
+    "configure.py",
+    "designs.py",
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "mosaic_cue_study.py",
+    "mosaic_cues.py",
+    "mosaic_tower.py",
+    "mosaic_verify.py",
+    "paired.py",
+    "records/R97.md",
+    "route_arms.py",
+    "runio.py",
+    "stage_mosaic.py",
+    "study.py",
+    "test_mosaic_cues.py",
+    "test_mosaic_tower.py",
+    "test_mosaic_verify.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff"
+  ],
+  "k": 0,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": [
+    672,
+    336
+  ],
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": null,
+  "level": "regression",
+  "repeat_parent": "R97s",
+  "mixed": {
+    "m97_residual": {
+      "cue": "residual",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_shift": {
+      "cue": "shift",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_blur": {
+      "cue": "residual",
+      "corner": 0,
+      "blurred": true,
+      "fine": 16
+    },
+    "m97_blur_shift": {
+      "cue": "shift",
+      "corner": 0,
+      "blurred": true,
+      "fine": 16
+    },
+    "m97_uniform": {
+      "cue": "uniform",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_gradient": {
+      "cue": "gradient",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_chroma": {
+      "cue": "chroma",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_local": {
+      "cue": "local",
+      "corner": 0,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_corner": {
+      "cue": "residual",
+      "corner": 3,
+      "blurred": false,
+      "fine": 16
+    },
+    "m97_coarse": {
+      "cue": "none",
+      "corner": 0,
+      "blurred": false,
+      "fine": 0
+    }
+  },
+  "dense": {
+    "m97_336": 336,
+    "m97_392": 392
+  }
+}

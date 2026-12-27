@@ -1,0 +1,33 @@
+{
+  "name": "D12",
+  "kind": "analysis",
+  "program": "joint_diagnostics.py",
+  "parents": [
+    "R01",
+    "R12"
+  ],
+  "pred": [
+    "R01",
+    "R12"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "code": [
+    "paired.py",
+    "match_gate.py",
+    "joint_router.py",
+    "joint.cpp",
+    "test_joint_diagnostics.py",
+    "JOINT_DIAGNOSTICS.md"
+  ],
+  "outputs": [
+    "summary.json",
+    "products.csv",
+    "cases.jsonl",
+    "audit.json"
+  ],
+  "decision": "records/R12.md",
+  "reserve_bytes": 100000000
+}

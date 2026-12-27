@@ -1,0 +1,61 @@
+{
+  "name": "D05c",
+  "program": "residual_effects.py",
+  "kind": "analysis",
+  "decision": "records/D05c.md",
+  "parents": [
+    "R01",
+    "R05",
+    "S05",
+    "I05"
+  ],
+  "pred": [
+    "R01",
+    "R05"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "pairs": [
+    [
+      "sp_rd_lr",
+      "P61-160510"
+    ],
+    [
+      "sp_rd_fo",
+      "P61-160510"
+    ],
+    [
+      "sm_rd_lr",
+      "merger-only"
+    ],
+    [
+      "sm_rd_fo",
+      "merger-only"
+    ]
+  ],
+  "targets": {
+    "sp_rd_lr": "X_RO_2_LR",
+    "sp_rd_fo": "X_RO_2_FO",
+    "sm_rd_lr": "X_RO_2_LR",
+    "sm_rd_fo": "X_RO_2_FO"
+  },
+  "outputs": [
+    "summary.json",
+    "audit.json",
+    "effects.csv",
+    "flows.csv",
+    "products.csv",
+    "ranks.csv"
+  ],
+  "code": [
+    "offsets.py",
+    "paired.py",
+    "test_residual_effects.py",
+    "RESIDUAL_EFFECTS.md"
+  ],
+  "reserve_bytes": 100000000
+}

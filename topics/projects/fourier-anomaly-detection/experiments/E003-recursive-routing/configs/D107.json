@@ -1,0 +1,158 @@
+{
+  "name": "D107",
+  "kind": "analysis",
+  "program": "spatial_review.py",
+  "decision": "records/D107.md",
+  "parents": [
+    "D95",
+    "D96",
+    "D102a",
+    "D101f"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "support",
+    "latency_A"
+  ],
+  "pred": [],
+  "code": [
+    "spatial_peaks.py",
+    "test_spatial_peaks.py",
+    "test_spatial_review.py",
+    "action_matrix.py",
+    "compact_fields.py",
+    "paired.py",
+    "tables.py",
+    "detector_score.py",
+    "rank_exit.py",
+    "handoff_band.py",
+    "SPATIAL_PEAKS.md"
+  ],
+  "outputs": [
+    "quality.csv",
+    "pairs.csv",
+    "bounds.csv",
+    "products.csv",
+    "omitted.csv",
+    "cuts.csv",
+    "random.csv",
+    "draws.csv",
+    "summary.json",
+    "alarms.npz"
+  ],
+  "methods": [
+    "d16",
+    "adjacent",
+    "nonadjacent",
+    "AP192",
+    "P61-160510",
+    "merger-only",
+    "d16_AP192_and",
+    "adjacent_AP192_and",
+    "nonadjacent_AP192_and"
+  ],
+  "primary": "adjacent_AP192_and",
+  "seed": 42,
+  "resamples": 2000,
+  "pairs": [
+    [
+      "adjacent",
+      "d16"
+    ],
+    [
+      "adjacent",
+      "AP192"
+    ],
+    [
+      "adjacent",
+      "P61-160510"
+    ],
+    [
+      "adjacent",
+      "merger-only"
+    ],
+    [
+      "adjacent",
+      "d16_AP192_and"
+    ],
+    [
+      "nonadjacent",
+      "d16"
+    ],
+    [
+      "nonadjacent",
+      "AP192"
+    ],
+    [
+      "nonadjacent",
+      "P61-160510"
+    ],
+    [
+      "nonadjacent",
+      "merger-only"
+    ],
+    [
+      "nonadjacent",
+      "d16_AP192_and"
+    ],
+    [
+      "adjacent_AP192_and",
+      "d16"
+    ],
+    [
+      "adjacent_AP192_and",
+      "AP192"
+    ],
+    [
+      "adjacent_AP192_and",
+      "P61-160510"
+    ],
+    [
+      "adjacent_AP192_and",
+      "merger-only"
+    ],
+    [
+      "adjacent_AP192_and",
+      "d16_AP192_and"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "d16"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "AP192"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "P61-160510"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "merger-only"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "d16_AP192_and"
+    ],
+    [
+      "adjacent",
+      "nonadjacent"
+    ],
+    [
+      "adjacent_AP192_and",
+      "nonadjacent_AP192_and"
+    ],
+    [
+      "adjacent_AP192_and",
+      "adjacent"
+    ],
+    [
+      "nonadjacent_AP192_and",
+      "nonadjacent"
+    ]
+  ],
+  "controls": 199,
+  "reserve_bytes": 150000000
+}

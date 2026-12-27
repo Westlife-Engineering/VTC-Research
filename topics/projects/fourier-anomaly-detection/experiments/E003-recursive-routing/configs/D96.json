@@ -1,0 +1,108 @@
+{
+  "name": "D96",
+  "program": "handoff_review.py",
+  "kind": "analysis",
+  "decision": "records/R96.md",
+  "parents": [
+    "D95",
+    "D08",
+    "Q09",
+    "R00a1",
+    "R01"
+  ],
+  "pred": [],
+  "samples": [
+    "support",
+    "A",
+    "calibration",
+    "latency_A"
+  ],
+  "outputs": [
+    "summary.json",
+    "scores.npz",
+    "cutoffs.json",
+    "quality.csv",
+    "pairs.csv",
+    "cost.csv",
+    "bounds.csv",
+    "transitions.csv",
+    "products.csv",
+    "audit.json",
+    "grouped.csv"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "reserve_bytes": 150000000,
+  "rules": {
+    "pkb_p61": [
+      "PKB_p",
+      "P61-160510"
+    ],
+    "pkb_uniform": [
+      "PKB_p",
+      "uniform"
+    ],
+    "pkb_merger": [
+      "PKB_p",
+      "PKB_m"
+    ],
+    "d16_p61": [
+      "d16",
+      "P61-160510"
+    ],
+    "d16_uniform": [
+      "d16",
+      "uniform"
+    ],
+    "d16_pkb": [
+      "d16",
+      "PKB_p"
+    ],
+    "d8_uniform": [
+      "d8",
+      "uniform"
+    ],
+    "d8_d16": [
+      "d8",
+      "d16"
+    ],
+    "d8_pkb": [
+      "d8",
+      "PKB_p"
+    ],
+    "d24_uniform": [
+      "d24",
+      "uniform"
+    ],
+    "d8d16_uniform": [
+      "d8d16",
+      "uniform"
+    ]
+  },
+  "cues": [
+    "PKB_p",
+    "PKB_m",
+    "d8",
+    "d16",
+    "d24",
+    "d8d16"
+  ],
+  "control": [
+    "P61-160510",
+    "Full",
+    "uniform"
+  ],
+  "code": [
+    "handoff_band.py",
+    "test_handoff_band.py",
+    "test_handoff_review.py",
+    "early_fields.py",
+    "test_early_fields.py",
+    "EARLY_FIELDS.md",
+    "map_store.py",
+    "gate_replay.py",
+    "paired.py",
+    "action_matrix.py",
+    "tables.py"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "name": "DTA10e",
+  "kind": "analysis",
+  "program": "timing_sensitivity.py",
+  "decision": "records/TA10.md",
+  "parents": [
+    "TA10"
+  ],
+  "pred": [],
+  "timing": [
+    "TA10"
+  ],
+  "samples": [
+    "latency_A",
+    "latency_warm"
+  ],
+  "code": [
+    "paired.py",
+    "health.py",
+    "clock_effects.py",
+    "cadence.py",
+    "timing_schedule.py",
+    "test_timing_sensitivity.py",
+    "TIMING_SENSITIVITY.md"
+  ],
+  "reserve_bytes": 100000000,
+  "outputs": [
+    "summary.json",
+    "pairs.csv",
+    "warnings.csv",
+    "arms.csv",
+    "events.csv",
+    "audit.json"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "pairs": [
+    [
+      "reuse__r94_11",
+      "r94_11"
+    ],
+    [
+      "reuse__Full",
+      "Full"
+    ],
+    [
+      "reuse__ag_random_16",
+      "ag_random_16"
+    ],
+    [
+      "reuse__r69_mad",
+      "r69_mad"
+    ],
+    [
+      "reuse__merger-only",
+      "merger-only"
+    ],
+    [
+      "bounds__r94_11",
+      "r94_11"
+    ],
+    [
+      "bounds__Full",
+      "Full"
+    ],
+    [
+      "reuse__r94_11",
+      "bounds__r94_11"
+    ],
+    [
+      "reuse__Full",
+      "bounds__Full"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__Full"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__ag_random_16"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__r69_mad"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__merger-only"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__AP192"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__A192"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__ag"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__uniform"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__P61-160510"
+    ],
+    [
+      "reuse__r94_11",
+      "reuse__r35_j_local"
+    ],
+    [
+      "r94_11",
+      "Full"
+    ],
+    [
+      "r94_11",
+      "ag_random_16"
+    ],
+    [
+      "r94_11",
+      "r69_mad"
+    ],
+    [
+      "r94_11",
+      "merger-only"
+    ],
+    [
+      "reuse__ag_random_16",
+      "reuse__Full"
+    ],
+    [
+      "reuse__r69_mad",
+      "reuse__Full"
+    ],
+    [
+      "reuse__merger-only",
+      "reuse__Full"
+    ],
+    [
+      "reuse__AP192",
+      "reuse__Full"
+    ],
+    [
+      "reuse__A192",
+      "reuse__Full"
+    ],
+    [
+      "reuse__ag",
+      "reuse__Full"
+    ],
+    [
+      "reuse__uniform",
+      "reuse__Full"
+    ],
+    [
+      "reuse__P61-160510",
+      "reuse__Full"
+    ],
+    [
+      "reuse__r35_j_local",
+      "reuse__Full"
+    ],
+    [
+      "reuse__ag_random_16",
+      "reuse__ag"
+    ],
+    [
+      "reuse__r35_j_local",
+      "reuse__ag_random_16"
+    ]
+  ],
+  "health_policy": "paired-events-v1",
+  "mask": 232,
+  "filters": [
+    "all",
+    "pass_clean",
+    "image_clean"
+  ]
+}

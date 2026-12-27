@@ -1,0 +1,94 @@
+{
+  "name": "C08",
+  "kind": "analysis",
+  "program": "gate_cross.py",
+  "parents": [
+    "R01",
+    "G06",
+    "G07"
+  ],
+  "pred": [
+    "R01",
+    "G06",
+    "G07"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "code": [
+    "paired.py",
+    "match_gate.py",
+    "test_gate_cross.py",
+    "GATE_CROSS.md",
+    "configs/M07.json",
+    "results/S06/pairs.csv",
+    "results/S07/pairs.csv"
+  ],
+  "outputs": [
+    "summary.json",
+    "details.json",
+    "patterns.csv",
+    "cases.jsonl",
+    "audit.json"
+  ],
+  "decision": "records/C08.md",
+  "reserve_bytes": 200000000,
+  "seed": 42,
+  "comparisons": [
+    {
+      "gate": "b6_p_bin",
+      "low": "X_RO_2_FO",
+      "high": "X_OO_8_FO",
+      "ref": "X_RO_2_FO",
+      "branch_high": [
+        "H"
+      ]
+    },
+    {
+      "gate": "g7_p_rank",
+      "low": "fg",
+      "high": "A192",
+      "ref": "fg",
+      "branch_high": [
+        "H"
+      ]
+    },
+    {
+      "gate": "b6_m_bin",
+      "low": "X_RO_2_FO",
+      "high": "X_OO_8_FO",
+      "ref": "X_RO_2_FO",
+      "branch_high": [
+        "H"
+      ]
+    },
+    {
+      "gate": "g7_m_rank",
+      "low": "fg",
+      "high": "A192",
+      "ref": "fg",
+      "branch_high": [
+        "H"
+      ]
+    },
+    {
+      "gate": "g7_sat_act",
+      "low": "X_RO_2_FO",
+      "high": "X_OO_8_FO",
+      "ref": "X_RO_2_FO",
+      "branch_high": [
+        "H"
+      ]
+    },
+    {
+      "gate": "g7_sat_rank",
+      "low": "fg",
+      "high": "A192",
+      "ref": "fg",
+      "branch_high": [
+        "H"
+      ]
+    }
+  ]
+}

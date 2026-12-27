@@ -1,0 +1,74 @@
+{
+  "name": "D120",
+  "kind": "analysis",
+  "program": "baseline_stress.py",
+  "decision": "records/D120.md",
+  "parents": [
+    "R01",
+    "S01",
+    "R03",
+    "S03",
+    "R13",
+    "S13",
+    "R69",
+    "S66"
+  ],
+  "pred": [
+    "R01",
+    "R03",
+    "R13",
+    "R69"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "arms": [
+    "A192",
+    "AP192",
+    "ag",
+    "uniform",
+    "mean",
+    "ff",
+    "af",
+    "fg",
+    "ag_random_4",
+    "ag_cover_4",
+    "ag_random_8",
+    "ag_cover_8",
+    "ag_random_16",
+    "ag_cover_16",
+    "ag_random_8_s314159",
+    "ag_random_16_s314159",
+    "merger-only",
+    "P61-160510",
+    "r69_mad"
+  ],
+  "pools": {
+    "anchors": 4,
+    "extended": 16
+  },
+  "reserve_bytes": 200000000,
+  "code": [
+    "test_baseline_stress.py",
+    "carrier_source.py",
+    "paired.py",
+    "detector_score.py",
+    "action_matrix.py",
+    "tables.py",
+    "STATS.md",
+    "reference_tables.py",
+    "review_tables.py"
+  ],
+  "outputs": [
+    "summary.json",
+    "quality.csv",
+    "pairs.csv",
+    "sensitivity.csv",
+    "wins.csv",
+    "omitted.csv",
+    "envelope.csv"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "D141",
+  "kind": "analysis",
+  "decision": "records/D141.md",
+  "program": "allocation_study.py",
+  "parents": [
+    "R01",
+    "S01",
+    "R03",
+    "S03",
+    "R13",
+    "S13",
+    "R69",
+    "S66",
+    "D120",
+    "TA07",
+    "TA10"
+  ],
+  "pred": [
+    "R01",
+    "R03",
+    "R13",
+    "R69"
+  ],
+  "timing": [
+    "TA07",
+    "TA10"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "latency_A"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "reserve_bytes": 200000000,
+  "code": [
+    "test_baseline_stress.py",
+    "carrier_source.py",
+    "paired.py",
+    "detector_score.py",
+    "action_matrix.py",
+    "tables.py",
+    "STATS.md",
+    "reference_tables.py",
+    "review_tables.py",
+    "baseline_stress.py",
+    "product_ceiling.py",
+    "handoff_band.py",
+    "allocation_value.py",
+    "test_allocation_value.py",
+    "records/D120.md",
+    "records/D135.md",
+    "records/TA06.md",
+    "records/TA10.md",
+    "timing_schedule.py"
+  ],
+  "outputs": [
+    "summary.json",
+    "products.csv",
+    "plans.csv",
+    "capacity.csv",
+    "necessary.csv",
+    "floor.csv",
+    "signal.csv",
+    "pairs.csv",
+    "moves.csv",
+    "replay.csv"
+  ]
+}

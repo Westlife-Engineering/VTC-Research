@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>E003　工业异常检测实验对照</title>
+<style>
+:root{--bg:#f4f6f5;--ink:#122a38;--muted:#4b6470;--line:#d5dee2;--green:#006657;--orange:#a6451a;--navy:#102b3a;--blue:#255890}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:var(--navy);color:white;padding:34px 0 45px}
+main,.wrap{max-width:1340px;margin:auto;padding:0 clamp(14px,3vw,46px)}
+main{margin-top:-24px}h1,h2,p{margin:0}h1{font-size:clamp(23px,2.6vw,37px);letter-spacing:.02em;font-weight:670;margin:7px 0}
+.eyebrow{color:#9adfce;font-size:13px;letter-spacing:.11em;font-weight:650}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px}nav a{color:#cbe4ef;font-size:14px}
+.pane{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:16px}
+.filters{display:flex;gap:13px;flex-wrap:wrap;align-items:end;padding:17px 20px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted);min-width:110px}
+label:first-child,label:nth-child(2){flex:1}
+select,input,button{color:var(--ink);font:inherit;font-size:14px;background:white;border:1px solid #c2d0d6;border-radius:6px;padding:8px 10px;min-height:39px}
+button,select{cursor:pointer}select:hover,button:hover{background:#f1f8f8}select{max-width:100%}
+#trial,#contrast{width:100%;min-width:0}.filters label{min-width:0}#pairView h2{overflow-wrap:anywhere}
+input{min-width:145px;width:100%}:focus-visible{outline:3px solid #ca6800;outline-offset:2px}
+.overview{padding:18px 22px;border-bottom:1px solid var(--line)}
+small,.note,.summary{font-size:13px;color:var(--muted)}.summary{margin-top:4px}
+h2{font-weight:650;font-size:18px}
+.focus{padding:18px 22px 21px;display:grid;grid-template-columns:minmax(300px,1.18fr) minmax(280px,1fr);gap:22px}
+.focus h2{overflow-wrap:anywhere}.marker{display:inline-block;font-size:12px;color:var(--green);font-weight:700;letter-spacing:.05em}
+.counts{display:grid;grid-template-columns:75px repeat(3,1fr);gap:1px;margin:13px 0;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.counts div{background:white;padding:7px;text-align:right;font-size:14px}
+.counts div:nth-child(4n+1),.counts div:nth-child(-n+4){background:#f4f8f8;font-size:12px;color:var(--muted);font-weight:600}
+.counts b{font-size:17px}.counts em{font-size:12px;font-style:normal;display:block}
+.good{color:var(--green)}.bad{color:var(--orange)}
+.cost{display:flex;flex-wrap:wrap;gap:7px 13px;margin:11px 0}
+.cost span{color:var(--muted);font-size:12px}.cost b{display:block;color:var(--ink);font-size:15px}
+#details p{font-size:13px;margin:6px 0;color:var(--muted)}
+#graphic{min-width:0;align-self:center}#graphic svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--muted);font:12px system-ui,sans-serif}svg .axis{stroke:var(--line);stroke-width:1}
+svg .point{cursor:pointer}svg .point:hover{stroke-width:3;stroke:var(--ink)}
+#graphic p{margin:7px 0}.legend{font-size:13px;margin-bottom:8px}
+.tally{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 20px}
+.viewport{max-height:615px;overflow:auto;border-block:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;text-align:right;white-space:nowrap}
+thead{position:sticky;top:0;z-index:2;background:var(--navy);color:white;font-size:12px}
+thead th{background:var(--navy);font-weight:600}td,th{padding:9px 12px}
+tr th:nth-child(1),td:first-child{text-align:left}tbody tr:nth-child(2n){background:#f6f9fa}
+tbody tr:hover{background:#eaf2f5}tbody tr.current{background:#def1ed;box-shadow:inset 4px 0 var(--green)}
+td button{border:none;background:none;text-align:left;min-height:auto;min-width:115px;font:600 13.5px ui-monospace,monospace;color:#134664;padding:3px}
+td:nth-child(4),td:nth-child(7){border-left:1px solid #e8eded}
+.tag{border-radius:4px;background:#e1eeed;color:#14514c;font-size:11px;letter-spacing:.02em;padding:3px 6px}
+th span{font-weight:400;color:#b6dce1}tfoot{font-size:12px}
+.caption{padding:13px 20px}.caption b{color:var(--ink)}#src a{display:inline-block;margin-right:9px}
+#src{max-height:80px;overflow:auto}details{padding:16px 21px}summary{font-weight:650;cursor:pointer}
+details p{margin:8px 0}footer{padding:4px 0 30px;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.focus{grid-template-columns:1fr;padding:13px 15px;gap:10px}.filters{padding:12px}.filters label{flex:1 0 44%;min-width:0}.filters button{flex-grow:1}label select{width:100%}.counts div{padding:6px 4px}.counts b{font-size:15px}.counts{grid-template-columns:63px repeat(3,1fr)}.counts div:nth-child(-n+4){font-size:11px}header{padding-top:20px}}
+@media print{.filters,nav,.viewport{display:none}header{background:white;color:black}.pane{break-inside:avoid}.focus{grid-template-columns:1fr 1fr}.eyebrow{color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">E003　/　开发 A　/　@@GL@@</div>
+<h1>少看多少，少算多少，漏掉多少</h1>
+<nav><a href="../REPORT.md">研究结论</a><a href="#probes">同卡实现诊断</a><a href="GLOBAL.md">全局复盘</a><a href="LATENCY.md">测速证据</a><a href="ADAPTIVE.md">提前判决</a><a href="READOUT.md">移交深度</a><a href="PACKING.md">打包和换格</a><a href="CONTENT.md">反事实</a><a href="../PLAN.md">评估约定</a></nav>
+</div></header>
+<main>
+<noscript><p class="pane caption">交互视图需要开启本地脚本。可直接查看<a href="@@GL@@/inventory.csv">质量</a>和<a href="@@GL@@/measured.csv">时延</a>。</p></noscript>
+<section class="pane filters" aria-label="筛选条件">
+<label>比较范围<select id="scope"></select></label>
+<label>搜索方法或阶段<input type="search" id="search" placeholder="方法 ID、R69、S66" autocomplete="off"></label>
+<label>显示<select id="filter"><option value="any">全部记录</option><option value="front">仅显示前沿</option><option value="guard">P61 质量守线</option><option value="both">质量与时间守线</option></select></label>
+<label>排序<select id="sort"><option value="auto">默认顺序</option><option value="tiny">微小召回高优先</option><option value="all">全异常召回高优先</option><option value="fp">正常误报低优先</option><option value="id">方法名</option></select></label>
+<label>质量参照<select id="base"><option value="P61-160510">P61</option><option>Full</option><option>merger-only</option><option>A192</option><option>ag</option><option>ag_random_16</option><option value="r66_typical_uen_mad">R69</option></select></label>
+<button type="button" id="reset">重置</button>
+</section>
+<section class="pane">
+<div class="overview" aria-live="polite"><h2 id="lead"></h2><p class="summary" id="summary"></p></div>
+<div class="focus"><div id="details"></div><div id="graphic"></div></div>
+</section>
+<section class="pane">
+<div class="tally"><h2 id="tally">结果</h2><span class="note">点击方法名查看对照差、资源和原始表</span></div>
+<div class="viewport" tabindex="0" role="region" aria-label="按条件筛选的结果">
+<table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="caption note" id="note"></div>
+</section>
+<section class="pane" id="probes" aria-label="同卡实现诊断">
+<div class="overview"><h2>同卡实现诊断</h2>
+<p class="summary">同一场内选择一对实现。先看全部请求，再核对告警敏感性。这里的比较不授予统一复核资格。</p></div>
+<div class="filters" style="margin-bottom:0"><label>时延场次<select id="trial"></select></label>
+<label style="flex-grow:2">候选　相对　参照<select id="contrast"></select></label></div>
+<div id="pairView" aria-live="polite"></div>
+<div class="viewport" tabindex="0" role="region" aria-label="各场成对的时延敏感性">
+<table><thead><tr><th>统计范围</th><th>保留配对</th><th>P50 时间比 [95%]</th><th>P95 时间比 [95%]</th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+<div id="trialNote" class="caption note"></div>
+</section>
+<details class="pane" open><summary>比较边界与原始表</summary>
+<p>每张只计一次，微小为非空标注面积不足原图 0.25%，包含在全异常内。VisA 微小、全异常、正常分别为 506、842、674 张，MVTec AD 为 60、629、236 张。等权率先在各库算比例再平均。下方原始表报告配对的不确定性。更换参照仅改变展开的差值。</p>
+<p>质量按每产品独立正常样本的 95% 切点，严格大于报警。P61 质量线要求各库的两项召回至多降 2 个百分点，误报至多增加 1 个百分点。时间线要求对同场 Full 的混合 P50 比不高于 0.90，P95 比不高于 1.05。两线仅为必要条件，仍须比较直属父、merger-only、匹配缩图、实际进展和复核稳定性。</p>
+<p>同场测量由 gpu41 单张 RTX 3090 独占完成，从已解码 RGB 至同步首分，200 图正反各一遍，保留全部请求。仅在同场算时间比。上方候选时间筛选限四次统一质量计时。实现干预另设独立配对，详见<a href="LATENCY.md">测速证据</a>。二元早停没有完整模型首分，调用量不能换算为延时。全表按质量 ID 合并重复实现，测速组保留不同物理路径。前沿表示在指定指标上没有被另一行全面压过，未扣除重复开发和筛选偏差。二元判断与分库固定预算视图沿用全表六项质量前沿，在这两个视图中不重算组内前沿。</p>
+<p><a href="@@GL@@/inventory.csv">质量总账</a>　<a href="@@GL@@/measured.csv">实测时延</a>　<a href="@@GL@@/candidates.csv">模型算量代理</a>　<a href="@@GL@@/binary.csv">独立二元判断</a>　<a href="@@GL@@/source.json">数据来源</a>　<a href="explorer.json">页面校验</a></p>
+</details>
+<footer>本页只含开发汇总。A 已长期参与方法选择。原始任务是图像级异常判断，不能据此推断定位与解释效果。</footer>
+</main>
+<script type="application/json" id="data">@@STATE@@</script>
+<script>
+"use strict";
+
+const by=id=>document.getElementById(id);
+const db=JSON.parse(by("data").textContent);
+const groups=Object.keys(db.cohorts).reverse(), latest=groups[0];
+const r69="r66_typical_uen_mad";
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const fmt=(n,d=2)=>n===null?"—":n.toFixed(d);
+const signed=(n,d=0)=>(n>0?"+":"")+fmt(n,d);
+const rate=(n,i)=>n[i]*100/db.den[i];
+const eq=(n,i=0)=>(rate(n,i)+rate(n,i+3))/2;
+const gloss={LM:"模型读出",BINARY:"二元判断",ALL:"全部开发质量",COST:"分库固定预算"};
+const scopes=[...groups,"LM","BINARY","ALL"];
+if(Object.values(db.score).some(q=>q.scope==="COST"))scopes.push("COST");
+by("scope").innerHTML=scopes.map(g=>'<option value="'+g+'">'+(gloss[g]||g+" · 同场实测")+"</option>").join("");
+let active="", shown=[], measured=false, group;
+function rowsFor(g){
+  const timed=db.cohorts[g];
+  if(timed)return Object.entries(timed).map(([a,t])=>({a,id:t.id,q:db.score[t.id],t,f:t.front}));
+  const list=Object.entries(db.score).filter(([,q])=>g==="ALL"||(g==="LM"?q.scope!=="BINARY":g===q.scope));
+  return list.map(([a,q])=>({a,id:a,q,f:g==="LM"?q.lm:q.front}));
+}
+function match(r){
+  const needle=by("search").value.trim().toLowerCase();
+  const mode=by("filter").value;
+  const terms=[r.a,r.id,...r.q.src,...(r.t?[]:r.q.devices||[]),db.paths[r.a]?.path||""];
+  return (mode==="any"||mode==="front"&&r.f||mode==="guard"&&r.q.p||mode==="both"&&r.t?.speed&&r.q.p)
+      &&terms.some(t=>t.toLowerCase().includes(needle));
+}
+function order(a,b){
+  const criterion=by("sort").value;
+  const j={tiny:0,all:1,fp:2}[criterion]||0;
+  const delta=criterion==="id"?0:criterion==="auto"&&a.t?a.t.m[0]-b.t.m[0]:
+      (j===2?-1:1)*(eq(b.q.n,j)-eq(a.q.n,j));
+  return delta||a.a.localeCompare(b.a,"en");
+}
+function costBlock(r){
+  let out="";
+  const item=(k,x)=>'<span>'+k+'<b>'+x+'</b></span>';
+  const metric=(v,div,d=1)=>v===null?"—":fmt(v/div,d);
+  let models="";
+  if(r.t){
+    const [p50,p95,h2d,live,peak]=r.t.m;
+    out+='<div class="cost">'+item("P50 毫秒",fmt(p50))+item("P95 毫秒",fmt(p95))+
+        item("单次搬运 MB",metric(h2d,1e6))+item("全库常驻 GB",metric(live,1e9,2))+
+        item("GPU 峰值 GB",metric(peak,1e9,2))+'</div>';
+    if(r.t.ci){
+      const z=r.t.ci;
+      const ci=i=>fmt(z[i],4)+" ["+fmt(z[i+1],4)+", "+fmt(z[i+2],4)+"]";
+      out+='<p>同场对 Full 的时间比及区间　P50 '+ci(0)+'　P95 '+ci(3)+'</p>';
+    }
+  }
+  const binary=r.q.scope==="BINARY";
+  const paths=r.t?[r.a]:(r.q.devices||[]);
+  const a=paths.includes(r.a)?r.a:paths[0], path=db.paths[a];
+  const values=binary?r.q.resource:path?.resource;
+  if(values){
+    const [bank,mac,h,b,l,v,k]=values;
+    if(!r.t&&!binary)models='<p>下行估计采用实现 '+esc(a)+'。'+(paths.length>1?"另有 "+(paths.length-1)+" 种实现见资源表。":"")+'</p>';
+    out+=models+'<div class="cost">'+item("参考特征 MB",metric(bank,1e6))+
+        item("检索 G MAC",metric(mac,1e9,2))+item("手调参数",h??"—")+item("分支",b??"—")+
+        (binary?item("A 必需 LM 调用",l??"—")+item("视觉层数",v===null||k===null?"—":v+"–"+k):
+        item("LM 层行数",metric(l,1,0))+item("视觉层行数",metric(v,1,0))+item(path?.visual?"末层视觉行":"视觉行 K",metric(k,1,Number.isInteger(k)?0:2)))+'</div>';
+    if(path?.visual){
+      out+='<p>每段视觉行 × 语言层数　'+esc(path.visual.replaceAll("|","　").replaceAll("x"," × "))+
+        (path.rewind?"　含回卷前另算的 "+path.rewind+" 层":"")+'。末层投影 '+metric(path.projection,1,0)+' 行。</p>';
+    }
+    if(path?.local!==null&&path?.local!==undefined){
+      out+='<p>按局部注意力形状，QK 与 AV 共 '+metric(path.local,1e9,2)+' G MAC。实际设备时间见<a href="LATENCY.md">同场实现对照</a>。</p>';
+    }
+    if(path?.schedule)out+='<p>实际 K × 图数　'+esc(path.schedule.replaceAll("|","　"))+'</p>';
+    out+='<p>按至多 32 张正常参考的形状估计特征与检索量。行数跨层累加。详见'+
+      '<a href="'+db.name+'/'+(binary?"binary":"candidates")+'.csv">资源表</a>及<a href="GLOBAL.md">口径说明</a>。</p>';
+  }else out+='<p>当前成本总表未覆盖此实现。</p>';
+  return out;
+}
+function describe(r){
+  const base=by("base").value, ref=db.score[base].n;
+  const n=r.q.n;
+  const diff=n.map((z,i)=>z-ref[i]);
+  const tag=(ok,yes,no)=>'<span class="'+(ok?"good":"bad")+'">'+(ok?yes:no)+'</span>';
+  const thisTime=r.t?"　"+tag(r.t.speed,"Full 时间守线","Full 时间未守线"):"";
+  const num=(j,i)=>'<div><b>'+j+'</b><small> / '+db.den[i]+'</small><em class="'+
+      (diff[i]===0?"":diff[i]*(i%3===2?-1:1)>0?"good":"bad")+'">'+signed(diff[i])+' 张　'+fmt(rate(n,i),1)+'%</em></div>';
+  const set=(name,s)=>'<div>'+name+'</div>'+[s,s+1,s+2].map(i=>num(n[i],i)).join("");
+  const links=r.q.src.map(s=>'<a href="'+s+'/quality.csv">'+s+'</a>').join("");
+  const timing=r.t?'<a href="S'+group+'/time.csv">计时</a><a href="S'+group+'/ratios.csv">时间比</a>':"";
+  by("details").innerHTML='<div class="marker">'+gloss[r.q.scope]+'　'+tag(r.q.p,"P61 质量守线","P61 质量未守线")+thisTime+
+    '</div><h2>'+esc(r.a)+'</h2>'+(r.a===r.id?"":'<p>共用质量 ID　'+esc(r.id)+'</p>')+
+    '<div class="counts"><div>开发 A</div><div>微小命中</div><div>异常命中</div><div>正常误报</div>'+
+    set("VisA",0)+set("MVTec",3)+'</div><p>相对 '+esc(base===r69?"R69":base)+' 的净张数见各格。等权微小召回 '+
+    fmt(eq(n))+'%，变化 '+signed(eq(n)-eq(ref),2)+' 个百分点。净差包含同图救回与丢失。</p>'+
+    costBlock(r)+'<p id="src">原始汇总　'+timing+links+'</p>';
+}
+function plot(){
+  const getX=r=>measured?r.t.m[0]:rate(r.q.n,0);
+  const getY=r=>measured?eq(r.q.n):rate(r.q.n,3);
+  const goal=measured?.9*db.cohorts[group].Full.m[0]:null;
+  const n=shown.length;
+  const bounds=v=>{
+    const a=Math.min(...v), b=Math.max(...v), pad=Math.max((b-a)*.1,1);
+    return [Math.floor(a-pad),Math.ceil(b+pad)];
+  };
+  const [x0,x1]=bounds(shown.map(getX).concat(measured?[goal]:[]));
+  const [y0,y1]=bounds(shown.map(getY));
+  const x=v=>55+(v-x0)*437/(x1-x0);
+  const y=v=>254-(v-y0)*215/(y1-y0);
+  const xname=measured?"混合 P50 · 毫秒，越低越好":"VisA 微小召回 · %";
+  const yname=(measured?"两库等权":"MVTec")+"微小召回 · %";
+  const label=(X,Y,s,anchor="middle")=>'<text x="'+X+'" y="'+Y+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
+  const line=(a,b,c,d,style='class="axis"')=>'<line x1="'+a+'" x2="'+c+'" y1="'+b+'" y2="'+d+'" '+style+'/>';
+  let g=label(55,19,yname,"start")+label(274,302,xname);
+  for(let i=0;i<=4;i++){
+    const u=x0+(x1-x0)*i/4, v=y0+(y1-y0)*i/4;
+    g+=line(x(u),39,x(u),254)+label(x(u),275,fmt(u,1))+line(55,y(v),492,y(v))+label(47,y(v)+4,fmt(v,1),"end");
+  }
+  if(measured)g+=line(x(goal),33,x(goal),254,'stroke="#a6451a" stroke-width="1.7" stroke-dasharray="4 4"');
+  const mark=(r,i)=>{
+    const xx=x(getX(r)), yy=y(getY(r)), selected=r.a===active;
+    const desc=r.a+" · "+fmt(getX(r))+" / "+fmt(getY(r));
+    return (selected?'<circle cx="'+xx+'" cy="'+yy+'" r="10" fill="white" stroke="#102b3a" stroke-width="2" />':"")+
+      '<circle class="point" data-i="'+i+'" cx="'+xx+'" cy="'+yy+'" r="'+(selected?6:n<50?5:3.8)+'" fill="'+
+      (r.q.p?"#006657":"#7794ab")+'" fill-opacity="'+(selected?1:n<50?.86:.56)+'"><title>'+esc(desc)+'</title></circle>';
+  };
+  let last="";
+  shown.forEach((r,i)=>{if(r.a===active)last=mark(r,i);else g+=mark(r,i)});
+  by("graphic").innerHTML='<div class="legend"><span class="good">● P61 质量守线</span>　<span style="color:#617d94">● 未守线</span>　◎ 当前'+
+    (measured?'　<span class="bad">┆ Full × 0.90</span>':'')+'</div>'+
+    '<svg role="img" viewBox="0 0 520 314" aria-label="'+xname+'与'+yname+'">'+g+last+'</svg>'+
+    '<p class="note">点击散点可切换方法。相同坐标会重叠，全部记录见下表。'+
+    (measured?"图上只画 P50，时间判定还包括 P95。":"图上只画微小召回，正常误报和全异常召回见下表。")+'</p>';
+}
+function focus(i){
+  const r=shown[i];
+  if(!r)return;
+  active=r.a;
+  describe(r);
+  plot();
+  for(const row of by("body").rows){
+    const current=row.sectionRowIndex===i;
+    row.classList.toggle("current",current);
+    row.querySelector("button").setAttribute("aria-pressed",String(current));
+  }
+}
+function render(){
+  group=by("scope").value;
+  measured=Boolean(db.cohorts[group]);
+  const filter=by("filter");
+  filter.options[1].textContent=measured?"同场前沿":group==="LM"?"模型读出前沿":"全表前沿";
+  filter.options[3].disabled=!measured;
+  if(!measured&&filter.value==="both")filter.value="any";
+  const all=rowsFor(group), quality=all.filter(r=>r.q.p).length;
+  const fronts=all.filter(r=>r.f).length;
+  const frontName=measured?"同场六项质量与两项时延":group==="LM"?"模型读出六项质量":"全表六项质量";
+  by("lead").textContent=measured?
+    group+" · "+all.length+" 种实现中 "+all.filter(r=>r.t.speed&&r.q.p).length+" 种同时守住两线":
+    gloss[group]+" · "+quality+" / "+all.length+" 项守住 P61 质量线";
+  by("summary").textContent=(measured?quality+" 种守住质量线，"+all.filter(r=>r.t.speed).length+" 种守住 Full 时间线。":"质量汇总不跨轮附加延时。")+
+    "本组有 "+fronts+" 项位于"+frontName+"前沿。筛选不重算前沿。";
+  shown=all.filter(match).sort(order);
+  by("tally").textContent="显示 "+shown.length+" / "+all.length+" 项";
+  const labels=["方法","等权微小 %","前沿","V 微小","V 异常","V 误报","M 微小","M 异常","M 误报"];
+  if(measured)labels.push("P50 ms","P95 ms","搬运 MB","常驻 GB","峰值 GB");
+  else labels.push("读出","首个来源");
+  by("head").innerHTML='<tr>'+labels.map(s=>'<th scope="col">'+s+'</th>').join("")+'</tr>';
+  const td=v=>'<td>'+v+'</td>';
+  by("body").innerHTML=shown.map((r,i)=>{
+    const extra=measured?r.t.m.map((v,j)=>td(fmt(v/[1,1,1e6,1e9,1e9][j],2))).join(""):
+       td(gloss[r.q.scope])+td(r.q.src[0]);
+    return '<tr>'+td('<button type="button" data-i="'+i+'">'+esc(r.a)+'</button>')+td(fmt(eq(r.q.n)))+
+        td(r.f?'<span class="tag">前沿</span>':"—")+r.q.n.map((v,j)=>td('<span class="'+
+        ((j%3===2?v<=db.guard[j]:v>=db.guard[j])?"good":"bad")+'">'+v+'</span>')).join("")+extra+'</tr>';
+  }).join("");
+  by("note").innerHTML='<b>V</b> 为 VisA，<b>M</b> 为 MVTec AD。微小、异常、误报均为图数。六格按 P61 质量线着色，各库分别至少命中 218 / 431、43 / 427 张，至多误报 26、7 张。'+
+    (measured?"搬运为单请求均值，常驻为全部产品，峰值为 GPU。":"二元判断与模型首分有不同的输出要求。");
+  if(!shown.length){
+    by("details").innerHTML="<p>没有符合条件的记录。可更改范围或清空筛选。</p>";
+    by("graphic").innerHTML="";
+    return;
+  }
+  const chosen=shown.findIndex(r=>r.a===active);
+  const fallback=shown.findIndex(r=>r.a==="r69_mad"||r.a===r69);
+  focus(chosen>=0?chosen:Math.max(0,fallback));
+}
+function reset(){
+  by("scope").value=latest;
+  by("filter").value="any";
+  by("search").value="";
+  by("sort").value="auto";
+  by("base").value="P61-160510";
+  active="";
+  render();
+}
+for(const id of ["scope","sort","filter"])by(id).addEventListener("change",render);
+by("search").addEventListener("input",render);
+by("base").addEventListener("change",()=>{const r=shown.find(r=>r.a===active);if(r)describe(r)});
+by("reset").addEventListener("click",reset);
+for(const id of ["body","graphic"])by(id).addEventListener("click",event=>{
+  const item=event.target.closest("[data-i]");
+  if(item)focus(Number(item.dataset.i));
+});
+// Fixed pairs only. A trial is never joined to a different device session.
+const names={TA10:"边界和掩码复用",TA11:"分窗与共享掩码",TA12:"语言层视觉移交"};
+function renderPair(){
+  const tag=by("trial").value, t=db.probes[tag];
+  const [a,b,ratios]=t.pairs[Number(by("contrast").value)];
+  const [x,y]=[t.arms[a],t.arms[b]];
+  const times=z=>fmt(z.t[0])+" / "+fmt(z.t[1])+" ms";
+  const trialRow=(label,arm,u)=>{
+    const q=db.score[u.id];
+    const quality=[0,3].map(j=>q.n.slice(j,j+3).join(" / ")).join("　·　");
+    const chips=(u.front?'<span class="tag">本场前沿</span> ':"")+
+        (q.p?'<span class="good">P61 质量守线</span>':'<span class="bad">P61 质量未守线</span>');
+    return '<div><div class="marker">'+label+'　'+chips+'</div><h2>'+esc(arm)+'</h2>'+
+        '<p><b>'+times(u)+'</b>　P50 / P95　·　告警 '+u.warning+' / 400</p>'+
+        '<p>VisA 与 MVTec AD　'+quality+'</p>'+
+        '<p class="note">搬运 '+fmt(u.bytes[0]/1e6,1)+' MB　常驻 '+fmt(u.bytes[1]/1e9)+' GB　显存峰值 '+fmt(u.bytes[2]/1e9)+' GB</p>'+
+        '<p class="note">质量 ID　'+esc(u.id)+'</p></div>';
+  };
+  const gaps=[0,1,2].map(j=>eq(db.score[x.id].n,j)-eq(db.score[y.id].n,j));
+  by("pairView").innerHTML='<div class="focus">'+trialRow("候选",a,x)+trialRow("参照",b,y)+'</div>'+
+    '<div class="caption">完整请求分位数之差　P50 <b>'+signed(x.t[0]-y.t[0],2)+' ms</b>　P95 <b>'+signed(x.t[1]-y.t[1],2)+
+    ' ms</b>　·　等权微小召回、全异常召回、误报的差为 '+gaps.map(v=>signed(v,2)).join(" / ")+' 个百分点。</div>';
+  const display=(r,j)=>r[j]===null?"—":fmt(r[j],4)+" ["+fmt(r[j+1],4)+", "+fmt(r[j+2],4)+"]";
+  by("sensitivity").innerHTML=[["all","全部请求 · 主结果"],["pass_clean","去掉受告警影响的同遍配对"],["image_clean","去掉涉及告警的整图两遍"]].map(([k,label])=>{
+     const r=ratios[k];
+     return '<tr><td>'+label+'</td><td>'+r[0]+' / 400</td><td>'+display(r,1)+'</td><td>'+display(r,4)+'</td></tr>';
+  }).join("");
+  const caution=tag==="TA12"?"四个移交与窄输入方案用 S139 的全开发质量。R 的原始 192 行由 r94_11 执行。":
+     (tag==="TA11"?"packed 用 S138 重新评分。复用实现与历史路径在预检和测速图上核对。":"边界与掩码复用在计时样本及预检重现原分。")+
+     "复用实现的质量格引用原路径的历史结果。";
+  by("trialNote").innerHTML="按候选减参照、时间比为候选除以参照。上方图数依次为微小检出、全异常检出、正常误报。本场前沿按六项图数及两个完整请求分位数计算。"+
+     "全场 "+t.warnings+" 个正式请求有告警。"+caution+
+     '　<a href="'+t.events+'/pairs.csv">配对原表</a>　<a href="'+t.events+'/arms.csv">温度与时钟</a>　<a href="'+tag+'/payload.csv">资源</a>　<a href="LATENCY.md">测量口径</a>';
+}
+function selectTrial(){
+  const tag=by("trial").value;
+  by("contrast").innerHTML=db.probes[tag].pairs.map(([a,b],i)=>'<option value="'+i+'">'+esc(a)+'　/　'+esc(b)+'</option>').join("");
+  by("contrast").value="0";
+  renderPair();
+}
+const trialTags=Object.keys(db.probes).sort().reverse();
+if(trialTags.length){
+  by("trial").innerHTML=trialTags.map(t=>'<option value="'+t+'">'+t+" · "+names[t]+'</option>').join("");
+  by("trial").value=trialTags.includes("TA11")?"TA11":trialTags[0];
+  by("trial").addEventListener("change",selectTrial);
+  by("contrast").addEventListener("change",renderPair);
+  selectTrial();
+}else{
+  by("probes").hidden=true;
+}
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="878" viewBox="0 0 1350 878" role="img" aria-labelledby="title desc">
+<title id="title">What changes when the attention windows are packed?</title><desc id="desc">Only the query tower implementation changes. Every intervention sends 192 original positions to all 28 language layers.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1350" height="878" fill="#ffffff"/>
+<rect x="0" y="0" width="1350" height="6" fill="#007568"/>
+<text x="36" y="46" fill="#15334e" font-size="29" font-weight="700" text-anchor="start">What changes when the attention windows are packed?</text>
+<text x="36" y="78" fill="#49647b" font-size="17" font-weight="400" text-anchor="start">Only the query tower implementation changes. Every intervention sends 192 original positions to all 28 language layers.</text>
+<text x="36" y="124" fill="#15334e" font-size="20" font-weight="700" text-anchor="start">Follow both paths from the original to the packed readout</text>
+<text x="40" y="161" fill="#49647b" font-size="16" font-weight="400" text-anchor="start">Features</text>
+<text x="224" y="161" fill="#49647b" font-size="16" font-weight="700" text-anchor="middle">Original layout</text>
+<text x="447" y="161" fill="#49647b" font-size="16" font-weight="700" text-anchor="middle">Packed layout</text>
+<text x="40" y="211" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">Original</text>
+<rect x="161" y="181" width="126" height="50" fill="#e3f2ee"/>
+<text x="224" y="212" fill="#15334e" font-size="18" font-weight="700" text-anchor="middle">OO</text>
+<path d="M224.0 231.0L224.0 269.0" stroke="#49647b" stroke-width="2" fill="none"/>
+<rect x="384" y="181" width="126" height="50" fill="#f1f5f7"/>
+<text x="447" y="212" fill="#15334e" font-size="18" font-weight="700" text-anchor="middle">OP</text>
+<path d="M447.0 231.0L447.0 269.0" stroke="#49647b" stroke-width="2" fill="none"/>
+<path d="M287.0 206.0L384.0 206.0" stroke="#007568" stroke-width="3" fill="none"/>
+<text x="40" y="299" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">Packed</text>
+<rect x="161" y="269" width="126" height="50" fill="#f1f5f7"/>
+<text x="224" y="300" fill="#15334e" font-size="18" font-weight="700" text-anchor="middle">PO</text>
+<path d="M224.0 231.0L224.0 269.0" stroke="#49647b" stroke-width="2" fill="none"/>
+<rect x="384" y="269" width="126" height="50" fill="#e3f2ee"/>
+<text x="447" y="300" fill="#15334e" font-size="18" font-weight="700" text-anchor="middle">PP</text>
+<path d="M447.0 231.0L447.0 269.0" stroke="#49647b" stroke-width="2" fill="none"/>
+<path d="M287.0 294.0L384.0 294.0" stroke="#007568" stroke-width="3" fill="none"/>
+<text x="335" y="247" fill="#007568" font-size="16" font-weight="700" text-anchor="middle">S</text>
+<text x="253" y="255" fill="#49647b" font-size="16" font-weight="700" text-anchor="start">F</text>
+<path d="M576.0 147.0L576.0 329.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<text x="616" y="165" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">S</text>
+<text x="660" y="165" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">Change the layout at fixed features. Average both rows.</text>
+<text x="616" y="203" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">F</text>
+<text x="660" y="203" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">Change the features at fixed layout. Average both columns.</text>
+<text x="616" y="241" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">N</text>
+<text x="660" y="241" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">Change only the original layout to the packed one.</text>
+<text x="616" y="279" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">C</text>
+<text x="660" y="279" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">Same removals as N. Add random cells outside both layouts.</text>
+<text x="616" y="317" fill="#15334e" font-size="17" font-weight="700" text-anchor="start">U</text>
+<text x="660" y="317" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">Same additions as C. Randomly remove the same count.</text>
+<path d="M35.0 349.0L1315.0 349.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<text x="35" y="390" fill="#15334e" font-size="20" font-weight="700" text-anchor="start">Mean absolute movement of the Yes minus No log score</text>
+<text x="37" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">Dataset</text>
+<text x="185" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">Policy</text>
+<text x="320" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">Any swap</text>
+<text x="478" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">Cells out</text>
+<text x="657" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">S</text>
+<text x="778" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">F</text>
+<text x="900" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">N</text>
+<text x="1020" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">C</text>
+<text x="1140" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">U</text>
+<text x="1260" y="427" fill="#15334e" font-size="15" font-weight="700" text-anchor="middle">OO to PP</text>
+<rect x="29" y="437" width="1292" height="32" fill="#f1f5f7"/>
+<text x="37" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">VisA</text>
+<text x="185" y="460" fill="#15334e" font-size="16" font-weight="700" text-anchor="start">R69 / 11</text>
+<text x="320" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">100.0%</text>
+<text x="478" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">37.21</text>
+<text x="657" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.195</text>
+<text x="778" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.079</text>
+<text x="900" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.194</text>
+<text x="1020" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.202</text>
+<text x="1140" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.251</text>
+<text x="1260" y="460" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.208</text>
+<text x="37" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">VisA</text>
+<text x="185" y="493" fill="#15334e" font-size="16" font-weight="700" text-anchor="start">ag16</text>
+<text x="320" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">100.0%</text>
+<text x="478" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">20.13</text>
+<text x="657" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.132</text>
+<text x="778" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.076</text>
+<text x="900" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.130</text>
+<text x="1020" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.163</text>
+<text x="1140" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.199</text>
+<text x="1260" y="493" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.145</text>
+<rect x="29" y="503" width="1292" height="32" fill="#f1f5f7"/>
+<text x="37" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">MVTec AD</text>
+<text x="185" y="526" fill="#15334e" font-size="16" font-weight="700" text-anchor="start">R69 / 11</text>
+<text x="320" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">100.0%</text>
+<text x="478" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">23.10</text>
+<text x="657" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.129</text>
+<text x="778" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.077</text>
+<text x="900" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.132</text>
+<text x="1020" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.145</text>
+<text x="1140" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.185</text>
+<text x="1260" y="526" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.145</text>
+<text x="37" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">MVTec AD</text>
+<text x="185" y="559" fill="#15334e" font-size="16" font-weight="700" text-anchor="start">ag16</text>
+<text x="320" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">100.0%</text>
+<text x="478" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="start">12.73</text>
+<text x="657" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.104</text>
+<text x="778" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.080</text>
+<text x="900" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.104</text>
+<text x="1020" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.126</text>
+<text x="1140" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.146</text>
+<text x="1260" y="559" fill="#15334e" font-size="16" font-weight="400" text-anchor="middle">0.118</text>
+<text x="35" y="618" fill="#15334e" font-size="20" font-weight="700" text-anchor="start">Which change moves the score more?</text>
+<text x="243" y="653" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">S − F    Layout vs. features</text>
+<text x="604" y="653" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">C − N    Random vs. chosen additions</text>
+<text x="965" y="653" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">U − C    Random vs. actual removals</text>
+<text x="34" y="692" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">VisA</text>
+<text x="142" y="692" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">R69 / 11</text>
+<path d="M244.0 687.0L364.0 687.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M304.0 676.0L304.0 698.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M345.4 687.0L355.8 687.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="350.5" cy="687.0" r="5" fill="#007568"/>
+<text x="380" y="692" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.116  [0.104, 0.130]</text>
+<path d="M605.0 687.0L725.0 687.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M665.0 676.0L665.0 698.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M663.2 687.0L673.0 687.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="668.3" cy="687.0" r="5" fill="#007568"/>
+<text x="741" y="692" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.008  [-0.005, 0.020]</text>
+<path d="M966.0 687.0L1086.0 687.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M1026.0 676.0L1026.0 698.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M1040.0 687.0L1051.5 687.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="1045.6" cy="687.0" r="5" fill="#007568"/>
+<text x="1102" y="692" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.049  [0.035, 0.064]</text>
+<text x="34" y="726" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">VisA</text>
+<text x="142" y="726" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">ag16</text>
+<path d="M244.0 721.0L364.0 721.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M304.0 710.0L304.0 732.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M322.9 721.0L330.1 721.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="326.5" cy="721.0" r="5" fill="#007568"/>
+<text x="380" y="726" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.056  [0.047, 0.065]</text>
+<path d="M605.0 721.0L725.0 721.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M665.0 710.0L665.0 732.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M674.5 721.0L682.1 721.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="678.3" cy="721.0" r="5" fill="#007568"/>
+<text x="741" y="726" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.033  [0.024, 0.043]</text>
+<path d="M966.0 721.0L1086.0 721.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M1026.0 710.0L1026.0 732.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M1035.3 721.0L1044.7 721.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="1040.1" cy="721.0" r="5" fill="#007568"/>
+<text x="1102" y="726" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.035  [0.023, 0.047]</text>
+<text x="34" y="760" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">MVTec AD</text>
+<text x="142" y="760" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">R69 / 11</text>
+<path d="M244.0 755.0L364.0 755.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M304.0 744.0L304.0 766.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M320.6 755.0L329.0 755.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="324.7" cy="755.0" r="5" fill="#007568"/>
+<text x="380" y="760" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.052  [0.041, 0.063]</text>
+<path d="M605.0 755.0L725.0 755.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M665.0 744.0L665.0 766.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M665.7 755.0L674.5 755.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="670.1" cy="755.0" r="5" fill="#007568"/>
+<text x="741" y="760" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.013  [0.002, 0.024]</text>
+<path d="M966.0 755.0L1086.0 755.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M1026.0 744.0L1026.0 766.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M1037.0 755.0L1046.3 755.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="1041.7" cy="755.0" r="5" fill="#007568"/>
+<text x="1102" y="760" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.039  [0.028, 0.051]</text>
+<text x="34" y="794" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">MVTec AD</text>
+<text x="142" y="794" fill="#15334e" font-size="15" font-weight="700" text-anchor="start">ag16</text>
+<path d="M244.0 789.0L364.0 789.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M304.0 778.0L304.0 800.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M310.6 789.0L316.9 789.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="313.7" cy="789.0" r="5" fill="#007568"/>
+<text x="380" y="794" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.024  [0.016, 0.032]</text>
+<path d="M605.0 789.0L725.0 789.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M665.0 778.0L665.0 800.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M669.4 789.0L678.6 789.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="673.8" cy="789.0" r="5" fill="#007568"/>
+<text x="741" y="794" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.022  [0.011, 0.034]</text>
+<path d="M966.0 789.0L1086.0 789.0" stroke="#c9d8df" stroke-width="1" fill="none"/>
+<path d="M1026.0 778.0L1026.0 800.0" stroke="#49647b" stroke-width="1" fill="none"/>
+<path d="M1029.5 789.0L1038.4 789.0" stroke="#007568" stroke-width="2.5" fill="none"/>
+<circle cx="1033.9" cy="789.0" r="5" fill="#007568"/>
+<text x="1102" y="794" fill="#15334e" font-size="15" font-weight="400" text-anchor="start">+0.020  [0.009, 0.031]</text>
+<text x="35" y="831" fill="#49647b" font-size="15" font-weight="400" text-anchor="start">All axes span ±0.15 score units. Development A, 2,000 paired group draws, pointwise 95% intervals. Cells out is a mean over all images.</text>
+<text x="35" y="856" fill="#49647b" font-size="15" font-weight="400" text-anchor="start">C and U average two fixed seeds. Absolute score movement can produce either a correction or a new error.</text>
+</g></svg>

@@ -1,0 +1,53 @@
+{
+  "name": "G10x",
+  "kind": "replay",
+  "program": "decoy_gate.py",
+  "parents": [
+    "R01",
+    "G06",
+    "D01",
+    "D09",
+    "Q09",
+    "G10",
+    "S10"
+  ],
+  "pred": [
+    "R01",
+    "G06"
+  ],
+  "arms": [
+    "r10_p_grid_shift",
+    "r10_p_image_shift",
+    "r10_p_both_shift",
+    "r10_s_grid_shift",
+    "r10_s_image_shift",
+    "r10_s_both_shift"
+  ],
+  "samples": [
+    "support",
+    "A",
+    "calibration"
+  ],
+  "decision": "records/R10x.md",
+  "reserve_bytes": 900000000,
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "fits.json",
+    "audit.json"
+  ],
+  "code": [
+    "stage_decoy.py",
+    "binary_gate.py",
+    "binary_inputs.py",
+    "switches.py",
+    "map_store.py",
+    "support_pairs.py",
+    "gate_replay.py",
+    "paired.py",
+    "reference_gate.py",
+    "records/Q09.md",
+    "test_reference_gate.py",
+    "test_patch_shortlist.py"
+  ]
+}

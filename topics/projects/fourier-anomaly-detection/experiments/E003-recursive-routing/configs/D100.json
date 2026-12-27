@@ -1,0 +1,163 @@
+{
+  "name": "D100",
+  "kind": "score-only",
+  "program": "vote_review.py",
+  "decision": "records/R100.md",
+  "parents": [
+    "D95",
+    "D96",
+    "D100r"
+  ],
+  "samples": [
+    "support",
+    "A",
+    "calibration"
+  ],
+  "pred": [],
+  "outputs": [
+    "quality.csv",
+    "pairs.csv",
+    "quota.csv",
+    "changes.csv",
+    "omitted.csv",
+    "products.csv",
+    "ties.csv",
+    "summary.json",
+    "alarm.npz"
+  ],
+  "code": [
+    "detector_score.py",
+    "donor_vote.py",
+    "test_detector_score.py",
+    "test_donor_vote.py",
+    "action_matrix.py",
+    "paired.py",
+    "handoff_band.py",
+    "tables.py",
+    "DONOR_VOTE.md"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "reserve_bytes": 150000000,
+  "pairs": [
+    [
+      "vote16",
+      "vote8"
+    ],
+    [
+      "vote16",
+      "split16"
+    ],
+    [
+      "vote16",
+      "shift16"
+    ],
+    [
+      "vote16",
+      "mean16"
+    ],
+    [
+      "vote16",
+      "nearest16"
+    ],
+    [
+      "vote16",
+      "vote16_n8"
+    ],
+    [
+      "vote16",
+      "d8"
+    ],
+    [
+      "vote16",
+      "d16"
+    ],
+    [
+      "vote16",
+      "d8d16"
+    ],
+    [
+      "vote16",
+      "PKB_p"
+    ],
+    [
+      "vote16",
+      "PKB_m"
+    ],
+    [
+      "vote16",
+      "P61-160510"
+    ],
+    [
+      "vote16",
+      "merger-only"
+    ],
+    [
+      "vote16",
+      "Full"
+    ],
+    [
+      "vote16_tie",
+      "vote16"
+    ],
+    [
+      "vote16_tie",
+      "d16"
+    ],
+    [
+      "vote16_tie",
+      "split16_tie"
+    ],
+    [
+      "vote16_tie",
+      "shift16_tie"
+    ],
+    [
+      "vote16_tie",
+      "mean16"
+    ],
+    [
+      "vote16_tie",
+      "nearest16"
+    ],
+    [
+      "vote8",
+      "d8"
+    ],
+    [
+      "vote16_n8",
+      "d16"
+    ],
+    [
+      "nearest16",
+      "d16"
+    ],
+    [
+      "mean16",
+      "d16"
+    ]
+  ],
+  "quota": [
+    "vote16",
+    [
+      "d16",
+      "mean16",
+      "nearest16",
+      "shift16"
+    ]
+  ],
+  "tied": {
+    "vote16_tie": [
+      "vote16",
+      "d16"
+    ],
+    "split16_tie": [
+      "split16",
+      "d16"
+    ],
+    "shift16_tie": [
+      "shift16",
+      "d16"
+    ]
+  }
+}

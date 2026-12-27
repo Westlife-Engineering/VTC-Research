@@ -1,0 +1,58 @@
+{
+  "name": "D106",
+  "kind": "analysis",
+  "program": "source_gap.py",
+  "decision": "records/D106.md",
+  "parents": [
+    "R106",
+    "D95",
+    "D96",
+    "D102a",
+    "D103",
+    "D101f"
+  ],
+  "pred": [
+    "R106"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "normal_dev"
+  ],
+  "outputs": [
+    "summary.json",
+    "compact.csv",
+    "products.csv",
+    "leave_one.csv"
+  ],
+  "methods": [
+    "P61-160510",
+    "Full",
+    "merger-only",
+    "AP192",
+    "ag",
+    "uniform",
+    "d8",
+    "d16",
+    "d8d16",
+    "PKB_p",
+    "d16_AP192_and",
+    "d16_AP192_or"
+  ],
+  "primary": [
+    "d16",
+    "P61-160510"
+  ],
+  "direction": "A-normal_dev",
+  "weight": "A common products",
+  "permutations": 9999,
+  "batch": 256,
+  "seed": 42,
+  "code": [
+    "normal_exchange.py",
+    "paired.py",
+    "action_matrix.py",
+    "test_source_gap.py"
+  ],
+  "reserve_bytes": 50000000
+}

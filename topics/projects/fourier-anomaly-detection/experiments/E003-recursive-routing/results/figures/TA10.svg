@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="701" viewBox="0 0 1336 701" role="img" aria-labelledby="title desc">
+<title id="title">TA10 | Request latency with equal backend optimizations</title>
+<desc id="desc">Every algorithm reuses masks inside each request. Five are also timed without changes. Two have a third timing with only the boundaries transferred once.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-variant-numeric="tabular-nums">
+<rect x="0" y="0" width="1336" height="701" fill="#fff"/>
+<rect x="0" y="0" width="1336" height="74" fill="#122b3f"/>
+<text x="28" y="32" fill="#ffffff" font-size="22" font-weight="700" text-anchor="start">E003   /   TA10     How much time does mask reuse save?</text>
+<text x="29" y="56" fill="#c6dae2" font-size="14" font-weight="400" text-anchor="start">Development A    •    RTX 3090    •    200 images × 2 passes    •    complete RGB-to-score requests    •    batch size 1</text>
+<rect x="0" y="74" width="1336" height="82" fill="#f0f5f7"/>
+<circle cx="40.00" cy="98" r="5" fill="#364e67"/>
+<text x="52" y="103" fill="#364e67" font-size="14" font-weight="700" text-anchor="start">Original</text>
+<rect x="151" y="94" width="8" height="8" fill="#b0501c"/>
+<text x="167" y="103" fill="#b0501c" font-size="14" font-weight="700" text-anchor="start">Read bounds once</text>
+<circle cx="350.00" cy="98" r="5" fill="#087463"/>
+<text x="362" y="103" fill="#087463" font-size="14" font-weight="700" text-anchor="start">Reuse masks</text>
+<text x="645" y="104" fill="#122b3f" font-size="15" font-weight="700" text-anchor="end">Median time in ms</text>
+<text x="28" y="139" fill="#122b3f" font-size="15" font-weight="700" text-anchor="start">Method</text>
+<text x="739" y="139" fill="#526776" font-size="14" font-weight="700" text-anchor="end">Original</text>
+<text x="825" y="139" fill="#526776" font-size="14" font-weight="700" text-anchor="end">Bounds</text>
+<text x="905" y="139" fill="#526776" font-size="14" font-weight="700" text-anchor="end">Reuse</text>
+<text x="1003" y="139" fill="#526776" font-size="14" font-weight="700" text-anchor="end">Reuse P95</text>
+<text x="836" y="104" fill="#122b3f" font-size="15" font-weight="700" text-anchor="middle">Request times  /  ms</text>
+<text x="1169" y="104" fill="#122b3f" font-size="15" font-weight="700" text-anchor="middle">Reuse vs original</text>
+<text x="1169" y="139" fill="#526776" font-size="14" font-weight="700" text-anchor="middle">Median change, 95% interval  /  ms</text>
+<rect x="15" y="195" width="1306" height="39" fill="#f5f8fa"/>
+<rect x="15" y="273" width="1306" height="39" fill="#f5f8fa"/>
+<rect x="15" y="351" width="1306" height="39" fill="#f5f8fa"/>
+<rect x="15" y="429" width="1306" height="39" fill="#f5f8fa"/>
+<rect x="15" y="507" width="1306" height="39" fill="#f5f8fa"/>
+<line x1="183.00" y1="114" x2="183.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<line x1="664.00" y1="114" x2="664.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<line x1="1026.00" y1="114" x2="1026.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="215.0" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">270</text>
+<line x1="215.00" y1="151" x2="215.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="283.6666666666667" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">300</text>
+<line x1="283.67" y1="151" x2="283.67" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="352.33333333333337" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">330</text>
+<line x1="352.33" y1="151" x2="352.33" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="421.0" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">360</text>
+<line x1="421.00" y1="151" x2="421.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="489.6666666666667" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">390</text>
+<line x1="489.67" y1="151" x2="489.67" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="558.3333333333333" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">420</text>
+<line x1="558.33" y1="151" x2="558.33" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="627.0" y="139" fill="#526776" font-size="13" font-weight="400" text-anchor="middle">450</text>
+<line x1="627.00" y1="151" x2="627.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="28" y="181" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">uniform</text>
+<text x="739" y="181" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="181" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="181" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="181" fill="#087463" font-size="14" font-weight="700" text-anchor="end">288.48</text>
+<text x="1003" y="181" fill="#087463" font-size="14" font-weight="400" text-anchor="end">293.49</text>
+<circle cx="257.30" cy="176" r="5" fill="#087463"/>
+<text x="28" y="220" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">ag_random_16</text>
+<text x="825" y="220" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="739" y="220" fill="#364e67" font-size="14" font-weight="400" text-anchor="end">352.94</text>
+<line x1="404.85" y1="210" x2="276.48" y2="220" stroke="#acc1c4" stroke-width="2"/>
+<text x="1169" y="220" fill="#122b3f" font-size="14" font-weight="400" text-anchor="middle">-56.09   [-56.32, -55.81]</text>
+<text x="905" y="220" fill="#087463" font-size="14" font-weight="700" text-anchor="end">296.86</text>
+<text x="1003" y="220" fill="#087463" font-size="14" font-weight="400" text-anchor="end">301.77</text>
+<circle cx="276.48" cy="220" r="5" fill="#087463"/>
+<circle cx="404.85" cy="210" r="5" fill="#364e67"/>
+<text x="28" y="259" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">A192</text>
+<text x="739" y="259" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="259" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="259" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="259" fill="#087463" font-size="14" font-weight="700" text-anchor="end">299.92</text>
+<text x="1003" y="259" fill="#087463" font-size="14" font-weight="400" text-anchor="end">305.03</text>
+<circle cx="283.48" cy="254" r="5" fill="#087463"/>
+<text x="28" y="298" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">ag</text>
+<text x="739" y="298" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="298" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="298" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="298" fill="#087463" font-size="14" font-weight="700" text-anchor="end">301.95</text>
+<text x="1003" y="298" fill="#087463" font-size="14" font-weight="400" text-anchor="end">306.65</text>
+<circle cx="288.12" cy="293" r="5" fill="#087463"/>
+<text x="28" y="337" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">merger-only</text>
+<text x="825" y="337" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="739" y="337" fill="#364e67" font-size="14" font-weight="400" text-anchor="end">372.35</text>
+<line x1="449.27" y1="327" x2="317.05" y2="337" stroke="#acc1c4" stroke-width="2"/>
+<text x="1169" y="337" fill="#122b3f" font-size="14" font-weight="400" text-anchor="middle">-57.77   [-58.27, -56.61]</text>
+<text x="905" y="337" fill="#087463" font-size="14" font-weight="700" text-anchor="end">314.58</text>
+<text x="1003" y="337" fill="#087463" font-size="14" font-weight="400" text-anchor="end">323.32</text>
+<circle cx="317.05" cy="337" r="5" fill="#087463"/>
+<circle cx="449.27" cy="327" r="5" fill="#364e67"/>
+<text x="28" y="376" fill="#122b3f" font-size="14" font-weight="700" text-anchor="start">r94_11</text>
+<text x="739" y="376" fill="#364e67" font-size="14" font-weight="400" text-anchor="end">378.26</text>
+<line x1="462.79" y1="366" x2="336.68" y2="376" stroke="#acc1c4" stroke-width="2"/>
+<text x="1169" y="376" fill="#122b3f" font-size="14" font-weight="700" text-anchor="middle">-55.10   [-56.10, -53.60]</text>
+<text x="825" y="376" fill="#b0501c" font-size="14" font-weight="400" text-anchor="end">326.84</text>
+<text x="905" y="376" fill="#087463" font-size="14" font-weight="700" text-anchor="end">323.16</text>
+<text x="1003" y="376" fill="#087463" font-size="14" font-weight="400" text-anchor="end">334.64</text>
+<circle cx="336.68" cy="376" r="5" fill="#087463"/>
+<circle cx="462.79" cy="366" r="5" fill="#364e67"/>
+<rect x="341.09780993333334" y="367" width="8" height="8" fill="#b0501c"/>
+<text x="28" y="415" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">AP192</text>
+<text x="739" y="415" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="415" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="415" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="415" fill="#087463" font-size="14" font-weight="700" text-anchor="end">327.48</text>
+<text x="1003" y="415" fill="#087463" font-size="14" font-weight="400" text-anchor="end">333.09</text>
+<circle cx="346.56" cy="410" r="5" fill="#087463"/>
+<text x="28" y="454" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">r69_mad</text>
+<text x="825" y="454" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="739" y="454" fill="#364e67" font-size="14" font-weight="400" text-anchor="end">391.03</text>
+<line x1="492.02" y1="444" x2="361.40" y2="454" stroke="#acc1c4" stroke-width="2"/>
+<text x="1169" y="454" fill="#122b3f" font-size="14" font-weight="400" text-anchor="middle">-57.07   [-58.18, -55.86]</text>
+<text x="905" y="454" fill="#087463" font-size="14" font-weight="700" text-anchor="end">333.96</text>
+<text x="1003" y="454" fill="#087463" font-size="14" font-weight="400" text-anchor="end">343.84</text>
+<circle cx="361.40" cy="454" r="5" fill="#087463"/>
+<circle cx="492.02" cy="444" r="5" fill="#364e67"/>
+<text x="28" y="493" fill="#122b3f" font-size="14" font-weight="700" text-anchor="start">Full</text>
+<text x="739" y="493" fill="#364e67" font-size="14" font-weight="400" text-anchor="end">425.16</text>
+<line x1="570.14" y1="483" x2="440.71" y2="493" stroke="#acc1c4" stroke-width="2"/>
+<text x="1169" y="493" fill="#122b3f" font-size="14" font-weight="700" text-anchor="middle">-56.55   [-56.75, -56.34]</text>
+<text x="825" y="493" fill="#b0501c" font-size="14" font-weight="400" text-anchor="end">370.76</text>
+<text x="905" y="493" fill="#087463" font-size="14" font-weight="700" text-anchor="end">368.61</text>
+<text x="1003" y="493" fill="#087463" font-size="14" font-weight="400" text-anchor="end">373.59</text>
+<circle cx="440.71" cy="493" r="5" fill="#087463"/>
+<circle cx="570.14" cy="483" r="5" fill="#364e67"/>
+<rect x="441.62265470000006" y="484" width="8" height="8" fill="#b0501c"/>
+<text x="28" y="532" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">r35_j_local</text>
+<text x="739" y="532" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="532" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="532" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="532" fill="#087463" font-size="14" font-weight="700" text-anchor="end">409.10</text>
+<text x="1003" y="532" fill="#087463" font-size="14" font-weight="400" text-anchor="end">419.31</text>
+<circle cx="533.39" cy="527" r="5" fill="#087463"/>
+<text x="28" y="571" fill="#122b3f" font-size="14" font-weight="400" text-anchor="start">P61-160510</text>
+<text x="739" y="571" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="825" y="571" fill="#526776" font-size="14" font-weight="400" text-anchor="end">–</text>
+<text x="1169" y="571" fill="#526776" font-size="14" font-weight="400" text-anchor="middle">–</text>
+<text x="905" y="571" fill="#087463" font-size="14" font-weight="700" text-anchor="end">417.82</text>
+<text x="1003" y="571" fill="#087463" font-size="14" font-weight="400" text-anchor="end">427.05</text>
+<circle cx="553.34" cy="566" r="5" fill="#087463"/>
+<line x1="16.00" y1="585" x2="1320.00" y2="585" stroke="#d9e3e5" stroke-width="1"/>
+<text x="29" y="612" fill="#526776" font-size="14" font-weight="400" text-anchor="start">The change is P50 with mask reuse minus the original P50. Negative values mean time saved. Paired intervals use 2,000 group resamples.</text>
+<text x="29" y="638" fill="#526776" font-size="14" font-weight="400" text-anchor="start">Bounds reads both boundary arrays once per request. Reuse also builds the two masks once. Dashes mark versions without a timing.</text>
+<text x="29" y="664" fill="#526776" font-size="14" font-weight="400" text-anchor="start">Full reads 576 visual rows. Other methods read 192. The timing checks compare scores on the measured images only. No new holdout was used.</text>
+</g></svg>

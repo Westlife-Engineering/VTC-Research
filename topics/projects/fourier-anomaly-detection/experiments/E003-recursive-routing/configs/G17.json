@@ -1,0 +1,52 @@
+{
+  "name": "G17",
+  "kind": "replay",
+  "program": "simple_gate.py",
+  "parents": [
+    "R01",
+    "G06",
+    "D09",
+    "Q09"
+  ],
+  "pred": [
+    "R01",
+    "G06"
+  ],
+  "samples": [
+    "support",
+    "A",
+    "calibration"
+  ],
+  "arms": [
+    "e17_p_no_max",
+    "e17_p_no_mean",
+    "e17_p_second",
+    "e17_p_pkb_tail",
+    "e17_p_second_tail",
+    "e17_s_no_max",
+    "e17_s_no_mean",
+    "e17_s_second",
+    "e17_s_pkb_tail",
+    "e17_s_second_tail"
+  ],
+  "decision": "records/R17.md",
+  "reserve_bytes": 1200000000,
+  "code": [
+    "test_simple_gate.py",
+    "stage_simple.py",
+    "reference_gate.py",
+    "binary_gate.py",
+    "binary_inputs.py",
+    "gate_replay.py",
+    "switches.py",
+    "support_pairs.py",
+    "map_store.py",
+    "paired.py"
+  ],
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "audit.json",
+    "fits.json"
+  ]
+}

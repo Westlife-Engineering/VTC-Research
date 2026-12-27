@@ -1,0 +1,54 @@
+{
+  "name": "D138j",
+  "kind": "analysis",
+  "program": "packed_drift.py",
+  "decision": "PACKED_DRIFT.md",
+  "code": [
+    "paired.py",
+    "test_packed_drift.py",
+    "tables.py",
+    "reference_tables.py",
+    "STATS.md",
+    "records/R138.md",
+    "packed_plan.py",
+    "stage_packed.py"
+  ],
+  "parents": [
+    "R01",
+    "R03",
+    "R94",
+    "R138",
+    "S138"
+  ],
+  "pred": [
+    "R01",
+    "R03",
+    "R94",
+    "R138"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "pairs": [
+    [
+      "packed__Full",
+      "Full"
+    ],
+    [
+      "packed__ag_random_16",
+      "ag_random_16"
+    ],
+    [
+      "packed__r94_11",
+      "r94_11"
+    ]
+  ],
+  "outputs": [
+    "summary.json",
+    "drift.csv",
+    "cuts.csv",
+    "alarms.csv"
+  ],
+  "reserve_bytes": 200000000
+}

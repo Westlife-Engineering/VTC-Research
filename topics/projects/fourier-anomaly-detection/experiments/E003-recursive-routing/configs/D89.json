@@ -1,0 +1,94 @@
+{
+  "name": "D89",
+  "kind": "analysis",
+  "program": "spatial_bias.py",
+  "decision": "records/D89.md",
+  "pred": [
+    "R19",
+    "R27",
+    "R71",
+    "R74",
+    "R79",
+    "R46"
+  ],
+  "parents": [
+    "R19",
+    "R27",
+    "R71",
+    "R74",
+    "R79",
+    "R46",
+    "S27",
+    "S71",
+    "S74",
+    "S79",
+    "S46"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "pairs": [
+    [
+      "r27_full1",
+      "c18_p_j"
+    ],
+    [
+      "r27_zero",
+      "c18_p_j"
+    ],
+    [
+      "r71_direction",
+      "c18_p_j"
+    ],
+    [
+      "r74_vote",
+      "c18_p_j"
+    ],
+    [
+      "r74_random",
+      "c18_p_j"
+    ],
+    [
+      "r74_vote_quota",
+      "c18_p_j"
+    ],
+    [
+      "r74_random_quota",
+      "c18_p_j"
+    ],
+    [
+      "r79_mixed8",
+      "c18_p_j"
+    ],
+    [
+      "r79_raw8",
+      "c18_p_j"
+    ],
+    [
+      "r79_mixed4",
+      "c18_p_j"
+    ],
+    [
+      "r46_raw_only",
+      "c18_p_j"
+    ]
+  ],
+  "reserve_bytes": 300000000,
+  "outputs": [
+    "summary.json",
+    "audit.json",
+    "axes.csv",
+    "paths.csv",
+    "flows.csv",
+    "thresholds.csv"
+  ],
+  "code": [
+    "paired.py",
+    "one_side.py",
+    "impact.py",
+    "tables.py",
+    "test_spatial_bias.py",
+    "SPATIAL_BIAS.md"
+  ]
+}

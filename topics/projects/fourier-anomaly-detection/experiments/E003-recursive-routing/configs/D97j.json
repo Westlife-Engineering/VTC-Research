@@ -1,0 +1,56 @@
+{
+  "name": "D97j",
+  "program": "mosaic_effects.py",
+  "kind": "analysis",
+  "parents": [
+    "D97",
+    "R97",
+    "S97"
+  ],
+  "pred": [
+    "R97"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "reserve_bytes": 100000000,
+  "decision": "records/D97j.md",
+  "code": [
+    "paired.py",
+    "mosaic_verify.py",
+    "test_mosaic_effects.py"
+  ],
+  "arms": [
+    "m97_residual",
+    "m97_shift",
+    "m97_blur",
+    "m97_blur_shift"
+  ],
+  "pairs": [
+    [
+      "m97_residual",
+      "m97_blur"
+    ],
+    [
+      "m97_shift",
+      "m97_blur_shift"
+    ],
+    [
+      "m97_residual",
+      "m97_shift"
+    ],
+    [
+      "m97_blur",
+      "m97_blur_shift"
+    ]
+  ],
+  "outputs": [
+    "summary.json",
+    "cases.jsonl",
+    "cuts.csv",
+    "pairs.csv",
+    "interaction.csv",
+    "counterexamples.csv"
+  ]
+}

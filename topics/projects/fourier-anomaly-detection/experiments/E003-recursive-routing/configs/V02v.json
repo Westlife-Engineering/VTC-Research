@@ -1,0 +1,114 @@
+{
+  "batch": "B01",
+  "round": "TA06",
+  "name": "V02v",
+  "stage": "resize",
+  "decision": "records/TA06.md",
+  "samples": [
+    "regression"
+  ],
+  "parents": [
+    "TA06",
+    "V02s"
+  ],
+  "requires": [
+    "TA06",
+    "V02s"
+  ],
+  "max_workers": 8,
+  "reserve_bytes": 500000000,
+  "seed": 42,
+  "arms": [
+    "resize532"
+  ],
+  "code": [
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "route_arms.py",
+    "runio.py",
+    "stage_budget_timing.py",
+    "study.py",
+    "timing_schedule.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff",
+    "runs/20261226T235111Z-gpu41-8561c72942fa4fa2a9036299977d41f8/summary.json"
+  ],
+  "k": 0,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": {
+    "resize532": 532
+  },
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": null,
+  "scale_parent": "TA06",
+  "scale_targets": [
+    "b109_H_short",
+    "b109_Hnormal",
+    "b109_L_short",
+    "b109_Lnormal",
+    "b109_short"
+  ],
+  "scale_selection": {
+    "b109_H_short": {
+      "chosen": "resize616",
+      "edge": 616,
+      "gap": 0.007583608204621006,
+      "matched": true,
+      "p50_ms": 382.307725,
+      "ratio": 0.992416391795379,
+      "scale_p50_ms": 379.408453
+    },
+    "b109_Hnormal": {
+      "chosen": "resize616",
+      "edge": 616,
+      "gap": 0.009900782533094121,
+      "matched": true,
+      "p50_ms": 375.6888395,
+      "ratio": 1.0099007825330941,
+      "scale_p50_ms": 379.408453
+    },
+    "b109_L_short": {
+      "chosen": "resize532",
+      "edge": 532,
+      "gap": 0.10168032509958236,
+      "matched": false,
+      "p50_ms": 340.1277825,
+      "ratio": 0.8983196749004176,
+      "scale_p50_ms": 305.543479
+    },
+    "b109_Lnormal": {
+      "chosen": "resize532",
+      "edge": 532,
+      "gap": 0.10071198391607239,
+      "matched": false,
+      "p50_ms": 339.76153750000003,
+      "ratio": 0.8992880160839276,
+      "scale_p50_ms": 305.543479
+    },
+    "b109_short": {
+      "chosen": "resize532",
+      "edge": 532,
+      "gap": 0.10013501458324114,
+      "matched": false,
+      "p50_ms": 339.5436915,
+      "ratio": 0.8998649854167589,
+      "scale_p50_ms": 305.543479
+    }
+  },
+  "repeat_parent": "V02s"
+}

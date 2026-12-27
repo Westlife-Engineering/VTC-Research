@@ -1,0 +1,341 @@
+{
+  "batch": "B01",
+  "round": "R122",
+  "name": "R122v",
+  "stage": "resolution",
+  "decision": "records/R122.md",
+  "samples": [
+    "regression"
+  ],
+  "parents": [
+    "R01",
+    "R69",
+    "V00",
+    "B122s",
+    "B122",
+    "R122s"
+  ],
+  "requires": [
+    "R01",
+    "R69",
+    "V00",
+    "B122s",
+    "B122",
+    "R122s"
+  ],
+  "max_workers": 8,
+  "reserve_bytes": 100000000,
+  "seed": 42,
+  "arms": [
+    "r122_match",
+    "r122_fraction",
+    "r122_cross",
+    "r122_L",
+    "r122_H",
+    "r122_A"
+  ],
+  "code": [
+    "MEDOID_ROUTER.md",
+    "RESOLUTION_BANK.md",
+    "RESOLUTION_PATH.md",
+    "ROW_SUBSET.md",
+    "SIMPLE_MEDOID.md",
+    "SPATIAL_MEAN.md",
+    "affine_gate.py",
+    "arm_checks.py",
+    "audit_gpu.py",
+    "binary_gate.py",
+    "binary_inputs.py",
+    "budget_anchors.py",
+    "budget_source.py",
+    "budget_verify.py",
+    "configure.py",
+    "designs.py",
+    "frontend.py",
+    "gate_replay.py",
+    "historical.py",
+    "joint.cpp",
+    "joint.py",
+    "live_cuts.py",
+    "map_store.py",
+    "medoid_router.py",
+    "medoid_verify.py",
+    "minimal.cpp",
+    "minimal.py",
+    "mosaic_verify.py",
+    "online_equivalence.py",
+    "paired.py",
+    "partial_hold.py",
+    "patch_minima.py",
+    "patch_shortlist.py",
+    "patch_signals.py",
+    "records/R22.md",
+    "records/R24.md",
+    "reference_gate.py",
+    "resolution_assets.py",
+    "resolution_bank.py",
+    "resolution_bank_worker.py",
+    "resolution_path.py",
+    "resolution_verify.py",
+    "resolution_worker.py",
+    "route_arms.py",
+    "row_gate.py",
+    "row_memory.py",
+    "row_probe.py",
+    "row_subset.py",
+    "row_verify.py",
+    "runio.py",
+    "simple_gate.py",
+    "simple_medoid.py",
+    "simple_medoid_verify.py",
+    "spatial_mean.py",
+    "stage_medoid.py",
+    "stage_resolution.py",
+    "stage_rows.py",
+    "stage_simple_medoid.py",
+    "study.py",
+    "support.py",
+    "support_pairs.py",
+    "switches.py",
+    "tables.py",
+    "test_joint.py",
+    "test_medoid_router.py",
+    "test_medoid_verify.py",
+    "test_partial_hold.py",
+    "test_resolution_assets.py",
+    "test_resolution_bank.py",
+    "test_resolution_path.py",
+    "test_resolution_verify.py",
+    "test_row_gate.py",
+    "test_row_memory.py",
+    "test_row_subset.py",
+    "test_simple_gate.py",
+    "test_simple_medoid.py",
+    "test_spatial_mean.py",
+    "verify_run.py",
+    "worker.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/simple-medoid-01.log",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/bottle.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/cable.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/capsule.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/carpet.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/grid.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/hazelnut.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/leather.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/metal_nut.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/pill.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/screw.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/tile.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/toothbrush.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/transistor.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/wood.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/MVTec/zipper.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/candle.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/capsules.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/cashew.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/chewinggum.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/fryum.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/macaroni1.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/macaroni2.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/pcb1.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/pcb2.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/pcb3.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/pcb4.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/VisA/pipe_fryum.npy",
+    "runs/20261226T103803Z-gpu41-6fdde3cc2bf2463ea5e7ce89fd074fd0/out/summary.json",
+    "runs/20261226T142647Z-gpu41-26a9a5362fce44269e432941be59b9d7/out/fits.json"
+  ],
+  "k": 0,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": 616,
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": null,
+  "level": "regression",
+  "repeat_parent": "R122s",
+  "library": {
+    "MVTec/toothbrush": {
+      "tensor": "runs/20261226T223307Z-gpu41-cb338f14d2514ecbac9071cc1df8c300/attempt-001/shard-00/MVTec__toothbrush.safetensors",
+      "meta": "runs/20261226T223307Z-gpu41-cb338f14d2514ecbac9071cc1df8c300/attempt-001/shard-00/MVTec__toothbrush.json",
+      "tensor_sha": "979f5698a4195dff9e4402563a16cfeed7e59d6128234605bf8525d46c978421",
+      "meta_sha": "4604e0af80d730b852f7410c25a5de7f86e661a41a72c010a6ad9a9ce1791bd5"
+    },
+    "VisA/candle": {
+      "tensor": "runs/20261226T223307Z-gpu41-cb338f14d2514ecbac9071cc1df8c300/attempt-001/shard-01/VisA__candle.safetensors",
+      "meta": "runs/20261226T223307Z-gpu41-cb338f14d2514ecbac9071cc1df8c300/attempt-001/shard-01/VisA__candle.json",
+      "tensor_sha": "0eee7c5aa6fb867add1f56e35cf7b080f6ec7f427891446feb89d38e946217c2",
+      "meta_sha": "bcb624d74b522deaf6d1356936c97d236c84c5c6f8c59e8a300f2a82415649f6"
+    },
+    "MVTec/bottle": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/MVTec__bottle.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/MVTec__bottle.json",
+      "tensor_sha": "27060a457d1a5858b8c01c2c28b96ec3f16ab7b73f1f89e580347af304a98b9e",
+      "meta_sha": "411f183de3b524eec0e139693fc4ac3fb42c774b8102f6674289f745ac2817f4"
+    },
+    "MVTec/pill": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/MVTec__pill.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/MVTec__pill.json",
+      "tensor_sha": "3587a2ae712b403c5006617844dd022d8c7c2a9bced7aaf4da8f3d2cb4b4153a",
+      "meta_sha": "2cb62eed29e999fdfdea396cbab63098be5aae787c4c766ccc915aaeb2b4cc56"
+    },
+    "VisA/chewinggum": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/VisA__chewinggum.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/VisA__chewinggum.json",
+      "tensor_sha": "fe656cca0b21ad0a2bfd3a474603491862b1fae4bc0590ba320cfef99f1a2fe1",
+      "meta_sha": "c060525c7b7ff9c4460dc7d283657a99ba42ae82483b9f3033f59c7911f09f42"
+    },
+    "VisA/pipe_fryum": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/VisA__pipe_fryum.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-00/VisA__pipe_fryum.json",
+      "tensor_sha": "29dd7583e9748384c665272c6ec6f45a66a039cff3d2a9748af1f94c898bca21",
+      "meta_sha": "0cd3b5ac63c901a1b6ef88b6f7687c14116a248084219f58a70b0c09aaa8f65e"
+    },
+    "MVTec/cable": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/MVTec__cable.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/MVTec__cable.json",
+      "tensor_sha": "1a5ed82ba26bc68f62ce68cc4c31097887b216a723b69d6494ab3da69c08e945",
+      "meta_sha": "9c95c3fc77244a45c5212a585a195256145038d7bd7ece13786a0a50cc62eb7d"
+    },
+    "MVTec/screw": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/MVTec__screw.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/MVTec__screw.json",
+      "tensor_sha": "a16a9eb5ae098690621a022e01d3bdb875e9370fa524143dbc9b360c4c977265",
+      "meta_sha": "1f747ebc68d87c350bc9efb3416578548b25f55d96f8e25b0566ef71903dd83a"
+    },
+    "VisA/fryum": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/VisA__fryum.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-01/VisA__fryum.json",
+      "tensor_sha": "718bd118126f01adad1d3285ca51d30e81770dacb9e8c0f760e5128c353cfc06",
+      "meta_sha": "d24af3756520eca529c7d956abaa72c20f31451975eb13ec0e869bfbddf624e9"
+    },
+    "MVTec/capsule": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/MVTec__capsule.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/MVTec__capsule.json",
+      "tensor_sha": "2b3459d723b4990d37ea36a4dc85230baff4a251c7d08b0682bd50df6ae5c785",
+      "meta_sha": "cfba9b707e4a2cd526f20fa8111a50dfa06ceacc04f8fba9e954fd74bebe8d6e"
+    },
+    "MVTec/tile": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/MVTec__tile.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/MVTec__tile.json",
+      "tensor_sha": "2a612e9f6fc320aa7e4a6132cc931d241030d8cfcca329216604636ee7251ccf",
+      "meta_sha": "e0c3a579d8e6ac5fab179b6bf1db0ea9bbba53df220119e1ee1631818019d5ce"
+    },
+    "VisA/macaroni1": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/VisA__macaroni1.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-02/VisA__macaroni1.json",
+      "tensor_sha": "82054b1f700e103081a116b00c00012e1221369ff0c1aa3afbcb7913704f898a",
+      "meta_sha": "aa2c71995bd866e06892e78d07630e933ffa9221a8cf013a3849b88f43a48c3c"
+    },
+    "MVTec/carpet": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/MVTec__carpet.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/MVTec__carpet.json",
+      "tensor_sha": "f03b6a91605dae60460846faef909478ec3d8662eff05ed57cd8ee6dfccc099e",
+      "meta_sha": "a84428adddf59a6b52ba1f1fb3d876babe0be08a4ac9c8b7137dae929e79ec01"
+    },
+    "MVTec/transistor": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/MVTec__transistor.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/MVTec__transistor.json",
+      "tensor_sha": "ed8100a5ad3c976ddb1d84d3d598bfdba6f15c26059121c84c4159a5d53d09d1",
+      "meta_sha": "23d3310e98f386133d5e7acbf81ea11e970cbe107a1ffd0a91cd3f9d27f6563e"
+    },
+    "VisA/macaroni2": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/VisA__macaroni2.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-03/VisA__macaroni2.json",
+      "tensor_sha": "1df4a74789bb8faab1ec27872dab3bdf61dba5a7415448cad9612faa37460f9a",
+      "meta_sha": "16ede2c9417cf296a300a5a2fe8796c6c07b05b83aa10c371d14a93e2c2dc2fe"
+    },
+    "MVTec/grid": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/MVTec__grid.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/MVTec__grid.json",
+      "tensor_sha": "c756d9718272219c49e555270a4be840c7706ee3af6550917beee2e7c0e8cfa7",
+      "meta_sha": "affad9aba9b9829a9983e553be5a6b11635c2ceb298d6dfabbfda5e8dfd3da31"
+    },
+    "MVTec/wood": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/MVTec__wood.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/MVTec__wood.json",
+      "tensor_sha": "e61b7551aa81d62af3ebf093e584e12fbd1ee91f5a7e7f87386104c9ed65cc79",
+      "meta_sha": "e20024e0517e3294285bb10557408e54c1a030aef4a0633cdf5432d1b54ca197"
+    },
+    "VisA/pcb1": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/VisA__pcb1.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-04/VisA__pcb1.json",
+      "tensor_sha": "cf3553316d7f0e4130696364c37fbb13e475d2e6bfaa1a9cbf753ebc8d690ea1",
+      "meta_sha": "1262c9b5693a62492b3076cafadbb428cfbbc3e6c20fe74525883eceb5106eb5"
+    },
+    "MVTec/hazelnut": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/MVTec__hazelnut.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/MVTec__hazelnut.json",
+      "tensor_sha": "69e42b15c333677dacdeab5b6efbe93d7e4068d886b7f22f950ef683ddae7f47",
+      "meta_sha": "ef42b149f75f57efd89117c5e65f9ba75e7c83cc0ae50669a45ea7bd0be9c05a"
+    },
+    "MVTec/zipper": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/MVTec__zipper.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/MVTec__zipper.json",
+      "tensor_sha": "102d581b750b67322a705070bea0fa4ff762da6e903ba4c537a09cf517eb0cb3",
+      "meta_sha": "4c3ae2bde7a5b6d968285aba53e0ea88ff883b53e8caca101111d7199b7d6a29"
+    },
+    "VisA/pcb2": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/VisA__pcb2.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-05/VisA__pcb2.json",
+      "tensor_sha": "7f6fa00a0b2ee79c0456506bf824ed13c0cc4a49fbf30e1ab1d48172b0f7e7dd",
+      "meta_sha": "814ae22a8fad91b8775cea2ef45ca9104f6daf975ca1cd55b0cb8abc99f0fc14"
+    },
+    "MVTec/leather": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/MVTec__leather.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/MVTec__leather.json",
+      "tensor_sha": "6f092a336e3aaeb293381fa8e915c9aa0abb160c492e365022a97f11b9d9725c",
+      "meta_sha": "b17c7bc7ad3684626d54ed3c28b35e0649195f899bb81ef010342429a368342f"
+    },
+    "VisA/capsules": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/VisA__capsules.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/VisA__capsules.json",
+      "tensor_sha": "e331a5a218b9b3c98a7b297475b4c833cdcd7ff5bf2730dd30eef2efabe44b53",
+      "meta_sha": "73bdf9d6d16dadedb6fb9ebe96cf30ae4aa99b7c32fbd48075dab74f1ca5e093"
+    },
+    "VisA/pcb3": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/VisA__pcb3.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-06/VisA__pcb3.json",
+      "tensor_sha": "15cd70f52f57a2a0322db22b95f2df784da3a2fcd20acec33d21bea84e1c0f8f",
+      "meta_sha": "bd511782f62e63b5ed5cb5835a1ddefa12eb2312db1100a166d528c0f36e91a7"
+    },
+    "MVTec/metal_nut": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/MVTec__metal_nut.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/MVTec__metal_nut.json",
+      "tensor_sha": "4d57e2893ec70584abac3841014bde53b7a616e732f7335be8f88decd5dbddfd",
+      "meta_sha": "f4d92454bb52a1b51b3ba7c22b541d5c6c544a7adadb0ac035bdf7b7400f1d3b"
+    },
+    "VisA/cashew": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/VisA__cashew.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/VisA__cashew.json",
+      "tensor_sha": "1768bfa00b0a7ec75de5434ca69b7dd3d0cfb6697c1ba709f373731fad068019",
+      "meta_sha": "45545aa50fd88185ee821b3a01640f0e9a5fbc568832b2f2ff33aa72676c344c"
+    },
+    "VisA/pcb4": {
+      "tensor": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/VisA__pcb4.safetensors",
+      "meta": "runs/20261226T223343Z-gpu41-c376132a1eb4445f9158270bc2dc82b4/attempt-001/shard-07/VisA__pcb4.json",
+      "tensor_sha": "a1d94345a7813515281941bb427f6f9048c8a214dbf4c66e3d1bb867516d7948",
+      "meta_sha": "a9defa21a4c5758c7590025b32265940ab965a7a46a8a321cbbecc72c6dadfd5"
+    }
+  },
+  "library_parents": [
+    "B122s",
+    "B122"
+  ],
+  "cpu_parents": [
+    "D22",
+    "G66"
+  ]
+}

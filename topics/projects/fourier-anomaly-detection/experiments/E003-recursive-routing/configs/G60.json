@@ -1,0 +1,56 @@
+{
+  "name": "G60",
+  "kind": "replay",
+  "program": "affine_gate.py",
+  "parents": [
+    "R01",
+    "G06",
+    "D09",
+    "Q09",
+    "G17"
+  ],
+  "pred": [
+    "R01",
+    "G06"
+  ],
+  "samples": [
+    "support",
+    "A",
+    "calibration"
+  ],
+  "arms": [
+    "r60_rpb",
+    "r60_rpn",
+    "r60_reb",
+    "r60_ren",
+    "r60_upb",
+    "r60_upn",
+    "r60_ueb",
+    "r60_uen"
+  ],
+  "decision": "records/R60.md",
+  "reserve_bytes": 1200000000,
+  "code": [
+    "test_simple_gate.py",
+    "stage_simple.py",
+    "reference_gate.py",
+    "binary_gate.py",
+    "binary_inputs.py",
+    "gate_replay.py",
+    "switches.py",
+    "support_pairs.py",
+    "map_store.py",
+    "paired.py",
+    "simple_gate.py",
+    "configs/G17.json",
+    "stage_affine_gate.py",
+    "test_affine_gate.py",
+    "AFFINE_GATE.md"
+  ],
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "audit.json",
+    "fits.json"
+  ]
+}

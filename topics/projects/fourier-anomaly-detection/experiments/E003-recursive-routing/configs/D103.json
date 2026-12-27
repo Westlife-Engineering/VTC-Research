@@ -1,0 +1,44 @@
+{
+  "name": "D103",
+  "kind": "analysis",
+  "program": "normal_exchange.py",
+  "decision": "records/R103.md",
+  "parents": [
+    "D95",
+    "D96"
+  ],
+  "pred": [],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "outputs": [
+    "summary.json",
+    "compact.csv",
+    "products.csv",
+    "support.csv",
+    "leave_one.csv"
+  ],
+  "arms": [
+    "P61-160510",
+    "Full",
+    "merger-only",
+    "AP192",
+    "ag",
+    "uniform",
+    "d8",
+    "d16",
+    "d8d16",
+    "PKB_p"
+  ],
+  "primary": "d16",
+  "seed": 42,
+  "permutations": 9999,
+  "batch": 256,
+  "code": [
+    "paired.py",
+    "action_matrix.py",
+    "test_normal_exchange.py"
+  ],
+  "reserve_bytes": 50000000
+}

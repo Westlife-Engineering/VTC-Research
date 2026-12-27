@@ -1,0 +1,103 @@
+{
+  "name": "D36h",
+  "kind": "analysis",
+  "program": "one_side.py",
+  "decision": "records/R36.md",
+  "score": "S36",
+  "parents": [
+    "S36",
+    "R01",
+    "G06",
+    "R19",
+    "R27",
+    "R36"
+  ],
+  "pred": [
+    "R01",
+    "G06",
+    "R19",
+    "R27",
+    "R36"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "pairs": [
+    [
+      "r36_image",
+      "c18_p_j"
+    ],
+    [
+      "r36_image",
+      "r27_zero"
+    ],
+    [
+      "r36_image",
+      "r27_full1"
+    ],
+    [
+      "r36_image",
+      "r27_mean"
+    ],
+    [
+      "r36_product",
+      "c18_p_j"
+    ],
+    [
+      "r36_product",
+      "r27_zero"
+    ],
+    [
+      "r36_product",
+      "r27_full1"
+    ],
+    [
+      "r36_product",
+      "r27_mean"
+    ],
+    [
+      "r36_offset",
+      "c18_p_j"
+    ],
+    [
+      "r36_offset",
+      "r27_zero"
+    ],
+    [
+      "r36_offset",
+      "r27_full1"
+    ],
+    [
+      "r36_offset",
+      "r27_mean"
+    ],
+    [
+      "r36_image",
+      "r36_product"
+    ],
+    [
+      "r36_product",
+      "r36_offset"
+    ],
+    [
+      "r36_image",
+      "r36_offset"
+    ]
+  ],
+  "changed": "L",
+  "outputs": [
+    "summary.json",
+    "branches.csv",
+    "products.csv",
+    "thresholds.csv"
+  ],
+  "reserve_bytes": 100000000,
+  "code": [
+    "impact.py",
+    "tables.py",
+    "paired.py",
+    "test_one_side.py",
+    "ONE_SIDE.md"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "batch": "B01",
+  "round": "R104",
+  "name": "R104",
+  "stage": "partition",
+  "decision": "records/R104.md",
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "parents": [
+    "R01",
+    "R00c",
+    "R104v"
+  ],
+  "requires": [
+    "R01",
+    "R00c",
+    "R104v"
+  ],
+  "max_workers": 8,
+  "reserve_bytes": 1000000000,
+  "seed": 42,
+  "arms": [
+    "m104_dp_mean",
+    "m104_dp_medoid",
+    "m104_shift_mean",
+    "m104_shift_medoid",
+    "m104_uniform_mean",
+    "m104_uniform_medoid",
+    "m104_gain_mean",
+    "m104_gain_medoid",
+    "m104_risk_mean",
+    "m104_risk_medoid",
+    "m104_static_mean"
+  ],
+  "code": [
+    "PARTITION_CORE.md",
+    "configure.py",
+    "designs.py",
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "paired.py",
+    "partition_check.py",
+    "partition_core.py",
+    "partition_verify.py",
+    "route_arms.py",
+    "runio.py",
+    "stage_partition.py",
+    "study.py",
+    "test_partition_check.py",
+    "test_partition_core.py",
+    "test_partition_verify.py",
+    "test_partition_worker.py",
+    "verify_run.py",
+    "worker.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff"
+  ],
+  "k": 192,
+  "write_cache": false,
+  "audit": false,
+  "cache_run": "20261226T072245Z-gpu41-c752cb24ea0c4304889bc21808d614ed",
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": 672,
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": null,
+  "level": "complete",
+  "repeat_parent": "R104v",
+  "layouts": {
+    "m104_dp_mean": {
+      "mode": "dp",
+      "how": "mean",
+      "uses_reference": false
+    },
+    "m104_dp_medoid": {
+      "mode": "dp",
+      "how": "medoid",
+      "uses_reference": false
+    },
+    "m104_shift_mean": {
+      "mode": "shift",
+      "how": "mean",
+      "uses_reference": false
+    },
+    "m104_shift_medoid": {
+      "mode": "shift",
+      "how": "medoid",
+      "uses_reference": false
+    },
+    "m104_uniform_mean": {
+      "mode": "uniform",
+      "how": "mean",
+      "uses_reference": false
+    },
+    "m104_uniform_medoid": {
+      "mode": "uniform",
+      "how": "medoid",
+      "uses_reference": false
+    },
+    "m104_gain_mean": {
+      "mode": "gain",
+      "how": "mean",
+      "uses_reference": false
+    },
+    "m104_gain_medoid": {
+      "mode": "gain",
+      "how": "medoid",
+      "uses_reference": false
+    },
+    "m104_risk_mean": {
+      "mode": "risk",
+      "how": "mean",
+      "uses_reference": true
+    },
+    "m104_risk_medoid": {
+      "mode": "risk",
+      "how": "medoid",
+      "uses_reference": true
+    },
+    "m104_static_mean": {
+      "mode": "static",
+      "how": "mean",
+      "uses_reference": false
+    }
+  },
+  "reference_run": "20261226T072245Z-gpu41-c752cb24ea0c4304889bc21808d614ed",
+  "cpu_parents": [
+    "D101f"
+  ]
+}

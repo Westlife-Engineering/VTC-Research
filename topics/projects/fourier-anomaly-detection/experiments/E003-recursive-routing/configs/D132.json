@@ -1,0 +1,47 @@
+{
+  "name": "D132",
+  "kind": "analysis",
+  "program": "mixture_study.py",
+  "decision": "records/D132.md",
+  "parents": [
+    "TA07",
+    "STA07",
+    "DTA07e"
+  ],
+  "pred": [],
+  "timing": [
+    "TA07"
+  ],
+  "samples": [
+    "latency_A"
+  ],
+  "code": [
+    "mixture_stats.py",
+    "test_mixture_stats.py",
+    "test_mixture_study.py",
+    "clock_effects.py",
+    "timing_sensitivity.py",
+    "paired.py",
+    "mask_effects.py",
+    "mask_plan.py",
+    "cadence.py",
+    "health.py",
+    "reference_tables.py",
+    "review_tables.py"
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "arms": [
+    "r94_11",
+    "b109_short",
+    "b109_H_short",
+    "b109_L_short"
+  ],
+  "reserve_bytes": 100000000,
+  "outputs": [
+    "summary.json",
+    "cost.csv",
+    "deletion.csv",
+    "mixture.csv"
+  ]
+}

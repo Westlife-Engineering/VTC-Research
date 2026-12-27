@@ -1,0 +1,55 @@
+{
+  "name": "G35",
+  "kind": "replay",
+  "program": "diffuse_replay.py",
+  "parents": [
+    "R01",
+    "G02",
+    "G06",
+    "R05",
+    "G34",
+    "R19"
+  ],
+  "pred": [
+    "R01",
+    "G02",
+    "G06",
+    "R05",
+    "G34",
+    "R19"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "code": [
+    "stage_diffuse.py",
+    "test_diffuse_replay.py",
+    "diffuse_replay.py",
+    "diffuse_effects.py",
+    "component_replay.py",
+    "gate_replay.py",
+    "binary_inputs.py",
+    "switches.py",
+    "paired.py",
+    "impact.py",
+    "tables.py",
+    "TRACKS.md",
+    "SURGERY.md",
+    "LIVE_CUTS.md"
+  ],
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "audit.json"
+  ],
+  "decision": "records/R35.md",
+  "reserve_bytes": 800000000,
+  "arms": [
+    "r35_ub_plain",
+    "r35_ub_low",
+    "r35_j_local",
+    "r35_j_plain",
+    "r35_j_low"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "D72",
+  "kind": "analysis",
+  "program": "norm_shift.py",
+  "decision": "records/D72.md",
+  "parents": [
+    "R19",
+    "R27",
+    "R46",
+    "S27",
+    "I27",
+    "S46",
+    "I46"
+  ],
+  "pred": [
+    "R19",
+    "R27",
+    "R46"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "pairs": [
+    [
+      "r27_zero",
+      "c18_p_j"
+    ],
+    [
+      "r46_no_cover",
+      "c18_p_j"
+    ],
+    [
+      "r46_no_both",
+      "c18_p_j"
+    ],
+    [
+      "r46_rank_only",
+      "c18_p_j"
+    ],
+    [
+      "r46_raw_only",
+      "c18_p_j"
+    ],
+    [
+      "r46_plain_only",
+      "c18_p_j"
+    ],
+    [
+      "r46_raw_fixed",
+      "c18_p_j"
+    ],
+    [
+      "r46_raw_off",
+      "c18_p_j"
+    ]
+  ],
+  "seed": 42,
+  "resamples": 2000,
+  "outputs": [
+    "summary.json",
+    "audit.json",
+    "effects.csv",
+    "products.csv",
+    "flows.csv"
+  ],
+  "code": [
+    "paired.py",
+    "offsets.py",
+    "residual_effects.py",
+    "one_side.py",
+    "impact.py",
+    "tables.py",
+    "test_norm_shift.py",
+    "NORM_SHIFT.md"
+  ],
+  "reserve_bytes": 100000000
+}

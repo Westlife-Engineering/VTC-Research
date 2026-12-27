@@ -1,0 +1,103 @@
+{
+  "batch": "B01",
+  "round": "R14",
+  "name": "R14s",
+  "stage": "inference",
+  "decision": "records/R14.md",
+  "samples": [
+    "smoke"
+  ],
+  "parents": [
+    "R01",
+    "R00a1",
+    "R03s"
+  ],
+  "requires": [
+    "R01",
+    "R00a1",
+    "R03s"
+  ],
+  "max_workers": 6,
+  "reserve_bytes": 500000000,
+  "seed": 42,
+  "arms": [
+    "a14_r32_l",
+    "a14_r32_h",
+    "a14_r8_l",
+    "a14_r8_h",
+    "a14_r16_l",
+    "a14_r16_h"
+  ],
+  "code": [
+    "COMPACT_ACTION.md",
+    "arm_checks.py",
+    "compact_action.py",
+    "compact_verify.py",
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "reduced.py",
+    "refs.py",
+    "reuse.py",
+    "route_arms.py",
+    "runio.py",
+    "stage_actions.py",
+    "study.py",
+    "test_compact_action.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "analyses/D01.json",
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/minimal.so",
+    "logs/R14-actions-01.log",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff",
+    "runs/20261226T071159Z-gpu41-aae36f11b0424174b8383868e104d597/products.json",
+    "runs/20261226T071159Z-gpu41-aae36f11b0424174b8383868e104d597/review.json",
+    "runs/20261226T071253Z-gpu41-b4d37e1669bb46bfb23c3a21c1279dcb/review.json",
+    "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/out/orders.json",
+    "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/receipt.json",
+    "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/study.json",
+    "runs/20261226T074313Z-gpu41-3a18d75465b94c67a8054211854dfbf9/out/material.json",
+    "runs/20261226T074313Z-gpu41-3a18d75465b94c67a8054211854dfbf9/receipt.json"
+  ],
+  "k": 192,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": 672,
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": "compact_action",
+  "prior_identity": "R03s",
+  "support_plan": {
+    "D01": "20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91",
+    "R00a1": "20261226T071159Z-gpu41-aae36f11b0424174b8383868e104d597",
+    "R00cpu": "20261226T071253Z-gpu41-b4d37e1669bb46bfb23c3a21c1279dcb",
+    "orders_sha": "10a16c5d4f5d65db51a9d1c14cbd76d5112927fa7010aee87da136c8f4316ce3",
+    "index_sha": "96b2aae584893f16ab470546bbe8952021a6c432aa90fa5672828fd12b29b2dd",
+    "certification_sha": "4e829a42028e8796d5680ca4d7721b760adefbe2efca92cc6216efb4ba296049",
+    "assets": [
+      "analyses/D01.json",
+      "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/receipt.json",
+      "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/study.json",
+      "runs/20261226T072755Z-gpu41-8173542a957b4686917619b917e45c91/out/orders.json",
+      "runs/20261226T071159Z-gpu41-aae36f11b0424174b8383868e104d597/review.json",
+      "runs/20261226T071159Z-gpu41-aae36f11b0424174b8383868e104d597/products.json",
+      "bank/certified.json",
+      "runs/20261226T071253Z-gpu41-b4d37e1669bb46bfb23c3a21c1279dcb/review.json"
+    ]
+  },
+  "check_arms": true,
+  "cpu_parents": [
+    "D01",
+    "D03"
+  ]
+}

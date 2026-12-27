@@ -1,0 +1,45 @@
+{
+  "name": "D100r",
+  "program": "vote_materialize.py",
+  "kind": "analysis",
+  "parents": [
+    "D01",
+    "D09",
+    "Q09",
+    "R00a1",
+    "R01",
+    "D95",
+    "D96"
+  ],
+  "pred": [],
+  "samples": [
+    "support",
+    "A",
+    "calibration"
+  ],
+  "outputs": [
+    "summary.json",
+    "signals.npz",
+    "audit.json"
+  ],
+  "seed": 42,
+  "code": [
+    "donor_vote.py",
+    "test_donor_vote.py",
+    "DONOR_VOTE.md",
+    "map_store.py",
+    "action_matrix.py",
+    "paired.py"
+  ],
+  "decision": "records/R100.md",
+  "reserve_bytes": 50000000,
+  "columns": [
+    "vote16",
+    "vote8",
+    "split16",
+    "shift16",
+    "mean16",
+    "nearest16",
+    "vote16_n8"
+  ]
+}

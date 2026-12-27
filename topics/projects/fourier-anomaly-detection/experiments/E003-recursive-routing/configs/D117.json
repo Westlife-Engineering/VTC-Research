@@ -1,0 +1,137 @@
+{
+  "name": "D117",
+  "program": "cascade_review.py",
+  "kind": "analysis",
+  "parents": [
+    "D95",
+    "D96",
+    "D112"
+  ],
+  "samples": [
+    "A",
+    "calibration",
+    "latency_A"
+  ],
+  "decision": "records/D117.md",
+  "seed": 42,
+  "resamples": 2000,
+  "code": [
+    "cascade_exit.py",
+    "test_cascade_exit.py",
+    "test_cascade_review.py",
+    "tail_review.py",
+    "tail_exit.py",
+    "action_matrix.py",
+    "detector_score.py",
+    "paired.py",
+    "tables.py",
+    "reference_tables.py",
+    "review_tables.py",
+    "STATS.md"
+  ],
+  "reserve_bytes": 100000000,
+  "outputs": [
+    "summary.json",
+    "alarms.npz",
+    "quality.csv",
+    "pairs.csv",
+    "products.csv",
+    "omitted.csv",
+    "cost.csv",
+    "cuts.csv",
+    "admission.csv",
+    "conflicts.csv",
+    "work.csv"
+  ],
+  "rules": {
+    "e117_survivor": [
+      "d8",
+      "d16",
+      "PKB_p"
+    ],
+    "e117_union": [
+      "d8",
+      "d16",
+      "PKB_p"
+    ],
+    "e112_p8_both": [
+      "d8"
+    ],
+    "e112_p16_both": [
+      "d16"
+    ],
+    "e112_p32_both": [
+      "PKB_p"
+    ]
+  },
+  "pairs": [
+    [
+      "e117_survivor",
+      "P61-160510"
+    ],
+    [
+      "e117_survivor",
+      "merger-only"
+    ],
+    [
+      "e117_union",
+      "P61-160510"
+    ],
+    [
+      "e117_union",
+      "merger-only"
+    ],
+    [
+      "e112_p8_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p8_both",
+      "merger-only"
+    ],
+    [
+      "e112_p16_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p16_both",
+      "merger-only"
+    ],
+    [
+      "e112_p32_both",
+      "P61-160510"
+    ],
+    [
+      "e112_p32_both",
+      "merger-only"
+    ],
+    [
+      "e117_survivor",
+      "e112_p8_both"
+    ],
+    [
+      "e117_survivor",
+      "e112_p16_both"
+    ],
+    [
+      "e117_survivor",
+      "e112_p32_both"
+    ],
+    [
+      "e117_union",
+      "e112_p8_both"
+    ],
+    [
+      "e117_union",
+      "e112_p16_both"
+    ],
+    [
+      "e117_union",
+      "e112_p32_both"
+    ],
+    [
+      "e117_survivor",
+      "e117_union"
+    ]
+  ]
+}

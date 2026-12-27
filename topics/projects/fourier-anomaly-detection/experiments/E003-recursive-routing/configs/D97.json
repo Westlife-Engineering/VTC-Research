@@ -1,0 +1,42 @@
+{
+  "name": "D97",
+  "kind": "analysis",
+  "parents": [
+    "R01"
+  ],
+  "samples": [
+    "A"
+  ],
+  "program": "mosaic_cue_study.py",
+  "code": [
+    "mosaic_cues.py"
+  ],
+  "decision": "records/R97.md",
+  "reserve_bytes": 500000000,
+  "outputs": [
+    "summary.json",
+    "observations.jsonl",
+    "coverage.csv",
+    "pairs.csv",
+    "random.csv",
+    "leave_product.csv"
+  ],
+  "cues": [
+    "residual",
+    "gradient",
+    "curvature",
+    "chroma",
+    "contrast",
+    "uniform",
+    "shift",
+    "local"
+  ],
+  "budgets": [
+    8,
+    16,
+    32
+  ],
+  "main": 16,
+  "seed": 42,
+  "draws": 8192
+}

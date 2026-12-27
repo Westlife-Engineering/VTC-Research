@@ -1,0 +1,46 @@
+{
+  "name": "C11",
+  "kind": "analysis",
+  "program": "tail_match.py",
+  "parents": [
+    "R01",
+    "G06",
+    "C08"
+  ],
+  "pred": [
+    "R01",
+    "G06"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "seed": 42,
+  "decision": "records/C11.md",
+  "comparisons": [
+    {
+      "gate": "b6_p_bin",
+      "low": "X_RO_2_FO",
+      "high": "X_OO_8_FO",
+      "ref": "X_RO_2_FO",
+      "branch_high": [
+        "H"
+      ]
+    }
+  ],
+  "code": [
+    "gate_cross.py",
+    "match_gate.py",
+    "paired.py",
+    "test_tail_match.py",
+    "TAIL_MATCH.md",
+    "results/S06/pairs.csv"
+  ],
+  "outputs": [
+    "summary.json",
+    "details.json",
+    "cases.jsonl",
+    "audit.json"
+  ],
+  "reserve_bytes": 100000000
+}

@@ -1,0 +1,79 @@
+{
+  "batch": "B01",
+  "round": "R67",
+  "name": "R67s",
+  "stage": "inference",
+  "decision": "records/R67.md",
+  "samples": [
+    "smoke"
+  ],
+  "parents": [
+    "R01",
+    "R12"
+  ],
+  "requires": [
+    "R01",
+    "R12"
+  ],
+  "max_workers": 6,
+  "reserve_bytes": 500000000,
+  "seed": 42,
+  "arms": [
+    "r67_reverse_all_a",
+    "r67_reverse_own_a",
+    "r67_reverse_all_2",
+    "r67_reverse_own_2",
+    "r67_forward_a",
+    "r67_forward_2",
+    "r67_frozen_forward_a",
+    "r67_oracle"
+  ],
+  "code": [
+    "FACILITY.md",
+    "arm_checks.py",
+    "facility.cpp",
+    "facility.py",
+    "facility_router.py",
+    "facility_verify.py",
+    "frontend.py",
+    "historical.py",
+    "minimal.cpp",
+    "minimal.py",
+    "online_equivalence.py",
+    "paired.py",
+    "partial_hold.py",
+    "reuse.py",
+    "route_arms.py",
+    "runio.py",
+    "stage_facility.py",
+    "study.py",
+    "test_facility.py",
+    "test_facility_router.py",
+    "test_partial_hold.py",
+    "verify_run.py"
+  ],
+  "assets": [
+    "bank/certified.json",
+    "build/e001-bank-0411767661d40dd40a2c1a3d.so",
+    "build/facility_v1.so",
+    "build/minimal.so",
+    "logs/facility-build-01.log",
+    "logs/facility-router-01.log",
+    "logs/test_all-01.log",
+    "provenance/pip.freeze",
+    "provenance/s2prune.diff"
+  ],
+  "k": 192,
+  "write_cache": false,
+  "audit": true,
+  "cache_run": null,
+  "backend": "sdpa",
+  "dtype": "BF16",
+  "tf32": false,
+  "readout": "all; FP32 log_softmax Yes 9454 - No 2753",
+  "size": 672,
+  "model": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "extension": "facility_router",
+  "check_arms": true,
+  "repeat_parent": null
+}

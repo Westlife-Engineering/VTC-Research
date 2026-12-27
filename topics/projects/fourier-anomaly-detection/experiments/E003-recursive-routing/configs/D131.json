@@ -1,0 +1,60 @@
+{
+  "name": "D131",
+  "kind": "analysis",
+  "program": "scale_events.py",
+  "decision": "records/D131.md",
+  "parents": [
+    "TA00",
+    "TA02",
+    "TA04",
+    "TA06"
+  ],
+  "pred": [],
+  "timing": [
+    "TA00",
+    "TA02",
+    "TA04",
+    "TA06"
+  ],
+  "samples": [
+    "latency_warm",
+    "scale"
+  ],
+  "reps": 2000,
+  "seed": 42,
+  "controls": [
+    "resize532",
+    "resize616",
+    "Full"
+  ],
+  "mask": 232,
+  "filters": [
+    "all",
+    "pass_clean",
+    "image_clean"
+  ],
+  "reserve_bytes": 100000000,
+  "code": [
+    "paired.py",
+    "time_followup.py",
+    "clock_effects.py",
+    "cadence.py",
+    "timing_sensitivity.py",
+    "timing_schedule.py",
+    "health.py",
+    "test_timing_sensitivity.py",
+    "test_scale_events.py",
+    "reference_tables.py",
+    "tables.py",
+    "records/TA00.md",
+    "TIMING_SENSITIVITY.md"
+  ],
+  "outputs": [
+    "summary.json",
+    "overview.csv",
+    "arms.csv",
+    "pairs.csv",
+    "warnings.csv",
+    "events.csv"
+  ]
+}

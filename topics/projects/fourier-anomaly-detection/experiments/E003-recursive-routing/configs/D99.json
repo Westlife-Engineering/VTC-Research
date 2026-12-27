@@ -1,0 +1,106 @@
+{
+  "name": "D99",
+  "kind": "analysis",
+  "program": "minimal_pool.py",
+  "decision": "records/R99.md",
+  "parents": [
+    "D95",
+    "STA01"
+  ],
+  "pred": [],
+  "samples": [
+    "A",
+    "calibration",
+    "latency_A"
+  ],
+  "outputs": [
+    "summary.json",
+    "compact.csv",
+    "subsets.csv",
+    "arms.csv"
+  ],
+  "families": {
+    "cheap5": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg"
+    ],
+    "timed6": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "merger-only"
+    ],
+    "timed7": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "merger-only",
+      "AP192"
+    ],
+    "static": [
+      "uniform",
+      "A192",
+      "mean",
+      "AP192"
+    ],
+    "single": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR",
+      "j12_joint"
+    ],
+    "single_M": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "merger-only",
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR",
+      "j12_joint"
+    ],
+    "all13": [
+      "uniform",
+      "A192",
+      "mean",
+      "ag",
+      "fg",
+      "merger-only",
+      "AP192",
+      "X_RO_2_FO",
+      "X_OO_8_FO",
+      "A5_side_3",
+      "X_RO_2_LR",
+      "X_OO_8_FR",
+      "j12_joint"
+    ]
+  },
+  "guards": [
+    "P61",
+    "both"
+  ],
+  "code": [
+    "paired.py",
+    "action_matrix.py",
+    "test_minimal_pool.py"
+  ],
+  "reserve_bytes": 50000000
+}

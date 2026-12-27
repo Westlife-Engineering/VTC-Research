@@ -1,0 +1,48 @@
+{
+  "name": "G34",
+  "kind": "replay",
+  "program": "component_replay.py",
+  "parents": [
+    "R01",
+    "G02",
+    "G06",
+    "R05"
+  ],
+  "pred": [
+    "R01",
+    "G02",
+    "G06",
+    "R05"
+  ],
+  "samples": [
+    "A",
+    "calibration"
+  ],
+  "code": [
+    "binary_inputs.py",
+    "gate_replay.py",
+    "switches.py",
+    "paired.py",
+    "surgery.py",
+    "tracks.py",
+    "SURGERY.md",
+    "TRACKS.md",
+    "test_component_replay.py",
+    "stage_components.py"
+  ],
+  "outputs": [
+    "predictions.jsonl",
+    "summary.json",
+    "audit.json"
+  ],
+  "decision": "records/R34.md",
+  "reserve_bytes": 900000000,
+  "arms": [
+    "r34_p_100",
+    "r34_p_011",
+    "r34_p_111",
+    "r34_m_100",
+    "r34_m_011",
+    "r34_m_111"
+  ]
+}
