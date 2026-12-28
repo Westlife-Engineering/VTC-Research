@@ -194,7 +194,11 @@ def materialize(spec):
                 cfg[key+'_sha256'] = digest(file)
                 if file.parent.name not in parents:
                     parents.append(file.parent.name)
-        if cfg['action']=='timing':
+        if cfg.get('request_suite'):
+            from .request_protocol import validate
+            assert len(spec['jobs'])==1
+            validate(cfg)
+        elif cfg['action']=='timing':
             from .timing import protocol
             assert len(spec['jobs'])==1
             for arm in cfg['timing_arms']:

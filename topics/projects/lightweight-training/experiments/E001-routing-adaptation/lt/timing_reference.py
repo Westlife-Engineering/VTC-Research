@@ -12,6 +12,7 @@ import torch
 
 from . import timing as t1, timing_brief as brief
 from .locks import ROOT, digest
+from .records import matches_run_uri
 from .score_io import check
 from .timing_stages import prior, read, PARENT, LEDGER
 
@@ -260,7 +261,7 @@ def audit(d):
     rec = read(brief.REGISTER/(d.name+".json"))
     check(rec["run_id"]==d.name and rec["label"]=="T5" and rec["status"]=="passed"
           and rec["action"]=="timing" and rec["acceptance"]["complete"] and rec["acceptance"]["rc"]==0
-          and d.resolve()==(ROOT/"runs"/d.name).resolve() and rec["artifact_uri"]==str(d)
+          and d.resolve()==(ROOT/"runs"/d.name).resolve() and matches_run_uri(rec, d)
           and digest(d/"evidence.json")==rec["evidence"][0]["sha256"],"unregistered T5")
     ledger = read(d/"evidence.json")
     for f in ("config.json","timing_inputs.json","measurements.jsonl","request.json","device.jsonl",

@@ -259,6 +259,10 @@ def main():
     ap.add_argument('run_dir', type=Path)
     out = ap.parse_args().run_dir
     c = json.loads((out / 'config.json').read_text())
+    if __name__ == '__main__' and (c.get('request_suite') or c.get('timing_reference')):
+        # Also bound this process when an outer terminal or dispatcher disconnects.
+        import signal
+        signal.alarm(min(c['timeout_seconds']-20,1720))
     torch.use_deterministic_algorithms(c.get('deterministic', True))
     seed_all(c['seed'])
     disk(4 << 30)
@@ -635,7 +639,9 @@ def main():
             from .multiview import train_pairs
             fn = train_pairs
     elif action=='timing':
-        if c.get("timing_reference"):
+        if c.get("request_suite"):
+            from .request_timing import measure
+        elif c.get("timing_reference"):
             assert c["timing_reference"]=="resident-vision-v1" and not c.get("timing_stages")
             from .timing_reference import measure
         elif c.get("timing_stages"):
@@ -644,6 +650,8 @@ def main():
         else:
             from .timing import measure
         fn=measure
+    elif action=='prepare' and c.get('request_suite'):
+        from .request_legacy import build as fn
     elif action=='prepare' and c.get('context_fit'):
         from .context_fit import freeze as fn
     elif action=='prepare' and c.get('hidden_reference'):
@@ -708,5 +716,31 @@ def main():
         sys.exit(75)
 
 
+def wait_for_timing_card():
+    """Import the CPU stack while the original reservation is still active."""
+    directory = Path(sys.argv[1])
+    config = json.loads((directory/'config.json').read_bytes())
+    from .serial_timing import ALLOWED, require, timing_job
+    require(__debug__ and timing_job(config) and not torch.cuda.is_initialized(), 'invalid CPU preflight')
+    (directory/'cpu_ready').touch(exist_ok=False)
+    if sys.stdin.buffer.readline()!=b'begin\n':
+        raise RuntimeError('timing handoff cancelled')
+    request = json.loads((directory/'request.json').read_bytes())
+    state = request['state']
+    require(request['gpu'] in ALLOWED and not state['pids'] and state['mem']<500 and state['util']<=5
+            and request['worker_pid']==os.getpid() and os.environ['CUDA_VISIBLE_DEVICES']==state['uuid']
+            and request['config_sha256']==digest(directory/'config.json'), 'invalid timing handoff')
+    # A driver query can leave context creation deferred until loading the weights.
+    # Confirm the sole device can actually execute a transfer before CPU-side setup.
+    torch.cuda.init()
+    require(torch.cuda.device_count()==1, 'unexpected visible devices')
+    probe = torch.zeros((), device='cuda:0', dtype=torch.uint8)
+    require(probe.item()==0, 'device readiness probe')
+    del probe
+    torch.cuda.empty_cache()
+
+
 if __name__ == '__main__':
+    if os.environ.pop('LT_TIMING_WAIT',None)=='1':
+        wait_for_timing_card()
     main()

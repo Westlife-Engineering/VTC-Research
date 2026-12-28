@@ -1,0 +1,216 @@
+{
+  "acceptance": {
+    "complete": true,
+    "rc": 0,
+    "reason": "exited",
+    "timing": "process wall"
+  },
+  "action": "timing",
+  "artifact_uri": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6",
+  "command": "cd \"$LT_EXP\" && source ./env.sh && cd \"$SOURCE_DIR\" && LT_TIMING_WAIT=1 CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a PYTHONPATH=\"$SOURCE_DIR\" \"$LT_PY\" -B -u -m lt.worker \"$RUN_DIR\"",
+  "command_bindings": {
+    "RUN_DIR": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6",
+    "SOURCE_DIR": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6/config.json#source_dir",
+    "original": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6/request.json#command"
+  },
+  "config_hash": "ca12dfa47d4fb91b82c706447160713a4a337e203112af337f566f257fa88e61",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "63c2a6990daea60c3970813f7e9056537d2cdbc60c982519a1325dac63e00b0e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "74b13e538558743092ff0a59ba3be78cae2857d98a2161eaf81f794c4b282968",
+      "size_bytes": 1368,
+      "state": "available",
+      "uri": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "7da12db7a8b0bb7196bf786b8d3208bfc1d35961",
+  "gpu_hours": 0.2599994850487241,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "gpu": 4,
+    "host": "gpu41",
+    "uuid": "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+  },
+  "kind": "evaluation",
+  "label": "T8",
+  "metrics": [
+    {
+      "arm": "T8",
+      "name": "peak_bytes",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 16798716928
+    },
+    {
+      "arm": "T8",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 2304
+    },
+    {
+      "arm": "d5m.wide.16",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 299.226496
+    },
+    {
+      "arm": "d5m.wide.16",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 305.17589200000003
+    },
+    {
+      "arm": "d5m.wide.16",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 358.2434235
+    },
+    {
+      "arm": "d5m.wide.16",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 412.02240075
+    },
+    {
+      "arm": "d5m.div.16",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 299.4620705
+    },
+    {
+      "arm": "d5m.div.16",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 305.7918045
+    },
+    {
+      "arm": "d5m.div.16",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 359.168584
+    },
+    {
+      "arm": "d5m.div.16",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 412.50278375
+    },
+    {
+      "arm": "d5m.p61-1s.16",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 303.2109795
+    },
+    {
+      "arm": "d5m.p61-1s.16",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 310.02190900000005
+    },
+    {
+      "arm": "d5m.p61-1s.16",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 362.9164895
+    },
+    {
+      "arm": "d5m.p61-1s.16",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 416.44426450000003
+    },
+    {
+      "arm": "d5m.r69-1s.16",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 304.3484555
+    },
+    {
+      "arm": "d5m.r69-1s.16",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 310.4952275
+    },
+    {
+      "arm": "d5m.r69-1s.16",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 363.70918400000005
+    },
+    {
+      "arm": "d5m.r69-1s.16",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 417.25706575000004
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79",
+    "20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941"
+  ],
+  "run_id": "20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6",
+  "sample_uri": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6/config.json#manifests",
+  "snapshot_uri": "lt://runs/20261228T181710Z-gpu41-acece10429c340da93c8404396ef58c6/config.json#source_dir",
+  "split": [
+    "dev1",
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "a21af3f15984b87afea4a72d633486f94646c5c0bb6f3fb38762542ad16bcf72"
+}

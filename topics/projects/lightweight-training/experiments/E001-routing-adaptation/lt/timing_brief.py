@@ -8,6 +8,7 @@ from statistics import median
 
 from .records import EXP, REGISTER, labels, digest, read
 from .timing_panel import arm_order, timing_panel, paired_latency
+from .records import matches_run_uri
 from .score_io import check
 
 
@@ -65,7 +66,7 @@ def replay(warm, measured, arms, measurements):
 def summarize(d):
     record = read(REGISTER / (d.name+".json"))
     check(record["action"] == "timing" and record["status"] == "passed" and
-          record["artifact_uri"] == str(d) and
+          matches_run_uri(record, d) and
           digest(d/"evidence.json") == record["evidence"][0]["sha256"], "unregistered timing")
     hashes = read(d/"evidence.json")
     for f in ("config.json", "device.jsonl", "latency.json", "measurements.jsonl",

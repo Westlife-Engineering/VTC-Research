@@ -5,14 +5,15 @@ category: project
 status: active
 execution_milestone: small-scale-eval-done
 started: '2026-12-28'
-updated: '2026-12-28'
-next_step: 本轮执行已暂停。保留等量与各自选步对照，复开时优先核验两类误报、数据扩充与路由专项的交互。
+updated: '2026-12-29'
+next_step: 训练已暂停，测速已完成。优先复用正常参考特征，再按两类误报约束复查路由和网络。
 ---
 
 # 当前决定
 
-2026-12-28 · **本轮执行已暂停。** GPU41 八卡原占位已恢复。研究仍处于开发阶段，未安排自动恢复。见 [E001 结果速览](experiments/E001-routing-adaptation/results/README.md)、[实测报告](experiments/E001-routing-adaptation/REPORT.md)与[探索树](experiments/E001-routing-adaptation/TREE.md)。
+2026-12-29 · **训练已暂停，完整请求与分段测速已完成。** GPU41 的 4 号卡已恢复占位，其余卡交由用户管理。研究仍处于开发阶段。见 [E001 结果速览](experiments/E001-routing-adaptation/results/README.md)、[实测报告](experiments/E001-routing-adaptation/REPORT.md)与[探索树](experiments/E001-routing-adaptation/TREE.md)。
 
+- **速度。** [完整请求测速](experiments/E001-routing-adaptation/results/timing/README.md)中，从 JPEG 取图到可读文本，MLP-512 和 Transformer-320 加 wide 的中位耗时为 257、258 ms，P61、R69 为 528、464 ms。轻量系统同时改变了分辨率、参考、训练和视觉预算。固定 672²、192 个待检视觉token、参考均在显卡上且都不加适配器时，wide 的速度为两种旧系统的 1.24 和 1.09 倍，分别少答对 8 和 6 题。优先预建正常图特征，一张参考从锁页主存按需上传就能接近常驻的速度。
 - **结构。** 保留 MLP-512 和 Transformer-320。二者在同一复查组答对的单问数相同。Transformer-320 检出更多，MLP-512 误报较少。更大的 MLP-1536 在扩量后也值得保留。
 - **路由。** 只留 16 个待检视觉token 时，wide 在 22 套权重上都比 DIV 答对更多可见三问，同时不可见误报也都更多。保留 DIV 对照，继续区分报警倾向和缺陷辨认能力。
 - **训练。** 六组扩量实验共 40 条训练路径，14 条路径选回父模型、9 条选中间步、17 条选末步。保留固定训练量与各自选步两种比较。复查工件继续与选步隔离。单条路径最多覆盖 6,336 件工件、9,216 张待检图和 27,648 个图题组合。

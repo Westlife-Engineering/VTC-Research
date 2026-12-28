@@ -1,0 +1,217 @@
+{
+  "acceptance": {
+    "complete": true,
+    "rc": 0,
+    "reason": "exited",
+    "timing": "process wall"
+  },
+  "action": "timing",
+  "artifact_uri": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79",
+  "command": "cd \"$LT_EXP\" && source ./env.sh && cd \"$SOURCE_DIR\" && LT_TIMING_WAIT=1 CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a PYTHONPATH=\"$SOURCE_DIR\" \"$LT_PY\" -B -u -m lt.worker \"$RUN_DIR\"",
+  "command_bindings": {
+    "RUN_DIR": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79",
+    "SOURCE_DIR": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79/config.json#source_dir",
+    "original": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79/request.json#command"
+  },
+  "config_hash": "9607865d128fcc07e24206d8558b9b421a1b1e3bce8b7e19606ac46c48a66b9f",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "63c2a6990daea60c3970813f7e9056537d2cdbc60c982519a1325dac63e00b0e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "66cd82fcf7642b44a5ff52445c53487486c11e5130647700cf9c0556ca451491",
+      "size_bytes": 1631,
+      "state": "available",
+      "uri": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "7da12db7a8b0bb7196bf786b8d3208bfc1d35961",
+  "gpu_hours": 0.28365808172604173,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "gpu": 4,
+    "host": "gpu41",
+    "uuid": "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+  },
+  "kind": "evaluation",
+  "label": "T22",
+  "metrics": [
+    {
+      "arm": "T22",
+      "name": "peak_bytes",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 18493802496
+    },
+    {
+      "arm": "T22",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 2304
+    },
+    {
+      "arm": "none.P61-160510.72.ahead",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 465.405755
+    },
+    {
+      "arm": "none.P61-160510.72.ahead",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 476.55830100000003
+    },
+    {
+      "arm": "none.P61-160510.72.ahead",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 528.3604495
+    },
+    {
+      "arm": "none.P61-160510.72.ahead",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 578.5907199999999
+    },
+    {
+      "arm": "none.R69-MAD.72.ahead",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 401.003549
+    },
+    {
+      "arm": "none.R69-MAD.72.ahead",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 412.23355725
+    },
+    {
+      "arm": "none.R69-MAD.72.ahead",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 463.842571
+    },
+    {
+      "arm": "none.R69-MAD.72.ahead",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 516.3223535
+    },
+    {
+      "arm": "d5m.wide.16.prefetch.448",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 196.4986005
+    },
+    {
+      "arm": "d5m.wide.16.prefetch.448",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 204.56908575
+    },
+    {
+      "arm": "d5m.wide.16.prefetch.448",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 257.016277
+    },
+    {
+      "arm": "d5m.wide.16.prefetch.448",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 314.306572
+    },
+    {
+      "arm": "d5t.wide.16.prefetch.448",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 197.42784849999998
+    },
+    {
+      "arm": "d5t.wide.16.prefetch.448",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 205.26484699999997
+    },
+    {
+      "arm": "d5t.wide.16.prefetch.448",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 257.821828
+    },
+    {
+      "arm": "d5t.wide.16.prefetch.448",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 314.23371025
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79",
+    "20261228T091153Z-gpu41-d4e856b2517e40a8a605d527d8e6682a",
+    "20261228T145123Z-gpu41-9a8f2cb7ef3c43a98f45dcef9994ab65"
+  ],
+  "run_id": "20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79",
+  "sample_uri": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79/config.json#manifests",
+  "snapshot_uri": "lt://runs/20261228T174120Z-gpu41-7fcf07c2461c4d6b866fad1fddf9fd79/config.json#source_dir",
+  "split": [
+    "dev1",
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "d186361332f5b63a607b3cde9d638d7cdbe4c154a9c3e1b178cc277c73bcdb6b"
+}

@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "models": {
+    "a7m": {
+      "arch": "m512",
+      "label": "A7-fast-m512",
+      "file": "step-00384.pt",
+      "sha256": "6457e47cad5597656c15467d584b529f0de5edd5537495914ba0fe675111e54f"
+    },
+    "a7t": {
+      "arch": "t320",
+      "label": "A7-fast-t320",
+      "file": "step-00384.pt",
+      "sha256": "594cf8ef16225efb55ba70ff86937d756910802b7ff429bd5f94d703fc3fcc40"
+    },
+    "d5m": {
+      "arch": "m512",
+      "label": "DScale5-camera-m512",
+      "file": "step-01152.pt",
+      "sha256": "d38148b4cb8ae68bdcaf80c17ef4ad210a674818dd12fc77aaf34e768fb5c23a"
+    },
+    "d5t": {
+      "arch": "t320",
+      "label": "DScale5-camera-t320",
+      "file": "step-01152.pt",
+      "sha256": "88b960dcbacbcb696800980dd103d5b2bc932b88a22bf9992fa764e710b171b5"
+    },
+    "a13mw": {
+      "arch": "m512",
+      "label": "A13-m512-wide-base",
+      "file": "step-00192.pt",
+      "sha256": "92cf5aea77dae37e9839e26645ae8fa7acd4de64b85dcb3de488719523eb9e16"
+    },
+    "a13tw": {
+      "arch": "t320",
+      "label": "A13-t320-wide-slow",
+      "file": "step-00192.pt",
+      "sha256": "b5c060574661c8a666d0c8ffe442c54f3abd8a616801036f23cfb3260edd0c02"
+    },
+    "a13md": {
+      "arch": "m512",
+      "label": "A13-m512-div-base",
+      "file": "step-00192.pt",
+      "sha256": "6bbd25c83e5ec7b379e3910e6ac8977be6d8a075d9597109154cb13257193e19"
+    },
+    "a13td": {
+      "arch": "t320",
+      "label": "A13-t320-div-slow",
+      "file": "step-00192.pt",
+      "sha256": "554408e6f4c0198629fdc8639340c91f81d4742c671966297396ef14c849d4df"
+    }
+  },
+  "r69": {
+    "label": "R69-fit-1",
+    "file": "gate.json",
+    "sha256": "be6f2d6ade79f867afe39bccbe2480304b5af3521afab87f3bafa54767e9e352"
+  },
+  "p61_sha256": "a626378ee0420ea3b38f7fb79268198a2ba65e6216e2186c9e323f29332d59e3",
+  "groups": {
+    "T6p": {
+      "side": 448,
+      "suite": "pilot",
+      "arms": [
+        "none.full.256.both",
+        "d5m.full.256",
+        "d5m.wide.16",
+        "d5t.wide.64",
+        "d5m.div.16",
+        "d5m.p61-1s.16",
+        "d5m.r69-1s.16",
+        "d5m.wide.16.resident",
+        "d5m.wide.16.upload",
+        "d5m.wide.16.prefetch"
+      ]
+    },
+    "T6": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "none.full.256.both",
+        "d5m.full.256",
+        "d5m.wide.64",
+        "d5m.wide.16"
+      ]
+    },
+    "T7": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "a7m.wide.64",
+        "a7t.wide.64",
+        "a7m.wide.16",
+        "a7t.wide.16"
+      ]
+    },
+    "T8": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "d5m.wide.16",
+        "d5m.div.16",
+        "d5m.p61-1s.16",
+        "d5m.r69-1s.16"
+      ]
+    },
+    "T9": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "a13mw.wide.16",
+        "a13tw.wide.16",
+        "a13md.div.16",
+        "a13td.div.16"
+      ]
+    },
+    "T10": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "d5m.wide.16",
+        "d5m.wide.16.resident",
+        "d5m.wide.16.upload",
+        "d5m.wide.16.prefetch"
+      ]
+    },
+    "T11": {
+      "side": 448,
+      "suite": "stages",
+      "arms": [
+        "d5m.wide.16",
+        "d5m.div.16",
+        "d5m.p61-1s.16",
+        "d5m.r69-1s.16"
+      ]
+    },
+    "T12": {
+      "side": 448,
+      "suite": "fixed8",
+      "arms": [
+        "d5m.full.256",
+        "d5m.wide.64",
+        "d5m.wide.16"
+      ]
+    },
+    "T13b": {
+      "side": 672,
+      "suite": "bank_build",
+      "arms": []
+    },
+    "T13p": {
+      "side": 672,
+      "suite": "pilot",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.R69-MAD.192.solo",
+        "none.wide.192.solo",
+        "none.full.576.solo",
+        "d5m.P61-160510.192.resident",
+        "d5m.R69-MAD.192.resident",
+        "d5m.wide.192.resident",
+        "d5m.wide.16.cold.448",
+        "d5m.wide.16.resident.448",
+        "none.P61-160510.192.ahead",
+        "none.R69-MAD.192.ahead",
+        "d5t.wide.16.prefetch.448"
+      ]
+    },
+    "T13": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.R69-MAD.192.solo",
+        "none.wide.192.solo",
+        "none.full.576.solo"
+      ]
+    },
+    "T14": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "d5m.P61-160510.192.resident",
+        "d5m.R69-MAD.192.resident",
+        "d5m.wide.192.resident",
+        "d5m.wide.16.resident.448"
+      ]
+    },
+    "T15": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.R69-MAD.192.solo",
+        "d5m.wide.16.cold.448",
+        "d5m.wide.16.resident.448"
+      ]
+    },
+    "T16": {
+      "side": 672,
+      "suite": "stages",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.R69-MAD.192.solo",
+        "none.wide.192.solo",
+        "none.full.576.solo"
+      ]
+    },
+    "T17": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.P61-160510.192.ahead",
+        "none.R69-MAD.192.solo",
+        "none.R69-MAD.192.ahead"
+      ]
+    },
+    "T18": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.ahead",
+        "none.R69-MAD.192.ahead",
+        "d5m.wide.16.prefetch.448",
+        "d5t.wide.16.prefetch.448"
+      ]
+    },
+    "T19": {
+      "side": 448,
+      "suite": "stages",
+      "arms": [
+        "a7m.wide.64",
+        "a7t.wide.64",
+        "a7m.wide.16",
+        "a7t.wide.16"
+      ]
+    },
+    "T12p": {
+      "side": 448,
+      "suite": "pilot",
+      "arms": [
+        "d5m.full.256",
+        "d5m.wide.64",
+        "d5m.wide.16"
+      ],
+      "fixed": true
+    },
+    "T20p": {
+      "side": 672,
+      "suite": "pilot",
+      "transfer_probe": true,
+      "arms": [
+        "none.P61-160510.192.ahead",
+        "none.P61-160510.192.tower",
+        "none.R69-MAD.192.ahead",
+        "none.R69-MAD.192.tower"
+      ]
+    },
+    "T20": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.ahead",
+        "none.P61-160510.192.tower",
+        "none.R69-MAD.192.ahead",
+        "none.R69-MAD.192.tower"
+      ]
+    },
+    "T21": {
+      "side": 672,
+      "suite": "overlap",
+      "transfer_probe": true,
+      "arms": [
+        "none.P61-160510.192.ahead",
+        "none.P61-160510.192.tower",
+        "none.R69-MAD.192.ahead",
+        "none.R69-MAD.192.tower"
+      ]
+    },
+    "T22p": {
+      "side": 672,
+      "suite": "pilot",
+      "archive_io": true,
+      "arms": [
+        "none.P61-160510.72.ahead",
+        "none.R69-MAD.72.ahead",
+        "d5m.wide.16.prefetch.448",
+        "d5t.wide.16.prefetch.448"
+      ]
+    },
+    "T22": {
+      "side": 672,
+      "suite": "file",
+      "archive_io": true,
+      "arms": [
+        "none.P61-160510.72.ahead",
+        "none.R69-MAD.72.ahead",
+        "d5m.wide.16.prefetch.448",
+        "d5t.wide.16.prefetch.448"
+      ]
+    },
+    "T23p": {
+      "side": 448,
+      "suite": "pilot",
+      "arms": [
+        "none.full.256.solo",
+        "none.full.256.held",
+        "d5m.full.256.resident",
+        "d5m.wide.64.resident",
+        "d5m.wide.16.resident",
+        "d5t.wide.16.resident"
+      ]
+    },
+    "T23": {
+      "side": 448,
+      "suite": "wall",
+      "arms": [
+        "none.full.256.solo",
+        "none.full.256.held",
+        "d5m.full.256.resident",
+        "d5m.wide.64.resident",
+        "d5m.wide.16.resident",
+        "d5t.wide.16.resident"
+      ]
+    },
+    "T15r": {
+      "side": 672,
+      "suite": "wall",
+      "arms": [
+        "none.P61-160510.192.solo",
+        "none.R69-MAD.192.solo",
+        "d5m.wide.16.cold.448",
+        "d5m.wide.16.resident.448"
+      ]
+    },
+    "T24p": {
+      "side": 672,
+      "suite": "pilot",
+      "product_held": true,
+      "arms": [
+        "none.P61-160510.192.hot",
+        "none.R69-MAD.192.hot",
+        "none.wide.192.solo",
+        "none.full.576.solo"
+      ]
+    },
+    "T24": {
+      "side": 672,
+      "suite": "wall",
+      "product_held": true,
+      "arms": [
+        "none.P61-160510.192.hot",
+        "none.R69-MAD.192.hot",
+        "none.wide.192.solo",
+        "none.full.576.solo"
+      ]
+    }
+  }
+}

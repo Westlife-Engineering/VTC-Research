@@ -1,0 +1,216 @@
+{
+  "acceptance": {
+    "complete": true,
+    "rc": 0,
+    "reason": "exited",
+    "timing": "process wall"
+  },
+  "action": "timing",
+  "artifact_uri": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec",
+  "command": "cd \"$LT_EXP\" && source ./env.sh && cd \"$SOURCE_DIR\" && CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a PYTHONPATH=\"$SOURCE_DIR\" \"$LT_PY\" -B -u -m lt.worker \"$RUN_DIR\"",
+  "command_bindings": {
+    "RUN_DIR": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec",
+    "SOURCE_DIR": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec/config.json#source_dir",
+    "original": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec/request.json#command"
+  },
+  "config_hash": "725e50594d5a0cc3596d0747a90a79a39432909347b0d039d68d7892eaa16fc6",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "6d4225bc75c343a0e16777b579c1e5455296307649aff2aa7c82cf8cc9af6971",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "5f9a24e6d23a1405403573e41c2289aafaec6412340b68416841201b6aac57a1",
+      "size_bytes": 1389,
+      "state": "available",
+      "uri": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "7da12db7a8b0bb7196bf786b8d3208bfc1d35961",
+  "gpu_hours": 0.3156078946380876,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "gpu": 4,
+    "host": "gpu41",
+    "uuid": "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+  },
+  "kind": "evaluation",
+  "label": "T15",
+  "metrics": [
+    {
+      "arm": "T15",
+      "name": "peak_bytes",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 18899137024
+    },
+    {
+      "arm": "T15",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 2304
+    },
+    {
+      "arm": "none.P61-160510.192.solo",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 511.54643699999997
+    },
+    {
+      "arm": "none.P61-160510.192.solo",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 562.35788475
+    },
+    {
+      "arm": "none.P61-160510.192.solo",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 574.1010765000001
+    },
+    {
+      "arm": "none.P61-160510.192.solo",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 671.6347489999999
+    },
+    {
+      "arm": "none.R69-MAD.192.solo",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 424.67436699999996
+    },
+    {
+      "arm": "none.R69-MAD.192.solo",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 519.1618014999999
+    },
+    {
+      "arm": "none.R69-MAD.192.solo",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 490.53162499999996
+    },
+    {
+      "arm": "none.R69-MAD.192.solo",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 622.5687945
+    },
+    {
+      "arm": "d5m.wide.16.cold.448",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 297.78378799999996
+    },
+    {
+      "arm": "d5m.wide.16.cold.448",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 355.03181625
+    },
+    {
+      "arm": "d5m.wide.16.cold.448",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 356.92284900000004
+    },
+    {
+      "arm": "d5m.wide.16.cold.448",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 440.18422975
+    },
+    {
+      "arm": "d5m.wide.16.resident.448",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 180.645644
+    },
+    {
+      "arm": "d5m.wide.16.resident.448",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 203.04918825
+    },
+    {
+      "arm": "d5m.wide.16.resident.448",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 238.806063
+    },
+    {
+      "arm": "d5m.wide.16.resident.448",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 302.43084925
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79",
+    "20261228T145123Z-gpu41-9a8f2cb7ef3c43a98f45dcef9994ab65"
+  ],
+  "run_id": "20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec",
+  "sample_uri": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec/config.json#manifests",
+  "snapshot_uri": "lt://runs/20261228T145551Z-gpu41-cf01cc938bee4aaebf085af3ddc984ec/config.json#source_dir",
+  "split": [
+    "dev1",
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "865e9cef483bc004e2676b2789d81899decc5b70cd119fc5f4a7bd77b5f8d282"
+}

@@ -73,7 +73,7 @@ def registration(d, c):
                            if k in identity})
     index = freeze_evidence(d)
     evaluation = c.get('evaluator_revision') or digest(src/'lt/worker.py')
-    return dict(experiment_id='E001', run_id=d.name, label=label, action=action, status=e['status'],
+    rec = dict(experiment_id='E001', run_id=d.name, label=label, action=action, status=e['status'],
                 kind={'eval':'inference','timing':'evaluation','smoke':'replay','prepare':'analysis','train':'analysis',
                       'score':'score-only'}.get(action, 'analysis'), parent_run_ids=c['parents'],
                 git_commit=c['commit'], working_tree_hash=c['source_hash'], snapshot_uri=str(src),
@@ -86,6 +86,28 @@ def registration(d, c):
                 gpu_hours=e['gpu_hours'], acceptance=acceptance, metrics=metrics,
                 evidence=[dict(uri=str(index), retention='key', state='available', sha256=digest(index),
                                size_bytes=index.stat().st_size)])
+
+    if (action == 'timing' and label in ('T4', 'T5')) or c.get('request_suite'):
+        # A registration is an immutable receipt. Persist identities, not the execution host's home.
+        uri = 'lt://runs/' + d.name
+        rec.update(artifact_uri=uri, sample_uri=uri+'/config.json#manifests',
+                   snapshot_uri=uri+'/config.json#source_dir')
+        rec['evidence'][0].update(uri=uri+'/evidence.json')
+        if r.get('command'):
+            # The worker invocation is bound to its request receipt, including the physical UUID.
+            rec['command'] = (r['command'].replace(str(EXP), '"$LT_EXP"')
+                              .replace(str(src), '"$SOURCE_DIR"')
+                              .replace(str(d), '"$RUN_DIR"')
+                              .replace(str(CODE), '"$LT_PY"'))
+            rec['command_bindings'] = dict(SOURCE_DIR=rec['snapshot_uri'], RUN_DIR=uri,
+                                           original=uri+'/request.json#command')
+    return rec
+
+
+def matches_run_uri(rec, directory):
+    """Resolve new logical addresses under the current run root, or verify a legacy address."""
+    return (rec['run_id'] == directory.name and directory.resolve() == (RUNS / directory.name).resolve()
+            and rec['artifact_uri'] in (str(directory), 'lt://runs/' + directory.name))
 
 
 def register():

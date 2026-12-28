@@ -4,7 +4,9 @@
 
 ## 从哪里看结果
 
-先看 [E001 结果速览](experiments/E001-routing-adaptation/results/README.md)。一页比较小网络训练前后、wide 与 DIV 的取舍，以及为什么验证损失降了仍可能少答对题。列出的四份汇总随仓库保存，离开实验服务器也能查看。
+先看 [E001 结果速览](experiments/E001-routing-adaptation/results/README.md)。一页比较小网络训练前后、wide 与 DIV 的取舍，以及为什么验证损失降了仍可能少答对题。列出的四份训练汇总随仓库保存，离开实验服务器也能查看。
+
+部署开销看[从读图到完整回答的测速](experiments/E001-routing-adaptation/results/timing/README.md)。比较 P61、R69 和两种轻量网络，单独分析预取正常图、语言预填充和生成回答需要的时间。
 
 - [当前决定](STATUS.md) · [实测报告与反例](experiments/E001-routing-adaptation/REPORT.md) · [探索树](experiments/E001-routing-adaptation/TREE.md)
 - [实验设计与复查口径](experiments/E001-routing-adaptation/README.md) · [实验索引](experiments/README.md)

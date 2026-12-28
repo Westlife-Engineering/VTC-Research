@@ -1,0 +1,288 @@
+{
+  "acceptance": {
+    "complete": true,
+    "rc": 0,
+    "reason": "exited",
+    "timing": "process wall"
+  },
+  "action": "timing",
+  "artifact_uri": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f",
+  "command": "cd \"$LT_EXP\" && source ./env.sh && cd \"$SOURCE_DIR\" && LT_TIMING_WAIT=1 CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a PYTHONPATH=\"$SOURCE_DIR\" \"$LT_PY\" -B -u -m lt.worker \"$RUN_DIR\"",
+  "command_bindings": {
+    "RUN_DIR": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f",
+    "SOURCE_DIR": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f/config.json#source_dir",
+    "original": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f/request.json#command"
+  },
+  "config_hash": "a91ae6472ef8a8ebbcb9aed5aafc16d1f0c5abfbe7c6fa266e51cb50d9134b87",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "63c2a6990daea60c3970813f7e9056537d2cdbc60c982519a1325dac63e00b0e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "9760aae28a801265fc1ed95d00324737c52647835bfa1c4d753e39237b83e46f",
+      "size_bytes": 1499,
+      "state": "available",
+      "uri": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "7da12db7a8b0bb7196bf786b8d3208bfc1d35961",
+  "gpu_hours": 0.2977042955727989,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "gpu": 4,
+    "host": "gpu41",
+    "uuid": "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+  },
+  "kind": "evaluation",
+  "label": "T23",
+  "metrics": [
+    {
+      "arm": "T23",
+      "name": "peak_bytes",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 17379683840
+    },
+    {
+      "arm": "T23",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 3456
+    },
+    {
+      "arm": "none.full.256.solo",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 229.09114549999998
+    },
+    {
+      "arm": "none.full.256.solo",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 232.99934225
+    },
+    {
+      "arm": "none.full.256.solo",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 287.122616
+    },
+    {
+      "arm": "none.full.256.solo",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 316.595353
+    },
+    {
+      "arm": "none.full.256.held",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 267.168183
+    },
+    {
+      "arm": "none.full.256.held",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 270.982232
+    },
+    {
+      "arm": "none.full.256.held",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 325.14968799999997
+    },
+    {
+      "arm": "none.full.256.held",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 374.34219225
+    },
+    {
+      "arm": "d5m.full.256.resident",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 231.9503215
+    },
+    {
+      "arm": "d5m.full.256.resident",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 235.91183625
+    },
+    {
+      "arm": "d5m.full.256.resident",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 290.0884065
+    },
+    {
+      "arm": "d5m.full.256.resident",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 341.464652
+    },
+    {
+      "arm": "d5m.wide.64.resident",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 180.8150795
+    },
+    {
+      "arm": "d5m.wide.64.resident",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 184.65312899999998
+    },
+    {
+      "arm": "d5m.wide.64.resident",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 238.9099435
+    },
+    {
+      "arm": "d5m.wide.64.resident",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 289.68541225
+    },
+    {
+      "arm": "d5m.wide.16.resident",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 178.515118
+    },
+    {
+      "arm": "d5m.wide.16.resident",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 182.92089475
+    },
+    {
+      "arm": "d5m.wide.16.resident",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 236.213322
+    },
+    {
+      "arm": "d5m.wide.16.resident",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 287.48745925000003
+    },
+    {
+      "arm": "d5t.wide.16.resident",
+      "name": "ttft_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 179.44136400000002
+    },
+    {
+      "arm": "d5t.wide.16.resident",
+      "name": "ttft_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 184.71593975000002
+    },
+    {
+      "arm": "d5t.wide.16.resident",
+      "name": "e2e_p50_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 237.434676
+    },
+    {
+      "arm": "d5t.wide.16.resident",
+      "name": "e2e_p95_ms",
+      "source": "latency.json",
+      "split": "dev1+dev2",
+      "task": "latency",
+      "unit": "ms",
+      "value": 288.137048
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79",
+    "20261228T091153Z-gpu41-d4e856b2517e40a8a605d527d8e6682a"
+  ],
+  "run_id": "20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f",
+  "sample_uri": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f/config.json#manifests",
+  "snapshot_uri": "lt://runs/20261228T204729Z-gpu41-bcd3fc0d6e644565a936bfc8fac58b2f/config.json#source_dir",
+  "split": [
+    "dev1",
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "2a6d2aa7b22552bffaefee27d6243090962b667598cbf4946578483f327bb090"
+}

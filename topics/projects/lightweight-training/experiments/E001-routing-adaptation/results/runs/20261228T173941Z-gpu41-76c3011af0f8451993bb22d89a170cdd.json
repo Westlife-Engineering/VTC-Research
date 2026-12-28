@@ -1,0 +1,73 @@
+{
+  "acceptance": {
+    "complete": true,
+    "rc": 0,
+    "reason": "exited",
+    "timing": "process wall"
+  },
+  "action": "timing",
+  "artifact_uri": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd",
+  "command": "cd \"$LT_EXP\" && source ./env.sh && cd \"$SOURCE_DIR\" && LT_TIMING_WAIT=1 CUDA_VISIBLE_DEVICES=GPU-0944de37-be30-db09-0684-03a22cc09a0a PYTHONPATH=\"$SOURCE_DIR\" \"$LT_PY\" -B -u -m lt.worker \"$RUN_DIR\"",
+  "command_bindings": {
+    "RUN_DIR": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd",
+    "SOURCE_DIR": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd/config.json#source_dir",
+    "original": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd/request.json#command"
+  },
+  "config_hash": "1a4672f31af51571fcbfe9101f9f27fd4cc683f59d408bcb4cae4d9ac1752bee",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "63c2a6990daea60c3970813f7e9056537d2cdbc60c982519a1325dac63e00b0e",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "06c8168c470211fdcbfe0134745266058eb0453588a846a64819412b78ee3a65",
+      "size_bytes": 1625,
+      "state": "available",
+      "uri": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "7da12db7a8b0bb7196bf786b8d3208bfc1d35961",
+  "gpu_hours": 0.020128558322321622,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "gpu": 4,
+    "host": "gpu41",
+    "uuid": "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+  },
+  "kind": "evaluation",
+  "label": "T22p",
+  "metrics": [
+    {
+      "arm": "T22p",
+      "name": "peak_bytes",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 18493802496
+    },
+    {
+      "arm": "T22p",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1+dev2",
+      "task": "timing",
+      "value": 32
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79",
+    "20261228T091153Z-gpu41-d4e856b2517e40a8a605d527d8e6682a",
+    "20261228T145123Z-gpu41-9a8f2cb7ef3c43a98f45dcef9994ab65"
+  ],
+  "run_id": "20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd",
+  "sample_uri": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd/config.json#manifests",
+  "snapshot_uri": "lt://runs/20261228T173941Z-gpu41-76c3011af0f8451993bb22d89a170cdd/config.json#source_dir",
+  "split": [
+    "dev1",
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "1290a1a9881c22480067ac0b67735fb1bbd11328c4059acb2dc932a432f38e9e"
+}
