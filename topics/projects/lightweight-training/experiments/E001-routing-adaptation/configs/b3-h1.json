@@ -1,0 +1,187 @@
+{
+  "batch": "B3.H1",
+  "common": {
+    "deterministic": true,
+    "require_cache": true
+  },
+  "jobs": [
+    {
+      "action": "eval",
+      "adapter": "m512",
+      "arch": "m512",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 16,
+      "label": "B3-m512-16",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "m512",
+      "arch": "m512",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "B3-m512-64",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "m512",
+      "arch": "m512",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 112,
+      "label": "B3-m512-112",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "m512",
+      "arch": "m512",
+      "fields": [
+        "binding"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "H1-m512",
+      "micro_eval": 1,
+      "panels": [
+        "bind_dev1",
+        "bind_dev2"
+      ],
+      "routes": [
+        "wide",
+        "global",
+        "full"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 16,
+      "label": "B3-e1_map-16",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "B3-e1_map-64",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 112,
+      "label": "B3-e1_map-112",
+      "micro_eval": 3,
+      "panels": [
+        "route",
+        "dev1",
+        "dev2"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "action": "eval",
+      "adapter": "e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "fields": [
+        "binding"
+      ],
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "H1-e1_map",
+      "micro_eval": 1,
+      "panels": [
+        "bind_dev1",
+        "bind_dev2"
+      ],
+      "routes": [
+        "wide",
+        "global",
+        "full"
+      ]
+    }
+  ]
+}

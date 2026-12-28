@@ -1,0 +1,127 @@
+{
+  "batch": "A4",
+  "common": {
+    "action": "train",
+    "arch": "m512",
+    "conditioning": "route-film-v1",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "require_cache": true,
+    "save_steps": [
+      96,
+      192,
+      288,
+      384
+    ]
+  },
+  "jobs": [
+    {
+      "code_policy": "true",
+      "epochs": 1,
+      "k": 16,
+      "label": "A4-16-true",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "code_policy": "shuffle",
+      "epochs": 1,
+      "k": 16,
+      "label": "A4-16-shuffle",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "code_policy": "shared",
+      "epochs": 1,
+      "k": 16,
+      "label": "A4-16-shared",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "code_policy": "true",
+      "epochs": 1,
+      "k": 64,
+      "label": "A4-64-true",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "code_policy": "shuffle",
+      "epochs": 1,
+      "k": 64,
+      "label": "A4-64-shuffle",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "code_policy": "shared",
+      "epochs": 1,
+      "k": 64,
+      "label": "A4-64-shared",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a"
+      ],
+      "routes": [
+        "wide",
+        "div",
+        "pool"
+      ]
+    }
+  ]
+}

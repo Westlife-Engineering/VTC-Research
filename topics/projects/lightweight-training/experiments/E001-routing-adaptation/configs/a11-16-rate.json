@@ -1,0 +1,58 @@
+{
+  "batch": "A11.16.rate",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc",
+      "binding"
+    ],
+    "k": 16,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "div"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "a11_fast_m512_384",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-5491ba58c73b4831a09eddbba1bd771c/step-00384.pt",
+      "init_sha256": "6457e47cad5597656c15467d584b529f0de5edd5537495914ba0fe675111e54f",
+      "label": "A11-16-fast-m512-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_slow_m512_384",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-db522c07024a4b089410656ef8e29a58/step-00384.pt",
+      "init_sha256": "01a180b9135684b75691b7f1d2c484a940e4996976c1eeb8be6acb66d759c1bb",
+      "label": "A11-16-slow-m512-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_fast_t320_384",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073552Z-gpu41-9eadf81792184ec8b30fd0d2c85c067a/step-00384.pt",
+      "init_sha256": "594cf8ef16225efb55ba70ff86937d756910802b7ff429bd5f94d703fc3fcc40",
+      "label": "A11-16-fast-t320-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_slow_t320_384",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-559b87db945947b5bf55303744d07620/step-00384.pt",
+      "init_sha256": "0ed6e9b37e75cd5157010a5f2fbbc713880e7ba7d42d3b1679019603d6260637",
+      "label": "A11-16-slow-t320-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    }
+  ]
+}

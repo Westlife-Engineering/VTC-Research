@@ -1,0 +1,33 @@
+{
+  "batch": "K8.ref",
+  "common": {
+    "action": "prepare",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "hidden_reference": "hidden-reference-v1",
+    "k": 64,
+    "panels": [
+      "tune"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "label": "K8-ref",
+      "parents": [
+        "20261228T042334Z-gpu41-3eb3bc7466f8446ebf4d074462a7e6b1",
+        "20261228T050317Z-gpu41-6852ae5cef9e4c95b159dc3a554364ed"
+      ]
+    }
+  ],
+  "reserve_gib": 4
+}

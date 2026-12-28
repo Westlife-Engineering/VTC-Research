@@ -1,0 +1,77 @@
+{
+  "batch": "A8.warm",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "epochs": 1,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "panels": [
+      "a2_original_3072"
+    ],
+    "require_cache": true,
+    "routes": [
+      "global",
+      "div",
+      "pool"
+    ],
+    "save_steps": [
+      24,
+      48,
+      96,
+      192,
+      288,
+      336,
+      384
+    ],
+    "seed": 42
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "label": "A8-warm_constant-m512",
+      "parents": [
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ],
+      "schedule": "warm_constant",
+      "tail_steps": 0,
+      "warmup_steps": 16
+    },
+    {
+      "arch": "t320",
+      "label": "A8-warm_constant-t320",
+      "parents": [
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ],
+      "schedule": "warm_constant",
+      "tail_steps": 0,
+      "warmup_steps": 16
+    },
+    {
+      "arch": "m512",
+      "label": "A8-warm_cosine-m512",
+      "parents": [
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ],
+      "schedule": "warm_cosine",
+      "tail_steps": 0,
+      "warmup_steps": 16
+    },
+    {
+      "arch": "t320",
+      "label": "A8-warm_cosine-t320",
+      "parents": [
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ],
+      "schedule": "warm_cosine",
+      "tail_steps": 0,
+      "warmup_steps": 16
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "batch": "M3.fixed",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true
+  },
+  "jobs": [
+    {
+      "adapter": "m3_16_mean",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 16,
+      "label": "M3-dev-16-merge-mean",
+      "parents": [
+        "20261227T220945Z-gpu41-0d65c62c9db44c46b272df452128de1b"
+      ],
+      "pool": "mean",
+      "routes": [
+        "merge_anchor"
+      ],
+      "temperature": 0.28528085350990295,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_16_fixed",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 16,
+      "label": "M3-dev-16-merge-fixed",
+      "parents": [
+        "20261227T220945Z-gpu41-0d65c62c9db44c46b272df452128de1b"
+      ],
+      "pool": "fixed",
+      "routes": [
+        "merge_anchor"
+      ],
+      "temperature": 0.28528085350990295,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_16_mean",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 16,
+      "label": "M3-dev-16-reserve-mean",
+      "parents": [
+        "20261227T220945Z-gpu41-129f79a9067d4d2b9f6c46628b873d44"
+      ],
+      "pool": "mean",
+      "routes": [
+        "reserve_mean"
+      ],
+      "temperature": 0.3042193651199341,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_16_fixed",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 16,
+      "label": "M3-dev-16-reserve-fixed",
+      "parents": [
+        "20261227T220945Z-gpu41-129f79a9067d4d2b9f6c46628b873d44"
+      ],
+      "pool": "fixed",
+      "routes": [
+        "reserve_mean"
+      ],
+      "temperature": 0.3042193651199341,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_64_mean",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "M3-dev-64-merge-mean",
+      "parents": [
+        "20261227T220945Z-gpu41-416303ad917345d992be2d4f1760c18f"
+      ],
+      "pool": "mean",
+      "routes": [
+        "merge_anchor"
+      ],
+      "temperature": 0.1251603364944458,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_64_fixed",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "M3-dev-64-merge-fixed",
+      "parents": [
+        "20261227T220945Z-gpu41-416303ad917345d992be2d4f1760c18f"
+      ],
+      "pool": "fixed",
+      "routes": [
+        "merge_anchor"
+      ],
+      "temperature": 0.1251603364944458,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_64_mean",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "M3-dev-64-reserve-mean",
+      "parents": [
+        "20261227T220945Z-gpu41-cac94ae57eb24666a30e26e5310d04b5"
+      ],
+      "pool": "mean",
+      "routes": [
+        "reserve_mean"
+      ],
+      "temperature": 0.130857914686203,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    },
+    {
+      "adapter": "m3_64_fixed",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "M3-dev-64-reserve-fixed",
+      "parents": [
+        "20261227T220945Z-gpu41-cac94ae57eb24666a30e26e5310d04b5"
+      ],
+      "pool": "fixed",
+      "routes": [
+        "reserve_mean"
+      ],
+      "temperature": 0.130857914686203,
+      "temperature_file": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/adaptive-pool-20261227T231521Z-gpu41-2ea9f765-e7e4-47d7-9661-f371c2fd6345/temperature.json",
+      "temperature_sha256": "a4a3ed021df0b77f28b50bbe5f93b4fbebdb58ca9d860685b406d79ca8b2cc41"
+    }
+  ]
+}

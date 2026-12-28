@@ -1,0 +1,78 @@
+{
+  "batch": "DScale6.16.dscale3",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc",
+      "binding"
+    ],
+    "k": 16,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "ref_k": [
+      16
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "div"
+    ],
+    "scale_deployment": "a451ea280032fbf903992334722d2009f1fa642133be238bfe66a8376ff4e3a7",
+    "slots": [
+      0
+    ],
+    "taps": [
+      16
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "dscale6_dscale3_camera_m512_672",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-df86192871734071ad7d75c84ed4f449/step-00672.pt",
+      "init_sha256": "4546ca4611080b1f262e6cb2f5e6ce7985a3c2e990bbf829f44302e2c4a5425d",
+      "label": "DScale6-16-dscale3_camera-m512-672"
+    },
+    {
+      "adapter": "dscale6_dscale3_new_m512_672",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-722cce0ed8414b79843440b5e46ef87e/step-00672.pt",
+      "init_sha256": "b90a569dc6fe78f805d1c39b04713ca310be00f873598be6c09762ea7c16ad0b",
+      "label": "DScale6-16-dscale3_new-m512-672"
+    },
+    {
+      "adapter": "dscale6_dscale3_replay_m512_672",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-169b176f183742fcaa9910eac920d560/step-00672.pt",
+      "init_sha256": "10c8c2054097eebc30fc41f5dac1ad8c63a9802bccacb3efa42e6e6ba4d8f7e9",
+      "label": "DScale6-16-dscale3_replay-m512-672"
+    },
+    {
+      "adapter": "dscale6_dscale3_camera_t320_672",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-00182d1099df4f12825ae1cba1c81e4b/step-00672.pt",
+      "init_sha256": "f26a3ee853d045fb754a5eb26ed4c6c5a0f4b2ced245777e128c3dfea55be609",
+      "label": "DScale6-16-dscale3_camera-t320-672"
+    },
+    {
+      "adapter": "dscale6_dscale3_new_t320_672",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-22904bec4a10434e9294033d45697525/step-00672.pt",
+      "init_sha256": "ef19108f495f505a0453673ead7f40446ca760f7bb0c654dc85a44ef6f0c9e44",
+      "label": "DScale6-16-dscale3_new-t320-672"
+    },
+    {
+      "adapter": "dscale6_dscale3_replay_t320_672",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-a350b308e4e240afa9ffc00b9e4c9f08/step-00672.pt",
+      "init_sha256": "73428318bfeee480e8c79765161ef822223f5f26ba9ab972b9759867ef6621c5",
+      "label": "DScale6-16-dscale3_replay-t320-672"
+    }
+  ]
+}

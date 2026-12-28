@@ -1,0 +1,59 @@
+{
+  "acceptance": {
+    "complete": true,
+    "greedy_conflicts": 0,
+    "rc": 0,
+    "reason": "scoring",
+    "timing": "process wall"
+  },
+  "action": "score",
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde",
+  "command": "cd /home/zengzx/VTC-Research-lt-e001/topics/projects/lightweight-training/experiments/E001-routing-adaptation && source ./env.sh && cd /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/src && PYTHONPATH=/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/src /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -m lt.score_compare --manifest /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/manifests/dev2.jsonl --pred /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023019Z-gpu41-b38b809fb62e4aa8842b9890b18065b2/panel-dev2.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023019Z-gpu41-2a2a55e97ea242d7a9089adc0ea7a713/panel-dev2.jsonl --out /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/score --shot 1 --bootstrap 2000 --seed 20261228 --pair none_wide none/wide none/selector --pair m512_wide m512/wide m512/selector --pair none_div none/div none/selector --pair m512_div m512/div m512/selector --pair none_r69_1s none/r69-1s none/selector --pair m512_r69_1s m512/r69-1s m512/selector --pair none_pool none/pool none/selector --pair m512_pool m512/pool m512/selector --pair none_full none/full none/selector --pair m512_full m512/full m512/selector --pair warm_selector none/selector m512/selector --pair warm_wide none/wide m512/wide --pair warm_div none/div m512/div --pair warm_r69_1s none/r69-1s m512/r69-1s --pair warm_pool none/pool m512/pool --pair warm_full none/full m512/full --interaction adapt_wide m512_wide none_wide --interaction adapt_div m512_div none_div --interaction adapt_r69_1s m512_r69_1s none_r69_1s --interaction adapt_pool m512_pool none_pool --interaction adapt_full m512_full none_full",
+  "config_hash": "be1acfbaac81df027a10b7edd7ad2c58472492b65b87fd6b3df176a5035228d4",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "9f349e9bc1075c404659534f3cdde481d428b29d3ab4292a76a42222e72c39ff",
+      "size_bytes": 2048,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "67c791f3f5a24d0a0986d26682d841d947ef2040",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "host": "gpu41",
+    "uuid": null
+  },
+  "kind": "score-only",
+  "label": "S2-VS1-64",
+  "metrics": [
+    {
+      "arm": "S2-VS1-64",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev2",
+      "task": "score",
+      "value": 192
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T023019Z-gpu41-b38b809fb62e4aa8842b9890b18065b2",
+    "20261228T023019Z-gpu41-2a2a55e97ea242d7a9089adc0ea7a713"
+  ],
+  "run_id": "20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde",
+  "sample_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/config.json#manifests",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023942Z-gpu41-36b6acd907f140e69ffbad2f09f10bde/src",
+  "split": [
+    "dev2"
+  ],
+  "status": "passed",
+  "working_tree_hash": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6"
+}

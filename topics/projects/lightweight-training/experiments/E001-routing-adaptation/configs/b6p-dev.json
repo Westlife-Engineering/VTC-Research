@@ -1,0 +1,265 @@
+{
+  "batch": "B6p.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "b6p_ridge",
+      "arch": "m512",
+      "feature": "b6p_ridge",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-181ebd28567c46b68bd35e037c282b63/step-00048.pt",
+      "label": "B6p-dev-b6p_ridge",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "local",
+        "parent_sha256": "408dbe5b4fd1b0651276689f1135603f35f0093b71f5f37eb80a9d7f98223333",
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "ridge",
+        "seed": null,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    },
+    {
+      "adapter": "b6p_balanced",
+      "arch": "m512",
+      "feature": "b6p_balanced",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-3ce74d90a84f46719904dbdc8f6659d8/step-00048.pt",
+      "label": "B6p-dev-b6p_balanced",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "local",
+        "parent_sha256": "408dbe5b4fd1b0651276689f1135603f35f0093b71f5f37eb80a9d7f98223333",
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "balanced",
+        "seed": null,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    },
+    {
+      "adapter": "b6p_within",
+      "arch": "m512",
+      "feature": "b6p_within",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-e2a262568fd8403393c5b323600ad824/step-00048.pt",
+      "label": "B6p-dev-b6p_within",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "local",
+        "parent_sha256": "408dbe5b4fd1b0651276689f1135603f35f0093b71f5f37eb80a9d7f98223333",
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "within",
+        "seed": null,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    },
+    {
+      "adapter": "b6p_pca",
+      "arch": "m512",
+      "feature": "b6p_pca",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-630a29658e6d4db48f2492a932f75156/step-00048.pt",
+      "label": "B6p-dev-b6p_pca",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": null,
+        "layout": "local",
+        "parent_sha256": null,
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "pca",
+        "seed": null,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": null,
+        "type_labels": 0
+      }
+    },
+    {
+      "adapter": "b6p_random",
+      "arch": "m512",
+      "feature": "b6p_random",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-67d6a2fa8a5f4ff4bd277e62319d8747/step-00048.pt",
+      "label": "B6p-dev-b6p_random",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": null,
+        "layout": "local",
+        "parent_sha256": null,
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "random",
+        "seed": 20261228,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": null,
+        "type_labels": 0
+      }
+    },
+    {
+      "adapter": "b6p_product",
+      "arch": "m512",
+      "feature": "b6p_product",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-a1c218732f3f4a1699ad3a95740380bf/step-00048.pt",
+      "label": "B6p-dev-b6p_product",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "local",
+        "parent_sha256": null,
+        "permutation": 20261229,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "product",
+        "seed": 20261229,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    },
+    {
+      "adapter": "b6p_shuffle",
+      "arch": "m512",
+      "feature": "b6p_shuffle",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-006401418151481da3ff049e4e69a339/step-00048.pt",
+      "label": "B6p-dev-b6p_shuffle",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "local",
+        "parent_sha256": null,
+        "permutation": 20261230,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "shuffle",
+        "seed": 20261230,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    },
+    {
+      "adapter": "b6p_global",
+      "arch": "m512",
+      "feature": "b6p_global",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040031Z-gpu41-6f63f8e28e7b4d48a42a6a84fdf69f66/step-00048.pt",
+      "label": "B6p-dev-b6p_global",
+      "readout": {
+        "calibration": "channel-mean-shared-rms-v1",
+        "head_sha256": "e0dc30a640f2163d519b872b3c420f5bb84e49d86845e0cb62b18b3ddda2e364",
+        "images": 384,
+        "k": 64,
+        "labels": "route",
+        "layout": "global",
+        "parent_sha256": "408dbe5b4fd1b0651276689f1135603f35f0093b71f5f37eb80a9d7f98223333",
+        "permutation": null,
+        "route_sha256": "0d34b6ea2ae1b87f2a7548a88be6148354255776f19f73f456517dc433c0e43a",
+        "rule": "global",
+        "seed": null,
+        "selection": "route-visible",
+        "token_sha256": "a5a9c890e25d19ac94ee440edc62a919c71e0691d958854238a0bb98995cebe9",
+        "type_ids": [
+          "AK",
+          "BX",
+          "CH",
+          "HS",
+          "PS",
+          "QS",
+          "YW",
+          "ZW"
+        ],
+        "type_labels": 384
+      }
+    }
+  ]
+}

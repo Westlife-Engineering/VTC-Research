@@ -1,0 +1,76 @@
+{
+  "batch": "AC5.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "micro_eval": 1,
+    "panels": [
+      "dev1",
+      "dev1_rev",
+      "dev2",
+      "dev2_rev"
+    ],
+    "require_cache": true
+  },
+  "jobs": [
+    {
+      "adapter": "c5_mlp_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004327Z-gpu41-8736eb7085f742ddbb624ebdc289800e/step-00048.pt",
+      "k": 70,
+      "label": "AC5-dev-c5_mlp_wide-wide",
+      "parents": [
+        "20261228T005111Z-gpu41-4838d697e7f64b1aba3457d1585d4fec"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "adapter": "c5_map_wide",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-12d04dc510244040b942f137b6bad00e/step-00048.pt",
+      "k": 70,
+      "label": "AC5-dev-c5_map_wide-wide",
+      "parents": [
+        "20261228T005112Z-gpu41-7e16ac4b5edb4c13babf0e31406c0895"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "adapter": "c5r_mlp_rest_second_value",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T013118Z-gpu41-6683f8a49e304d86bd39768e0d2c4572/step-00048.pt",
+      "k": 70,
+      "label": "AC5-dev-c5r_mlp_rest_second_value-rest_second_value",
+      "parents": [
+        "20261228T015052Z-gpu41-06d4ae5552b346a99d8582d9bacff05c"
+      ],
+      "routes": [
+        "rest_second_value"
+      ]
+    },
+    {
+      "adapter": "c5r_map_rest_second_value",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T013118Z-gpu41-fe0b6cfef42048209b62bcc2d744af55/step-00048.pt",
+      "k": 70,
+      "label": "AC5-dev-c5r_map_rest_second_value-rest_second_value",
+      "parents": [
+        "20261228T015052Z-gpu41-48672b4b9ce84bb69ec1fc0717ec4dd2"
+      ],
+      "routes": [
+        "rest_second_value"
+      ]
+    }
+  ]
+}

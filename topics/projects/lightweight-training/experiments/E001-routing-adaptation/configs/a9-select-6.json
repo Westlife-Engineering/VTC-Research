@@ -1,0 +1,74 @@
+{
+  "batch": "A9.select.6",
+  "common": {
+    "deterministic": true
+  },
+  "jobs": [
+    {
+      "action": "eval",
+      "adapter": "a9_repeat_t320_384_2026",
+      "arch": "t320",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "A9-repeat-t320-2026",
+      "fit_stage": "select",
+      "fit_step": 384,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T093713Z-gpu41-e943bb84dcda47e5a208f9f7c0e931d2/step-00384.pt",
+      "k": 64,
+      "label": "A9-select-repeat-t320-384-2026",
+      "micro_eval": 3,
+      "panels": [
+        "a6_select",
+        "fit_anchor192"
+      ],
+      "parents": [
+        "20261228T093713Z-gpu41-e943bb84dcda47e5a208f9f7c0e931d2"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 2026,
+      "seed_mode": "repeat",
+      "seed_probe": "seed-replay-v1"
+    },
+    {
+      "action": "eval",
+      "adapter": "a9_repeat_m1536_384_2026",
+      "arch": "m1536",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "A9-repeat-m1536-2026",
+      "fit_stage": "select",
+      "fit_step": 384,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T093713Z-gpu41-d8dde0c02ad54bf4ae18a113c1b66cca/step-00384.pt",
+      "k": 64,
+      "label": "A9-select-repeat-m1536-384-2026",
+      "micro_eval": 3,
+      "panels": [
+        "a6_select",
+        "fit_anchor192"
+      ],
+      "parents": [
+        "20261228T093713Z-gpu41-d8dde0c02ad54bf4ae18a113c1b66cca"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 2026,
+      "seed_mode": "repeat",
+      "seed_probe": "seed-replay-v1"
+    }
+  ]
+}

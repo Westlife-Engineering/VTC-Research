@@ -1,0 +1,78 @@
+{
+  "batch": "J1",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "feature": "map",
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "lr": 0.001,
+    "menu_beta": 0.3,
+    "objects_per_step": 8,
+    "panels": [
+      "tune"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ],
+    "save_steps": [
+      24,
+      48
+    ]
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "J1-a1-same",
+      "menu": "same"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "J1-a1-rotate",
+      "menu": "rotate"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "J1-a1-semantic",
+      "menu": "semantic"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "J1-a1-letter",
+      "menu": "letter"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "J1-a2-same",
+      "menu": "same"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "J1-a2-rotate",
+      "menu": "rotate"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "J1-a2-semantic",
+      "menu": "semantic"
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "J1-a2-letter",
+      "menu": "letter"
+    }
+  ]
+}

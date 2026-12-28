@@ -1,0 +1,61 @@
+{
+  "acceptance": {
+    "complete": true,
+    "greedy_conflicts": 0,
+    "rc": 0,
+    "reason": "scoring",
+    "timing": "process wall"
+  },
+  "action": "score",
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94",
+  "command": "cd /home/zengzx/VTC-Research-lt-e001/topics/projects/lightweight-training/experiments/E001-routing-adaptation && source ./env.sh && cd /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/src && PYTHONPATH=/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/src /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -m lt.score_compare --manifest /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/manifests/dev1.jsonl --pred /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T015053Z-gpu41-21501deba00c4084b447ab99d7836dd3/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T015053Z-gpu41-e5943cb6561a46b5b63b892a05d6b038/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T015053Z-gpu41-41ce6e4ed48d4ea28577f96e72730239/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T015053Z-gpu41-050aea19b9004706b89c45d0f6be6429/panel-dev1.jsonl --out /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/score --shot 1 --bootstrap 2000 --seed 20261228 --pair wide_inner k1_full/wide__both k1_full/wide__tail --pair wide_tail k1_full/wide__both k1_full/wide__inner --pair wide_inner_full k1_full/wide__inner k1_full/wide__dense --pair wide_tail_full k1_full/wide__tail k1_full/wide__dense --pair wide_full k1_full/wide__both k1_full/wide__dense --pair wide_compensate k1_full/wide__tail k1_full/wide__compensate --pair wide_uniform k1_full/wide__uniform k1_full/wide__tail --pair wide_rest k1_full/wide__rest k1_full/wide__tail --pair wide_offset k1_full/wide__offset k1_full/wide__tail --pair div_inner k1_full/div__both k1_full/div__tail --pair div_tail k1_full/div__both k1_full/div__inner --pair div_inner_full k1_full/div__inner k1_full/div__dense --pair div_tail_full k1_full/div__tail k1_full/div__dense --pair div_full k1_full/div__both k1_full/div__dense --pair div_compensate k1_full/div__tail k1_full/div__compensate --pair div_uniform k1_full/div__uniform k1_full/div__tail --pair div_rest k1_full/div__rest k1_full/div__tail --pair div_offset k1_full/div__offset k1_full/div__tail --interaction wide_joint wide_inner wide_inner_full --interaction div_joint div_inner div_inner_full --interaction inner_route wide_inner div_inner --interaction tail_route wide_tail div_tail --interaction full_route wide_full div_full --interaction offset_route wide_offset div_offset",
+  "config_hash": "cccdbbab5f7e02c7c4422d4b968c9c9b954435c9d7ebc14aeb9ca532a5041d23",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "607e18018180cd671da90718eb2e0a1a5e284a09ba88eaa24121b133293ccd44",
+      "size_bytes": 2048,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "67c791f3f5a24d0a0986d26682d841d947ef2040",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "host": "gpu41",
+    "uuid": null
+  },
+  "kind": "score-only",
+  "label": "S1-K1-full",
+  "metrics": [
+    {
+      "arm": "S1-K1-full",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1",
+      "task": "score",
+      "value": 192
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T015053Z-gpu41-21501deba00c4084b447ab99d7836dd3",
+    "20261228T015053Z-gpu41-e5943cb6561a46b5b63b892a05d6b038",
+    "20261228T015053Z-gpu41-41ce6e4ed48d4ea28577f96e72730239",
+    "20261228T015053Z-gpu41-050aea19b9004706b89c45d0f6be6429"
+  ],
+  "run_id": "20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94",
+  "sample_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/config.json#manifests",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T021150Z-gpu41-4d63058bd6cf433aae0c10c686723d94/src",
+  "split": [
+    "dev1"
+  ],
+  "status": "passed",
+  "working_tree_hash": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6"
+}

@@ -1,0 +1,77 @@
+{
+  "batch": "J2.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 1,
+    "panels": [
+      "dev1",
+      "dev2",
+      "dev1_rev",
+      "dev2_rev"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "j2_map_task",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-756a33a173dc45ec9b0d351775435786/step-00048.pt",
+      "label": "J2-dev-map-task"
+    },
+    {
+      "adapter": "j2_map_point",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-985dc5068d074b51871576723b15cd7a/step-00048.pt",
+      "label": "J2-dev-map-point"
+    },
+    {
+      "adapter": "j2_map_difference",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-6a3d216228f644c09079daae8505e4d0/step-00048.pt",
+      "label": "J2-dev-map-difference"
+    },
+    {
+      "adapter": "j2_map_weak",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034221Z-gpu41-58b40659e6f94b7190541b6b053cbea2/step-00048.pt",
+      "label": "J2-dev-map-weak"
+    },
+    {
+      "adapter": "j2_peak_task",
+      "arch": "m512",
+      "feature": "ctx_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034221Z-gpu41-ae38f43fd17b41e8b261f426afda5d83/step-00048.pt",
+      "label": "J2-dev-peak-task"
+    },
+    {
+      "adapter": "j2_peak_point",
+      "arch": "m512",
+      "feature": "ctx_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034221Z-gpu41-ec881d63dfdb41cdaac8ba448e336898/step-00048.pt",
+      "label": "J2-dev-peak-point"
+    },
+    {
+      "adapter": "j2_peak_difference",
+      "arch": "m512",
+      "feature": "ctx_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034221Z-gpu41-3dec8df7c4f9465bb42100ea8fe659af/step-00048.pt",
+      "label": "J2-dev-peak-difference"
+    },
+    {
+      "adapter": "j2_peak_weak",
+      "arch": "m512",
+      "feature": "ctx_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034221Z-gpu41-46fc6c4bd8b848179341299ca06507ac/step-00048.pt",
+      "label": "J2-dev-peak-weak"
+    }
+  ]
+}

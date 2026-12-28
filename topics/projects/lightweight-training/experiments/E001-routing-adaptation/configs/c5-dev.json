@@ -1,0 +1,111 @@
+{
+  "batch": "C5.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 70,
+    "micro_eval": 3,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "action_near",
+      "action_second",
+      "policy_image"
+    ]
+  },
+  "jobs": [
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_mlp_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004327Z-gpu41-8736eb7085f742ddbb624ebdc289800e/step-00048.pt",
+      "label": "C5-dev-mlp-wide",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_mlp_action_near",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004327Z-gpu41-9ed6cab219854357baaabc2c0bc2d8fe/step-00048.pt",
+      "label": "C5-dev-mlp-action_near",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_mlp_action_second",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004327Z-gpu41-fb7ea53e4172482080dfa7511926277e/step-00048.pt",
+      "label": "C5-dev-mlp-action_second",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_mlp_policy_image",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004327Z-gpu41-d49f175d4bf74ed897700988fbd41861/step-00048.pt",
+      "label": "C5-dev-mlp-policy_image",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_map_wide",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-12d04dc510244040b942f137b6bad00e/step-00048.pt",
+      "label": "C5-dev-map-wide",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_map_action_near",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-621bb8eae9fd4c158b31a20496b0b7ba/step-00048.pt",
+      "label": "C5-dev-map-action_near",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_map_action_second",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-84eeeb5a296840a3913f1bfc5d5c32a2/step-00048.pt",
+      "label": "C5-dev-map-action_second",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    },
+    {
+      "action_sha256": "e8306574b71f2e03e58a96829a0b8c84b74630d815a039ef8aca8de6d304e753",
+      "adapter": "c5_map_policy_image",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-837cabc32693446db0b003f69efa2a72/step-00048.pt",
+      "label": "C5-dev-map-policy_image",
+      "parents": [
+        "20261227T235458Z-gpu41-9f0f51b9e538457290d6d2257e8deca9"
+      ]
+    }
+  ]
+}

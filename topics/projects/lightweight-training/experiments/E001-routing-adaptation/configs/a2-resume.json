@@ -1,0 +1,39 @@
+{
+  "batch": "A2.resume",
+  "common": {
+    "action": "train",
+    "arch": "m512",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "require_cache": true,
+    "save_steps": [
+      96,
+      192,
+      288,
+      384
+    ]
+  },
+  "jobs": [
+    {
+      "epochs": 1,
+      "k": 256,
+      "label": "A2-full",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "resume": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-1ab93eff0fdc464db42e5df4a7e4f8d8/step-00326.pt",
+      "routes": [
+        "full"
+      ]
+    }
+  ]
+}

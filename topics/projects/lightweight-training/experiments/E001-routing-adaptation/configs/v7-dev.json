@@ -1,0 +1,157 @@
+{
+  "batch": "V7.dev",
+  "common": {
+    "action": "eval",
+    "arch": "m512",
+    "decay_exchange": true,
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "quad"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "v7_v_peak_kd_le",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b/step-00192.pt",
+      "content_sha256": "1776662cb78a9335e9569abd7ee6eaee49accf3b0a2c35ec6d465daf346d7c9b",
+      "decay_cell": "LE",
+      "decay_pair": "KD",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073554Z-gpu41-6723ca1012e04373bde0bec8031d266c/step-00192.pt",
+      "init_sha256": "9da12651bf44e946c190135fae0a4eef231c839442e8cb5f921c0bf4bb226219",
+      "label": "V7-v_peak-KD-LE",
+      "parents": [
+        "20261228T073554Z-gpu41-6723ca1012e04373bde0bec8031d266c",
+        "20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_peak_kd_el",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073554Z-gpu41-6723ca1012e04373bde0bec8031d266c/step-00192.pt",
+      "content_sha256": "9da12651bf44e946c190135fae0a4eef231c839442e8cb5f921c0bf4bb226219",
+      "decay_cell": "EL",
+      "decay_pair": "KD",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b/step-00192.pt",
+      "init_sha256": "1776662cb78a9335e9569abd7ee6eaee49accf3b0a2c35ec6d465daf346d7c9b",
+      "label": "V7-v_peak-KD-EL",
+      "parents": [
+        "20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b",
+        "20261228T073554Z-gpu41-6723ca1012e04373bde0bec8031d266c"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_peak_dk_le",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b/step-00192.pt",
+      "content_sha256": "1776662cb78a9335e9569abd7ee6eaee49accf3b0a2c35ec6d465daf346d7c9b",
+      "decay_cell": "LE",
+      "decay_pair": "DK",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-ac32510741ab416d931fa5a53cb744ed/step-00192.pt",
+      "init_sha256": "0051816e795d09f18053999e7667c6a15852cb6d8456cd24d7b51377b4075682",
+      "label": "V7-v_peak-DK-LE",
+      "parents": [
+        "20261228T073553Z-gpu41-ac32510741ab416d931fa5a53cb744ed",
+        "20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_peak_dk_el",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-ac32510741ab416d931fa5a53cb744ed/step-00192.pt",
+      "content_sha256": "0051816e795d09f18053999e7667c6a15852cb6d8456cd24d7b51377b4075682",
+      "decay_cell": "EL",
+      "decay_pair": "DK",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b/step-00192.pt",
+      "init_sha256": "1776662cb78a9335e9569abd7ee6eaee49accf3b0a2c35ec6d465daf346d7c9b",
+      "label": "V7-v_peak-DK-EL",
+      "parents": [
+        "20261228T073553Z-gpu41-74c49b0cf2784b1d982c0907ef21301b",
+        "20261228T073553Z-gpu41-ac32510741ab416d931fa5a53cb744ed"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_delta_kd_le",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52/step-00192.pt",
+      "content_sha256": "3123d6aa6ac1fe8287dc08994823932e44f33d9fc00273f7a697f1d0e6a25072",
+      "decay_cell": "LE",
+      "decay_pair": "KD",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073554Z-gpu41-bd74033f07ce42c8bae45b985cca3f65/step-00192.pt",
+      "init_sha256": "eec2d3e777c5dfe4fa26c0eb02e267ed7ebc6df6b30c158feaf41ca67f1f1fdc",
+      "label": "V7-v_delta-KD-LE",
+      "parents": [
+        "20261228T073554Z-gpu41-bd74033f07ce42c8bae45b985cca3f65",
+        "20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_delta_kd_el",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073554Z-gpu41-bd74033f07ce42c8bae45b985cca3f65/step-00192.pt",
+      "content_sha256": "eec2d3e777c5dfe4fa26c0eb02e267ed7ebc6df6b30c158feaf41ca67f1f1fdc",
+      "decay_cell": "EL",
+      "decay_pair": "KD",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52/step-00192.pt",
+      "init_sha256": "3123d6aa6ac1fe8287dc08994823932e44f33d9fc00273f7a697f1d0e6a25072",
+      "label": "V7-v_delta-KD-EL",
+      "parents": [
+        "20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52",
+        "20261228T073554Z-gpu41-bd74033f07ce42c8bae45b985cca3f65"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_delta_dk_le",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52/step-00192.pt",
+      "content_sha256": "3123d6aa6ac1fe8287dc08994823932e44f33d9fc00273f7a697f1d0e6a25072",
+      "decay_cell": "LE",
+      "decay_pair": "DK",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-78d9ac7db6d7433bb69faaf419eb99a2/step-00192.pt",
+      "init_sha256": "5cad3e06950cd902373f01e5e3704c2ca2e93a22c8815ccf778ff4b608c3d163",
+      "label": "V7-v_delta-DK-LE",
+      "parents": [
+        "20261228T073553Z-gpu41-78d9ac7db6d7433bb69faaf419eb99a2",
+        "20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    },
+    {
+      "adapter": "v7_v_delta_dk_el",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-78d9ac7db6d7433bb69faaf419eb99a2/step-00192.pt",
+      "content_sha256": "5cad3e06950cd902373f01e5e3704c2ca2e93a22c8815ccf778ff4b608c3d163",
+      "decay_cell": "EL",
+      "decay_pair": "DK",
+      "decay_plan": "b9e9555b572c3099e239cc60039d9f63db51e0589fa594fd7c3fe5a213514cda",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52/step-00192.pt",
+      "init_sha256": "3123d6aa6ac1fe8287dc08994823932e44f33d9fc00273f7a697f1d0e6a25072",
+      "label": "V7-v_delta-DK-EL",
+      "parents": [
+        "20261228T073553Z-gpu41-3cd21b06e02a40b687cbae13c9a3da52",
+        "20261228T073553Z-gpu41-78d9ac7db6d7433bb69faaf419eb99a2"
+      ],
+      "v6_training": "ce6e20a1cfc411f13ac371c19572275b1eda04cc888f98ce0d6adb2197550204"
+    }
+  ]
+}

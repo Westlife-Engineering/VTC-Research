@@ -1,0 +1,64 @@
+{
+  "batch": "A3.dev64",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "div",
+      "global",
+      "pool"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "a3d64_16_mixed",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-df2c17b32ab3416196b4e12caa5f2c86/step-00384.pt",
+      "label": "A3-dev64-16-mixed"
+    },
+    {
+      "adapter": "a3d64_16_pool",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-dbdd1f58b10c494c89d9413865ee90da/step-00384.pt",
+      "label": "A3-dev64-16-pool"
+    },
+    {
+      "adapter": "a3d64_16_widemix",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd/step-00384.pt",
+      "label": "A3-dev64-16-wideMix"
+    },
+    {
+      "adapter": "a3d64_16_global",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-ee6aad68fc99498ba1f8f05cd9fe8b56/step-00384.pt",
+      "label": "A3-dev64-16-global"
+    },
+    {
+      "adapter": "a3d64_16_div",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-a3315c26edeb4c65bf6f54fad81ef357/step-00384.pt",
+      "label": "A3-dev64-16-div"
+    },
+    {
+      "adapter": "a3d64_64_pool",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-12bd38f701fd4527aa240c403bc65505/step-00384.pt",
+      "label": "A3-dev64-64-pool"
+    },
+    {
+      "adapter": "a3d64_64_widemix",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a/step-00384.pt",
+      "label": "A3-dev64-64-wideMix"
+    }
+  ]
+}

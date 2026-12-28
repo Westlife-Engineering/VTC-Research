@@ -1,0 +1,78 @@
+{
+  "batch": "VS4.16",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "panels": [
+      "tune"
+    ],
+    "require_cache": true,
+    "save_steps": [
+      24,
+      48
+    ]
+  },
+  "jobs": [
+    {
+      "arch": "m128",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-m128-wide",
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "arch": "m128",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-m128-div",
+      "routes": [
+        "div"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-m1536-wide",
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-m1536-div",
+      "routes": [
+        "div"
+      ]
+    },
+    {
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-t320-wide",
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd/step-00096.pt",
+      "k": 16,
+      "label": "VS4-16-t320-div",
+      "routes": [
+        "div"
+      ]
+    }
+  ]
+}

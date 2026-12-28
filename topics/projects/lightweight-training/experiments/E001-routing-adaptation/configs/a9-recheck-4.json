@@ -1,0 +1,76 @@
+{
+  "batch": "A9.recheck.4",
+  "common": {
+    "deterministic": true
+  },
+  "jobs": [
+    {
+      "action": "eval",
+      "adapter": "a9_repeat_t320_384_17",
+      "arch": "t320",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_choice": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/a9-select-20261228T115750Z-gpu41-71b29935-af61-438f-b0da-1ac8d7e5fbbd/seed_choices.json",
+      "fit_choice_sha256": "cd99044c631de40e21c74aea64313915e86cac8c3c69e58605161df8cdd83e23",
+      "fit_owner": "A9-repeat-t320-17",
+      "fit_stage": "recheck",
+      "fit_step": 384,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T093713Z-gpu41-ace610dc989546099cf3f1713e2e9dcd/step-00384.pt",
+      "k": 64,
+      "label": "A9-recheck-repeat-t320-384-17",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T093713Z-gpu41-ace610dc989546099cf3f1713e2e9dcd"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 17,
+      "seed_mode": "repeat",
+      "seed_probe": "seed-replay-v1"
+    },
+    {
+      "action": "eval",
+      "adapter": "a9_repeat_t320_384_2026",
+      "arch": "t320",
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_choice": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/a9-select-20261228T115750Z-gpu41-71b29935-af61-438f-b0da-1ac8d7e5fbbd/seed_choices.json",
+      "fit_choice_sha256": "cd99044c631de40e21c74aea64313915e86cac8c3c69e58605161df8cdd83e23",
+      "fit_owner": "A9-repeat-t320-2026",
+      "fit_stage": "recheck",
+      "fit_step": 384,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T093713Z-gpu41-e943bb84dcda47e5a208f9f7c0e931d2/step-00384.pt",
+      "k": 64,
+      "label": "A9-recheck-repeat-t320-384-2026",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T093713Z-gpu41-e943bb84dcda47e5a208f9f7c0e931d2"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 2026,
+      "seed_mode": "repeat",
+      "seed_probe": "seed-replay-v1"
+    }
+  ]
+}

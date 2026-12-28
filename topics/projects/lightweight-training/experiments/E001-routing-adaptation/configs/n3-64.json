@@ -1,0 +1,177 @@
+{
+  "batch": "N3.64",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "feature": "w1_shape_q_local",
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "lr": 0.001,
+    "objects_per_step": 8,
+    "panels": [
+      "tune"
+    ],
+    "readout": {
+      "head_sha256": "7d48de5e037b5c58461236d22ff1edb00e92bde9eb0172afbfd8abd35c233c0a",
+      "labels": "route",
+      "layout": "local",
+      "quad_ids": [
+        "upper-left",
+        "upper-right",
+        "lower-left",
+        "lower-right"
+      ],
+      "rule": "shape_q"
+    },
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ],
+    "save_steps": [
+      24,
+      48
+    ]
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-constant_off",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "off",
+        "head_sha256": null,
+        "image": "constant",
+        "mode": "constant_off",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-constant_center",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "constant",
+        "mode": "constant_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-peak_off",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "off",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_off",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-peak_center",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-peak_local",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "local",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_local",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-shape_center",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "shape",
+        "mode": "shape_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-level_center",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "level",
+        "mode": "level_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00192.pt",
+      "label": "N3-64-map_center",
+      "parents": [
+        "20261228T023020Z-gpu41-962360d273b545328847e62157a56b17",
+        "20261228T024414Z-gpu41-dbf5a3a4a53c48d685c4694af4fb2b01",
+        "20261228T024419Z-gpu41-2965911cf2d5409d86ecc9852df91f7b"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "map",
+        "mode": "map_center",
+        "version": "image-direction-v1"
+      }
+    }
+  ]
+}

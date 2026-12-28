@@ -1,0 +1,64 @@
+{
+  "acceptance": {
+    "complete": true,
+    "greedy_conflicts": 0,
+    "rc": 0,
+    "reason": "scoring",
+    "timing": "process wall"
+  },
+  "action": "score",
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d",
+  "command": "cd /home/zengzx/VTC-Research-lt-e001/topics/projects/lightweight-training/experiments/E001-routing-adaptation && source ./env.sh && cd /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/src && PYTHONPATH=/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/src /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -m lt.score_compare --manifest /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/manifests/dev1.jsonl --pred /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-ce3cfdea50994b71bcff8587b7d789c0/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-f4943266e2ff4e4dbfff80f9fef06666/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T004328Z-gpu41-151d8197160042a58ad962a8e260d519/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005111Z-gpu41-4838d697e7f64b1aba3457d1585d4fec/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005112Z-gpu41-152e3ca57d2f4263bebfa9160f9b20c0/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005112Z-gpu41-859ee79140be4f4daaa7610a8e1b940e/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005112Z-gpu41-ae1df6cd7db94dcb9e2b0327bace4b3e/panel-dev1.jsonl --out /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/score --shot 1 --bootstrap 2000 --seed 20261228 --pair boost_wide m512/wide c5_mlp_wide/wide --pair boost_action_near m512/action_near c5_mlp_action_near/action_near --pair boost_action_second m512/action_second c5_mlp_action_second/action_second --pair boost_policy_image m512/policy_image c5_mlp_policy_image/policy_image --pair near_b m512/wide m512/action_near --pair near_c c5_mlp_wide/wide c5_mlp_action_near/action_near --pair near_fix_left c5_mlp_wide/wide c5_mlp_wide/action_near --pair near_fix_right c5_mlp_action_near/wide c5_mlp_action_near/action_near --pair near_learn_left c5_mlp_wide/wide c5_mlp_action_near/wide --pair near_learn_right c5_mlp_wide/action_near c5_mlp_action_near/action_near --pair second_b m512/wide m512/action_second --pair second_c c5_mlp_wide/wide c5_mlp_action_second/action_second --pair second_fix_left c5_mlp_wide/wide c5_mlp_wide/action_second --pair second_fix_right c5_mlp_action_second/wide c5_mlp_action_second/action_second --pair second_learn_left c5_mlp_wide/wide c5_mlp_action_second/wide --pair second_learn_right c5_mlp_wide/action_second c5_mlp_action_second/action_second --pair policy_b m512/wide m512/policy_image --pair policy_c c5_mlp_wide/wide c5_mlp_policy_image/policy_image --pair policy_fix_left c5_mlp_wide/wide c5_mlp_wide/policy_image --pair policy_fix_right c5_mlp_policy_image/wide c5_mlp_policy_image/policy_image --pair policy_learn_left c5_mlp_wide/wide c5_mlp_policy_image/wide --pair policy_learn_right c5_mlp_wide/policy_image c5_mlp_policy_image/policy_image --pair pick_b m512/action_near m512/policy_image --pair pick_c c5_mlp_action_near/action_near c5_mlp_policy_image/policy_image --pair pick_fix_left c5_mlp_action_near/action_near c5_mlp_action_near/policy_image --pair pick_fix_right c5_mlp_policy_image/action_near c5_mlp_policy_image/policy_image --pair pick_learn_left c5_mlp_action_near/action_near c5_mlp_policy_image/action_near --pair pick_learn_right c5_mlp_action_near/policy_image c5_mlp_policy_image/policy_image --pair select_b m512/action_near m512/action_second --pair select_c c5_mlp_action_near/action_near c5_mlp_action_second/action_second --pair select_fix_left c5_mlp_action_near/action_near c5_mlp_action_near/action_second --pair select_fix_right c5_mlp_action_second/action_near c5_mlp_action_second/action_second --pair select_learn_left c5_mlp_action_near/action_near c5_mlp_action_second/action_near --pair select_learn_right c5_mlp_action_near/action_second c5_mlp_action_second/action_second --pair extra_b m512/action_second m512/policy_image --pair extra_c c5_mlp_action_second/action_second c5_mlp_policy_image/policy_image --pair extra_fix_left c5_mlp_action_second/action_second c5_mlp_action_second/policy_image --pair extra_fix_right c5_mlp_policy_image/action_second c5_mlp_policy_image/policy_image --pair extra_learn_left c5_mlp_action_second/action_second c5_mlp_policy_image/action_second --pair extra_learn_right c5_mlp_action_second/policy_image c5_mlp_policy_image/policy_image --interaction near_paired near_b near_c --interaction near_specialize near_fix_left near_fix_right --interaction second_paired second_b second_c --interaction second_specialize second_fix_left second_fix_right --interaction policy_paired policy_b policy_c --interaction policy_specialize policy_fix_left policy_fix_right --interaction pick_paired pick_b pick_c --interaction pick_specialize pick_fix_left pick_fix_right --interaction select_paired select_b select_c --interaction select_specialize select_fix_left select_fix_right --interaction extra_paired extra_b extra_c --interaction extra_specialize extra_fix_left extra_fix_right --fields vis type loc",
+  "config_hash": "13e7f5df49b4a332aba48949404ff4ab14f99aae89db3d0baa396238ed8577c0",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "0b59fa88f2efe08f83d37890085e0d682d300c93712970c8e175f34f2cef1ede",
+      "size_bytes": 2049,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "67c791f3f5a24d0a0986d26682d841d947ef2040",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "host": "gpu41",
+    "uuid": null
+  },
+  "kind": "score-only",
+  "label": "S1-C5-mlp",
+  "metrics": [
+    {
+      "arm": "S1-C5-mlp",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1",
+      "task": "score",
+      "value": 192
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261227T234132Z-gpu41-ce3cfdea50994b71bcff8587b7d789c0",
+    "20261227T234132Z-gpu41-f4943266e2ff4e4dbfff80f9fef06666",
+    "20261228T004328Z-gpu41-151d8197160042a58ad962a8e260d519",
+    "20261228T005111Z-gpu41-4838d697e7f64b1aba3457d1585d4fec",
+    "20261228T005112Z-gpu41-152e3ca57d2f4263bebfa9160f9b20c0",
+    "20261228T005112Z-gpu41-859ee79140be4f4daaa7610a8e1b940e",
+    "20261228T005112Z-gpu41-ae1df6cd7db94dcb9e2b0327bace4b3e"
+  ],
+  "run_id": "20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d",
+  "sample_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/config.json#manifests",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010441Z-gpu41-86ea6042656a4c4caf6772570132ee7d/src",
+  "split": [
+    "dev1"
+  ],
+  "status": "passed",
+  "working_tree_hash": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6"
+}

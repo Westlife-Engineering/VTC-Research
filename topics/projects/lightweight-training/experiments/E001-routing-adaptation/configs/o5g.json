@@ -1,0 +1,83 @@
+{
+  "batch": "O5g",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "micro_eval": 1,
+    "panels": [
+      "o5_dev1",
+      "o5_dev1_rev",
+      "o5_dev2",
+      "o5_dev2_rev",
+      "o5_dev3a",
+      "o5_dev3a_rev"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "o5g_global_16_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-ee6aad68fc99498ba1f8f05cd9fe8b56/step-00384.pt",
+      "k": 16,
+      "label": "O5g-global-16-16"
+    },
+    {
+      "adapter": "o5g_global_16_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-ee6aad68fc99498ba1f8f05cd9fe8b56/step-00384.pt",
+      "k": 64,
+      "label": "O5g-global-16-64"
+    },
+    {
+      "adapter": "o5g_global_64_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-bae0b025a4a94e2a81f6d8eb09be24de/step-00384.pt",
+      "k": 16,
+      "label": "O5g-global-64-16"
+    },
+    {
+      "adapter": "o5g_div_16_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-a3315c26edeb4c65bf6f54fad81ef357/step-00384.pt",
+      "k": 16,
+      "label": "O5g-div-16-16"
+    },
+    {
+      "adapter": "o5g_mix_16_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd/step-00384.pt",
+      "k": 16,
+      "label": "O5g-mix-16-16"
+    },
+    {
+      "adapter": "o5g_mix_16_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-9cd1ebfd56f84d3fb3ee73c6071834cd/step-00384.pt",
+      "k": 64,
+      "label": "O5g-mix-16-64"
+    },
+    {
+      "adapter": "o5g_mix_64_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a/step-00384.pt",
+      "k": 16,
+      "label": "O5g-mix-64-16"
+    },
+    {
+      "adapter": "o5g_mix_64_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042331Z-gpu41-fc3a75d850cf47a7962603bf4748bf1a/step-00384.pt",
+      "k": 64,
+      "label": "O5g-mix-64-64"
+    }
+  ]
+}

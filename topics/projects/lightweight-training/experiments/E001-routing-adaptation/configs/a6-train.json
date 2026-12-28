@@ -1,0 +1,104 @@
+{
+  "batch": "A6.train",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "require_cache": true,
+    "routes": [
+      "global",
+      "div",
+      "pool"
+    ],
+    "save_steps": [
+      24,
+      48,
+      96,
+      192,
+      288,
+      384
+    ],
+    "seed": 42
+  },
+  "jobs": [
+    {
+      "arch": "t320",
+      "epochs": 1,
+      "label": "A6-original-t320",
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd",
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "epochs": 1,
+      "label": "A6-original-m1536",
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c",
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ]
+    },
+    {
+      "arch": "m128",
+      "epochs": 1,
+      "label": "A6-original-m128",
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae",
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ]
+    },
+    {
+      "arch": "t320",
+      "epochs": 4,
+      "label": "A6-repeat-t320",
+      "panels": [
+        "warm"
+      ],
+      "parents": [
+        "20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd",
+        "20261228T001634Z-gpu41-1bd630f28fc744038e3d19ac9f4f5191"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "epochs": 4,
+      "label": "A6-repeat-m1536",
+      "panels": [
+        "warm"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c",
+        "20261228T001634Z-gpu41-1bd630f28fc744038e3d19ac9f4f5191"
+      ]
+    },
+    {
+      "arch": "m128",
+      "epochs": 4,
+      "label": "A6-repeat-m128",
+      "panels": [
+        "warm"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae",
+        "20261228T001634Z-gpu41-1bd630f28fc744038e3d19ac9f4f5191"
+      ]
+    }
+  ]
+}

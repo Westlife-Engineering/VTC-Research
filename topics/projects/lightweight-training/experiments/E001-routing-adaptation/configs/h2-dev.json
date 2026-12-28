@@ -1,0 +1,71 @@
+{
+  "batch": "H2.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "global"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "h2_mlp_repeat_type",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-d8a4bb2ab9a84d2b990edbfc456d9a01/step-00048.pt",
+      "label": "H2-dev-mlp-repeat_type"
+    },
+    {
+      "adapter": "h2_mlp_repeat_loc",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-541727a8f1af4ecb90dc2178e209cb33/step-00048.pt",
+      "label": "H2-dev-mlp-repeat_loc"
+    },
+    {
+      "adapter": "h2_mlp_binding",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-6fbe4160c9c54e479361073825d242a0/step-00048.pt",
+      "label": "H2-dev-mlp-binding"
+    },
+    {
+      "adapter": "h2_mlp_balanced",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-086fbf80a8a142e1ba115b597b1b9039/step-00048.pt",
+      "label": "H2-dev-mlp-balanced"
+    },
+    {
+      "adapter": "h2_map_repeat_type",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-6f7adc59f082485fbba70622030f8018/step-00048.pt",
+      "label": "H2-dev-map-repeat_type"
+    },
+    {
+      "adapter": "h2_map_repeat_loc",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225706Z-gpu41-58163742164f4ec59e0ab38be317dd55/step-00048.pt",
+      "label": "H2-dev-map-repeat_loc"
+    },
+    {
+      "adapter": "h2_map_binding",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225707Z-gpu41-9410c5fa632d4e7194527cc334757a6c/step-00048.pt",
+      "label": "H2-dev-map-binding"
+    },
+    {
+      "adapter": "h2_map_balanced",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T225707Z-gpu41-b9d4f539c0c04ede8e614d464badaf50/step-00048.pt",
+      "label": "H2-dev-map-balanced"
+    }
+  ]
+}

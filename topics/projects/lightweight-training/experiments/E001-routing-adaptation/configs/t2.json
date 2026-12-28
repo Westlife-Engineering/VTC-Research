@@ -1,0 +1,73 @@
+{
+  "batch": "T2",
+  "common": {
+    "action": "timing",
+    "deterministic": true,
+    "k": 64,
+    "measured": 192,
+    "micro_eval": 1,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "ref_k": [
+      16
+    ],
+    "repeats": 3,
+    "require_cache": false,
+    "side": 448,
+    "slots": [
+      0
+    ],
+    "taps": [
+      16
+    ],
+    "timing_sha": "e72f3a8d9a4441ba371ccbc314af6ab444284554d0d3557ced2a8c3b5eb53a94",
+    "warm": 16
+  },
+  "jobs": [
+    {
+      "label": "T2",
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc",
+        "20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae",
+        "20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c",
+        "20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd"
+      ],
+      "timing_arms": [
+        {
+          "arch": "m512",
+          "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+          "init_sha256": "5e35563b2de117fdc8aa43f92b421bf94690a0bef1c8dfd44f65bb26461fb871",
+          "k": 64,
+          "name": "m512_wide_64",
+          "route": "wide"
+        },
+        {
+          "arch": "m128",
+          "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae/step-00096.pt",
+          "init_sha256": "8a8cfe000e4dcd36b0578d646ca4f69ad4bd778ee250d5d562b00c776b04b8d1",
+          "k": 64,
+          "name": "m128_wide_64",
+          "route": "wide"
+        },
+        {
+          "arch": "m1536",
+          "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c/step-00096.pt",
+          "init_sha256": "df2b2e52992a0a8d792f2ecc9712c94f32ee0447f2cf61a013273b1852f39dae",
+          "k": 64,
+          "name": "m1536_wide_64",
+          "route": "wide"
+        },
+        {
+          "arch": "t320",
+          "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd/step-00096.pt",
+          "init_sha256": "4f5eb1309e9d8d4ed0136eba803987076b0ec87941c55a9876e6325a97534b1e",
+          "k": 64,
+          "name": "t320_wide_64",
+          "route": "wide"
+        }
+      ]
+    }
+  ]
+}

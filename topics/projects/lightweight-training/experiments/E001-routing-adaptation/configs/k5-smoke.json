@@ -1,0 +1,70 @@
+{
+  "batch": "K5.smoke",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis"
+    ],
+    "k": 64,
+    "micro_eval": 1,
+    "require_cache": true,
+    "share_version": "share-order-v1",
+    "stop": 8
+  },
+  "jobs": [
+    {
+      "adapter": "k5_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "key_share": "wide",
+      "label": "K5-smoke-wide",
+      "panels": [
+        "o5_dev1"
+      ],
+      "parents": [
+        "20261228T034217Z-gpu41-18d4714eb2894bc39592d791ea1d9173",
+        "20261228T023022Z-gpu41-239497ef7464439e9fb5c0e7a2a96598"
+      ],
+      "routes": [
+        "wide__DD",
+        "wide__CC",
+        "wide__CD",
+        "wide__DC",
+        "wide__OD",
+        "wide__CL",
+        "wide__C4",
+        "wide__DD_replay",
+        "wide__CC_replay"
+      ],
+      "share_order": "forward"
+    },
+    {
+      "adapter": "k5_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "key_share": "div",
+      "label": "K5-smoke-div",
+      "panels": [
+        "o5_dev1"
+      ],
+      "parents": [
+        "20261228T034217Z-gpu41-59e3ca8cb0ff499bb42c26022fc3f7e9",
+        "20261228T023022Z-gpu41-239497ef7464439e9fb5c0e7a2a96598"
+      ],
+      "routes": [
+        "div__DD",
+        "div__CC",
+        "div__CD",
+        "div__DC",
+        "div__OD",
+        "div__CL",
+        "div__C4",
+        "div__DD_replay",
+        "div__CC_replay"
+      ],
+      "share_order": "forward"
+    }
+  ],
+  "reserve_gib": 2
+}

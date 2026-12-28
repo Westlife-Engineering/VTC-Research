@@ -1,0 +1,135 @@
+{
+  "batch": "A7.train",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "objects_per_step": 8,
+    "require_cache": true,
+    "routes": [
+      "global",
+      "div",
+      "pool"
+    ],
+    "save_steps": [
+      24,
+      48,
+      96,
+      192,
+      288,
+      384
+    ],
+    "seed": 42
+  },
+  "jobs": [
+    {
+      "arch": "t320",
+      "epochs": 1,
+      "label": "A7-fast-t320",
+      "lr": 0.0002,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd",
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "epochs": 1,
+      "label": "A7-fast-m1536",
+      "lr": 0.0002,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c",
+        "20261228T061046Z-gpu41-836262c5a5874686b9f5ae209013b490"
+      ]
+    },
+    {
+      "arch": "m512",
+      "epochs": 1,
+      "label": "A7-fast-m512",
+      "lr": 0.0002,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc",
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ]
+    },
+    {
+      "arch": "m128",
+      "epochs": 1,
+      "label": "A7-fast-m128",
+      "lr": 0.0002,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae",
+        "20261228T061046Z-gpu41-53078539995845a2b83450ed94ee6758"
+      ]
+    },
+    {
+      "arch": "t320",
+      "epochs": 1,
+      "label": "A7-slow-t320",
+      "lr": 5e-05,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212247Z-gpu41-ed86ba23a74e4a869f0a31f6855800fd",
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ]
+    },
+    {
+      "arch": "m1536",
+      "epochs": 1,
+      "label": "A7-slow-m1536",
+      "lr": 5e-05,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-c8626da406f14cab8c224f0240a9434c",
+        "20261228T061046Z-gpu41-836262c5a5874686b9f5ae209013b490"
+      ]
+    },
+    {
+      "arch": "m512",
+      "epochs": 1,
+      "label": "A7-slow-m512",
+      "lr": 5e-05,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc",
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ]
+    },
+    {
+      "arch": "m128",
+      "epochs": 1,
+      "label": "A7-slow-m128",
+      "lr": 5e-05,
+      "panels": [
+        "a2_original_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-085f4e9b658a416da641cffaac8c9eae",
+        "20261228T061046Z-gpu41-53078539995845a2b83450ed94ee6758"
+      ]
+    }
+  ]
+}

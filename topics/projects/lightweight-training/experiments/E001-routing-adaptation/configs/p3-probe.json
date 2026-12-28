@@ -1,0 +1,133 @@
+{
+  "batch": "P3.probe",
+  "common": {
+    "action": "train",
+    "balance": "panel",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "gamma": 1.0,
+    "k": 64,
+    "objects_per_step": 8,
+    "pair_mode": "probe",
+    "panels": [
+      "pair_train"
+    ],
+    "probe_steps": 3,
+    "probe_terms": [
+      "change"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ],
+    "slots": [
+      0
+    ]
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-strict-mlp-vis",
+      "lr": 0.0001,
+      "pair_fields": "strict",
+      "pair_target": "vis",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-strict-mlp-all",
+      "lr": 0.0001,
+      "pair_fields": "strict",
+      "pair_target": "all",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-strict-map-vis",
+      "lr": 0.001,
+      "pair_fields": "strict",
+      "pair_target": "vis",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-strict-map-all",
+      "lr": 0.001,
+      "pair_fields": "strict",
+      "pair_target": "all",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-masked-mlp-vis",
+      "lr": 0.0001,
+      "pair_fields": "masked",
+      "pair_target": "vis",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-masked-mlp-all",
+      "lr": 0.0001,
+      "pair_fields": "masked",
+      "pair_target": "all",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-masked-map-vis",
+      "lr": 0.001,
+      "pair_fields": "masked",
+      "pair_target": "vis",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    },
+    {
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "label": "P3-probe-masked-map-all",
+      "lr": 0.001,
+      "pair_fields": "masked",
+      "pair_target": "all",
+      "parents": [
+        "20261227T220514Z-gpu41-03294ee2f619407b93ff3bdf2130f298",
+        "20261227T220514Z-gpu41-0b8ed9ba68ab4fafa5f58ac83fe85e96"
+      ]
+    }
+  ]
+}

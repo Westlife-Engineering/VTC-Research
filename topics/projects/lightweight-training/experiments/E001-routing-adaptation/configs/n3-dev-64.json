@@ -1,0 +1,136 @@
+{
+  "batch": "N3-dev.64",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "feature": "w1_shape_q_local",
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "readout": {
+      "head_sha256": "7d48de5e037b5c58461236d22ff1edb00e92bde9eb0172afbfd8abd35c233c0a",
+      "labels": "route",
+      "layout": "local",
+      "quad_ids": [
+        "upper-left",
+        "upper-right",
+        "lower-left",
+        "lower-right"
+      ],
+      "rule": "shape_q"
+    },
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "n3_64_constant_off",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034219Z-gpu41-89ac91617d28452c9241ac5fce01603e/step-00048.pt",
+      "label": "N3-dev-64-constant_off",
+      "split_signal": {
+        "direction": "off",
+        "head_sha256": null,
+        "image": "constant",
+        "mode": "constant_off",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_constant_center",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034219Z-gpu41-983363bfca0649b78aaf560590253d78/step-00048.pt",
+      "label": "N3-dev-64-constant_center",
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "constant",
+        "mode": "constant_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_peak_off",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-b2ea437c9c1745dfb6a6ece942b1429e/step-00048.pt",
+      "label": "N3-dev-64-peak_off",
+      "split_signal": {
+        "direction": "off",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_off",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_peak_center",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3-dev-64-peak_center",
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_peak_local",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-b74fc99987934b709e66e43fdf8d342f/step-00048.pt",
+      "label": "N3-dev-64-peak_local",
+      "split_signal": {
+        "direction": "local",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_local",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_shape_center",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-94307a3879fb4cb5b84c5d520f087c9b/step-00048.pt",
+      "label": "N3-dev-64-shape_center",
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "shape",
+        "mode": "shape_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_level_center",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-c31f8f439a5a4e968431d1630a35ba7c/step-00048.pt",
+      "label": "N3-dev-64-level_center",
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "level",
+        "mode": "level_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3_64_map_center",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-f576105135a14ac1ba3da35849b42d98/step-00048.pt",
+      "label": "N3-dev-64-map_center",
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": null,
+        "image": "map",
+        "mode": "map_center",
+        "version": "image-direction-v1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "batch": "K3.smoke",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1"
+    ],
+    "require_cache": true,
+    "share_version": "share-v1",
+    "stop": 8
+  },
+  "jobs": [
+    {
+      "adapter": "k3_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "key_share": "wide",
+      "label": "K3-smoke-wide",
+      "parents": [
+        "20261228T015052Z-gpu41-8620f1d947814ebeae154f29230c3634",
+        "20261228T015052Z-gpu41-6284f5635ead471fa778fff7fcae5bbe"
+      ],
+      "routes": [
+        "wide__DD",
+        "wide__CC",
+        "wide__CD",
+        "wide__DC",
+        "wide__OD",
+        "wide__DD_replay",
+        "wide__CC_replay"
+      ]
+    },
+    {
+      "adapter": "k3_wide",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "key_share": "div",
+      "label": "K3-smoke-div",
+      "parents": [
+        "20261228T015052Z-gpu41-d878074ab33a44fa95720b22f2b6b3c5",
+        "20261228T015052Z-gpu41-54ee8aa5864d43de81d95c4bbb4b5777"
+      ],
+      "routes": [
+        "div__DD",
+        "div__CC",
+        "div__CD",
+        "div__DC",
+        "div__OD",
+        "div__DD_replay",
+        "div__CC_replay"
+      ]
+    }
+  ]
+}

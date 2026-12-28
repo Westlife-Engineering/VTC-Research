@@ -1,0 +1,168 @@
+{
+  "batch": "N3c",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "feature": "w1_shape_q_local",
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "readout": {
+      "head_sha256": "7d48de5e037b5c58461236d22ff1edb00e92bde9eb0172afbfd8abd35c233c0a",
+      "labels": "route",
+      "layout": "local",
+      "quad_ids": [
+        "upper-left",
+        "upper-right",
+        "lower-left",
+        "lower-right"
+      ],
+      "rule": "shape_q"
+    },
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "n3c_peak_center_x",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-x",
+      "n3_control": "x",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_center_y",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-y",
+      "n3_control": "y",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_center_xy",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-xy",
+      "n3_control": "xy",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_center_off",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-off",
+      "n3_control": "off",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_center_neutral",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-neutral",
+      "n3_control": "neutral",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_center_reflect",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-8dbba5baac8b4b72831f572e86578396/step-00048.pt",
+      "label": "N3c-peak_center-reflect",
+      "n3_control": "reflect",
+      "parents": [
+        "20261228T042335Z-gpu41-87ccc107a0f54c6c9db38c0b518061ec"
+      ],
+      "split_signal": {
+        "direction": "center",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_center",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_local_off",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-b74fc99987934b709e66e43fdf8d342f/step-00048.pt",
+      "label": "N3c-peak_local-off",
+      "n3_control": "off",
+      "parents": [
+        "20261228T042335Z-gpu41-eccdaa37e5d743c7a8791cea6c9b0045"
+      ],
+      "split_signal": {
+        "direction": "local",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_local",
+        "version": "image-direction-v1"
+      }
+    },
+    {
+      "adapter": "n3c_peak_local_xy",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T034220Z-gpu41-b74fc99987934b709e66e43fdf8d342f/step-00048.pt",
+      "label": "N3c-peak_local-xy",
+      "n3_control": "xy",
+      "parents": [
+        "20261228T042335Z-gpu41-eccdaa37e5d743c7a8791cea6c9b0045"
+      ],
+      "split_signal": {
+        "direction": "local",
+        "head_sha256": "8d488b9754ce7e50dfcee1313431b09109b36450f66cf3ed0e74bc05d9e3054e",
+        "image": "peak",
+        "mode": "peak_local",
+        "version": "image-direction-v1"
+      }
+    }
+  ]
+}

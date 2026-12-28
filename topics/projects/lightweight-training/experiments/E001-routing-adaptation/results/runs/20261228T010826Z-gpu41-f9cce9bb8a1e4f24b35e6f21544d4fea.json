@@ -1,0 +1,61 @@
+{
+  "acceptance": {
+    "complete": true,
+    "greedy_conflicts": 0,
+    "rc": 0,
+    "reason": "scoring",
+    "timing": "process wall"
+  },
+  "action": "score",
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea",
+  "command": "cd /home/zengzx/VTC-Research-lt-e001/topics/projects/lightweight-training/experiments/E001-routing-adaptation && source ./env.sh && cd /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/src && PYTHONPATH=/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/src /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -m lt.score_compare --manifest /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/manifests/dev1.jsonl --pred /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005113Z-gpu41-0eb51f5df7c8497aa3f2aff7e88a4d24/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005113Z-gpu41-4074d95c42644d1491ec1719223cfcc4/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005113Z-gpu41-371f7225d2034fbd8aa7f1b1fc470fd0/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T005113Z-gpu41-116e941238014837bdd195b677286c0d/panel-dev1.jsonl --out /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/score --shot 1 --bootstrap 2000 --seed 20261228 --pair cover e1_map/wide e1_map/wide_partition --pair near_value e1_map/action_near e1_map/rest_near_value --pair near_alignedvalue e1_map/rest_near_anchor e1_map/rest_near_peak --pair near_anchor e1_map/action_near e1_map/rest_near_anchor --pair near_both e1_map/action_near e1_map/rest_near_peak --pair near_alignedanchor e1_map/rest_near_value e1_map/rest_near_peak --pair near_sparse e1_map/rest_near_peak e1_map/rest_near_sparse --pair near_sparse_base e1_map/action_near e1_map/rest_near_sparse --pair near_force e1_map/wide e1_map/rest_near_sparse --pair near_percell e1_map/wide_partition e1_map/rest_near_peak --pair wide_action_near e1_map/wide e1_map/action_near --pair wide_rest_near_anchor e1_map/wide e1_map/rest_near_anchor --pair wide_rest_near_value e1_map/wide e1_map/rest_near_value --pair wide_rest_near_peak e1_map/wide e1_map/rest_near_peak --pair second_value e1_map/action_second e1_map/rest_second_value --pair second_alignedvalue e1_map/rest_second_anchor e1_map/rest_second_peak --pair second_anchor e1_map/action_second e1_map/rest_second_anchor --pair second_both e1_map/action_second e1_map/rest_second_peak --pair second_alignedanchor e1_map/rest_second_value e1_map/rest_second_peak --pair second_sparse e1_map/rest_second_peak e1_map/rest_second_sparse --pair second_sparse_base e1_map/action_second e1_map/rest_second_sparse --pair second_force e1_map/wide e1_map/rest_second_sparse --pair second_percell e1_map/wide_partition e1_map/rest_second_peak --pair wide_action_second e1_map/wide e1_map/action_second --pair wide_rest_second_anchor e1_map/wide e1_map/rest_second_anchor --pair wide_rest_second_value e1_map/wide e1_map/rest_second_value --pair wide_rest_second_peak e1_map/wide e1_map/rest_second_peak --pair act_mean e1_map/action_near e1_map/action_second --pair act_anchor e1_map/rest_near_anchor e1_map/rest_second_anchor --pair act_value e1_map/rest_near_value e1_map/rest_second_value --pair act_peak e1_map/rest_near_peak e1_map/rest_second_peak --pair act_sparse e1_map/rest_near_sparse e1_map/rest_second_sparse --interaction near_cross near_value near_alignedvalue --interaction second_cross second_value second_alignedvalue --interaction changed_anchor act_mean act_anchor --interaction changed_value act_mean act_value --interaction changed_peak act_mean act_peak --interaction changed_sparse act_mean act_sparse --fields vis type loc",
+  "config_hash": "4919f31bc1ce689cf355b6855b4c9a142a00128419b8b951f24a96f056cbb2df",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "badf75172862693914dce623a51a5c75dd4ed567b678da8877edcc939dd83842",
+      "size_bytes": 2049,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "67c791f3f5a24d0a0986d26682d841d947ef2040",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "host": "gpu41",
+    "uuid": null
+  },
+  "kind": "score-only",
+  "label": "S1-B5c-e1_map",
+  "metrics": [
+    {
+      "arm": "S1-B5c-e1_map",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1",
+      "task": "score",
+      "value": 192
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T005113Z-gpu41-0eb51f5df7c8497aa3f2aff7e88a4d24",
+    "20261228T005113Z-gpu41-4074d95c42644d1491ec1719223cfcc4",
+    "20261228T005113Z-gpu41-371f7225d2034fbd8aa7f1b1fc470fd0",
+    "20261228T005113Z-gpu41-116e941238014837bdd195b677286c0d"
+  ],
+  "run_id": "20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea",
+  "sample_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/config.json#manifests",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010826Z-gpu41-f9cce9bb8a1e4f24b35e6f21544d4fea/src",
+  "split": [
+    "dev1"
+  ],
+  "status": "passed",
+  "working_tree_hash": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6"
+}

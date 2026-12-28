@@ -1,0 +1,143 @@
+{
+  "batch": "O5a",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "micro_eval": 1,
+    "panels": [
+      "o5_dev1",
+      "o5_dev1_rev",
+      "o5_dev2",
+      "o5_dev2_rev",
+      "o5_dev3a",
+      "o5_dev3a_rev"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "o5q64_m512",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "O5-m512-zero",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-386ea99e912c4ef4890e9606c528db7a"
+      ],
+      "routes": [
+        "wide__zero"
+      ]
+    },
+    {
+      "adapter": "o5q64_m512",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "O5-m512-focus1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-386ea99e912c4ef4890e9606c528db7a"
+      ],
+      "routes": [
+        "wide__focus1"
+      ]
+    },
+    {
+      "adapter": "o5q64_m512",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "O5-m512-roll1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-386ea99e912c4ef4890e9606c528db7a"
+      ],
+      "routes": [
+        "wide__roll1"
+      ]
+    },
+    {
+      "adapter": "o5q64_m512",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc/step-00096.pt",
+      "k": 64,
+      "label": "O5-m512-reverse1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-386ea99e912c4ef4890e9606c528db7a"
+      ],
+      "routes": [
+        "wide__reverse1"
+      ]
+    },
+    {
+      "adapter": "o5q64_e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "O5-e1_map-zero",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-303e1942b6ee409c8a497524973f96ae"
+      ],
+      "routes": [
+        "wide__zero"
+      ]
+    },
+    {
+      "adapter": "o5q64_e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "O5-e1_map-focus1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-303e1942b6ee409c8a497524973f96ae"
+      ],
+      "routes": [
+        "wide__focus1"
+      ]
+    },
+    {
+      "adapter": "o5q64_e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "O5-e1_map-roll1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-303e1942b6ee409c8a497524973f96ae"
+      ],
+      "routes": [
+        "wide__roll1"
+      ]
+    },
+    {
+      "adapter": "o5q64_e1_map",
+      "arch": "m512",
+      "feature": "map",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T213605Z-gpu41-a01366f3ff1542128a29f51e9e209f77/step-00048.pt",
+      "k": 64,
+      "label": "O5-e1_map-reverse1",
+      "mass_base": "wide",
+      "parents": [
+        "20261227T231101Z-gpu41-303e1942b6ee409c8a497524973f96ae"
+      ],
+      "routes": [
+        "wide__reverse1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "acceptance": {
+    "complete": true,
+    "greedy_conflicts": 0,
+    "rc": 0,
+    "reason": "scoring",
+    "timing": "process wall"
+  },
+  "action": "score",
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d",
+  "command": "cd /home/zengzx/VTC-Research-lt-e001/topics/projects/lightweight-training/experiments/E001-routing-adaptation && source ./env.sh && cd /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/src && PYTHONPATH=/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/src /home/zengzx/vtc-envs/block-local-official/s2prune/bin/python -B -m lt.score_compare --manifest /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/manifests/dev1.jsonl --pred /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010820Z-gpu41-db4dd5b392ed49218236dfc7440831b0/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-cbb20eb2c6c24d9d8e1bfa13ddd4a365/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-42624161478043c2baf0cb9582f1c117/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-081ca1cafd404479be423e5e93f9d217/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-8f1587e998214b04b95280c00085f57a/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-2819df14e0784576b598e30b921b679b/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-5312db739610451ca1719ed26666f616/panel-dev1.jsonl /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T010821Z-gpu41-708ebe7ff10442a0b5f25a6a8af9f157/panel-dev1.jsonl --out /home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/score --shot 1 --bootstrap 2000 --seed 20261228 --pair scale_wide a2low_original_96/wide a2low_original_384/wide --pair scale_global a2low_original_96/global a2low_original_384/global --pair scale_div a2low_original_96/div a2low_original_384/div --pair scale_pool a2low_original_96/pool a2low_original_384/pool --pair early_wide a2low_original_96/wide a2low_original_192/wide --pair early_global a2low_original_96/global a2low_original_192/global --pair early_div a2low_original_96/div a2low_original_192/div --pair early_pool a2low_original_96/pool a2low_original_192/pool --pair late_wide a2low_original_192/wide a2low_original_384/wide --pair late_global a2low_original_192/global a2low_original_384/global --pair late_div a2low_original_192/div a2low_original_384/div --pair late_pool a2low_original_192/pool a2low_original_384/pool --pair strat_wide a2low_original_384/wide a2low_stratified_384/wide --pair strat_global a2low_original_384/global a2low_stratified_384/global --pair strat_div a2low_original_384/div a2low_stratified_384/div --pair strat_pool a2low_original_384/pool a2low_stratified_384/pool --pair single_wide a2low_stratified_384/wide a2low_wide_384/wide --pair single_global a2low_stratified_384/global a2low_wide_384/global --pair single_div a2low_stratified_384/div a2low_wide_384/div --pair single_pool a2low_stratified_384/pool a2low_wide_384/pool --pair budget_wide a2low_wide_384/wide a2low_wide16_384/wide --pair budget_global a2low_wide_384/global a2low_wide16_384/global --pair budget_div a2low_wide_384/div a2low_wide16_384/div --pair budget_pool a2low_wide_384/pool a2low_wide16_384/pool --pair full_wide a2low_full_384/wide a2low_wide_384/wide --pair full_global a2low_full_384/global a2low_wide_384/global --pair full_div a2low_full_384/div a2low_wide_384/div --pair full_pool a2low_full_384/pool a2low_wide_384/pool --pair vsdiv_wide a2low_div_384/wide a2low_wide_384/wide --pair vsdiv_global a2low_div_384/global a2low_wide_384/global --pair vsdiv_div a2low_div_384/div a2low_wide_384/div --pair vsdiv_pool a2low_div_384/pool a2low_wide_384/pool --pair m0_global a2low_original_96/global a2low_original_96/wide --pair m0_div a2low_original_96/div a2low_original_96/wide --pair m0_pool a2low_original_96/pool a2low_original_96/wide --pair m1_global a2low_original_192/global a2low_original_192/wide --pair m1_div a2low_original_192/div a2low_original_192/wide --pair m1_pool a2low_original_192/pool a2low_original_192/wide --pair m2_global a2low_original_384/global a2low_original_384/wide --pair m2_div a2low_original_384/div a2low_original_384/wide --pair m2_pool a2low_original_384/pool a2low_original_384/wide --pair m3_global a2low_stratified_384/global a2low_stratified_384/wide --pair m3_div a2low_stratified_384/div a2low_stratified_384/wide --pair m3_pool a2low_stratified_384/pool a2low_stratified_384/wide --pair m4_global a2low_wide_384/global a2low_wide_384/wide --pair m4_div a2low_wide_384/div a2low_wide_384/wide --pair m4_pool a2low_wide_384/pool a2low_wide_384/wide --pair m5_global a2low_wide16_384/global a2low_wide16_384/wide --pair m5_div a2low_wide16_384/div a2low_wide16_384/wide --pair m5_pool a2low_wide16_384/pool a2low_wide16_384/wide --pair m6_global a2low_div_384/global a2low_div_384/wide --pair m6_div a2low_div_384/div a2low_div_384/wide --pair m6_pool a2low_div_384/pool a2low_div_384/wide --pair m7_global a2low_full_384/global a2low_full_384/wide --pair m7_div a2low_full_384/div a2low_full_384/wide --pair m7_pool a2low_full_384/pool a2low_full_384/wide --interaction scale_global_wide scale_global scale_wide --interaction scale_div_wide scale_div scale_wide --interaction scale_pool_wide scale_pool scale_wide --interaction early_global_wide early_global early_wide --interaction early_div_wide early_div early_wide --interaction early_pool_wide early_pool early_wide --interaction late_global_wide late_global late_wide --interaction late_div_wide late_div late_wide --interaction late_pool_wide late_pool late_wide --interaction strat_global_wide strat_global strat_wide --interaction strat_div_wide strat_div strat_wide --interaction strat_pool_wide strat_pool strat_wide --interaction single_global_wide single_global single_wide --interaction single_div_wide single_div single_wide --interaction single_pool_wide single_pool single_wide --interaction budget_global_wide budget_global budget_wide --interaction budget_div_wide budget_div budget_wide --interaction budget_pool_wide budget_pool budget_wide --interaction full_global_wide full_global full_wide --interaction full_div_wide full_div full_wide --interaction full_pool_wide full_pool full_wide --interaction vsdiv_global_wide vsdiv_global vsdiv_wide --interaction vsdiv_div_wide vsdiv_div vsdiv_wide --interaction vsdiv_pool_wide vsdiv_pool vsdiv_wide",
+  "config_hash": "a3bbcf45b160dfd8b990317de17e83cfcb3cf005e6d35c635a8fa28f199a4f18",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+  "evaluator_revision": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f2714ce0a71005ea9a965d38c6b180568222aad738538925a8f991084b18d876",
+      "size_bytes": 2051,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/evidence.json"
+    }
+  ],
+  "experiment_id": "E001",
+  "git_commit": "67c791f3f5a24d0a0986d26682d841d947ef2040",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpu": null,
+    "host": "gpu41",
+    "uuid": null
+  },
+  "kind": "score-only",
+  "label": "S1-A2low",
+  "metrics": [
+    {
+      "arm": "S1-A2low",
+      "name": "processed",
+      "source": "result.json",
+      "split": "dev1",
+      "task": "score",
+      "value": 192
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261228T010820Z-gpu41-db4dd5b392ed49218236dfc7440831b0",
+    "20261228T010821Z-gpu41-cbb20eb2c6c24d9d8e1bfa13ddd4a365",
+    "20261228T010821Z-gpu41-42624161478043c2baf0cb9582f1c117",
+    "20261228T010821Z-gpu41-081ca1cafd404479be423e5e93f9d217",
+    "20261228T010821Z-gpu41-8f1587e998214b04b95280c00085f57a",
+    "20261228T010821Z-gpu41-2819df14e0784576b598e30b921b679b",
+    "20261228T010821Z-gpu41-5312db739610451ca1719ed26666f616",
+    "20261228T010821Z-gpu41-708ebe7ff10442a0b5f25a6a8af9f157"
+  ],
+  "run_id": "20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d",
+  "sample_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/config.json#manifests",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T012034Z-gpu41-733a5cd9507d4f8f8058c2fbff9aac6d/src",
+  "split": [
+    "dev1"
+  ],
+  "status": "passed",
+  "working_tree_hash": "60b9fa503b8da48958162c1364ac403a741efb0d40601fef72907b4a2d8355d6"
+}

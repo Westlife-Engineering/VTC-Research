@@ -1,0 +1,85 @@
+{
+  "batch": "V7f.dev",
+  "common": {
+    "action": "eval",
+    "arch": "m512",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "quad"
+    ],
+    "shift_plan": "894243dab5f5e6ef8938cb4b139ce06b94dcb33c947218d59885e1ff9b0b27d9",
+    "shift_source": "7ba93c17b74cb9190765e8a3a9495e5016bdea8ae38b953833b83e7d1d899dde",
+    "temporal_shift": "V7f",
+    "v5_sha256": "3d8df5e97e2c46278e89b952fa7021efbaee3d6ba74507bac2d28bf9474724fd"
+  },
+  "jobs": [
+    {
+      "adapter": "v7f_v_peak_plus",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5/step-00192.pt",
+      "content_sha256": "e3e7d233d6a9a57a48dc51ef859453c8f612a7acacc5eda5ad78d63891caeb43",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5/step-00192.pt",
+      "init_sha256": "e3e7d233d6a9a57a48dc51ef859453c8f612a7acacc5eda5ad78d63891caeb43",
+      "label": "V7f-v_peak-plus",
+      "parents": [
+        "20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5",
+        "20261228T053343Z-gpu41-2eb4dea8d4cf4b0d8155ee1ec5462e93",
+        "20261228T070854Z-gpu41-ac28ea3bba524857bc82086a384a7455"
+      ],
+      "shift_mode": "plus"
+    },
+    {
+      "adapter": "v7f_v_peak_minus",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5/step-00192.pt",
+      "content_sha256": "e3e7d233d6a9a57a48dc51ef859453c8f612a7acacc5eda5ad78d63891caeb43",
+      "feature": "v_peak",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5/step-00144.pt",
+      "init_sha256": "2052f099cb775e70aece5af61c1745bd2abdee68efc0f4d44dc7b8b3b3b477d4",
+      "label": "V7f-v_peak-minus",
+      "parents": [
+        "20261228T042332Z-gpu41-1e5ddc72844c48b4946a8f99efc511d5",
+        "20261228T053343Z-gpu41-2eb4dea8d4cf4b0d8155ee1ec5462e93",
+        "20261228T070854Z-gpu41-ac28ea3bba524857bc82086a384a7455"
+      ],
+      "shift_mode": "minus"
+    },
+    {
+      "adapter": "v7f_v_delta_plus",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6/step-00192.pt",
+      "content_sha256": "0f805ad854b3f536aefb8a9f03cb0f885e14c2d1b1a85c3ec1e4f9cfde9426a7",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6/step-00192.pt",
+      "init_sha256": "0f805ad854b3f536aefb8a9f03cb0f885e14c2d1b1a85c3ec1e4f9cfde9426a7",
+      "label": "V7f-v_delta-plus",
+      "parents": [
+        "20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6",
+        "20261228T053343Z-gpu41-1571fa148e574563b1dc50dd56afeacf",
+        "20261228T070854Z-gpu41-8ea5534bcd444c42b5457d5d79c8b163"
+      ],
+      "shift_mode": "plus"
+    },
+    {
+      "adapter": "v7f_v_delta_minus",
+      "content_init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6/step-00192.pt",
+      "content_sha256": "0f805ad854b3f536aefb8a9f03cb0f885e14c2d1b1a85c3ec1e4f9cfde9426a7",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6/step-00144.pt",
+      "init_sha256": "9bb09e940d857bf0a3beddf2660589b98e016cd59dc9b5d52e8ccdbf7a96134a",
+      "label": "V7f-v_delta-minus",
+      "parents": [
+        "20261228T042332Z-gpu41-27969829a7984a418bbb88113ed257a6",
+        "20261228T053343Z-gpu41-1571fa148e574563b1dc50dd56afeacf",
+        "20261228T070854Z-gpu41-8ea5534bcd444c42b5457d5d79c8b163"
+      ],
+      "shift_mode": "minus"
+    }
+  ],
+  "reserve_gib": 8
+}

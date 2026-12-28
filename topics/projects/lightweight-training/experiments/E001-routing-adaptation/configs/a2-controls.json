@@ -1,0 +1,142 @@
+{
+  "batch": "A2.controls",
+  "common": {
+    "action": "train",
+    "arch": "m512",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "require_cache": true,
+    "save_steps": [
+      96,
+      192,
+      288,
+      384
+    ]
+  },
+  "jobs": [
+    {
+      "epochs": 4,
+      "k": 64,
+      "label": "A2-repeat",
+      "panels": [
+        "warm"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "epochs": 4,
+      "k": 64,
+      "label": "A2-stratrepeat",
+      "panels": [
+        "a2_stratified_768"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 64,
+      "label": "A2-stratified",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 64,
+      "label": "A2-wide",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "wide"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 64,
+      "label": "A2-global",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "global"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 64,
+      "label": "A2-div",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "div"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 256,
+      "label": "A2-full",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "full"
+      ]
+    },
+    {
+      "epochs": 1,
+      "k": 16,
+      "label": "A2-wide16",
+      "panels": [
+        "a2_stratified_3072"
+      ],
+      "parents": [
+        "20261227T212246Z-gpu41-d5fbef1f31d0492d8b1e05675fb380bc"
+      ],
+      "routes": [
+        "wide"
+      ]
+    }
+  ]
+}

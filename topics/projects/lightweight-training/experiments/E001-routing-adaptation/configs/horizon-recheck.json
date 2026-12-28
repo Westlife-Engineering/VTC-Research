@@ -1,0 +1,84 @@
+{
+  "batch": "DScale5c.recheck",
+  "common": {
+    "horizon_plan": "5c5515d32cd3cf26dd0f54d06270766a667b231c493e1cfa1eb6d65f37ce5b11",
+    "large_choice_sha256": "c495f25bf630928892ac3ffec63fabaaacd4507870058ee7691a9adcb764de20",
+    "large_selection": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/dscale5-select-20261228T104352Z-gpu41-914041a4-a68f-4a46-9d1d-f48107df2f8e",
+    "large_selection_sha256": "f76b6b89df7a2fc49040f759c937bf3603c8ce4c6644c7b897a446132c3993df",
+    "scale_choice_sha256": "2b8690feb49f3e8c6e7850fcb5a04b3f7b4de1905bc63cb334a6d3f283b7e996",
+    "scale_selection": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/dscale3-select-20261228T083421Z-gpu41-d9a4e6ae-99ad-4583-be10-d8eb74d4111c",
+    "scale_selection_sha256": "a9c8b65bbb091bd8aa055b7c48bcd6a62145b0ee81ed930e149911943b129830"
+  },
+  "jobs": [
+    {
+      "action": "eval",
+      "adapter": "dscale5_replay_m512_960",
+      "arch": "m512",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-replay-m512",
+      "fit_stage": "recheck",
+      "fit_step": 960,
+      "horizon_probe": true,
+      "horizon_weights": "ba11b35996ea4abbbdf6dda5797ba85286335024a2fc7ac67632bf66673d0337",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091152Z-gpu41-5428418f94064cd4a7b2b98857fac286/step-00960.pt",
+      "init_sha256": "a5ceda71340278a4b4062b4334c9c6ae9b8a87e962479704a8686aa59b7d7b2e",
+      "k": 64,
+      "label": "DScale5c-recheck-replay-m512-960",
+      "large_arm": "replay",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091152Z-gpu41-5428418f94064cd4a7b2b98857fac286"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5_replay_t320_960",
+      "arch": "t320",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-replay-t320",
+      "fit_stage": "recheck",
+      "fit_step": 960,
+      "horizon_probe": true,
+      "horizon_weights": "b0dc6340a4f31e1092c67efbd29073686921bfb676b7e270ab460a3c1718e1bd",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091152Z-gpu41-f27ed586164749188067a3d63597ddee/step-00960.pt",
+      "init_sha256": "4d3712d130d0c653f7f7c2d0c01b3db5df1d3b6dbc02845b9de1759f34622862",
+      "k": 64,
+      "label": "DScale5c-recheck-replay-t320-960",
+      "large_arm": "replay",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091152Z-gpu41-f27ed586164749188067a3d63597ddee"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "batch": "J3.swap.64",
+  "common": {
+    "action": "eval",
+    "binding_signal": "binding-v1",
+    "deterministic": true,
+    "feature": "map",
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "micro_eval": 1,
+    "panels": [
+      "o5_dev1",
+      "o5_dev1_rev",
+      "o5_dev2",
+      "o5_dev2_rev",
+      "o5_dev3a",
+      "o5_dev3a_rev"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "j3_64_native_repeat",
+      "arch": "m512",
+      "binding_layout": "native",
+      "binding_task": "repeat",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-ec4af88185e44d7595159d21d24a127a/step-00048.pt",
+      "label": "J3-swap-64-native-repeat"
+    },
+    {
+      "adapter": "j3_64_off_repeat",
+      "arch": "m512",
+      "binding_layout": "off",
+      "binding_task": "repeat",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-a162d06e273a4159912ba39ce07eeff8/step-00048.pt",
+      "label": "J3-swap-64-off-repeat"
+    },
+    {
+      "adapter": "j3_64_peak_repeat",
+      "arch": "m512",
+      "binding_layout": "peak",
+      "binding_task": "repeat",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-6cfecb959c974f0ca2f8e15d4aab45ee/step-00048.pt",
+      "label": "J3-swap-64-peak-repeat"
+    },
+    {
+      "adapter": "j3_64_peak_split",
+      "arch": "m512",
+      "binding_layout": "peak",
+      "binding_task": "split",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-e710198a353546e299da17cd9298da92/step-00048.pt",
+      "label": "J3-swap-64-peak-split"
+    },
+    {
+      "adapter": "j3_64_peak_both",
+      "arch": "m512",
+      "binding_layout": "peak",
+      "binding_task": "both",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-73257aab70d94ac9be2ea7afa54cc2ae/step-00048.pt",
+      "label": "J3-swap-64-peak-both"
+    },
+    {
+      "adapter": "j3_64_spread_repeat",
+      "arch": "m512",
+      "binding_layout": "spread",
+      "binding_task": "repeat",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-29d18a7f971746f695198c82e5a43553/step-00048.pt",
+      "label": "J3-swap-64-spread-repeat"
+    },
+    {
+      "adapter": "j3_64_spread_split",
+      "arch": "m512",
+      "binding_layout": "spread",
+      "binding_task": "split",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-9d311d9d882d45b8ba0067dd11b52f2a/step-00048.pt",
+      "label": "J3-swap-64-spread-split"
+    },
+    {
+      "adapter": "j3_64_spread_both",
+      "arch": "m512",
+      "binding_layout": "spread",
+      "binding_task": "both",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T040030Z-gpu41-6e6664f430f64e279e1d46fe9275a9b9/step-00048.pt",
+      "label": "J3-swap-64-spread-both"
+    }
+  ]
+}

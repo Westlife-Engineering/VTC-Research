@@ -1,0 +1,85 @@
+{
+  "batch": "A8.fork",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "epochs": 1,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 64,
+    "lr": 0.0001,
+    "objects_per_step": 8,
+    "panels": [
+      "a2_original_3072"
+    ],
+    "require_cache": true,
+    "routes": [
+      "global",
+      "div",
+      "pool"
+    ],
+    "save_steps": [
+      24,
+      48,
+      96,
+      192,
+      288,
+      336,
+      384
+    ],
+    "seed": 42
+  },
+  "jobs": [
+    {
+      "arch": "m512",
+      "label": "A8-constant-m512",
+      "parents": [
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ],
+      "schedule": "constant",
+      "schedule_fork": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00288.pt",
+      "schedule_fork_sha256": "efddf730a4e1613af28c1c84a2768e2c4b37146d32ef34a210892902a7f2af4f",
+      "tail_steps": 0,
+      "warmup_steps": 0
+    },
+    {
+      "arch": "t320",
+      "label": "A8-constant-t320",
+      "parents": [
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ],
+      "schedule": "constant",
+      "schedule_fork": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce/step-00288.pt",
+      "schedule_fork_sha256": "11cb292bc6c3261f643f04c2ccc4342790ee15c0719ec6f045462eab9e314cca",
+      "tail_steps": 0,
+      "warmup_steps": 0
+    },
+    {
+      "arch": "m512",
+      "label": "A8-tail_cosine-m512",
+      "parents": [
+        "20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8"
+      ],
+      "schedule": "tail_cosine",
+      "schedule_fork": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T234132Z-gpu41-16b6b35b0376488aa740355a90d62dd8/step-00288.pt",
+      "schedule_fork_sha256": "efddf730a4e1613af28c1c84a2768e2c4b37146d32ef34a210892902a7f2af4f",
+      "tail_steps": 96,
+      "warmup_steps": 0
+    },
+    {
+      "arch": "t320",
+      "label": "A8-tail_cosine-t320",
+      "parents": [
+        "20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce"
+      ],
+      "schedule": "tail_cosine",
+      "schedule_fork": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T061046Z-gpu41-78674eeac3a843b9846614273001a9ce/step-00288.pt",
+      "schedule_fork_sha256": "11cb292bc6c3261f643f04c2ccc4342790ee15c0719ec6f045462eab9e314cca",
+      "tail_steps": 96,
+      "warmup_steps": 0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "batch": "Z5.smoke",
+  "common": {
+    "action": "prepare",
+    "deterministic": true,
+    "k": 64,
+    "panels": [
+      "dev1"
+    ],
+    "require_cache": false,
+    "routes": [
+      "wide"
+    ],
+    "stop": 8
+  },
+  "jobs": [
+    {
+      "label": "Z5-smoke-zero",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "zero"
+    },
+    {
+      "label": "Z5-smoke-global_h",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "global_h"
+    },
+    {
+      "label": "Z5-smoke-global_v",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "global_v"
+    },
+    {
+      "label": "Z5-smoke-window_h",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "window_h"
+    },
+    {
+      "label": "Z5-smoke-window_v",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "window_v"
+    },
+    {
+      "label": "Z5-smoke-all_h",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "all_h"
+    },
+    {
+      "label": "Z5-smoke-all_v",
+      "parents": [
+        "20261228T015050Z-gpu41-8e721c546e544b018f6952e5d889dbf1",
+        "20261228T015049Z-gpu41-4203accbf9284b9486a79d5549665570"
+      ],
+      "vision_position": "all_v"
+    }
+  ]
+}

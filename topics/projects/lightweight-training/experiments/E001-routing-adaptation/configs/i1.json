@@ -1,0 +1,94 @@
+{
+  "batch": "I1",
+  "common": {
+    "action": "train",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 256,
+    "lr": 2e-05,
+    "objects_per_step": 8,
+    "panels": [
+      "warm"
+    ],
+    "receiver": "receiver-v1",
+    "require_cache": true,
+    "routes": [
+      "grid",
+      "random",
+      "fps",
+      "full"
+    ],
+    "schedule_steps": 96,
+    "stop": null
+  },
+  "jobs": [
+    {
+      "arch": "qv16",
+      "label": "I1-qv16-kl",
+      "objective": "kl",
+      "parents": [
+        "20261228T050315Z-gpu41-75f22b1995464796bfccfd91cd411f30"
+      ]
+    },
+    {
+      "arch": "qv16",
+      "label": "I1-qv16-task",
+      "objective": "task",
+      "parents": [
+        "20261228T050315Z-gpu41-75f22b1995464796bfccfd91cd411f30"
+      ]
+    },
+    {
+      "arch": "qv12v11",
+      "label": "I1-qv12v11-kl",
+      "objective": "kl",
+      "parents": [
+        "20261228T050315Z-gpu41-9485d68982e149faa3db09fa1a2a5e97"
+      ]
+    },
+    {
+      "arch": "qv12v11",
+      "label": "I1-qv12v11-task",
+      "objective": "task",
+      "parents": [
+        "20261228T050315Z-gpu41-9485d68982e149faa3db09fa1a2a5e97"
+      ]
+    },
+    {
+      "arch": "qv12v11",
+      "label": "I1-qv12v11-joint",
+      "objective": "joint",
+      "parents": [
+        "20261228T050315Z-gpu41-9485d68982e149faa3db09fa1a2a5e97"
+      ]
+    },
+    {
+      "arch": "mlp",
+      "label": "I1-mlp-kl",
+      "objective": "kl",
+      "parents": [
+        "20261228T050315Z-gpu41-5ac120733aff4ca8b190466f3379799e"
+      ]
+    },
+    {
+      "arch": "mlp",
+      "label": "I1-mlp-task",
+      "objective": "task",
+      "parents": [
+        "20261228T050315Z-gpu41-5ac120733aff4ca8b190466f3379799e"
+      ]
+    },
+    {
+      "arch": "mlp",
+      "label": "I1-mlp-joint",
+      "objective": "joint",
+      "parents": [
+        "20261228T050315Z-gpu41-5ac120733aff4ca8b190466f3379799e"
+      ]
+    }
+  ]
+}

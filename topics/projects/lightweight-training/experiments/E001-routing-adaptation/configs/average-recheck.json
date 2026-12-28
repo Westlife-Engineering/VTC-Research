@@ -1,0 +1,333 @@
+{
+  "batch": "DScale5e.recheck",
+  "common": {
+    "average_plan": "a47c3b6f8128ee07f62f425ff2eaf4d6a9e195db20893b52e3f97182947d5e71",
+    "large_choice_sha256": "c495f25bf630928892ac3ffec63fabaaacd4507870058ee7691a9adcb764de20",
+    "large_selection": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/dscale5-select-20261228T104352Z-gpu41-914041a4-a68f-4a46-9d1d-f48107df2f8e",
+    "large_selection_sha256": "f76b6b89df7a2fc49040f759c937bf3603c8ce4c6644c7b897a446132c3993df",
+    "scale_choice_sha256": "2b8690feb49f3e8c6e7850fcb5a04b3f7b4de1905bc63cb334a6d3f283b7e996",
+    "scale_selection": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/scores/dscale3-select-20261228T083421Z-gpu41-d9a4e6ae-99ad-4583-be10-d8eb74d4111c",
+    "scale_selection_sha256": "a9c8b65bbb091bd8aa055b7c48bcd6a62145b0ee81ed930e149911943b129830"
+  },
+  "jobs": [
+    {
+      "action": "eval",
+      "adapter": "dscale5e_replay_m512_avg960_1056_1152",
+      "arch": "m512",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "ba11b35996ea4abbbdf6dda5797ba85286335024a2fc7ac67632bf66673d0337",
+          "sha256": "a5ceda71340278a4b4062b4334c9c6ae9b8a87e962479704a8686aa59b7d7b2e",
+          "step": 960
+        },
+        {
+          "model": "46b520ed2ad8f22673f3a3bf7b2e9045827ff6e982d4cd58a7d2e1d2ab4d6974",
+          "sha256": "c6bf999a9f6411eab990a10aef7c3e719649e55c59c62aa848c9265708013afd",
+          "step": 1056
+        },
+        {
+          "model": "453d40a982ec906af831f28523a2e4963eebcb5d6ecf1d9c94fd66d8759ccf2f",
+          "sha256": "5fc2d425f720141d02ec5632e2adb5811131c74556e6f1043d89519f08da71eb",
+          "step": 1152
+        }
+      ],
+      "average_stream": "18d4d47d6adbcea16f5294d826ca83d9b3387d777b87008456920db382b52e57",
+      "average_weights": "6763b2ce04c0bbdb6ee17a8aebbaf646c3ae358d45a831e4b959a0ad684c33e5",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-replay-m512",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091152Z-gpu41-5428418f94064cd4a7b2b98857fac286/step-01152.pt",
+      "init_sha256": "5fc2d425f720141d02ec5632e2adb5811131c74556e6f1043d89519f08da71eb",
+      "k": 64,
+      "label": "DScale5e-recheck-replay-m512",
+      "large_arm": "replay",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091152Z-gpu41-5428418f94064cd4a7b2b98857fac286"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5e_camera_m512_avg960_1056_1152",
+      "arch": "m512",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "3208a9b936c680a6d45f5f7ceadac83eee8c876a638e42c1e772723cadb57057",
+          "sha256": "7cc65ddefc019af38db955fa8423d9aef11d881056bb9c98a2d7cd53391af198",
+          "step": 960
+        },
+        {
+          "model": "e09eeda1f2c08331a3cd3f5efc0ef4cf8ac91926c4616366d2bcf0b22037f87a",
+          "sha256": "994a316548bd8c284ea485d8aba0ad505fca0f9594b15a7b1bd3df178a5888cf",
+          "step": 1056
+        },
+        {
+          "model": "7664e44b5c0620d8780659b2badf44079f85d1b67c2dbfd4b0e879ba13faabd3",
+          "sha256": "d38148b4cb8ae68bdcaf80c17ef4ad210a674818dd12fc77aaf34e768fb5c23a",
+          "step": 1152
+        }
+      ],
+      "average_stream": "4bf25cf0786a18eb54160a9e26062ccbf65249be849c34fbe7d66d3367f08548",
+      "average_weights": "b6a8d3695f1bbf65762a54edb436d436aec66065fbb0baa6df0a55289be65242",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-camera-m512",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79/step-01152.pt",
+      "init_sha256": "d38148b4cb8ae68bdcaf80c17ef4ad210a674818dd12fc77aaf34e768fb5c23a",
+      "k": 64,
+      "label": "DScale5e-recheck-camera-m512",
+      "large_arm": "camera",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091152Z-gpu41-4aadcb17342c409fa8e822f369470d79"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5e_newnormal_m512_avg960_1056_1152",
+      "arch": "m512",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "efd3ec1e3ff84765cda36b5598aec2e67f4936bebf47c676651a33307ca88133",
+          "sha256": "6030807998ab4b70e44738b156c25d744d88ce106f9eb07d23a9805e8cd377b0",
+          "step": 960
+        },
+        {
+          "model": "0368fc8004c10a168fb8392e67a16b261ed529b4c456750e4dbcc9c0e968d790",
+          "sha256": "37097b1a36bcc817f0d15fe0ab75eccf68cc21d7117b82e80b1e66fd62763c4c",
+          "step": 1056
+        },
+        {
+          "model": "4e9e89a31ffaf80bb56e39f04ad3618a213120b8b71a8767367ab724df7aa053",
+          "sha256": "7455f2b6420116906b6d9129ddc241787d61e2cee3463b2b5a42efae085c9614",
+          "step": 1152
+        }
+      ],
+      "average_stream": "8a8c05bd9006e23db3cc16fd49646996e47f7709f24d15b1456b3adb8b3f47e8",
+      "average_weights": "d89b3e71551a450dab1479e35b1ecebde9c509b04b12212173679a9a23b2328c",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-newnormal-m512",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091153Z-gpu41-46ce0b2e027448f9928458c6ff8db32b/step-01152.pt",
+      "init_sha256": "7455f2b6420116906b6d9129ddc241787d61e2cee3463b2b5a42efae085c9614",
+      "k": 64,
+      "label": "DScale5e-recheck-newnormal-m512",
+      "large_arm": "newnormal",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091153Z-gpu41-46ce0b2e027448f9928458c6ff8db32b"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5e_replay_t320_avg960_1056_1152",
+      "arch": "t320",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "b0dc6340a4f31e1092c67efbd29073686921bfb676b7e270ab460a3c1718e1bd",
+          "sha256": "4d3712d130d0c653f7f7c2d0c01b3db5df1d3b6dbc02845b9de1759f34622862",
+          "step": 960
+        },
+        {
+          "model": "259fd24b3fbfd1aa39558ac18dc401be200c3f5ab24ad2a2bd9bc5eba2a2f908",
+          "sha256": "2db20db20288bcaf5b4108fba60c4643cad625c6dd84c18adcfc55267f8199ec",
+          "step": 1056
+        },
+        {
+          "model": "b6b376641d639ab1f553a93b3ffc1c7e6ea7e8cb1bdba34b87baecc8cd86de26",
+          "sha256": "b3a6d11af711d86c64e21b9b59348501e4f8f0352b18134a69d8719406f2fb1a",
+          "step": 1152
+        }
+      ],
+      "average_stream": "18d4d47d6adbcea16f5294d826ca83d9b3387d777b87008456920db382b52e57",
+      "average_weights": "d0b2507e964ce5c1bd4d9f2fe3c6ebe5aef6e0cbecceecb57e4c6070765fe6a1",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-replay-t320",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091152Z-gpu41-f27ed586164749188067a3d63597ddee/step-01152.pt",
+      "init_sha256": "b3a6d11af711d86c64e21b9b59348501e4f8f0352b18134a69d8719406f2fb1a",
+      "k": 64,
+      "label": "DScale5e-recheck-replay-t320",
+      "large_arm": "replay",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091152Z-gpu41-f27ed586164749188067a3d63597ddee"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5e_camera_t320_avg960_1056_1152",
+      "arch": "t320",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "ef2331eb4e1bf750b309d5162724df7d06284fc799e73b1cd67125e15cad3324",
+          "sha256": "b5957a65418f99069229a60199f6ac6e6748ee745db13e68ff2cc867ba7e6107",
+          "step": 960
+        },
+        {
+          "model": "d3941257329d9450d6fc000e3e05e74abf59d3bb811611cb3494539cc32d2420",
+          "sha256": "44e1effbd58bb2886a47e84bff40d761c7555eb0fe02e2ed3008592aed2740e1",
+          "step": 1056
+        },
+        {
+          "model": "73a221314e31962e0d225df1143091a9f1dc9302831f7af1604ce2ed61e886d8",
+          "sha256": "88b960dcbacbcb696800980dd103d5b2bc932b88a22bf9992fa764e710b171b5",
+          "step": 1152
+        }
+      ],
+      "average_stream": "4bf25cf0786a18eb54160a9e26062ccbf65249be849c34fbe7d66d3367f08548",
+      "average_weights": "ab72a170bf17dfcc8d8ffccb40d440f9f8796d39bb9af3b1770f36d126f619a8",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-camera-t320",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091153Z-gpu41-d4e856b2517e40a8a605d527d8e6682a/step-01152.pt",
+      "init_sha256": "88b960dcbacbcb696800980dd103d5b2bc932b88a22bf9992fa764e710b171b5",
+      "k": 64,
+      "label": "DScale5e-recheck-camera-t320",
+      "large_arm": "camera",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091153Z-gpu41-d4e856b2517e40a8a605d527d8e6682a"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    },
+    {
+      "action": "eval",
+      "adapter": "dscale5e_newnormal_t320_avg960_1056_1152",
+      "arch": "t320",
+      "average_probe": true,
+      "average_sources": [
+        {
+          "model": "a9128713d17d745b5fba404f2e1aeb4f997e6fc75688d12478aead454b54c2c2",
+          "sha256": "9f0dd439449deabfdbefc53dc8ca45de93d2c98691c84c6eb25886a98f9c8c1e",
+          "step": 960
+        },
+        {
+          "model": "28b2ac1959dc2f92ab51c3010e4285de93950d4d19da88336a275b2f824b6490",
+          "sha256": "6b11efc6b344f05edbc975dbec5b6932e36f931254e3b0668d3cb1ff7c421a4a",
+          "step": 1056
+        },
+        {
+          "model": "b2b64348966b68b06aa2485ea2667ecd2de9a16d07fe05f8b2911e61626a9ef7",
+          "sha256": "9eaab8c0541b706563b70660f4ef0cb6f93ae5f68e703341390e2ce5f4d04ae0",
+          "step": 1152
+        }
+      ],
+      "average_stream": "8a8c05bd9006e23db3cc16fd49646996e47f7709f24d15b1456b3adb8b3f47e8",
+      "average_weights": "8797873fca4787982ea80d20b446c34069acfc3fc82cc63a91f77f82123e8477",
+      "deterministic": true,
+      "fields": [
+        "vis",
+        "type",
+        "loc"
+      ],
+      "fit_owner": "DScale5-newnormal-t320",
+      "fit_stage": "recheck",
+      "fit_step": 1152,
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T091153Z-gpu41-267292d254f1439b948fc17b8d9da95f/step-01152.pt",
+      "init_sha256": "9eaab8c0541b706563b70660f4ef0cb6f93ae5f68e703341390e2ce5f4d04ae0",
+      "k": 64,
+      "label": "DScale5e-recheck-newnormal-t320",
+      "large_arm": "newnormal",
+      "micro_eval": 3,
+      "panels": [
+        "a6_recheck"
+      ],
+      "parents": [
+        "20261228T091153Z-gpu41-267292d254f1439b948fc17b8d9da95f"
+      ],
+      "require_cache": true,
+      "routes": [
+        "global",
+        "div",
+        "pool"
+      ],
+      "seed": 42
+    }
+  ],
+  "reserve_gib": 8
+}

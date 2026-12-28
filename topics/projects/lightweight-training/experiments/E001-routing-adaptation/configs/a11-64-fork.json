@@ -1,0 +1,42 @@
+{
+  "batch": "A11.64.fork",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc",
+      "binding"
+    ],
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "div"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "a11_tail_cosine_m512_384",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T071917Z-gpu41-9ae20e58023c4c2aa28f047ebce4c9e0/step-00384.pt",
+      "init_sha256": "dd0b537fb451d92de60a63b583afc813e34ca5a2e461dbaf3e8ecbc32ddef2a6",
+      "label": "A11-64-tail_cosine-m512-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_tail_cosine_t320_384",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T071917Z-gpu41-2be718f0a3fd42639162582d5b8c4846/step-00384.pt",
+      "init_sha256": "bebffcad42f5b6b064352ebd7f198d07f0c69300d0495b4ecf54a575a6e2075d",
+      "label": "A11-64-tail_cosine-t320-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    }
+  ]
+}

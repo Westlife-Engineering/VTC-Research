@@ -1,0 +1,46 @@
+{
+  "batch": "I1-smoke",
+  "common": {
+    "action": "smoke",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "k": 256,
+    "lr": 2e-05,
+    "objects_per_step": 8,
+    "panels": [
+      "warm"
+    ],
+    "receiver": "receiver-v1",
+    "require_cache": true,
+    "routes": [
+      "grid",
+      "random",
+      "fps",
+      "full"
+    ],
+    "schedule_steps": 96,
+    "stop": 16
+  },
+  "jobs": [
+    {
+      "arch": "qv16",
+      "label": "I1-smoke-qv16-kl",
+      "objective": "kl"
+    },
+    {
+      "arch": "qv12v11",
+      "label": "I1-smoke-qv12v11-kl",
+      "objective": "kl"
+    },
+    {
+      "arch": "mlp",
+      "label": "I1-smoke-mlp-kl",
+      "objective": "kl"
+    }
+  ],
+  "reserve_gib": 8
+}

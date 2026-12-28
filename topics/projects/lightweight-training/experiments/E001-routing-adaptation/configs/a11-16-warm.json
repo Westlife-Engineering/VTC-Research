@@ -1,0 +1,58 @@
+{
+  "batch": "A11.16.warm",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc",
+      "binding"
+    ],
+    "k": 16,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "wide",
+      "div"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "a11_warm_constant_m512_384",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075537Z-gpu41-89f6699323524ee1a816d948928146cc/step-00384.pt",
+      "init_sha256": "49683efebbf697666aa8bd8c74680259d952a30f428cc33b19fb599d9cb61603",
+      "label": "A11-16-warm_constant-m512-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_warm_cosine_m512_384",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-a9b5c8fba19e4ee39b161e00ca513060/step-00384.pt",
+      "init_sha256": "473b4a4b82f033447b7eaa1c72f66dedf0ed138a4d20cbfd28ae0f33bc6a8de9",
+      "label": "A11-16-warm_cosine-m512-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_warm_constant_t320_384",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075537Z-gpu41-9327c1b8aca642f096cd08e4fc567916/step-00384.pt",
+      "init_sha256": "e1ea2694f8227cab05d99204972f600f1bc575c2513116f7da887f224db8170d",
+      "label": "A11-16-warm_constant-t320-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    },
+    {
+      "adapter": "a11_warm_cosine_t320_384",
+      "arch": "t320",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T075538Z-gpu41-1c125a3d0f4442a6801f62e0363f19da/step-00384.pt",
+      "init_sha256": "29d4e454e32e10d2c11dafc8ce2c406fdf43461e3ce99d6a3678b9b4a4b9dc1b",
+      "label": "A11-16-warm_cosine-t320-384",
+      "recipe_preregistration": "c360ed55ed2400e63cdeb077324e2fde7975037041bff8ed2b2de67a146847eb"
+    }
+  ]
+}

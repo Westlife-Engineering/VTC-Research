@@ -1,0 +1,134 @@
+{
+  "batch": "AK2.dev",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "micro_eval": 1,
+    "panels": [
+      "dev1",
+      "dev1_rev",
+      "dev2",
+      "dev2_rev"
+    ],
+    "require_cache": true
+  },
+  "jobs": [
+    {
+      "adapter": "k2_wide_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 16,
+      "label": "AK2-dev-k2_wide_16-wide__zero",
+      "mass_base": "wide",
+      "parents": [
+        "20261228T025728Z-gpu41-21b96a8ce4ca40b38dfef1e4e82bdc43"
+      ],
+      "routes": [
+        "wide__zero"
+      ]
+    },
+    {
+      "adapter": "k2_wide_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 16,
+      "label": "AK2-dev-k2_wide_16-wide__tail4",
+      "mass_base": "wide",
+      "parents": [
+        "20261228T025728Z-gpu41-21b96a8ce4ca40b38dfef1e4e82bdc43"
+      ],
+      "routes": [
+        "wide__tail4"
+      ]
+    },
+    {
+      "adapter": "k2_wide_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 16,
+      "label": "AK2-dev-k2_wide_16-div__zero",
+      "mass_base": "div",
+      "parents": [
+        "20261228T025728Z-gpu41-5072ceea05114b8bbc6e0736d8304681"
+      ],
+      "routes": [
+        "div__zero"
+      ]
+    },
+    {
+      "adapter": "k2_wide_16",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 16,
+      "label": "AK2-dev-k2_wide_16-div__tail4",
+      "mass_base": "div",
+      "parents": [
+        "20261228T025728Z-gpu41-5072ceea05114b8bbc6e0736d8304681"
+      ],
+      "routes": [
+        "div__tail4"
+      ]
+    },
+    {
+      "adapter": "k2_wide_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 64,
+      "label": "AK2-dev-k2_wide_64-wide__zero",
+      "mass_base": "wide",
+      "parents": [
+        "20261228T025728Z-gpu41-d74aeb6b9482476485c0871b2036833b"
+      ],
+      "routes": [
+        "wide__zero"
+      ]
+    },
+    {
+      "adapter": "k2_wide_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 64,
+      "label": "AK2-dev-k2_wide_64-wide__tail4",
+      "mass_base": "wide",
+      "parents": [
+        "20261228T025728Z-gpu41-d74aeb6b9482476485c0871b2036833b"
+      ],
+      "routes": [
+        "wide__tail4"
+      ]
+    },
+    {
+      "adapter": "k2_wide_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 64,
+      "label": "AK2-dev-k2_wide_64-div__zero",
+      "mass_base": "div",
+      "parents": [
+        "20261228T025729Z-gpu41-4e76602175d34918afeb740d87a11c8e"
+      ],
+      "routes": [
+        "div__zero"
+      ]
+    },
+    {
+      "adapter": "k2_wide_64",
+      "arch": "m512",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T001635Z-gpu41-14e7e677382b426f89ace6e3cc7948c9/step-00384.pt",
+      "k": 64,
+      "label": "AK2-dev-k2_wide_64-div__tail4",
+      "mass_base": "div",
+      "parents": [
+        "20261228T025729Z-gpu41-4e76602175d34918afeb740d87a11c8e"
+      ],
+      "routes": [
+        "div__tail4"
+      ]
+    }
+  ]
+}

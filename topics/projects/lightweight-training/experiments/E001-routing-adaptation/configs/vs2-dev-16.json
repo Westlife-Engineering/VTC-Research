@@ -1,0 +1,207 @@
+{
+  "batch": "VS2.dev16",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true
+  },
+  "jobs": [
+    {
+      "adapter": "vs2_16_selector",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023019Z-gpu41-90d61dc1b604439eb6568ef21c0d7d50/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-selector",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "adapter": "vs2_16_div",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023019Z-gpu41-0f239d75ce03465388883d234187f2f8/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-div",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "adapter": "vs2_16_r69_1s",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023019Z-gpu41-5ba479a7502740f8b8ec4019d5f2bad5/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-r69-1s",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "adapter": "vs2_16_wide",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T223008Z-gpu41-ff29471b7dc04fe0ab3c327f4bde6dc1/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-wide",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "adapter": "vs2_16_full",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023020Z-gpu41-1045492ba798486fb890ba0254303fe2/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-full",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    },
+    {
+      "adapter": "vs2_16_pool",
+      "arch": "m512",
+      "gate": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261227T220514Z-gpu41-3d08d29abc494175bfbdf5853e4ce941/gate.json",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023020Z-gpu41-fddb1af7d84643a48cae96d57998ceb3/step-00048.pt",
+      "k": 16,
+      "label": "VS2-dev-16-pool",
+      "parents": [
+        "20261228T023019Z-gpu41-0380c57247ab415790d5b59fac189794"
+      ],
+      "routes": [
+        "selector",
+        "wide",
+        "div",
+        "r69-1s",
+        "pool"
+      ],
+      "selector": {
+        "apply": "query",
+        "checkpoint": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/assets/VisionSelector-Qwen2.5-VL-7B/14fcfd71d53b56024efe0d4caf8f261c77ab1dd3/scorer.safetensors",
+        "commit": "0336cd58ddc29c443c7ad8d2f45f2911b37ab0e1",
+        "precision": "bf16",
+        "receipt": "6485d38ffaa2a9d639143d03a9b098b94a6160b208c5d2cb2da32c7f764fda31",
+        "revision": "14fcfd71d53b56024efe0d4caf8f261c77ab1dd3",
+        "sha256": "3ccfb9984b42ba9da15cadb8b848e2d7fd4fb17476d7251e91cc5c3eb0139ec6"
+      },
+      "taps": [
+        8,
+        16,
+        24
+      ]
+    }
+  ]
+}

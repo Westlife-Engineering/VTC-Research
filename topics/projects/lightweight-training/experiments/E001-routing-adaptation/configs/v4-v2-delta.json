@@ -1,0 +1,59 @@
+{
+  "batch": "V4.v2.v_delta",
+  "common": {
+    "action": "eval",
+    "deterministic": true,
+    "k": 64,
+    "micro_eval": 4,
+    "panels": [
+      "dev1",
+      "dev2"
+    ],
+    "require_cache": true,
+    "routes": [
+      "quad"
+    ]
+  },
+  "jobs": [
+    {
+      "adapter": "v2_fresh_v_delta_96",
+      "arch": "m512",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023023Z-gpu41-748659b85d414b2dbc287ca71eff9cdf/step-00096.pt",
+      "label": "V4-v2-fresh-v_delta-96",
+      "parents": [
+        "20261228T025732Z-gpu41-3e9e7e6ce51349babb2ab18f446cc0e2"
+      ]
+    },
+    {
+      "adapter": "v2_fresh_v_delta_144",
+      "arch": "m512",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023023Z-gpu41-748659b85d414b2dbc287ca71eff9cdf/step-00144.pt",
+      "label": "V4-v2-fresh-v_delta-144",
+      "parents": [
+        "20261228T025732Z-gpu41-3e9e7e6ce51349babb2ab18f446cc0e2"
+      ]
+    },
+    {
+      "adapter": "v2_repeat_v_delta_96",
+      "arch": "m512",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023023Z-gpu41-6c2eb9c837f04a0b8203768d40c49dc1/step-00096.pt",
+      "label": "V4-v2-repeat-v_delta-96",
+      "parents": [
+        "20261228T025732Z-gpu41-a9470ee9c69d475eaff51142717f59bf"
+      ]
+    },
+    {
+      "adapter": "v2_repeat_v_delta_144",
+      "arch": "m512",
+      "feature": "v_delta",
+      "init": "/home/zengzx/vtc-runs/lightweight-training/E001-routing-adaptation/runs/20261228T023023Z-gpu41-6c2eb9c837f04a0b8203768d40c49dc1/step-00144.pt",
+      "label": "V4-v2-repeat-v_delta-144",
+      "parents": [
+        "20261228T025732Z-gpu41-a9470ee9c69d475eaff51142717f59bf"
+      ]
+    }
+  ]
+}

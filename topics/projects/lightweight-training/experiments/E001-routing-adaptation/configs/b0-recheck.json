@@ -1,0 +1,80 @@
+{
+  "batch": "B0.2",
+  "reserve_gib": 16,
+  "common": {
+    "deterministic": true,
+    "parents": [
+      "20261227T211926Z-gpu41-2749fd3b623945f0af381fe3c826232f"
+    ]
+  },
+  "jobs": [
+    {
+      "action": "smoke",
+      "label": "replay-m512",
+      "arch": "m512",
+      "panels": [
+        "smoke"
+      ]
+    },
+    {
+      "action": "smoke",
+      "label": "replay-m128",
+      "arch": "m128",
+      "panels": [
+        "smoke"
+      ]
+    },
+    {
+      "action": "smoke",
+      "label": "replay-m1536",
+      "arch": "m1536",
+      "panels": [
+        "smoke"
+      ]
+    },
+    {
+      "action": "smoke",
+      "label": "replay-t320",
+      "arch": "t320",
+      "panels": [
+        "smoke"
+      ]
+    },
+    {
+      "action": "smoke",
+      "label": "replay-math",
+      "arch": "m512",
+      "panels": [
+        "smoke"
+      ],
+      "math_lm": true
+    },
+    {
+      "action": "prepare",
+      "label": "route-v1-0",
+      "panels": [
+        "route"
+      ],
+      "start": 0,
+      "stride": 3
+    },
+    {
+      "action": "prepare",
+      "label": "route-v1-1",
+      "panels": [
+        "route"
+      ],
+      "start": 1,
+      "stride": 3
+    },
+    {
+      "action": "prepare",
+      "label": "route-v1-2",
+      "panels": [
+        "route"
+      ],
+      "start": 2,
+      "stride": 3
+    }
+  ]
+}
