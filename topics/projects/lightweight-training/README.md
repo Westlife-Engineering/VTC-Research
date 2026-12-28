@@ -2,6 +2,7 @@
 
 **同一张工件图里，哪些细节必须留下，哪些信息经过轻量训练就能读出来，哪些内容还会干扰判断？** 以单轮工业问答为入口，研究视觉压缩后的类型、位置、归属与正常误报。训练阶段的安排服务于这个问题。
 
+- [E002 从 AD-Copilot 反推 Routing](experiments/E002-model-guided-routing/PLAN.md)　先做[一轮小试](experiments/E002-model-guided-routing/pilot.json)，核对八个方向的读数、同图得失与实际成本。[文献与反例](literature/industrial-feature-relations.md) · [资源清单](experiments/E002-model-guided-routing/README.md)
 - [E001 主计划](experiments/E001-routing-adaptation/PLAN.md)　3.67M MLP 起步，比较 Adapter 容量和结构对 Routing 排名的影响。
 - [训练与损失](experiments/E001-routing-adaptation/TRAINING.md) · [最终对照与评测](experiments/E001-routing-adaptation/EVALUATION.md)
 - [Routing 怎么实施](experiments/E001-routing-adaptation/ROUTING.md)　1-shot 主实验与 2-shot 扩展，R69 迁移对照，选点、合并、弹性、表达、动作与自主机制。

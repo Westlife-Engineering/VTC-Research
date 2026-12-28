@@ -1,0 +1,84 @@
+{
+  "schema": "lightweight-training/E002/pilot-v1",
+  "scope": "pilot-only",
+  "seed": 42,
+  "revisions": {
+    "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "ad_copilot": "0081f9363ad871e84475a250cf371cf4b1e53c42",
+    "real_iad": "6713deac4c5fb286c2139b2d674258a25af5ddde"
+  },
+  "data": {
+    "lock_sha256": "3635c7f0c9255b3b1e0087c3b65d452e2e3b167b0387df11bfd7a6947b6a9abf",
+    "catalog_sha256": "f99d73e3b2cce6613627473c97d7a2068556b41db986c99571e7e56f773c40da",
+    "catalog_role": "train",
+    "hash_domains": ["e002-product", "e002-support", "e002-reserve", "e002-view", "e002-pair", "e002-menu", "e002-control"],
+    "discovery_products": ["toothbrush", "mounts", "vcpill", "porcelain_doll", "wooden_beads", "zipper", "tape", "u_block", "button_battery", "fire_hood", "usb_adaptor", "bottle_cap", "toy", "end_cap", "audiojack", "terminalblock", "woodstick", "phone_battery"],
+    "reserved_products": ["plastic_nut", "toy_brick", "sim_card_set", "switch", "plastic_plug", "pcb"],
+    "same_product_reserve_divisor": 5,
+    "per_product_pair_cap": 2,
+    "nested_pair_cap": 4,
+    "supports_per_request": 1,
+    "primary_support": "R1",
+    "nested_alternate_support": "R2",
+    "tiny_fraction_lt": 0.0025,
+    "quadrant_fraction_min": 0.6
+  },
+  "qa": {
+    "prefix": "The first image shows a normal reference. Answer the question about the second image only.",
+    "kinds": ["binary", "type", "location"],
+    "max_new_tokens": {
+      "binary": 32,
+      "type": 8,
+      "location": 8
+    },
+    "do_sample": false,
+    "beams": 1
+  },
+  "model": {
+    "edge": 672,
+    "dtype": "bfloat16",
+    "batch": 1,
+    "preferred_attention": "sdpa",
+    "vision_blocks_1based": [7, 8, 15, 16, 23, 24, 31, 32],
+    "llm_bands_1based_inclusive": [
+      [1, 7],
+      [8, 14],
+      [15, 21],
+      [22, 28]
+    ],
+    "language_map_1based_inclusive": [8, 21],
+    "comparison_rows_per_image": 100,
+    "pooled_reference_grid": [4, 4],
+    "query_keep": 72
+  },
+  "main": {
+    "full_pair": ["qwen", "ad-paired", "ad-self"],
+    "qwen_pooled_full": ["full-576"],
+    "qwen_pooled_72": ["div", "q8", "q16-global", "q24", "q32", "q-merger", "ad8", "ad16", "ad24", "ad32", "ad-merger", "ad-compare", "q-attn", "ad-attn"]
+  },
+  "nested": {
+    "comparison_sizes": [0, 4, 576],
+    "llm_mask_band_1based_inclusive": [15, 21],
+    "alternate_support_binary": ["qwen", "ad-paired", "ad-self", "q16-global", "ad-compare"],
+    "reorder_choice": ["qwen", "ad-paired", "q16-global", "ad-compare"],
+    "intervention_kind": "binary",
+    "random_sets_per_test": 1,
+    "propagation": {
+      "models": ["qwen", "ad-paired"],
+      "swap_after_block_1based": 31,
+      "swap_cells": 1,
+      "directions": ["normal-to-visible", "visible-to-normal"],
+      "measure_after_block_1based": 32
+    },
+    "comparison_directions": ["paired-to-self", "self-to-paired"],
+    "llm_mask_cells": 4,
+    "llm_targets": ["prediction", "stem", "joint"],
+    "llm_models": ["qwen", "ad-paired"],
+    "gradient_target": "own-top-candidate",
+    "swap_base": 70,
+    "swap_sets": ["A+V", "U+B", "A+B", "U+V"]
+  },
+  "stop_after": "one-pilot-report",
+  "train": false,
+  "open_reserved": false
+}
