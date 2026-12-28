@@ -11,15 +11,16 @@ next_step: 本轮执行已暂停。保留等量与各自选步对照，复开时
 
 # 当前决定
 
-2026-12-28 · **本轮 Tier 3 执行按用户指令暂停。** 北京时间 21:18:31 最后一个实验退出，21:18:40 GPU41 的 8 张 RTX 3090 全部恢复原占位。本次窗口截止 21:38:17，未安排后续自动运行。[交接与实际 GPU 时间](experiments/E001-routing-adaptation/records/EXECUTION-WINDOW.md) · [实测报告](experiments/E001-routing-adaptation/REPORT.md) · [探索树](experiments/E001-routing-adaptation/TREE.md)。研究仍在开发阶段，恢复执行以用户后续指示为准。停机后用户授权将代码、配置和轻量结果提交并推送到 `gpu41/lightweight-training-e001` 分支。
+2026-12-28 · **本轮执行已暂停。** GPU41 八卡原占位已恢复。研究仍处于开发阶段，未安排自动恢复。见 [E001 结果速览](experiments/E001-routing-adaptation/results/README.md)、[实测报告](experiments/E001-routing-adaptation/REPORT.md)与[探索树](experiments/E001-routing-adaptation/TREE.md)。
 
-**优先保留训练充分性和数据覆盖两条判断线。** [六组 40 条训练路径](experiments/E001-routing-adaptation/records/SCALE-ENDPOINTS.md)中，独立选步有 14 条退回父模型、9 条选择中间步、17 条选择末步。单条最长实测为 1,152 步，最多覆盖 6,336 个不同工件、9,216 张待检图和 27,648 个图题组合。固定步与各自选步都保留。训练域复查只解释已经锁定的读数。
+- **结构。** 保留 MLP-512 和 Transformer-320。二者在同一复查组答对的单问数相同。Transformer-320 检出更多，MLP-512 误报较少。更大的 MLP-1536 在扩量后也值得保留。
+- **路由。** 只留 16 个待检视觉token 时，wide 在 22 套权重上都比 DIV 答对更多可见三问，同时不可见误报也都更多。保留 DIV 对照，继续区分报警倾向和缺陷辨认能力。
+- **训练。** 六组扩量实验共 40 条训练路径，14 条路径选回父模型、9 条选中间步、17 条选末步。保留固定训练量与各自选步两种比较。复查工件继续与选步隔离。单条路径最多覆盖 6,336 件工件、9,216 张待检图和 27,648 个图题组合。
 
-**保留 wide 与 DIV。** [22 套权重](experiments/E001-routing-adaptation/records/BUDGET-CARRY.md)在 64 降至 16 个待检视觉token 时，wide 都较少丢失原先答对的可见三问。部分配置同时多报。专项由 96 延长至 192 步，[八项原生召回都下降](experiments/E001-routing-adaptation/records/SPECIALIST-RESULTS.md)，同正常误报率下[召回点估计六升两降](experiments/E001-routing-adaptation/records/SPECIALIST-DURATION.md)。优先复查同产品两类负例的误报、具体属性与训练时长的关系，避免把报警偏好当作路由优劣。
+文献 partial，资源在运行时已核实 ready，执行 small-scale-eval-done，最近一次验收 passed。开发用的工件已经反复分析，dev3b、封存组、整类留出和外部评测未用于选择。原始研究提交为 `6ac314e89764e37b229da7e847540a174ed3608f`，分支 `gpu41/lightweight-training-e001`。单项执行约定见 [E001 计划](experiments/E001-routing-adaptation/PLAN.md)。
 
-**边界。** 按 [E001 计划](experiments/E001-routing-adaptation/PLAN.md)记录的授权硬件为 GPU41，单个原子实验含退出上限 30 分钟，/home 保留至少 30 GB。7B 宿主冻结。未引入工业教师或外部数据。当前已使用的开发面板不再具备封存验证性质。
-
-文献 partial。宿主权重及 Real-IAD 角色摘要已复核，CPU 测试通过，资源 ready（本次 448² 开发协议），执行 small-scale-eval-done，最近验收 passed（[研发实测与双序复查](experiments/E001-routing-adaptation/REPORT.md)）。A6 的两个训练域留出组均已使用，封存区、dev3b 及外部评测仍未使用。旧开发分析接触的工件只用于开发。
+<details>
+<summary>2026-12-28 的判断依据、反例和历史决定</summary>
 
 ## 本轮决策依据与历程
 
@@ -84,4 +85,6 @@ next_step: 本轮执行已暂停。保留等量与各自选步对照，复开时
 
 2026-12-28 · [最终对照](experiments/E001-routing-adaptation/PLAN.md#各阶段和谁比)（静态复核）。[旧角色划分](../efficient-industrial-vtc/experiments/E003-real-iad-scorer/realiad/freeze.py#L156)中整类留出没有正常库，[支持规则](experiments/E001-routing-adaptation/DATA.md#正常参考怎样锁定)已区分同类复核与新品支持。单字段干扰项可能从选项频率暴露答案，改用完整组合题。两项均待实际清单检查。
 
-2026-12-28 · verified（静态）。[Routing](experiments/E001-routing-adaptation/ROUTING.md) 已将报警变化与具体属性辨认拆开，用按题型固定策略检验逐图分派，并纠正旧双图入口保留整张参考的问题。[数据方案](experiments/E001-routing-adaptation/DATA.md) 改从完整开发目录另建同件对，旧设计子集缺不可见视角。[训练计划](experiments/E001-routing-adaptation/PLAN.md) 按整个更新批次归一，空配对不进梯度统计。实际可配件数、两槽行数、整批与分次梯度一致性仍待运行核验。
+2026-12-28 · verified（静态）。[Routing](experiments/E001-routing-adaptation/ROUTING.md) 已将报警变化与具体属性辨认拆开，用按题型固定策略检验逐图分派，并纠正旧双图入口保留整张参考的问题。[数据方案](experiments/E001-routing-adaptation/DATA.md) 改从完整开发目录另建同件对，旧设计子集缺不可见视角。[训练计划](experiments/E001-routing-adaptation/PLAN.md) 按整个更新批次归一，空配对不进梯度统计。实际可配件数、两个位置各自的视觉token 数量、整批与分次梯度一致性仍待运行核验。
+
+</details>

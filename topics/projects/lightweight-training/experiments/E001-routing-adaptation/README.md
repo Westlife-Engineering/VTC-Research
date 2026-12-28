@@ -9,20 +9,15 @@ next_step: 本轮已暂停。保留专项时长、同产品误报与扩量数据
 
 # E001 · 轻量适配后，哪些视觉证据仍值得保留？
 
-[实测报告](REPORT.md) · [先读计划](PLAN.md) · [训练样本](DATA.md) · [探索树](TREE.md) · [损失公式](TRAINING.md) · [最终评测](EVALUATION.md) · [研究依据](../../literature/training-and-routing.md) · [状态](../../STATUS.md)
-
-**2026-12-28 · 六小时执行已暂停，GPU41 原占位已恢复。** [执行与交接](records/EXECUTION-WINDOW.md) · [训练充分性判断](records/TRAINING-DIAGNOSIS.md) · [六组扩充与分字段读数](records/SCALE-ENDPOINTS.md) · [独立复核](records/SCALE-RELEASE-REVIEW.md) · [专项半程与末步](records/SPECIALIST-DURATION.md)
+**2026-12-28 · 本轮执行已暂停，GPU41 原占位已恢复。** 先看[一页结果与四份汇总](results/README.md)，再按需要查看[详细报告](REPORT.md)、[探索树](TREE.md)或[当前决定](../../STATUS.md)。
 
 ### 训练充分性与路由比较
 
-[按问题查看训练分支](TREE.md#从训练问题找分叉) · [各自选步与等监督量](records/TRAINING-DIRECTION.md) · [各类增广的实际成本](records/SCALE-COST.md)
+[主计划](PLAN.md) · [训练样本](DATA.md) · [路由](ROUTING.md) · [损失公式](TRAINING.md) · [评测](EVALUATION.md) · [研究依据](../../literature/training-and-routing.md)
 
-- 从[同工件重复与新增训练工件](records/FIT-CURVES.md)和[结构与学习率曲线](records/RATE-RESULTS.md)看早期与末期比较。另列[调度和选步](records/SCHEDULE-RESULTS.md)以及[实际监督与成本](records/SCHEDULE-TRAIN.md)。
-- 从[训练覆盖](records/TRAINING-COVERAGE.md)、[工件与机位](records/SCALE-RESULTS.md)及[训练配比的混杂](records/SCALE-DIFFICULTY.md)区分额外图像、工件和问题。各面板的用途见[隔离约定](records/SELECTION-DATA.md)。
-- 从[同权重改变路由](records/FIT-DEPLOYMENT.md)、[末段学习率干预](records/PROJECTION-DECAY.md#开发集重放)和[专项训练设计](records/SPECIALIST-EVAL.md)看适配方式是否改变路由选择。
-- [配方和路由的 24 组对照](records/RECIPE-RESULTS.md)与[错误发生在哪一问](records/RECIPE-ATTR.md)区分可见性报警和方位损失。[同产品与跨产品排序](records/SCALE-RANKING.md)及[交换正负例的产品来源](records/PRODUCT-DIRECTION-RESULTS.md)区分工件数量和组成。
-- 从[最长 9,216 件次的学习曲线](records/LARGE-RESULTS.md)、[原图再次出现的时点](records/LARGE-ANCHOR.md)和[同图增广](records/VIEW-RESULTS.md)看增加哪种监督更有价值。不同训练后缀的[联合比较](records/EXPANSION-CONTRAST.md)保持相同更新次数。
-- [三个初始化](records/SEED-RESULTS.md)、[给各日程同样的峰值搜索机会](records/PEAK-RESULTS.md)和[末段衰减复核](records/TAIL-RESULTS.md)分别考查训练稳定性、峰值与检查点的选择。查看[低预算的逐件变化](records/BUDGET-CARRY.md)时保留两种误报。
+### 如何保存结果
+
+结果入口只引用仓库中按研究问题汇总的表、图和说明。每次保留比较条件、分母、反例与不确定性。临时工作目录、单次作业路径和日志不作为索引。历史运行登记与冻结配置记录当时的执行条件，其中的路径不保证长期可用。需要重新计算时，先查原始材料是否保留，再核对其摘要。材料清理后仍可阅读和核对汇总值，但不能承诺逐题重算。
 
 ## 从主线开始实验
 
@@ -63,5 +58,5 @@ git switch -c gpu41/lightweight-training-e001
 
 - **大范围、多短实验。** GPU41 共 8 张 RTX 3090 24 GiB，按实际可用卡调度。单个原子实验含保存退出不超过 30 分钟。按实测吞吐切分训练步、数据或候选，保存优化器、调度器、随机状态和采样位置，断点续接。一次尝试可在授权范围内串并联多个原子。本轮按用户最后指定的六小时期限收尾。
 - **占位交接。** 先准备环境、数据、CPU 检查、调度与恢复。确认本人原脚本、锁和卡范围，首个 GPU 作业就绪时由单一调度者释放，复查空卡后立即派发并核验输出。失败、取消、空档或收尾无运行和就绪任务时先恢复并逐卡核实。避开他人任务和正式测速。[历史脚本](../../../fourier-anomaly-detection/experiments/E003-recursive-routing/records/DEADLINE.md) `bash ~/llava_latency_benchmark/benchmark.sh stop` 与 `start` 已在本次 B0 至 E1 交接时核查并使用，实时状态以每个分片后的逐卡记录为准。
-- **磁盘与记录。** 各相关挂载点扣除在途与并发峰值后保留至少 30 GB。优先流式、分片和复用，自行回收本实验无依赖且可重建的暂存。关键权重、原始预测、日志与缓存放在仓外独立目录，建议 `~/vtc-runs/lightweight-training/E001-routing-adaptation/`。先核已有资产，确需补充时按授权处理。
+- **磁盘与记录。** 各相关挂载点扣除在途与并发峰值后保留至少 30 GB。优先流式、分片和复用，自行回收本实验无依赖且可重建的暂存。权重、原始预测、日志与缓存放在运行时指定的仓外目录，不要求各机器使用相同目录。先核已有资产，确需补充时按授权处理。
 - 按[评测](../../../../../protocols/benchmark-evaluation.md)、[时延](../../../../../protocols/latency-measurement.md)、[复现协议](../../../../../protocols/reproducibility.md)和[登记说明](../../../../../tools/README.md)记录父 Run、命令、配置、修订、样本、资源和原始证据。失败、中断、重评分均留痕。成果只经 GitHub 同步，提交与推送另按授权执行。
