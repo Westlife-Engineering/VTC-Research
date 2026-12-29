@@ -2,16 +2,19 @@
 experiment_id: E002
 topic_id: lightweight-training
 title: 从 AD-Copilot 反推工业视觉 Routing
-stage: Tier 2 · 首轮计划
-finding: 待测。工业模型依赖的特征关系能否指导原生 Qwen 选点？
-next_step: 准备 Real-IAD 与代码，完成一轮小试后复盘
+stage: Tier 3 · 深入试验与自主补查完成
+finding: 180 对发现池完成，AD 选区迁移未稳定优于 Global，真实参考优势在区内置换后仍在
+next_step: 本地结合发现池结果决定 Routing 方向和复查组启用条件
 ---
 
 # E002 · 从 AD-Copilot 反推工业视觉 Routing
 
-[首轮计划](PLAN.md) · [配置](pilot.json) · [论文与旧实验](../../literature/industrial-feature-relations.md) · [E001 原设想](../E001-routing-adaptation/ROUTING.md#从工业模型学习选区) · [状态](../../STATUS.md)
+[首轮计时](REPORT.md) · [计划与下一步](PLAN.md) · [运行手册](RUNBOOK.md) · [配置](pilot.json) · [论文与旧实验](../../literature/industrial-feature-relations.md) · [E001 原设想](../E001-routing-adaptation/ROUTING.md#从工业模型学习选区) · [状态](../../STATUS.md)
 
-本次范围为准备与一轮冻结推理。代码由执行端实现。E001 独立进行。
+首轮冻结推理已停。时间明细见报告，后续设计仍在讨论。E001 独立进行。
+
+
+[深入试验报告](REPORT-DEEP.md) · [集中讨论与补实验](BRAINSTORM.md) · [首轮计时](REPORT.md)
 
 ## 资源清单
 

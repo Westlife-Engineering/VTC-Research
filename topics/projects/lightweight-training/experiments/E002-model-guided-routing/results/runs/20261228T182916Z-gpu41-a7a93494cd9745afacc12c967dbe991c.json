@@ -1,0 +1,1851 @@
+{
+ "acceptance": {
+  "GPU_holds_verified": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "6",
+   "7"
+  ],
+  "language": 9762,
+  "main": {
+   "base": 19134,
+   "r2": 400,
+   "shift": 620
+  },
+  "reference": {
+   "reverse_vs_Global": 3,
+   "rows": 4252,
+   "semantic_changes": 763
+  },
+  "stock_bitwise": {
+   "ad-paired": 1298,
+   "qwen": 1298
+  },
+  "vision": {
+   "d1": 2360,
+   "d2": 1728,
+   "d2_paired": 576,
+   "d3": 1266,
+   "d3_rank": 432,
+   "d7": 432,
+   "d7_effect": 108,
+   "d7_rank": 1008
+  }
+ },
+ "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep",
+ "branch": "gpu41/lightweight-training-e002",
+ "command": [
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-main.json"
+  ],
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-deep-reference.json"
+  ],
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-mechanism-retry.json"
+  ],
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-conditional.json"
+  ],
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-iterate-01.json"
+  ],
+  [
+   "python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.deep_gpu",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-iterate-02.json"
+  ]
+ ],
+ "config_hash": "178b9b970484a7ab4590f8ecea96302b70fbd397f8d339aacff3e853c8aec236",
+ "dataset_revision": {
+  "manifest_sha256": "178b9b970484a7ab4590f8ecea96302b70fbd397f8d339aacff3e853c8aec236",
+  "revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "split": "Real-IAD train discovery"
+ },
+ "environment": {
+  "pip_freeze_sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+  "pip_freeze_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/pip.freeze",
+  "python": "3.10.18"
+ },
+ "evaluator_revision": {
+  "choice": "strict",
+  "parse_rule_sha256": "ead311ec4ada416f7fb4261ebf5f9195f8ea93e960b807e785a99fc44a70aa0f",
+  "primary": "first-token",
+  "scoring_sha256": "495d01ad32ed392694946d99fb4dc143b6cac939f6141898bbd3a3768471afbe"
+ },
+ "evidence": [
+  {
+   "retention": "key",
+   "sha256": "178b9b970484a7ab4590f8ecea96302b70fbd397f8d339aacff3e853c8aec236",
+   "size_bytes": 642,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/data/MANIFEST.sha256",
+   "verified_at": "2026-12-28T19:23:58.836+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "e8ce320af44add173afb4d0b9509ddb1cfc37ac0df320705759f1bf3740b092d",
+   "size_bytes": 134673,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/data/manifest.json",
+   "verified_at": "2026-12-28T19:23:58.836+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "fa59f250fe50cd662e133337a2184e867ad1b1e8cfa163b056a3e07a80991474",
+   "size_bytes": 50339812,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/main.jsonl",
+   "verified_at": "2026-12-28T19:23:58.879+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "765cc0b5eb1eb92e29bb93fc9bd680b51122e8976eb443255f38f5d73889898e",
+   "size_bytes": 12484494,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/reference.jsonl",
+   "verified_at": "2026-12-28T19:23:58.892+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "52eca79bb3d321997f037b7d08a9d1ad3ac477d9b227fc1e7e5c5b4c858db386",
+   "size_bytes": 20422848,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-vit-qwen.jsonl",
+   "verified_at": "2026-12-28T19:23:58.909+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "7bda9c2c82ebe9a110ee4c062517ae57cec32e25f898887daf06bef38aaff6bf",
+   "size_bytes": 16316370,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-vit-ad.jsonl",
+   "verified_at": "2026-12-28T19:23:58.922+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "9d30a9746c9a15adee2440a2db748f48ecc10e465705759f0618053407ff0383",
+   "size_bytes": 51432,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/logs/gpu-dispatch.jsonl",
+   "verified_at": "2026-12-28T19:23:58.922+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "4b507b3fe3eba531285884c4a18eac7c89e3e5e61efe7e7233e5d6c7461e1f09",
+   "size_bytes": 184847,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/summary/deep_dispatch.csv",
+   "verified_at": "2026-12-28T19:23:58.923+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "d4b3934527484a244c7a76f466f5a4e64d1d2ba244b079672f2438334be91450",
+   "size_bytes": 151254,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/summary/reference_cases.csv",
+   "verified_at": "2026-12-28T19:23:58.923+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+   "size_bytes": 868,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/pip.freeze",
+   "verified_at": "2026-12-28T19:23:58.923+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "bd0f5d41ef721f636a25e85dc4d5c7b59242faa7214e9b7dd7e5127779685346",
+   "size_bytes": 163565,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-main.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.923+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "60cd3fad1c45c80aebfc2da7c30ff1ebf86e7009781b936c1695b3719324f018",
+   "size_bytes": 188674,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-deep-reference.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.923+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "9f02805b9128c850da59ba9d443fbca4dca128fc742ad483071f3c36199e1b85",
+   "size_bytes": 188715,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-mechanism-retry.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.924+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "1f01d782ad777dfffe8bbf62857d636ac8ba7f20ca64edc4d00c7726b9b5a4d2",
+   "size_bytes": 190595,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-conditional.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.924+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "0105f197971d49a931f202fb3cd5a16c8a7f69e5f02a596482340b0e9f26fb72",
+   "size_bytes": 192516,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-iterate-01.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.924+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "efb757e4b71ceefb6c2b648af1337e3fe5e788ba9bfa51b8cb1470a045207d74",
+   "size_bytes": 193094,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/before-iterate-02.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.924+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "92e028d2f51eaddf3eebccd0135c4e68a5b30d959386cbd0b43749d219644002",
+   "size_bytes": 193213,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/closeout.tar.gz",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "76d2dd18384f7674d791f94a18bc736554cdcf5edebaa6fe20a6b6be18e72273",
+   "size_bytes": 10739,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/d6-paired-score.py",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "ae78a233f6036ca6d4c741320cb50429987a407fb40583aa8ca29228f8c2dafb",
+   "size_bytes": 5934,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/score-iterate.py",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "7e13663ecf0477dc27a65e212141e543f96f6626ce960ef61ac54f70e0dd9546",
+   "size_bytes": 4175,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/summarize-conditional.py",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "a5e090b2a9552f37233c68e7b9c874a54430f29fa2d5c4148bfb23134d09d8af",
+   "size_bytes": 3284,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-conditional-visual.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "67efc624b2cca7bfb03511dea8159931cf3ce4155db9052fb448cce288845edc",
+   "size_bytes": 4194,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-conditional.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "17480368b0a524a3ed9d2f762791682b13d1969679e95f7476bd0ac9c6cd2cd8",
+   "size_bytes": 9315,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-deep-reference.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b18bff29bc99b846ddb4be96753b983f92c7958a9cebe4eb5dad05d1eb9a8faa",
+   "size_bytes": 5441,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-deep.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "7a3639911178bbd8630efe9cd6003ac32dc056ed34fd0579c5415431492e391c",
+   "size_bytes": 1643,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-iterate-01.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "36ff60c92587e101230b3dc281afcf588d7a6e4ad7903656b778a923a63a2374",
+   "size_bytes": 1685,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-iterate-02.json",
+   "verified_at": "2026-12-28T19:23:58.925+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "047a4e68392e80085e2d3486882d6114e5861df760cefd7c851066fb020a63da",
+   "size_bytes": 10385,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-main.json",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "cfacb00f53973c4862eb7986616f7af801f8d55f299531b9ba59139e488e4ebd",
+   "size_bytes": 3813,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-mechanism-retry.json",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "627674ed1260ebb02d2cb08ba8f058d952899d3a13eb32f126b906b75ab562f3",
+   "size_bytes": 3694,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/wave-reference.json",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "8eaf8dbd5129fb7c618be336da49ff52d2548ec5c4572b3d274399af4a13d9a6",
+   "size_bytes": 29067,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d4x-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "07318d20d9dec6f7997a3552564bbc2341cbe4012ee684329a3306bf6e53a032",
+   "size_bytes": 27919,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d4x-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "dc4d45677577ab5f5993ba71cf3465f0505d4daf9560130da7ce64e277988f9c",
+   "size_bytes": 66758,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d5x-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "f125fc2602d4c2658d59972d5f90463258532babed0d827257028e92b46d6dc2",
+   "size_bytes": 66808,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d5x-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "2b2858feb35df32eb9265543058a445582d108e19bff8ac7477ead73805b392a",
+   "size_bytes": 19518,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d6x-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "2cc27e8854c8fa3e5afb4d43a6ccfe924762787f798b2bc7f5fbc97d5b258290",
+   "size_bytes": 41031,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d6x-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "30c433a5b3919034e7f60dc707a9e940ea476b3a32d88613d21a0f109d36f596",
+   "size_bytes": 19829,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d6x-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.926+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "393382333f620310bb19a81816c78db1d0322c13cbebfc3fec9854df2de43076",
+   "size_bytes": 40266,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/d6x-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.927+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "84d5b91ce2f3adc3d776c8d4b5235aa0d629fb561afd38767d5cf8fc89786883",
+   "size_bytes": 1856772,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-01/d4-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.929+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "139260172a28b293f1e866477310a3afcb502fb8ccf306f5a2195cdc002dbad1",
+   "size_bytes": 1323291,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-01/d5-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.930+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "189f3fd983a421cd77e676694a917a4683b30f5fb46913bbe56b08a9d95eca8c",
+   "size_bytes": 1931886,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-01/d6-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.932+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "7d2e539d1e3bc75d1be5825149ce3ec17b17d67b1feba7147cb3957886bdf9fa",
+   "size_bytes": 1922142,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-01/d6-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.934+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "a4d86adcdee4092f9273643bac051eab8af56280a012b882c4beaf159d4480e7",
+   "size_bytes": 1857259,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-02/d4-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.937+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b33dc74a50d2ca304339937474c28db93f299bceb239a9cd5a5c146e15fa34b5",
+   "size_bytes": 1281194,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-02/d5-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.938+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b2445b4aaa529b9dc08b12cabf17ce2de4195df7e5d3813849485ebc2a633f69",
+   "size_bytes": 1931292,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-02/d6-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.940+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "12d5ec9787ad523fa534016271d425f3d43249b8e5e08ec9bb60c21542442f15",
+   "size_bytes": 1920852,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-02/d6-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.942+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "a824cda386c29bcdb56393c34fe513faabae0d19cbe36e5a68735efd3dcd8e22",
+   "size_bytes": 1859828,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-03/d4-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.944+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "2a37ff144a6e2318cc88ae02c152ad6241beb5bcc4f9f0bd0bf638760f75c9fa",
+   "size_bytes": 1324800,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-03/d5-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.946+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "9150c009ee8fe50a9e3e6b0d50d7417eeac37eeffec4eeb64abf8ebaf8eeb042",
+   "size_bytes": 1936428,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-03/d6-b1-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.948+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "977e225a8280ef53c829b18540690c305cc8de01c7363c206facc175de37040c",
+   "size_bytes": 1925346,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_1-03/d6-b1-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.950+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "9cd878b39cb0275ad86ec51f630a9fcde8940a08fe82aa6adc1540c715375597",
+   "size_bytes": 1857593,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-01/d4-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.952+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "c0aba2454134148232b645c60ab3fd89cbcda493966475954eaa747a4c572eb7",
+   "size_bytes": 1365666,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-01/d5-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.954+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b0b1f14f046f6d58920f39b9a905e0db65c2c3cd183b923af77b472a2fbb2aac",
+   "size_bytes": 1932200,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-01/d6-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.956+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "6c7f2ef6504999798d786e85f957e9098a45ddd3a373691c46b85ede65dbd90e",
+   "size_bytes": 1922942,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-01/d6-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.958+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b7eff25f5c77ce2f04113a4e42a8dfd001530684cf7055b5bfeb244ab3e5cac7",
+   "size_bytes": 1856442,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-02/d4-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.960+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b11a8c46c5fcfc4d1dfd69b09faf21f0e3d6e599017438a1cf66c0f90a24b5d1",
+   "size_bytes": 1324222,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-02/d5-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.961+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "7ba4627269254e56ae29638a62a221ec77283d3ac4227b6781f532c1fd20a5d9",
+   "size_bytes": 1931747,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-02/d6-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.963+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "232f7a577d17e92dfaf2ca540220a366e22c4458ffe28736e7165e220822161b",
+   "size_bytes": 1921225,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-02/d6-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.965+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "4352e16e5f1c98ecf8052fe13bffee8b68aab7ce49eff1066c11cadc9a747e7f",
+   "size_bytes": 1860797,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-03/d4-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.967+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "d75f7fdc7768e50b8b32f74d9b00a9e99dd02917193f3bdfd48d4c8b93698589",
+   "size_bytes": 1367984,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-03/d5-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.969+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "28f646ad40daba83f56b9177c1d4c5a81570d15887e9ef72d460cc69ccb8a01b",
+   "size_bytes": 1936120,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-03/d6-b2-ad-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.971+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "3c0681cd0c8176cb8df278c14f85583c96dd56a48608955328f1c8250cd397b5",
+   "size_bytes": 1926196,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-llm/deep_2-03/d6-b2-qwen-s0-of-1.jsonl",
+   "verified_at": "2026-12-28T19:23:58.973+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "264619ac9398c87540076f0e641c3bac31d14fcc47f8233be5a5eb8c8d8d0b9c",
+   "size_bytes": 196811,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-vit-followup-d2-outside-ad.jsonl",
+   "verified_at": "2026-12-28T19:23:58.973+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "66a76b25ba6b8fb41ae7fb34127f35a64ceab36c0b2433f7ebc3ae1ae960a6db",
+   "size_bytes": 197180,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-vit-followup-d2-outside-qwen.jsonl",
+   "verified_at": "2026-12-28T19:23:58.973+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "957bca07c8a0e4b5503b20a2ce70dc3099d522ba24c87facf9e8a632b8c862cb",
+   "size_bytes": 353823,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/answers/deep-vit-followup-d3-fixed-readout-qwen.jsonl",
+   "verified_at": "2026-12-28T19:23:58.974+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "66ed7754704f497479558193f006cecf873341cf588eeba34fce84e4687bfacc",
+   "size_bytes": 903908,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-01/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.974+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "2fad91145d3f3c3c4f5b960b021b45ae144e4140a8611d3e75ed7c0c0c5498df",
+   "size_bytes": 878898,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-02/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.975+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "45f3e1a161c813033cebd5438d9a76540e49bce36669d5189d102856ac27b73b",
+   "size_bytes": 907148,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-03/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.976+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "584bcbb94b1a2ea609abefa84dc06f610fd6e3d657e6bf05c76a289e662a00b6",
+   "size_bytes": 930638,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-01/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.977+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "14a50387e68dad9fab319f8bf7de3922a9ed4a088f9fd1f2f82d0f36eda44272",
+   "size_bytes": 904372,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-02/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.978+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "76378f3b5846373b2ef168e6839e2902e34ec3c90b71d7dfc63741ccb92e0658",
+   "size_bytes": 934132,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-03/answers/reference_followup.jsonl",
+   "verified_at": "2026-12-28T19:23:58.979+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "aba9742d05c1e7f14918b479ec8f59fb030f1bbf392f28fcf940bfc08bcd866f",
+   "size_bytes": 639479,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-01/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.980+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b0172dadc152d685476b58819750812917699bab429a6789203732a098c174b0",
+   "size_bytes": 622000,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-02/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.980+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "c9a9f1ae6e915c9b00b5fcb5626513d81741c6c263b42b75828f34dcef499966",
+   "size_bytes": 641292,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-03/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.981+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "ce4bcded198c294ce1ed5609ae436b3190d36948c4cbbf305e0bb76e8f7c5c87",
+   "size_bytes": 658628,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-01/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.982+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "d2c3956b1089df9c83184eade83fce31e41cf3c5e758f7df56e59a80f8df7f23",
+   "size_bytes": 639752,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-02/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.982+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "2227cbcf7d80efa09d7fc09c91eefeacc3f2c2e3a1b947d73d42b19aa35f8b6c",
+   "size_bytes": 660722,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-03/answers/evidence_expression.jsonl",
+   "verified_at": "2026-12-28T19:23:58.983+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "cf317e6a34e43749ed6ba6a358579bfff7c8d89dd3f13d5134e708ba39031d1e",
+   "size_bytes": 199985,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-01/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.983+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "f984f569f8954007d58aedcd07993a414d8f1c09c65ad8c7db6ae183dd4706e1",
+   "size_bytes": 200349,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-02/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.983+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "b7654057fe26a6ef34be20fbf4dcc8f5ddf996a513653fbd00f0b2689ab2f29b",
+   "size_bytes": 200557,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_1-03/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.984+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "506919bfbde963bcfbe92f46335eb8ea41959aa3ea517b51917bed54b7d15395",
+   "size_bytes": 200263,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-01/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.984+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "6fb78e2fa496688ce34a1922f7de13416490ea6f7a86451a83b03003d0357e0a",
+   "size_bytes": 200189,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-02/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.984+00:00"
+  },
+  {
+   "retention": "key",
+   "sha256": "5f8b9beb3e8322478fb9ea1972d3e31e24ac704512793eed2905dfe05d10e12a",
+   "size_bytes": 200810,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/workers/deep_2-03/answers/brainstorm-fixed-query.jsonl",
+   "verified_at": "2026-12-28T19:23:58.985+00:00"
+  }
+ ],
+ "experiment_id": "E002",
+ "git_commit": "1afd20959e50f06f4a5ceeb67edc335cdf2526ab",
+ "gpu_hours": 3.97951,
+ "hardware": {
+  "cards": {
+   "1": {
+    "benchmark_pid": 2096863,
+    "compute_pids": [
+     2222979
+    ],
+    "uuid": "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233",
+    "verified": true
+   },
+   "2": {
+    "benchmark_pid": 1496233,
+    "compute_pids": [
+     2223000
+    ],
+    "uuid": "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a",
+    "verified": true
+   },
+   "3": {
+    "benchmark_pid": 1496259,
+    "compute_pids": [
+     2223092
+    ],
+    "uuid": "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f",
+    "verified": true
+   },
+   "5": {
+    "benchmark_pid": 1498131,
+    "compute_pids": [
+     2223278
+    ],
+    "uuid": "GPU-6e109c83-ea54-8cbf-10b0-747242abca5b",
+    "verified": true
+   },
+   "6": {
+    "benchmark_pid": 1495795,
+    "compute_pids": [
+     2223529
+    ],
+    "uuid": "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4",
+    "verified": true
+   },
+   "7": {
+    "benchmark_pid": 1496529,
+    "compute_pids": [
+     2223734
+    ],
+    "uuid": "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192",
+    "verified": true
+   }
+  },
+  "gpu_model": "GeForce RTX 3090",
+  "host": "gpu41"
+ },
+ "kind": "evaluation",
+ "metrics": [
+  {
+   "arm": "all",
+   "name": "gpu_hours",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep_timing.json",
+   "split": "discovery",
+   "task": "resources",
+   "unit": "GPU·h",
+   "value": 3.97951
+  },
+  {
+   "arm": "all",
+   "name": "elapsed",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep_timing.json",
+   "split": "discovery",
+   "task": "resources",
+   "unit": "s",
+   "value": 3113.475
+  },
+  {
+   "arm": "qwen",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 4
+  },
+  {
+   "arm": "qwen",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 72
+  },
+  {
+   "arm": "qwen",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 32
+  },
+  {
+   "arm": "qwen",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 43
+  },
+  {
+   "arm": "qwen",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 9
+  },
+  {
+   "arm": "qwen",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 322
+  },
+  {
+   "arm": "ad-paired",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 29
+  },
+  {
+   "arm": "ad-paired",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 158
+  },
+  {
+   "arm": "ad-paired",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 62
+  },
+  {
+   "arm": "ad-paired",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 46
+  },
+  {
+   "arm": "ad-paired",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 23
+  },
+  {
+   "arm": "ad-paired",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 338
+  },
+  {
+   "arm": "ad-self",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 30
+  },
+  {
+   "arm": "ad-self",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 157
+  },
+  {
+   "arm": "ad-self",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 61
+  },
+  {
+   "arm": "ad-self",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 46
+  },
+  {
+   "arm": "ad-self",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 23
+  },
+  {
+   "arm": "ad-self",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 338
+  },
+  {
+   "arm": "full-576",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 2
+  },
+  {
+   "arm": "full-576",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 40
+  },
+  {
+   "arm": "full-576",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 18
+  },
+  {
+   "arm": "full-576",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 53
+  },
+  {
+   "arm": "full-576",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 6
+  },
+  {
+   "arm": "full-576",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 317
+  },
+  {
+   "arm": "div",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 8
+  },
+  {
+   "arm": "div",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 66
+  },
+  {
+   "arm": "div",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 20
+  },
+  {
+   "arm": "div",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 51
+  },
+  {
+   "arm": "div",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 7
+  },
+  {
+   "arm": "div",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 316
+  },
+  {
+   "arm": "q8",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 29
+  },
+  {
+   "arm": "q8",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 92
+  },
+  {
+   "arm": "q8",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 32
+  },
+  {
+   "arm": "q8",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 58
+  },
+  {
+   "arm": "q8",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 9
+  },
+  {
+   "arm": "q8",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 263
+  },
+  {
+   "arm": "q16-global",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 28
+  },
+  {
+   "arm": "q16-global",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 105
+  },
+  {
+   "arm": "q16-global",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 31
+  },
+  {
+   "arm": "q16-global",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 56
+  },
+  {
+   "arm": "q16-global",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "q16-global",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 264
+  },
+  {
+   "arm": "q24",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 30
+  },
+  {
+   "arm": "q24",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 102
+  },
+  {
+   "arm": "q24",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 31
+  },
+  {
+   "arm": "q24",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 55
+  },
+  {
+   "arm": "q24",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "q24",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 258
+  },
+  {
+   "arm": "q32",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 7
+  },
+  {
+   "arm": "q32",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 47
+  },
+  {
+   "arm": "q32",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 21
+  },
+  {
+   "arm": "q32",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 32
+  },
+  {
+   "arm": "q32",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 7
+  },
+  {
+   "arm": "q32",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 324
+  },
+  {
+   "arm": "q-merger",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 22
+  },
+  {
+   "arm": "q-merger",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 95
+  },
+  {
+   "arm": "q-merger",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 30
+  },
+  {
+   "arm": "q-merger",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 54
+  },
+  {
+   "arm": "q-merger",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "q-merger",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 284
+  },
+  {
+   "arm": "ad8",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 28
+  },
+  {
+   "arm": "ad8",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 92
+  },
+  {
+   "arm": "ad8",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 32
+  },
+  {
+   "arm": "ad8",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 59
+  },
+  {
+   "arm": "ad8",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "ad8",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 264
+  },
+  {
+   "arm": "ad16",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 30
+  },
+  {
+   "arm": "ad16",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 102
+  },
+  {
+   "arm": "ad16",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 30
+  },
+  {
+   "arm": "ad16",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 57
+  },
+  {
+   "arm": "ad16",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "ad16",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 260
+  },
+  {
+   "arm": "ad24",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 27
+  },
+  {
+   "arm": "ad24",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 101
+  },
+  {
+   "arm": "ad24",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 31
+  },
+  {
+   "arm": "ad24",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 56
+  },
+  {
+   "arm": "ad24",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "ad24",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 265
+  },
+  {
+   "arm": "ad32",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 4
+  },
+  {
+   "arm": "ad32",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 62
+  },
+  {
+   "arm": "ad32",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 27
+  },
+  {
+   "arm": "ad32",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 43
+  },
+  {
+   "arm": "ad32",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 7
+  },
+  {
+   "arm": "ad32",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 309
+  },
+  {
+   "arm": "ad-merger",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 11
+  },
+  {
+   "arm": "ad-merger",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 88
+  },
+  {
+   "arm": "ad-merger",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 35
+  },
+  {
+   "arm": "ad-merger",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 51
+  },
+  {
+   "arm": "ad-merger",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 13
+  },
+  {
+   "arm": "ad-merger",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 308
+  },
+  {
+   "arm": "ad-compare",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 9
+  },
+  {
+   "arm": "ad-compare",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 20
+  },
+  {
+   "arm": "ad-compare",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 5
+  },
+  {
+   "arm": "ad-compare",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 8
+  },
+  {
+   "arm": "ad-compare",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 0
+  },
+  {
+   "arm": "ad-compare",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 337
+  },
+  {
+   "arm": "q-attn",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 19
+  },
+  {
+   "arm": "q-attn",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 101
+  },
+  {
+   "arm": "q-attn",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 32
+  },
+  {
+   "arm": "q-attn",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 55
+  },
+  {
+   "arm": "q-attn",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 11
+  },
+  {
+   "arm": "q-attn",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 290
+  },
+  {
+   "arm": "ad-attn",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 5
+  },
+  {
+   "arm": "ad-attn",
+   "name": "hit",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 63
+  },
+  {
+   "arm": "ad-attn",
+   "name": "type_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 23
+  },
+  {
+   "arm": "ad-attn",
+   "name": "loc_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 43
+  },
+  {
+   "arm": "ad-attn",
+   "name": "joint_visible",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "workpieces",
+   "value": 6
+  },
+  {
+   "arm": "ad-attn",
+   "name": "normal_choices",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+   "split": "discovery",
+   "task": "industrial-qa",
+   "unit": "questions",
+   "value": 343
+  }
+ ],
+ "model_revision": {
+  "ad_copilot": "0081f9363ad871e84475a250cf371cf4b1e53c42",
+  "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+ },
+ "parent_run_ids": [
+  "20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1"
+ ],
+ "pilot_config_hash": "db1b6bc225a025c3a89343d61f93b05134828cd141cde8b958d28147ce5b06d7",
+ "run_id": "20261228T182916Z-gpu41-a7a93494cd9745afacc12c967dbe991c",
+ "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229-gpu41-deep/provenance/closeout.tar.gz",
+ "source_records": [
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/main_table.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/same_question.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/choice_transitions.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/both_correct.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/selection_exchange.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/defect_reach.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/variants.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/pilot_comparisons.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/reference_cross.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-acceptance.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep_timing.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-vit/deep-vit-summary.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-llm/conditions.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-llm/d4-matched-controls.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-llm/verification.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-llm/same-image-question-overlap-summary.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/acceptance/data-freeze-audit.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/logs/gpu-restore-audit.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/conditional_summary.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/iterate-fixed-query.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/iterate-d6-paired.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-vit/d1-neighbors-qwen-16.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/deep/summary/deep-vit/d1-neighbors-ad-16.json"
+ ],
+ "status": "passed",
+ "working_tree_hash": "32c4fa04bb5e67d5590f02ece0745c61183f7a03696b04daa1c11cded65f7ec6"
+}

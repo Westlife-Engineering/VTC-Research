@@ -1,0 +1,305 @@
+{
+  "20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1": {
+    "binary_reading": "first-token",
+    "checks": {
+      "ad": {
+        "answers": {
+          "answers": {
+            "A": 1,
+            "B": 3,
+            "C": 1,
+            "D": 2,
+            "E": 5,
+            "F": 1,
+            "G": 3,
+            "No.": 4,
+            "Yes.": 4
+          },
+          "bf16_ties": 0,
+          "decode_positions_ok": 24,
+          "generate_compared": 24,
+          "generate_first_identical": 24,
+          "generate_identical": 24,
+          "n": 24,
+          "opening_matches_library": 24,
+          "reused": 0,
+          "stock_bitwise": 24,
+          "stock_max_abs_diff": 0.0
+        },
+        "nested": {
+          "d2_identity": {
+            "exact": 8,
+            "n": 8
+          },
+          "d4": {
+            "decomposition": 160,
+            "endpoints": 16,
+            "endpoints_n": 16,
+            "n": 160,
+            "reaggregation": 160
+          },
+          "d6_empty_block": {
+            "max_abs_delta": 0.0,
+            "n": 8,
+            "zero_delta": 8
+          },
+          "ready": true
+        },
+        "passed": true,
+        "pooled": null,
+        "tower": {
+          "comparison_rows": {
+            "compare_positions_diagonal": true,
+            "count": 100,
+            "first_height_offset": -24,
+            "query_paired": true,
+            "reference_self": true
+          },
+          "grid": [
+            [
+              1,
+              48,
+              48
+            ],
+            [
+              1,
+              48,
+              48
+            ]
+          ],
+          "image_positions_ok": true,
+          "image_slots": 2,
+          "raw_rows_match_stock": true,
+          "row_probe": {
+            "pixel_to_patch": true,
+            "raster_to_window": true,
+            "restored_order": true,
+            "window_to_merger": true
+          },
+          "swapped_order_logit_gap": 6.25,
+          "tower_replay_bitwise": true
+        }
+      },
+      "qwen": {
+        "answers": {
+          "answers": {
+            "B": 3,
+            "C": 2,
+            "D": 3,
+            "E": 5,
+            "G": 3,
+            "No.": 7,
+            "Yes.": 1
+          },
+          "bf16_ties": 1,
+          "decode_positions_ok": 24,
+          "generate_compared": 24,
+          "generate_first_identical": 24,
+          "generate_identical": 24,
+          "n": 24,
+          "opening_matches_library": 24,
+          "reused": 0,
+          "stock_bitwise": 24,
+          "stock_max_abs_diff": 0.0
+        },
+        "nested": {
+          "d2_identity": {
+            "exact": 8,
+            "n": 8
+          },
+          "d4": {
+            "decomposition": 0,
+            "endpoints": 0,
+            "endpoints_n": 0,
+            "n": 0,
+            "reaggregation": 0
+          },
+          "d6_empty_block": {
+            "max_abs_delta": 0.0,
+            "n": 8,
+            "zero_delta": 8
+          },
+          "ready": true
+        },
+        "passed": true,
+        "pooled": {
+          "n": 6,
+          "passed": true,
+          "unchanged": 6
+        },
+        "tower": {
+          "grid": [
+            [
+              1,
+              48,
+              48
+            ],
+            [
+              1,
+              48,
+              48
+            ]
+          ],
+          "image_positions_ok": true,
+          "image_slots": 2,
+          "raw_rows_match_stock": true,
+          "row_probe": {
+            "pixel_to_patch": true,
+            "raster_to_window": true,
+            "restored_order": true,
+            "window_to_merger": true
+          },
+          "swapped_order_logit_gap": 1.6875,
+          "tower_replay_bitwise": true
+        }
+      }
+    },
+    "completeness": {
+      "arms": 18,
+      "bf16_ties": {
+        "base": 146,
+        "r2": 0,
+        "shift": 1
+      },
+      "dispatch": {
+        "active_s": 1044,
+        "first": "2026-12-28T16:59:28Z",
+        "gap_s": 177,
+        "last": "2026-12-28T17:19:49Z",
+        "overlap_s": 851,
+        "passed_gpu_s": 1864,
+        "retry_gpu_s": 31,
+        "sampled_peak_mib": {
+          "6": 17022,
+          "7": 17320
+        },
+        "span_s": 1221,
+        "total_gpu_s": 1895
+      },
+      "manifest": "546fd8505a8efbd88c91c72111bbda0ebe074e58022cc1905c7d61c129e9032d",
+      "nested": {
+        "ad": {
+          "d2-swap": 8,
+          "d4-replace": 160,
+          "d6-block": 136,
+          "d7-gradxact": 8
+        },
+        "qwen": {
+          "d2-swap": 8,
+          "d6-block": 136,
+          "d7-gradxact": 8,
+          "d7-swap": 48
+        }
+      },
+      "passed": true,
+      "questions": 213,
+      "records": {
+        "base": 3834,
+        "r2": 40,
+        "shift": 64
+      },
+      "reused": {},
+      "stock_bitwise": {
+        "ad-paired": 237,
+        "qwen": 237
+      },
+      "stock_total": {
+        "ad-paired": 237,
+        "qwen": 237
+      }
+    },
+    "failed_or_interrupted_stages": [
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:11",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:30",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:58",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:06:25",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:07:11",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:07:59",
+        "status": "no-end"
+      },
+      {
+        "name": "extract:qwen",
+        "start": "2026-12-28T15:44:23",
+        "status": "no-end"
+      },
+      {
+        "name": "extract:qwen",
+        "start": "2026-12-28T15:44:48",
+        "status": "failed"
+      },
+      {
+        "name": "extract:ad",
+        "start": "2026-12-28T15:53:31",
+        "status": "failed"
+      },
+      {
+        "name": "main:qwen",
+        "start": "2026-12-28T15:54:36",
+        "status": "failed"
+      },
+      {
+        "name": "main:qwen",
+        "start": "2026-12-28T15:55:06",
+        "status": "failed"
+      }
+    ],
+    "worst_strict_invalid_rate": 1.0
+  },
+  "20261228T182916Z-gpu41-a7a93494cd9745afacc12c967dbe991c": {
+    "GPU_holds_verified": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
+    "language": 9762,
+    "main": {
+      "base": 19134,
+      "r2": 400,
+      "shift": 620
+    },
+    "reference": {
+      "reverse_vs_Global": 3,
+      "rows": 4252,
+      "semantic_changes": 763
+    },
+    "stock_bitwise": {
+      "ad-paired": 1298,
+      "qwen": 1298
+    },
+    "vision": {
+      "d1": 2360,
+      "d2": 1728,
+      "d2_paired": 576,
+      "d3": 1266,
+      "d3_rank": 432,
+      "d7": 432,
+      "d7_effect": 108,
+      "d7_rank": 1008
+    }
+  }
+}

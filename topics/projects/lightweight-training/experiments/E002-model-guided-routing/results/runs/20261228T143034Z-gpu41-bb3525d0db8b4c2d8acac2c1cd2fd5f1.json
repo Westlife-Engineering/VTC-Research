@@ -1,0 +1,2962 @@
+{
+  "acceptance": {
+    "binary_reading": "first-token",
+    "checks": {
+      "ad": {
+        "answers": {
+          "answers": {
+            "A": 1,
+            "B": 3,
+            "C": 1,
+            "D": 2,
+            "E": 5,
+            "F": 1,
+            "G": 3,
+            "No.": 4,
+            "Yes.": 4
+          },
+          "bf16_ties": 0,
+          "decode_positions_ok": 24,
+          "generate_compared": 24,
+          "generate_first_identical": 24,
+          "generate_identical": 24,
+          "n": 24,
+          "opening_matches_library": 24,
+          "reused": 0,
+          "stock_bitwise": 24,
+          "stock_max_abs_diff": 0.0
+        },
+        "nested": {
+          "d2_identity": {
+            "exact": 8,
+            "n": 8
+          },
+          "d4": {
+            "decomposition": 160,
+            "endpoints": 16,
+            "endpoints_n": 16,
+            "n": 160,
+            "reaggregation": 160
+          },
+          "d6_empty_block": {
+            "max_abs_delta": 0.0,
+            "n": 8,
+            "zero_delta": 8
+          },
+          "ready": true
+        },
+        "passed": true,
+        "pooled": null,
+        "tower": {
+          "comparison_rows": {
+            "compare_positions_diagonal": true,
+            "count": 100,
+            "first_height_offset": -24,
+            "query_paired": true,
+            "reference_self": true
+          },
+          "grid": [
+            [
+              1,
+              48,
+              48
+            ],
+            [
+              1,
+              48,
+              48
+            ]
+          ],
+          "image_positions_ok": true,
+          "image_slots": 2,
+          "raw_rows_match_stock": true,
+          "row_probe": {
+            "pixel_to_patch": true,
+            "raster_to_window": true,
+            "restored_order": true,
+            "window_to_merger": true
+          },
+          "swapped_order_logit_gap": 6.25,
+          "tower_replay_bitwise": true
+        }
+      },
+      "qwen": {
+        "answers": {
+          "answers": {
+            "B": 3,
+            "C": 2,
+            "D": 3,
+            "E": 5,
+            "G": 3,
+            "No.": 7,
+            "Yes.": 1
+          },
+          "bf16_ties": 1,
+          "decode_positions_ok": 24,
+          "generate_compared": 24,
+          "generate_first_identical": 24,
+          "generate_identical": 24,
+          "n": 24,
+          "opening_matches_library": 24,
+          "reused": 0,
+          "stock_bitwise": 24,
+          "stock_max_abs_diff": 0.0
+        },
+        "nested": {
+          "d2_identity": {
+            "exact": 8,
+            "n": 8
+          },
+          "d4": {
+            "decomposition": 0,
+            "endpoints": 0,
+            "endpoints_n": 0,
+            "n": 0,
+            "reaggregation": 0
+          },
+          "d6_empty_block": {
+            "max_abs_delta": 0.0,
+            "n": 8,
+            "zero_delta": 8
+          },
+          "ready": true
+        },
+        "passed": true,
+        "pooled": {
+          "n": 6,
+          "passed": true,
+          "unchanged": 6
+        },
+        "tower": {
+          "grid": [
+            [
+              1,
+              48,
+              48
+            ],
+            [
+              1,
+              48,
+              48
+            ]
+          ],
+          "image_positions_ok": true,
+          "image_slots": 2,
+          "raw_rows_match_stock": true,
+          "row_probe": {
+            "pixel_to_patch": true,
+            "raster_to_window": true,
+            "restored_order": true,
+            "window_to_merger": true
+          },
+          "swapped_order_logit_gap": 1.6875,
+          "tower_replay_bitwise": true
+        }
+      }
+    },
+    "completeness": {
+      "arms": 18,
+      "bf16_ties": {
+        "base": 146,
+        "r2": 0,
+        "shift": 1
+      },
+      "dispatch": {
+        "active_s": 1044,
+        "first": "2026-12-28T16:59:28Z",
+        "gap_s": 177,
+        "last": "2026-12-28T17:19:49Z",
+        "overlap_s": 851,
+        "passed_gpu_s": 1864,
+        "retry_gpu_s": 31,
+        "sampled_peak_mib": {
+          "6": 17022,
+          "7": 17320
+        },
+        "span_s": 1221,
+        "total_gpu_s": 1895
+      },
+      "manifest": "546fd8505a8efbd88c91c72111bbda0ebe074e58022cc1905c7d61c129e9032d",
+      "nested": {
+        "ad": {
+          "d2-swap": 8,
+          "d4-replace": 160,
+          "d6-block": 136,
+          "d7-gradxact": 8
+        },
+        "qwen": {
+          "d2-swap": 8,
+          "d6-block": 136,
+          "d7-gradxact": 8,
+          "d7-swap": 48
+        }
+      },
+      "passed": true,
+      "questions": 213,
+      "records": {
+        "base": 3834,
+        "r2": 40,
+        "shift": 64
+      },
+      "reused": {},
+      "stock_bitwise": {
+        "ad-paired": 237,
+        "qwen": 237
+      },
+      "stock_total": {
+        "ad-paired": 237,
+        "qwen": 237
+      }
+    },
+    "failed_or_interrupted_stages": [
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:11",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:30",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:05:58",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:06:25",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:07:11",
+        "status": "no-end"
+      },
+      {
+        "name": "prepare-data",
+        "start": "2026-12-28T15:07:59",
+        "status": "no-end"
+      },
+      {
+        "name": "extract:qwen",
+        "start": "2026-12-28T15:44:23",
+        "status": "no-end"
+      },
+      {
+        "name": "extract:qwen",
+        "start": "2026-12-28T15:44:48",
+        "status": "failed"
+      },
+      {
+        "name": "extract:ad",
+        "start": "2026-12-28T15:53:31",
+        "status": "failed"
+      },
+      {
+        "name": "main:qwen",
+        "start": "2026-12-28T15:54:36",
+        "status": "failed"
+      },
+      {
+        "name": "main:qwen",
+        "start": "2026-12-28T15:55:06",
+        "status": "failed"
+      }
+    ],
+    "worst_strict_invalid_rate": 1.0
+  },
+  "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1",
+  "command": "cd /home/zengzx/VTC-Research-lt-e002/topics/projects/lightweight-training/experiments/E002-model-guided-routing && export E002_RUN=/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1 && source env.sh && bash $E002_RUN/provenance/dispatch67.sh pilot67-03 check # resumes pilot67-01 all and pilot67-02 check, see RUNBOOK.md and logs/pilot67-*/control.log",
+  "compact_sha256": {
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/attention.csv": "e1cc911f896c6e466fc082031fed8ab9a7ebd13ecf293c7e27a1d80abb747c7c",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/both_correct.csv": "0d3b182eaa5fb70fb94b8409d2171d38699e015a6ce00e90bceb188e8607757d",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/choice_transitions.csv": "a2a5b465843f0dfc28ec39a0514746b668d05bab78f0041e8c1911dade9be8d1",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/completeness.json": "bc3c345b66c1935c6234924acda05357b85db1cb3122e892bf491bcc01627248",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d2-swap_ad.csv": "bdcff082679187c574f45531e3386ca859ec4d53c12f0b621a30f36eb6539ae6",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d2-swap_qwen.csv": "32d83ed97e526fe014883fb3c1991b37ab0926594cd80a056db8b91efec80b7d",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d4-replace_ad.csv": "7caad8c5b9be3e2c721d2bff0f03647cc035e484884d7b19898ba57c10e50a9f",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d6-block_ad.csv": "d8373ab0686e3a048d5862bcc4315a6c1e92e7572d3c34c2172834c2d1c8a4d4",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d6-block_qwen.csv": "e41c332404566bdb85ee9eadbb208645fd26825b309c99cdc5b98065005255c1",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-gradxact_ad.csv": "78edf0d1d8ff75be991d649ea85ddda7513d0df73d8d1a2f01969ad676badd92",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-gradxact_qwen.csv": "0b8f3d6f9a47768f35fe1b3ee4b6ee9a654de869c93a94189ff57f23c50db067",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-swap_qwen.csv": "aa94dad8d73afd7f1a97cf9a7435209b1bbcd096078dc320b9201ebd5abdd6a9",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/defect_reach.csv": "7c3d1cefd4523d6f57dd29446cbb412fc13300a819f512436761010f854c4ba7",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/defect_reach_and_answer.json": "47ddd403be16a90a6ffbbf7d0f4339eb2b278427e09b0dc51fb81ecf137cba65",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/diagnostics.json": "32a74158427b03e6b76f6adb616e26d46d4613ad43a37440c839ed62dd3c1830",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/digest.txt": "a9b837494e022ef74fbf1f130e7e55918aeb91b28d168f7a7af0e94c66e06b77",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/dispatch.csv": "98ebf2ddb17cd84b06a3c2dc787f4cfd95c644409d0d90fdffaf8c43e6a59ca9",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/main_table.csv": "e78721bda663c4b8c221a005de49c5018e62394e8cfac6b5e547ddf08bf4e41a",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/merger_distances.csv": "aa69c87e4901ccffc21c7fe20f94fa5da164237c050046f690f4fe8e4ec8299a",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/pair_geometry.csv": "9d404aaa2b61ffc2a8cd5c09c6ccbe03d62c8baabbf0da74084f2a5d7dd68a8d",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/paired_checks.csv": "af4a53340cb8f2510acce50a1456abd74ed157213884a82fab315415bd72f22f",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/pilot_comparisons.csv": "4a15092736ea9699566762d2618cedd30032312db36dd38003ac15773786c244",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/same_question.csv": "ec5749d591dcc5cf322f0aa5cbb44b351127372bb863899f8641a5248add5f00",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/selection_exchange.csv": "4ac5d9c6dc65a04f528d27ee6b2628dc7c70df48cda386e50adc1d9655bbef19",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/selection_overlap.csv": "b8dd06a05cbc56d59c88fc62814613022733a603eeff77c13a631c624efec1ff",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/timing_overview.json": "9904815a31b27dba3afdf3dd7277a277f28b84912cf1fff2a869944b76a95656",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/timing_stages.csv": "6e8a5582c1c80e8895168378d41ea593c3aa713fa3b257758e947b23f9754e05",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/truth_rank.csv": "9a33b28a136889d0688644103e306fad9532d9b0a09bc3a3c33442753e6ab82b",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/variants.csv": "75b9d671f30d60cf63edf6a0bd4804d7b751d4da63537196339dfe99f22bb5bb"
+  },
+  "config_hash": "db1b6bc225a025c3a89343d61f93b05134828cd141cde8b958d28147ce5b06d7",
+  "dataset_revision": "Real-IAD 6713deac4c5fb286c2139b2d674258a25af5ddde; E002 pilot MANIFEST.sha256 546fd8505a8efbd88c91c72111bbda0ebe074e58022cc1905c7d61c129e9032d",
+  "environment": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/pip.freeze",
+  "evaluator_revision": "e002/scoring.py sha256:495d01ad32ed392694946d99fb4dc143b6cac939f6141898bbd3a3768471afbe (binary reading: first-token)",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "546fd8505a8efbd88c91c72111bbda0ebe074e58022cc1905c7d61c129e9032d",
+      "size_bytes": 550,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/data/MANIFEST.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "fbad849ef408ae09e485022d19fe31fec6da7cded0d2b67d131b2762850bcd90",
+      "size_bytes": 9872528,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/answers/main.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "bb20cc06885d4176bd87d1fe5d67ff819c8f9df4b55732e724a80a46f7c04dfa",
+      "size_bytes": 982527,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/answers/nested-qwen.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "d9d9017d79d8bf1319c12ce7cf211c170b0c3925750ed1754cd7d3f57aee89a0",
+      "size_bytes": 1311605,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/answers/nested-ad.jsonl"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "3b88dd4d854f6fe70d426c741678337f1ee664787abf87e7849c0b7ab7343aae",
+      "size_bytes": 22213,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/timing.jsonl"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ed5e0c54b252d1f38ebee9a5c3d373cad7f66ee949cff1a1e5ffef2ebe6a23a5",
+      "size_bytes": 137510,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/gpu-samples.jsonl"
+    },
+    {
+      "retention": "key",
+      "sha256": "b1906f9ee22203d9e1f89aa5c4a6f99c78f5298f0dcc3c574f0884733f127788",
+      "size_bytes": 3467,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/acceptance/parse-rule.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e8fde6bb36d5fdef9078c26ee5b7e173f9b73f75c37bf14066b4417ba9242234",
+      "size_bytes": 1418,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/acceptance/qwen.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "3ae4454854d8f15677da52989c022c9800c83b145600d6d43abd329a6a524967",
+      "size_bytes": 1548,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/acceptance/ad.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "e86de1d03f4042315fe070b8bbba0cf227837d5d8fa1cf0e2023d3806661b7cc",
+      "size_bytes": 130173,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/source.tar.gz"
+    },
+    {
+      "retention": "key",
+      "sha256": "3fdc883f8e4d20883418105584455f1e1b99f41b248ffb4ebaf979f68140df34",
+      "size_bytes": 3749,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/source.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "053e0c28f7c180da4e5b76129505b00abc57343891b9b948341779cf635cc535",
+      "size_bytes": 868,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/pip.freeze"
+    },
+    {
+      "retention": "key",
+      "sha256": "19780a1a708304b8e12c737176433591ed6a8a47957ad58124127e1a24761a65",
+      "size_bytes": 139497,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/closeout.tar.gz"
+    },
+    {
+      "retention": "key",
+      "sha256": "dfecd9408f35b2cd7fbe1bd22917262b1fe7628bf6b72d80834ad109cd362d92",
+      "size_bytes": 4014,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/closeout.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "a7cb9c58883427a18f53088786b96d4a0e9d43d4b011c46b9536cde3bd0f8772",
+      "size_bytes": 117635,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/before-67.tgz"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "181bc003ee393edc2cb3b7da7ed256e536a1bc2581da730fed91d803275029b8",
+      "size_bytes": 214,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/units-corrected.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4e00d18cebaf50bc3e061744d2a46679354907d3a04246ae2d0f9357599789f8",
+      "size_bytes": 312,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/score-01/stages.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "495fdeac2e82ae8a14fc73da669616a1fa8c50f744ade29eed06faeb906e940a",
+      "size_bytes": 9168,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/case_locator.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ace67d450b663d6d2937304818ccf753ab293c26875a5fcf1ff0e7a451799624",
+      "size_bytes": 41178,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/cases.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4ae8fa40fc56de38db620df087658d29e9f41e3e09a9b681d8f1025e4b249fd8",
+      "size_bytes": 5615,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/overlays.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "ed5f95e37b10b17b8ca3d92d65ee0c0660f0209fba9d778f48a12dfdcf4d181e",
+      "size_bytes": 72352,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/tensors.sha256"
+    },
+    {
+      "retention": "key",
+      "sha256": "0e2b4f4df87ba88d692ffb4e604e28213c214b2490df0a6898e898db62230d46",
+      "size_bytes": 130176,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/check1.tar.gz"
+    },
+    {
+      "retention": "key",
+      "sha256": "74c98e272abd0e3b761b0b96f990bc0c5895692abf39a26e6c567341488404a5",
+      "size_bytes": 130174,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/check2.tar.gz"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ee9a29da77fdda1b66da3487c7b2a8bff02a4cf1963ac6e949c7c4941848a852",
+      "size_bytes": 2243216,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/selection_cells_per_item.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "994210251051d4c900a817372d810077f224eb34ec1480f322024ee6f350a518",
+      "size_bytes": 2373,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-check.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "6af0acd3c6731b51135fff13883d04c4f35fb4c7bc3439af09661b07512ea323",
+      "size_bytes": 1161,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-nested.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "2fc04e2df15eb3f339cb367381e23cb7dd9b7b5a2ee721bc62b9517e7f14970d",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-r2.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "3c7859a3e6156f9468b153ea919f479543cdaf98f8ae31b30dfccc88ebe4c6b4",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-ref.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e48cb5ccae768b4d76576869453f3ea7cb2d6815d66f86485725807f222e0b5e",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-shift.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "d52dde61d0ea9e4e197fdfe69848fd8912411e767495d9de0f1bb564ef600686",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/a-small.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "b4cbb392e8e22d08d2a8c50cf38707049a4996391c5d8442466b7c1255455a6f",
+      "size_bytes": 4367,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/control.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "599a8d291aef57584b1055c638785877b26dbf81a87375c01b2213d30006c312",
+      "size_bytes": 4653,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/dispatch67.sh"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size_bytes": 2,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/exit_code"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "8a48bc592c4487e7edbeca7d06001114008a9ea1242b98ca217ec924664cc200",
+      "size_bytes": 2310,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/nested-source.sha256"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e78bd7a07adbe3f70b98fe942d6f91b9331c98c1f424d869748f4c9093727191",
+      "size_bytes": 2235,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-check.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "237fe1593b2addf351d9e564fe604b7c40f0cfcd15a200c14584fc1417ae09c6",
+      "size_bytes": 1242,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-nested.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "c57a3e9bd681e79338622967b60e41077663ddd4bc096d00b7c0763401d873e5",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-r2.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "539ec76a958a12b30ed8e55462aa79587a3b8d3fe53c74b115d5ffa46aa5a21b",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-ref.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bfd7d8171c58c43541ef408893cfed1c185501f6d967bffbc444409ce543fb45",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-shift.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "dd477936cc41cf1724e89e914b8117edb6d4b7435d808e1feda05d2e88679920",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/q-small.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "25cdc525201daa75029a91d8dd5bf55c64d9de1389bc3fadb2deb4763914d67f",
+      "size_bytes": 218,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/restore.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/sampler.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "1254f0abf370e585dcea4018e81e610be15c9a56adc6f1917b26723eef192caa",
+      "size_bytes": 2756,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/source.sha256"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ff0f2e8837853d2d52fd3241de65ae988d0c7c34b9cd07301d52486a533624c8",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/x-r2.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "904afdf64bc3a284422f9b86d53797e6c71ba3d4a226613c5d9984e3c6c6c905",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/x-shift.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "68030f20d322b715b24f51cbb95037f92b04a77fdd149fe1eb7fb92dfa447156",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-01/x-small.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bf7cb05666a1fbf1e8786bdc4367f4f2dfbdec5877a5ca007da72887562e11f9",
+      "size_bytes": 2684,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/control.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "baac9cadcc91293588f2c66adae872b2b78931e1b81b9476d5cd2cfcbf00b345",
+      "size_bytes": 4758,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/dispatch67.sh"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size_bytes": 2,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/exit_code"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ce8b747a8dd692b2ea6e38ff152203195e3748f6cdc63dd09a673b28f03d2892",
+      "size_bytes": 2305,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/q-check.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bc96948d537ce13cfaa569477b54ac2aad5268ef1eb8132daca74db7118e47c0",
+      "size_bytes": 218,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/restore.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/sampler.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "f3eae8fbeb4288a37dbff3f1bf122c16e985550b98400da77532cb623d554925",
+      "size_bytes": 2756,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-02/source.sha256"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "b80ea29d045f87d13dafda4e471a4d54cd917edbc76fbfe2755da4b59648b67a",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/a-extract.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "dc6033ebdba4285ff33ecc94cdf44f2fb9822bba29b423e93af07a947660dd59",
+      "size_bytes": 825,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/a-full.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "22cf111087de6cb467e0362f9fe4a81ea5fc784ae7ed412ee9873c17c9889610",
+      "size_bytes": 1226,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/control.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "baac9cadcc91293588f2c66adae872b2b78931e1b81b9476d5cd2cfcbf00b345",
+      "size_bytes": 4758,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/dispatch67.sh"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/exit_code"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ea40f29d8082f3d2ec4c7a048f6cd332875a1083a8a251f782cd72684c82cca7",
+      "size_bytes": 2324,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/q-check.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "b585aafe8149df591ede9203a6dcd3d2d575ee7705c7bf910179db6e5c5e0544",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/q-extract.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "7bfa5d3bb20064acbf231445417fa5657bb9ee4d4733bf87b0c587ca2654cd7e",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/q-full.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "0eb639b8679a6b6aebac86f727eca0d84eadeff1a92850eeb3c92d7043a42805",
+      "size_bytes": 218,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/restore.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "46e37d0589ddfa4f7c17554c2f89f51a0cf261936270936847233f8806997f8a",
+      "size_bytes": 235,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/rules.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/sampler.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "1982c2a2b2566f975fd92029588d7af123fb98b5714893986c01c17628529827",
+      "size_bytes": 2756,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/source.sha256"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bb3c7866099e703ebb28d9529da9c1fa8645af0ddfcb26c74d3fe1ed201191d1",
+      "size_bytes": 906,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/logs/pilot67-03/x-full.log"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e78721bda663c4b8c221a005de49c5018e62394e8cfac6b5e547ddf08bf4e41a",
+      "size_bytes": 103373,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/main_table.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "ec5749d591dcc5cf322f0aa5cbb44b351127372bb863899f8641a5248add5f00",
+      "size_bytes": 16841,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/same_question.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "a2a5b465843f0dfc28ec39a0514746b668d05bab78f0041e8c1911dade9be8d1",
+      "size_bytes": 31278,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/choice_transitions.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "0d3b182eaa5fb70fb94b8409d2171d38699e015a6ce00e90bceb188e8607757d",
+      "size_bytes": 412,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/both_correct.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "b8dd06a05cbc56d59c88fc62814613022733a603eeff77c13a631c624efec1ff",
+      "size_bytes": 5699,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/selection_overlap.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4ac5d9c6dc65a04f528d27ee6b2628dc7c70df48cda386e50adc1d9655bbef19",
+      "size_bytes": 2290,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/selection_exchange.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "7c3d1cefd4523d6f57dd29446cbb412fc13300a819f512436761010f854c4ba7",
+      "size_bytes": 1522,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/defect_reach.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "47ddd403be16a90a6ffbbf7d0f4339eb2b278427e09b0dc51fb81ecf137cba65",
+      "size_bytes": 1595,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/defect_reach_and_answer.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "aa69c87e4901ccffc21c7fe20f94fa5da164237c050046f690f4fe8e4ec8299a",
+      "size_bytes": 826,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/merger_distances.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e1cc911f896c6e466fc082031fed8ab9a7ebd13ecf293c7e27a1d80abb747c7c",
+      "size_bytes": 24620,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/attention.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "9a33b28a136889d0688644103e306fad9532d9b0a09bc3a3c33442753e6ab82b",
+      "size_bytes": 1284,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/truth_rank.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "75b9d671f30d60cf63edf6a0bd4804d7b751d4da63537196339dfe99f22bb5bb",
+      "size_bytes": 563,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/variants.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "6e8a5582c1c80e8895168378d41ea593c3aa713fa3b257758e947b23f9754e05",
+      "size_bytes": 7779,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/timing_stages.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "9904815a31b27dba3afdf3dd7277a277f28b84912cf1fff2a869944b76a95656",
+      "size_bytes": 2657,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/timing_overview.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "a9b837494e022ef74fbf1f130e7e55918aeb91b28d168f7a7af0e94c66e06b77",
+      "size_bytes": 1347,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/digest.txt"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "98ebf2ddb17cd84b06a3c2dc787f4cfd95c644409d0d90fdffaf8c43e6a59ca9",
+      "size_bytes": 1553,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/dispatch.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bc3c345b66c1935c6234924acda05357b85db1cb3122e892bf491bcc01627248",
+      "size_bytes": 870,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/completeness.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "4a15092736ea9699566762d2618cedd30032312db36dd38003ac15773786c244",
+      "size_bytes": 5435,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/pilot_comparisons.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "af4a53340cb8f2510acce50a1456abd74ed157213884a82fab315415bd72f22f",
+      "size_bytes": 1883,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/paired_checks.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "9d404aaa2b61ffc2a8cd5c09c6ccbe03d62c8baabbf0da74084f2a5d7dd68a8d",
+      "size_bytes": 755,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/pair_geometry.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "32a74158427b03e6b76f6adb616e26d46d4613ad43a37440c839ed62dd3c1830",
+      "size_bytes": 2722,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/diagnostics.json"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "32d83ed97e526fe014883fb3c1991b37ab0926594cd80a056db8b91efec80b7d",
+      "size_bytes": 1532,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d2-swap_qwen.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "bdcff082679187c574f45531e3386ca859ec4d53c12f0b621a30f36eb6539ae6",
+      "size_bytes": 1509,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d2-swap_ad.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e387062aa67b2a954d648b3a67038976a9d3d514237f8e9fca753fc2282a5efd",
+      "size_bytes": 21175,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d4-replace_ad.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "e41c332404566bdb85ee9eadbb208645fd26825b309c99cdc5b98065005255c1",
+      "size_bytes": 17029,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d6-block_qwen.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "d8373ab0686e3a048d5862bcc4315a6c1e92e7572d3c34c2172834c2d1c8a4d4",
+      "size_bytes": 17047,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d6-block_ad.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "0b8f3d6f9a47768f35fe1b3ee4b6ee9a654de869c93a94189ff57f23c50db067",
+      "size_bytes": 1297,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d7-gradxact_qwen.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "78edf0d1d8ff75be991d649ea85ddda7513d0df73d8d1a2f01969ad676badd92",
+      "size_bytes": 1306,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d7-gradxact_ad.csv"
+    },
+    {
+      "retention": "reproducible",
+      "sha256": "aa94dad8d73afd7f1a97cf9a7435209b1bbcd096078dc320b9201ebd5abdd6a9",
+      "size_bytes": 1952,
+      "state": "available",
+      "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/summary/d7-swap_qwen.csv"
+    }
+  ],
+  "experiment_id": "E002",
+  "git_commit": "1afd20959e50f06f4a5ceeb67edc335cdf2526ab",
+  "gpu_hours": 0.5264,
+  "hardware": "gpu41, RTX 3090 24 GiB each, GPUs 6 and 7, one stage per GPU. Includes small-batch features cached from earlier preparation.",
+  "kind": "evaluation",
+  "metrics": [
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.3611
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8333
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8333
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.1389
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.25
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8889
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.3889
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4722
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4722
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4167
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8889
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.3889
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4444
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.8889
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4444
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 1.0
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.2778
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.3333
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.0833
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.4167
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 1.0
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "fraction",
+      "value": 0.25
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "binary",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "qwen",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1944
+    },
+    {
+      "arm": "qwen",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8889
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad-paired",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.3889
+    },
+    {
+      "arm": "ad-paired",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8889
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad-self",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.3889
+    },
+    {
+      "arm": "ad-self",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2424
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "full-576",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.0833
+    },
+    {
+      "arm": "full-576",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.8333
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2424
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "div",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1111
+    },
+    {
+      "arm": "div",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.6667
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8056
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1944
+    },
+    {
+      "arm": "q8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.6389
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8056
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q16-global",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "q16-global",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.6667
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8056
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2424
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "q24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9444
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9444
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.0909
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1111
+    },
+    {
+      "arm": "q32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.7222
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2121
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.2222
+    },
+    {
+      "arm": "q-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.6944
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.7778
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2121
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad8",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.2222
+    },
+    {
+      "arm": "ad8",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.6667
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.7778
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad16",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1944
+    },
+    {
+      "arm": "ad16",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.7222
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.7778
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2424
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad24",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "ad24",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1818
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad32",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "ad32",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.8611
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.1515
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad-merger",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.25
+    },
+    {
+      "arm": "ad-merger",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9444
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.0606
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad-compare",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.0
+    },
+    {
+      "arm": "ad-compare",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.8056
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.9167
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.303
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "q-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1944
+    },
+    {
+      "arm": "q-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.9722
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "location",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "fraction",
+      "value": 1.0
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-normal",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "fraction",
+      "value": 0.2121
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "location",
+      "unit": "questions",
+      "value": 33
+    },
+    {
+      "arm": "ad-attn",
+      "name": "accuracy",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "fraction",
+      "value": 0.1667
+    },
+    {
+      "arm": "ad-attn",
+      "name": "n",
+      "source": "local-measurement",
+      "split": "e002-pilot-visible",
+      "task": "type",
+      "unit": "questions",
+      "value": 36
+    }
+  ],
+  "model_revision": "Qwen/Qwen2.5-VL-7B-Instruct cc594898137f460bfe9f0759e9844b3ce807cfb5; jiang-cc/AD-Copilot 0081f9363ad871e84475a250cf371cf4b1e53c42 (modeling_ad_copilot.py sha256 cb9219040a74573114d951883b47e91cadc6af6645345491f90672d4afa51d69)",
+  "parent_run_ids": [],
+  "run_id": "20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1",
+  "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261228T143034Z-gpu41-bb3525d0db8b4c2d8acac2c1cd2fd5f1/provenance/closeout.tar.gz",
+  "source_records": [
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/attention.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/both_correct.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/choice_transitions.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/completeness.json",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d2-swap_ad.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d2-swap_qwen.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d4-replace_ad.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d6-block_ad.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d6-block_qwen.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-gradxact_ad.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-gradxact_qwen.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/d7-swap_qwen.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/defect_reach.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/defect_reach_and_answer.json",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/diagnostics.json",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/digest.txt",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/dispatch.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/main_table.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/merger_distances.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/pair_geometry.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/paired_checks.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/pilot_comparisons.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/same_question.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/selection_exchange.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/selection_overlap.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/timing_overview.json",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/timing_stages.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/truth_rank.csv",
+    "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/variants.csv"
+  ],
+  "status": "passed",
+  "working_tree_hash": "dfecd9408f35b2cd7fbe1bd22917262b1fe7628bf6b72d80834ad109cd362d92"
+}
