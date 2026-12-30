@@ -1,0 +1,939 @@
+{
+ "acceptance": {
+  "archive_files": 23312,
+  "archive_sha256": "5192ff0f783beccd1943b4f1ba6d6d5761d25c51567f4471256d066875b54717",
+  "attempted_workers": 98,
+  "audits": 26,
+  "deferred_studies": [
+   "offer",
+   "pad",
+   "visual_time"
+  ],
+  "failed_attempts": 0,
+  "held_after_all_stages": "2026-12-30T00:31:51.084+00:00",
+  "manifest": "5a7779058177611b2fd39e69795eedb853375e5b42ed38937ece6d048991ee21",
+  "verified_cards": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "accounting": {
+  "accepted_answer_records": 119128,
+  "busy_s": 5230.401659965515,
+  "captures": 7,
+  "elapsed_s": 34472.48898291588,
+  "failed_gpu_hours": 0.0,
+  "failures": [],
+  "first": "2026-12-29T11:28:11.522+00:00",
+  "gpu_hours": 11.23957045027778,
+  "last": "2026-12-29T21:02:44.011+00:00",
+  "sampled_peak_mib": 17840,
+  "stages": {
+   "passed": 7
+  },
+  "uncovered_s": 29242.087322950363,
+  "workers": 98
+ },
+ "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6",
+ "branch": "gpu41/lightweight-training-e002",
+ "command": [
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "core01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "control01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "cascade01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "switch01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "hot01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "charge01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "entry01"
+  ]
+ ],
+ "config_hash": "74ee4986077f117b32b91df54eb844f8197c9c74021c9b6e9f88256f0e7be6e2",
+ "dataset_revision": {
+  "manifest_sha256": "5a7779058177611b2fd39e69795eedb853375e5b42ed38937ece6d048991ee21",
+  "revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "split": "Real-IAD train discovery"
+ },
+ "dispatch_env": {
+  "E002_RUN": "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6"
+ },
+ "environment": {
+  "pip_freeze_sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+  "pip_freeze_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/pip.freeze",
+  "python": "3.10.18"
+ },
+ "evaluator_revision": {
+  "choice": "strict",
+  "parse_rule_sha256": "ead311ec4ada416f7fb4261ebf5f9195f8ea93e960b807e785a99fc44a70aa0f",
+  "primary": "first-token",
+  "scoring_sha256": "495d01ad32ed392694946d99fb4dc143b6cac939f6141898bbd3a3768471afbe"
+ },
+ "evidence": [
+  {
+   "retention": "key",
+   "sha256": "a19cc6a4f4e9eca270e68be03932ce572190c02cd9e2ebf47d63c6adb838f442",
+   "size_bytes": 1096,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/initial.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "74ee4986077f117b32b91df54eb844f8197c9c74021c9b6e9f88256f0e7be6e2",
+   "size_bytes": 2300,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/configuration.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "5a7779058177611b2fd39e69795eedb853375e5b42ed38937ece6d048991ee21",
+   "size_bytes": 642,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/dataset/data/MANIFEST.sha256"
+  },
+  {
+   "retention": "key",
+   "sha256": "9840c69c3f3f6cddefba2ce9207a193636102fe996543f931fd230a4041cb8c9",
+   "size_bytes": 11474,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/acceptance/expansion.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+   "size_bytes": 868,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/pip.freeze"
+  },
+  {
+   "retention": "key",
+   "sha256": "950c82ed4320a8363b82cc1350a8d4469366b73cd47e6e4e10e9f7a5837c845b",
+   "size_bytes": 65716,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/final/source.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "c51771f480b8aa9c824d423d573bf3a5553c7aa7c135a038c5ce8b6d2ba2f581",
+   "size_bytes": 2156123,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/final/source.tar.gz"
+  },
+  {
+   "retention": "key",
+   "sha256": "27b31f0254b59763c9994d4dc189ae3499586c4f286c2cac6a15367a7f0852a2",
+   "size_bytes": 2084,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T054014Z-gpu41-6d7a3d3576cb4642bec5374f509222da/logs/holds-all-1798590710134856403.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "3712e36ff2fa3303936613ee503efc07c7bca388d7943ef352053dfb4258e8b7",
+   "size_bytes": 1185,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T054014Z-gpu41-6d7a3d3576cb4642bec5374f509222da/summary/account/account.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "c68ea6980d85d356d09b707cc5cee7bbe03cfaa7f281cd3c2b452fd216457715",
+   "size_bytes": 61430,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T054014Z-gpu41-6d7a3d3576cb4642bec5374f509222da/summary/account/waves.csv"
+  },
+  {
+   "retention": "key",
+   "sha256": "1bbb8695dfeb7edda817abc66cf88c1751b9db18cc022c5fb454f769481423a2",
+   "size_bytes": 1337164,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T054014Z-gpu41-6d7a3d3576cb4642bec5374f509222da/summary/account/workers.csv"
+  },
+  {
+   "retention": "key",
+   "sha256": "99d6e5b796ee08e900a5e22c21e4c4d41a41179ca036d5e9ba4864dc467e530b",
+   "size_bytes": 4669,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/config/preregistered.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "597fd8c77fbb993eb4444e830e05993f0bb633b7fe4bfb3ae4fd7fdf42aeb960",
+   "size_bytes": 865410,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/acceptance/cache-R1.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "3852305a6495904ca61afe87700c6d768c37fb0be1c89207301b0df6aa96df38",
+   "size_bytes": 865410,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/acceptance/cache-R2.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "b5422bb80876793bc1ae4146ac103b8233b47585e3ad773a8a67c4a89389f2d9",
+   "size_bytes": 192012,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/VTC-Research-lt-e002/topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/manifest.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "a2b4650272b3a37b28762087683964cdd9edfe164a9e3f61c502cd0a02ac9731",
+   "size_bytes": 2086,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/config/t6-sensitivity.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "136f0175f8288b5008ec87acd1028ba2b75acf18906e30f9f8e119995c2a594b",
+   "size_bytes": 1994,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/config/t7-one-call.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "e18728c5e824fe3852757facbe893c45fdf95883f925503209c6adb4e76407c2",
+   "size_bytes": 4573,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/config/t8-protocol.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "5192ff0f783beccd1943b4f1ba6d6d5761d25c51567f4471256d066875b54717",
+   "size_bytes": 3465855,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/MANIFEST.increment.sha256"
+  }
+ ],
+ "experiment_id": "E002",
+ "git_commit": "c66779c00fd2a6c289c51d0c4ddf820d9e14acc0",
+ "gpu_hours": 11.23957045027778,
+ "hardware": {
+  "cards": {
+   "0": "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6",
+   "1": "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233",
+   "2": "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a",
+   "3": "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f",
+   "4": "GPU-0944de37-be30-db09-0684-03a22cc09a0a",
+   "5": "GPU-6e109c83-ea54-8cbf-10b0-747242abca5b",
+   "6": "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4",
+   "7": "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192"
+  },
+  "gpu_model": "GeForce RTX 3090",
+  "host": "gpu41"
+ },
+ "kind": "inference",
+ "metrics": [
+  {
+   "arm": "all",
+   "name": "gpu_hours",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/waves.csv",
+   "split": "discovery",
+   "task": "resources",
+   "unit": "GPU·h",
+   "value": 11.23957045027778
+  },
+  {
+   "arm": "all",
+   "name": "elapsed_s",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/waves.csv",
+   "split": "discovery",
+   "task": "resources",
+   "unit": "s",
+   "value": 34472.48898291588
+  },
+  {
+   "arm": "all",
+   "name": "failed_gpu_hours",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/waves.csv",
+   "split": "discovery",
+   "task": "resources",
+   "unit": "GPU·h",
+   "value": 0.0
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 693
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 173
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8181790123456791
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 594
+  },
+  {
+   "arm": "core12.avg64",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 119
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 673
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 174
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8136111111111111
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 601
+  },
+  {
+   "arm": "core12.avg64.r2",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 118
+  },
+  {
+   "arm": "core12.pool",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "core12.pool",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 684
+  },
+  {
+   "arm": "core12.pool",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 199
+  },
+  {
+   "arm": "core12.pool",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8059876543209877
+  },
+  {
+   "arm": "core12.pool",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 577
+  },
+  {
+   "arm": "core12.pool",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 117
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 662
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 202
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.7983796296296297
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 559
+  },
+  {
+   "arm": "core12.pool.r2",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 115
+  },
+  {
+   "arm": "full.full",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "full.full",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 397
+  },
+  {
+   "arm": "full.full",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 15
+  },
+  {
+   "arm": "full.full",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8485493827160494
+  },
+  {
+   "arm": "full.full",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 689
+  },
+  {
+   "arm": "full.full",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 114
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 391
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 16
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8503703703703703
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 681
+  },
+  {
+   "arm": "full.full.r2",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 115
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 726
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 211
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8173765432098765
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 598
+  },
+  {
+   "arm": "late24.avg64",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 117
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 698
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 214
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.8145524691358026
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 608
+  },
+  {
+   "arm": "late24.avg64.r2",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 119
+  },
+  {
+   "arm": "q16.pool",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "q16.pool",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 565
+  },
+  {
+   "arm": "q16.pool",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 162
+  },
+  {
+   "arm": "q16.pool",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.7756635802469136
+  },
+  {
+   "arm": "q16.pool",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 492
+  },
+  {
+   "arm": "q16.pool",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 117
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "n",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "pairs",
+   "value": 1080
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "hits",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 558
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "fp",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 159
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "AUROC",
+   "value": 0.7798842592592593
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "batch_hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 509
+  },
+  {
+   "arm": "q16.pool.r2",
+   "name": "batch_fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+   "split": "discovery-W",
+   "task": "binary",
+   "unit": "count",
+   "value": 116
+  }
+ ],
+ "model_revision": {
+  "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+ },
+ "note": "Exploratory, original 18 discovery products. Includes unsuccessful attempts and their time. Each wave has its own command, input fingerprints and source archive. See REPORT-INCREMENT.md and RUNBOOK-INCREMENT.md for corrected analyses and negative evidence.",
+ "parent_run_ids": [
+  "20261229T080003Z-gpu41-df611e4e39c047b59cc07d4c9ab15267"
+ ],
+ "run_id": "20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6",
+ "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T105917Z-gpu41-0c2099824194466882277b30f5705dc6/provenance/final/source.tar.gz",
+ "source_records": [
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/candidate-examples.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/candidate-folds.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/candidate-traces.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-blocks.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-design-blocks.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-design-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-flips.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/charge-product.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/days-coverage.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/days-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/days-time.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-hardware.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-paths.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-repeats.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/latency-strata.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/outside-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/outside-product.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/paired.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/photometry-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/photometry-product.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/populations.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/products-audit.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/straddle-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-flips.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-screen.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-strata.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-swap-cases.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-76-swaps.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade-cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade-screen.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-cascade.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-diagnosis-contrasts.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-diagnosis.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-losses.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-exit-visible-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-geometry-contrast.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-geometry.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-change.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-guard-screen.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native-scoring.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-native.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-ci.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-screen.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-one-strata.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-switch-camera.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-switch-effects.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-switch-margins.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-switch-scoring.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/w-votes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/waves.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/compare.html",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/windows.html",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/manifest.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/increment/README.md"
+ ],
+ "status": "passed",
+ "working_tree_hash": "c51771f480b8aa9c824d423d573bf3a5553c7aa7c135a038c5ce8b6d2ba2f581"
+}

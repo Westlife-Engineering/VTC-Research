@@ -11,8 +11,18 @@ next_step: 本地结合发现池结果决定 Routing 方向和复查组启用条
 
 [首轮计时](REPORT.md) · [计划与下一步](PLAN.md) · [运行手册](RUNBOOK.md) · [配置](pilot.json) · [论文与旧实验](../../literature/industrial-feature-relations.md) · [E001 原设想](../E001-routing-adaptation/ROUTING.md#从工业模型学习选区) · [状态](../../STATUS.md)
 
-首轮冻结推理已停。时间明细见报告，后续设计仍在讨论。E001 独立进行。
+## 2026-12-30 · 从机制到 Routing
 
+**从[跨实验综合与设计建议](ROUTING.md)开始读。** 研究对象是 AD-Copilot 在什么情况下读哪些特征、哪些特征必须一起出现，以及只给原生 Qwen 一张正常图时能保留哪些关系。页首实验登记的 180 对属于父实验。增量另取了 2,160 对不同工件，限原 18 个训练发现品类。最后一组在其中的 X 上做配对干预，不增抽。正式复查组仍封存。
+
+| 想核查什么 | 结果与实物例 | 判据、程序和复核 |
+|---|---|---|
+| 第一次跨窗、正常图内的交流、两图间隔和首层对应 | [最后一组报告](REPORT-RESUME.md) · [切换 AD、Qwen 和两套支持](results/continuation/readout.html) · [证据目录](results/continuation/README.md) | [续接与最后讨论](RESUME.md) · [复核手册](RUNBOOK-RESUME.md) |
+| 外围的因果作用、正常选择、原生 88 和 28 行方案 | [增量报告](REPORT-INCREMENT.md) · [逐件看外围和选格](results/increment/windows.html) · [对照报警和早退](results/increment/compare.html) · [证据目录](results/increment/README.md) | [判据与更正](INCREMENT.md) · [增量复核手册](RUNBOOK-INCREMENT.md) · [代码索引](INDEX-INCREMENT.md) |
+
+**设计取舍。** 先保留本件的疑点真格，让它们读取已经包含前面正常格信息的同机位参照。需要隔离正常端的作用时，固定同一批 12 格，只改正常侧 16 与 64 池。需要比较 88 行方案时，64 池加 H24 的 24 格在分批重标检出和类型上占优，16 池加 Global 72 在异常方位上更好。尚未确定跨产品部署规则。
+
+原始预测和模型留在 gpu41。首轮与深入实验保留各自口径。最后一波已释放 0–7 自有占位，见[资源账](RUNBOOK-RESUME.md#最终资源账)。E001 独立进行。
 
 [深入试验报告](REPORT-DEEP.md) · [集中讨论与补实验](BRAINSTORM.md) · [首轮计时](REPORT.md)
 
@@ -24,7 +34,7 @@ next_step: 本地结合发现池结果决定 Routing 方向和复查组启用条
 | [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/tree/cc594898137f460bfe9f0759e9844b3ce807cfb5) | `cc594898137f460bfe9f0759e9844b3ce807cfb5` | 优先核对 [GPU41 旧目录](../../../efficient-industrial-vtc/experiments/E001-lightweight-routing/RUNBOOK.md#L10)，复用完整快照 |
 | [Real-IAD 与划分依据](../../../efficient-industrial-vtc/experiments/E003-real-iad-scorer/DATA.md) | `6713deac4c5fb286c2139b2d674258a25af5ddde` | 只查现有图片、掩码、工件目录和角色清单，核对 [历史训练池](../../../efficient-industrial-vtc/experiments/E003-real-iad-scorer/results/DATA.md) |
 
-文献 partial，代码仅做静态核读，资源 requirements-listed，执行 not-run，最近运行 n/a。模型、数据和评测环境的联合可用性待验证。
+这份表起于首轮静态准备。实跑沿用上表版本。文献 partial，模型执行路径 core-path-verified，gpu41 资源 ready，执行 small-scale-eval-done，最近运行 passed。仅限训练发现池。运行状态、命令和失败尝试见[各次登记](results/runs/)、[增量复核手册](RUNBOOK-INCREMENT.md)和[最后一组复核](RUNBOOK-RESUME.md)。
 
 ## 比较支路核对
 

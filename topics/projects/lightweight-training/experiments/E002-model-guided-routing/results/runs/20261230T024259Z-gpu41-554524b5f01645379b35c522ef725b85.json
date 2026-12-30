@@ -1,0 +1,1939 @@
+{
+ "acceptance": {
+  "archive_files": 2420,
+  "archive_sha256": "562252699fb756cc66749d889b50115eeddf6c7f1034d110d7e0210125ac0459",
+  "attempted_workers": 121,
+  "audit_artifacts": 3193,
+  "audits": 10,
+  "failed_attempts": 9,
+  "manifest": "b6bcb14f8cca54be59ebecdb64ce914bf377cbe2de8ae68b2a25d7ad5f10283e",
+  "new_pairs": 0,
+  "released_after_last_stage": "2026-12-30T04:45:57.169+00:00",
+  "studies": [
+   "V7",
+   "V1",
+   "O5",
+   "O6",
+   "O7"
+  ],
+  "verified_cards": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "accounting": {
+  "accepted_answer_records": 118570,
+  "busy_s": 7120.693603277206,
+  "captures": 5,
+  "elapsed_s": 7254.344392776489,
+  "failed_gpu_hours": 0.06503982083333333,
+  "failures": [
+   "sender01/sendadR1-00",
+   "sender01/sendadR1-01",
+   "sender01/sendadR1-02",
+   "sender01/sendadR1-03",
+   "sender01/sendadR1-04",
+   "sender01/sendadR1-05",
+   "sender01/sendadR1-06",
+   "sender01/sendadR1-07",
+   "sender01/sendadR2-00"
+  ],
+  "first": "2026-12-30T02:45:02.254+00:00",
+  "gpu_hours": 15.58607774527778,
+  "last": "2026-12-30T04:45:56.598+00:00",
+  "sampled_peak_mib": 17874,
+  "stages": {
+   "partial": 1,
+   "passed": 4
+  },
+  "uncovered_s": 133.65078949928284,
+  "workers": 121
+ },
+ "artifact_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+ "branch": "gpu41/lightweight-training-e002",
+ "command": [
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "sender01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "compete01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "sender01b"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "history01"
+  ],
+  [
+   "$E002_PY",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_dispatch",
+   "spacing01",
+   "--release-on-success"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-m",
+   "e002.inc_affinity",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--inventory",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261229T054014Z-gpu41-6d7a3d3576cb4642bec5374f509222da/summary/checkpoint",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/affinity"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-m",
+   "e002.inc_affinity_stats",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/affinity-stats"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_compete_check",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--stage",
+   "compete01",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/compete"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_compete_stats",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/compete-stats"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_history_check",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--stage",
+   "history01",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/history"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_history_stats",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/history-stats"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_sender_check",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--stage",
+   "sender01b",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/sender"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_sender_stats",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/sender-stats"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_spacing_check",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--stage",
+   "spacing01",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/spacing"
+  ],
+  [
+   "/home/zengzx/vtc-envs/lt-e002/bin/python",
+   "-B",
+   "-u",
+   "-m",
+   "e002.inc_spacing_stats",
+   "--root",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+   "--out",
+   "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/spacing-stats"
+  ]
+ ],
+ "config_hash": "a45b3b5d9baf3fde09f42cd5d0e023220d728d35d77d42571beedd46d924a63a",
+ "dataset_revision": {
+  "manifest_sha256": "b6bcb14f8cca54be59ebecdb64ce914bf377cbe2de8ae68b2a25d7ad5f10283e",
+  "revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "split": "Real-IAD train discovery X reuse"
+ },
+ "dispatch_env": {
+  "E002_RUN": "/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85"
+ },
+ "environment": {
+  "pip_freeze_sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+  "pip_freeze_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/pip.freeze",
+  "python": "3.10.18"
+ },
+ "evaluator_revision": {
+  "choice": "strict",
+  "parse_rule_sha256": "ead311ec4ada416f7fb4261ebf5f9195f8ea93e960b807e785a99fc44a70aa0f",
+  "primary": "first-token",
+  "scoring_sha256": "495d01ad32ed392694946d99fb4dc143b6cac939f6141898bbd3a3768471afbe"
+ },
+ "evidence": [
+  {
+   "retention": "key",
+   "sha256": "41225493cc141ed6552fc3e7b335f856967f45374d263eddcba2c6898dde155e",
+   "size_bytes": 1141,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/initial.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "a45b3b5d9baf3fde09f42cd5d0e023220d728d35d77d42571beedd46d924a63a",
+   "size_bytes": 1079,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/configuration.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "78dcb2ccc9819b7fbb873c208682b8af9a7cb3a4f4f1545a2531df6a1aca1abf",
+   "size_bytes": 868,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/pip.freeze"
+  },
+  {
+   "retention": "key",
+   "sha256": "b6bcb14f8cca54be59ebecdb64ce914bf377cbe2de8ae68b2a25d7ad5f10283e",
+   "size_bytes": 642,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/dataset/data/MANIFEST.sha256"
+  },
+  {
+   "retention": "key",
+   "sha256": "62695d218ceeaa4a445f0d70f283c6cb060967b2592f7e1f1425cb7ab0e7e93a",
+   "size_bytes": 475,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/acceptance/parent.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "ecbacd3d75f35e97bce40d4ca55e17dced3cb50a6e9447eee024893d31b55973",
+   "size_bytes": 68763,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/final/source.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "e340564a228d0ecb4b66aa7710e1a0ac39a2543edd240bf00bcc2dad979bc67b",
+   "size_bytes": 2289198,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/final/source.tar.gz"
+  },
+  {
+   "retention": "key",
+   "sha256": "10a3e9cb216c35243300ad69d45b900584435742c8dcf3aa5441328a0d9cf768",
+   "size_bytes": 3024,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/logs/released-final.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "5c3c6aa74281525bfc6e334f0b68d83de421ad01f5c510ee60f38765684ac333",
+   "size_bytes": 2570,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/logs/release-recheck.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "37f84c1a08790be2dd3518b0334ec93d3e0d2de90120fe1f9adbaf5e9ebbde9e",
+   "size_bytes": 791,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/account/account.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "793a32aeb4323edfe8f91291bf8fbec9b4d7b74816dd8e4f3b4f443425aa4b75",
+   "size_bytes": 3071,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/account/waves.csv"
+  },
+  {
+   "retention": "key",
+   "sha256": "41e936a85f150c564f56f985fef2f27d49a546ffa7bf9c94162ae491680086a4",
+   "size_bytes": 107894,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/account/workers.csv"
+  },
+  {
+   "retention": "key",
+   "sha256": "1c6dd412757317bc4f0dadef9075f9175526ec192eaca580f4e30dce836392ef",
+   "size_bytes": 17933,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/VTC-Research-lt-e002/topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/manifest.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "0b82bbd6891339c919725b7fb9269ece7d897da2bb0246c3becf0a443d2ab7d6",
+   "size_bytes": 420131,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/affinity/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "9eb242353e21e7affa3c8f07cd8787a6c62cb12e6d833bd2f438b1da464c0bd3",
+   "size_bytes": 415255,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/affinity-stats/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "1e1fab2aff92af04b0d3e9127e2c1850eef732d2ba2cd175f13b890b613bd44e",
+   "size_bytes": 303511,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/compete/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "ebad99f5cbc7b881ee3a73cd2f0471ffeb25f431443e48ed037d5eb42bd94f45",
+   "size_bytes": 4906,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/compete-stats/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "44df3fb8fcda11b4dc93ac2fd5ed112251962626b8841d6515d360c308478461",
+   "size_bytes": 56551,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/history/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "e84ac6bb05042ab2daa716fe2cff70836aca107cfd5eeb7b7bc86bb6e2fbace9",
+   "size_bytes": 6358,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/history-stats/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "891bcc4fa13d1311541bde0b8ed2d0cdcf797905d18712fbd0f7cede07b1a832",
+   "size_bytes": 95318,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/sender/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "a697da6d336c8b9b18358d5652ac75e9922676525dc75e5f85a4857c747f2891",
+   "size_bytes": 8055,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/sender-stats/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "9c86300ff13f501ee8710fc5003dc5cfffb22f2fc62eddb3c6efe7af53989ea1",
+   "size_bytes": 69233,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/spacing/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "46edfb7ac9fc9c5675dc54b68ac5aa6ea05f49e6db93f933f2aa27473c28406c",
+   "size_bytes": 5628,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/summary/spacing-stats/audit.json"
+  },
+  {
+   "retention": "key",
+   "sha256": "562252699fb756cc66749d889b50115eeddf6c7f1034d110d7e0210125ac0459",
+   "size_bytes": 322608,
+   "state": "available",
+   "uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/MANIFEST.increment.sha256"
+  }
+ ],
+ "experiment_id": "E002",
+ "git_commit": "c66779c00fd2a6c289c51d0c4ddf820d9e14acc0",
+ "gpu_hours": 15.58607774527778,
+ "hardware": {
+  "cards": {
+   "0": "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6",
+   "1": "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233",
+   "2": "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a",
+   "3": "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f",
+   "4": "GPU-0944de37-be30-db09-0684-03a22cc09a0a",
+   "5": "GPU-6e109c83-ea54-8cbf-10b0-747242abca5b",
+   "6": "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4",
+   "7": "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192"
+  },
+  "gpu_model": "GeForce RTX 3090",
+  "host": "gpu41"
+ },
+ "kind": "inference",
+ "metrics": [
+  {
+   "arm": "all",
+   "name": "gpu_hours",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/cost.csv",
+   "split": "discovery-X-reuse",
+   "task": "resources",
+   "unit": "GPU·h",
+   "value": 15.58607774527778
+  },
+  {
+   "arm": "all",
+   "name": "elapsed_s",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/cost.csv",
+   "split": "discovery-X-reuse",
+   "task": "resources",
+   "unit": "s",
+   "value": 7254.344392776489
+  },
+  {
+   "arm": "all",
+   "name": "failed_gpu_hours",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/cost.csv",
+   "split": "discovery-X-reuse",
+   "task": "resources",
+   "unit": "GPU·h",
+   "value": 0.06503982083333333
+  },
+  {
+   "arm": "ad.R1.kv",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.022792022792022793
+  },
+  {
+   "arm": "ad.R1.kv",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.005698005698005698
+  },
+  {
+   "arm": "ad.R1.k",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.011396011396011397
+  },
+  {
+   "arm": "ad.R1.k",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.002849002849002849
+  },
+  {
+   "arm": "ad.R1.v",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.014245014245014245
+  },
+  {
+   "arm": "ad.R1.v",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.005698005698005698
+  },
+  {
+   "arm": "qwen.R1.kv",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.03418803418803419
+  },
+  {
+   "arm": "qwen.R1.kv",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.0
+  },
+  {
+   "arm": "qwen.R1.k",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.008547008547008548
+  },
+  {
+   "arm": "qwen.R1.k",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.002849002849002849
+  },
+  {
+   "arm": "qwen.R1.v",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.017094017094017096
+  },
+  {
+   "arm": "qwen.R1.v",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.005698005698005698
+  },
+  {
+   "arm": "ad.R2.kv",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.011396011396011397
+  },
+  {
+   "arm": "ad.R2.kv",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.017094017094017096
+  },
+  {
+   "arm": "ad.R2.k",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.019943019943019943
+  },
+  {
+   "arm": "ad.R2.k",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.008547008547008548
+  },
+  {
+   "arm": "ad.R2.v",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.02564102564102564
+  },
+  {
+   "arm": "ad.R2.v",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.011396011396011397
+  },
+  {
+   "arm": "qwen.R2.kv",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.017094017094017096
+  },
+  {
+   "arm": "qwen.R2.kv",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.002849002849002849
+  },
+  {
+   "arm": "qwen.R2.k",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.014245014245014245
+  },
+  {
+   "arm": "qwen.R2.k",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.002849002849002849
+  },
+  {
+   "arm": "qwen.R2.v",
+   "name": "T_minus_P_W",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": -0.019943019943019943
+  },
+  {
+   "arm": "qwen.R2.v",
+   "name": "T_minus_P_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "V1",
+   "unit": "rate difference",
+   "value": 0.0
+  },
+  {
+   "arm": "R1.a",
+   "name": "V_binary",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.6305555555555555
+  },
+  {
+   "arm": "R1.a",
+   "name": "N_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.18611111111111112
+  },
+  {
+   "arm": "R1.a",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.7998611111111111
+  },
+  {
+   "arm": "R1.a",
+   "name": "hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.5055555555555555
+  },
+  {
+   "arm": "R1.a",
+   "name": "fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.10555555555555556
+  },
+  {
+   "arm": "R1.y",
+   "name": "V_binary",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.6277777777777778
+  },
+  {
+   "arm": "R1.y",
+   "name": "N_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.19722222222222222
+  },
+  {
+   "arm": "R1.y",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.7990277777777778
+  },
+  {
+   "arm": "R1.y",
+   "name": "hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.5166666666666667
+  },
+  {
+   "arm": "R1.y",
+   "name": "fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.10833333333333334
+  },
+  {
+   "arm": "R2.a",
+   "name": "V_binary",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.6166666666666667
+  },
+  {
+   "arm": "R2.a",
+   "name": "N_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.18611111111111112
+  },
+  {
+   "arm": "R2.a",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.7870833333333334
+  },
+  {
+   "arm": "R2.a",
+   "name": "hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.49444444444444446
+  },
+  {
+   "arm": "R2.a",
+   "name": "fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.1111111111111111
+  },
+  {
+   "arm": "R2.y",
+   "name": "V_binary",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.6111111111111112
+  },
+  {
+   "arm": "R2.y",
+   "name": "N_yes",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.19166666666666668
+  },
+  {
+   "arm": "R2.y",
+   "name": "within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.7881944444444444
+  },
+  {
+   "arm": "R2.y",
+   "name": "hit10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.49444444444444446
+  },
+  {
+   "arm": "R2.y",
+   "name": "fp10",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+   "split": "discovery-X-reuse",
+   "task": "V7",
+   "unit": "rate",
+   "value": 0.1111111111111111
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 4.061541777320195
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.9165277777777777
+  },
+  {
+   "arm": "ad.R1.b",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.411850557904553
+  },
+  {
+   "arm": "ad.R1.b",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.9073611111111111
+  },
+  {
+   "arm": "ad.R1.s",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.0498863119914352
+  },
+  {
+   "arm": "ad.R1.s",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8998611111111109
+  },
+  {
+   "arm": "ad.R1.r",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.8648732792766975
+  },
+  {
+   "arm": "ad.R1.r",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.9145833333333333
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.1675113290415335
+  },
+  {
+   "arm": "ad.R1.b",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.7124595736495596
+  },
+  {
+   "arm": "ad.R1.s",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.46382653391859396
+  },
+  {
+   "arm": "ad.R1.r",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.9519173278318703
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.9439447785216746
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8179166666666666
+  },
+  {
+   "arm": "qwen.R1.b",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.6186693536169412
+  },
+  {
+   "arm": "qwen.R1.b",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8008333333333334
+  },
+  {
+   "arm": "qwen.R1.s",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.5136957752440745
+  },
+  {
+   "arm": "qwen.R1.s",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.7958333333333333
+  },
+  {
+   "arm": "qwen.R1.r",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.8873460670790843
+  },
+  {
+   "arm": "qwen.R1.r",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8188888888888888
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.5593144974289721
+  },
+  {
+   "arm": "qwen.R1.b",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.4175593694051107
+  },
+  {
+   "arm": "qwen.R1.s",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.30640310096851964
+  },
+  {
+   "arm": "qwen.R1.r",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.49803071922506204
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 4.023643157122792
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.912361111111111
+  },
+  {
+   "arm": "ad.R2.b",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.354070705725947
+  },
+  {
+   "arm": "ad.R2.b",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8934722222222221
+  },
+  {
+   "arm": "ad.R2.s",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.011387078134208
+  },
+  {
+   "arm": "ad.R2.s",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8912500000000002
+  },
+  {
+   "arm": "ad.R2.r",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 3.8595365192881217
+  },
+  {
+   "arm": "ad.R2.r",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.9072222222222219
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.1296446293000473
+  },
+  {
+   "arm": "ad.R2.b",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.6522569962137115
+  },
+  {
+   "arm": "ad.R2.s",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.44016082819218555
+  },
+  {
+   "arm": "ad.R2.r",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.9450835270581592
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.9550153957123662
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.8155555555555556
+  },
+  {
+   "arm": "qwen.R2.b",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.599111491578838
+  },
+  {
+   "arm": "qwen.R2.b",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.7893055555555555
+  },
+  {
+   "arm": "qwen.R2.s",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.4955067252455694
+  },
+  {
+   "arm": "qwen.R2.s",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.7873611111111111
+  },
+  {
+   "arm": "qwen.R2.r",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 1.8817322294609362
+  },
+  {
+   "arm": "qwen.R2.r",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "AUROC",
+   "value": 0.810138888888889
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.5686617372971442
+  },
+  {
+   "arm": "qwen.R2.b",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.37190255762349506
+  },
+  {
+   "arm": "qwen.R2.s",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.26179582416532665
+  },
+  {
+   "arm": "qwen.R2.r",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O5",
+   "unit": "log-score",
+   "value": 0.5004776920740066
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.061541777320195
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.9165277777777777
+  },
+  {
+   "arm": "ad.R1.i",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.067179509282263
+  },
+  {
+   "arm": "ad.R1.i",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.915277777777778
+  },
+  {
+   "arm": "ad.R1.m",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.370653283176661
+  },
+  {
+   "arm": "ad.R1.m",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.9144444444444444
+  },
+  {
+   "arm": "ad.R1.t",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.4100994488550995
+  },
+  {
+   "arm": "ad.R1.t",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.9119444444444443
+  },
+  {
+   "arm": "ad.R1.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.1675113290415335
+  },
+  {
+   "arm": "ad.R1.i",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.181766273270801
+  },
+  {
+   "arm": "ad.R1.m",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.3336046064482718
+  },
+  {
+   "arm": "ad.R1.t",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.3692810601151602
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.9439447785216746
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.8179166666666666
+  },
+  {
+   "arm": "qwen.R1.i",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.9267094604515782
+  },
+  {
+   "arm": "qwen.R1.i",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.81875
+  },
+  {
+   "arm": "qwen.R1.m",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.8875149775891462
+  },
+  {
+   "arm": "qwen.R1.m",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.8181944444444443
+  },
+  {
+   "arm": "qwen.R1.t",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.9035411911699662
+  },
+  {
+   "arm": "qwen.R1.t",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.8184722222222222
+  },
+  {
+   "arm": "qwen.R1.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.5593144974289721
+  },
+  {
+   "arm": "qwen.R1.i",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.541249420786173
+  },
+  {
+   "arm": "qwen.R1.m",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.51968378980851
+  },
+  {
+   "arm": "qwen.R1.t",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.517859286609261
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.023643157122792
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.912361111111111
+  },
+  {
+   "arm": "ad.R2.i",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.023585740071697
+  },
+  {
+   "arm": "ad.R2.i",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.9095833333333333
+  },
+  {
+   "arm": "ad.R2.m",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.3074914154548924
+  },
+  {
+   "arm": "ad.R2.m",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.9108333333333334
+  },
+  {
+   "arm": "ad.R2.t",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 4.3493133634515795
+  },
+  {
+   "arm": "ad.R2.t",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.908611111111111
+  },
+  {
+   "arm": "ad.R2.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.1296446293000473
+  },
+  {
+   "arm": "ad.R2.i",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.1361182986566645
+  },
+  {
+   "arm": "ad.R2.m",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.262050135060296
+  },
+  {
+   "arm": "ad.R2.t",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.3095331009478994
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.9550153957123662
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.8155555555555556
+  },
+  {
+   "arm": "qwen.R2.i",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.9465988344554919
+  },
+  {
+   "arm": "qwen.R2.i",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.819861111111111
+  },
+  {
+   "arm": "qwen.R2.m",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.8639998255310477
+  },
+  {
+   "arm": "qwen.R2.m",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.815
+  },
+  {
+   "arm": "qwen.R2.t",
+   "name": "same_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 1.8880161629811887
+  },
+  {
+   "arm": "qwen.R2.t",
+   "name": "same_within_auc",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "AUROC",
+   "value": 0.8173611111111113
+  },
+  {
+   "arm": "qwen.R2.a",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.5686617372971442
+  },
+  {
+   "arm": "qwen.R2.i",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.5603358168785538
+  },
+  {
+   "arm": "qwen.R2.m",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.488336887112948
+  },
+  {
+   "arm": "qwen.R2.t",
+   "name": "A_D",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O6",
+   "unit": "log-score",
+   "value": 0.49419002323443745
+  },
+  {
+   "arm": "ad.R1.26.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 1.3136547321816276e-05
+  },
+  {
+   "arm": "ad.R1.26.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 3.5172429868642514e-05
+  },
+  {
+   "arm": "ad.R1.102.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00010131641420427527
+  },
+  {
+   "arm": "ad.R1.102.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00012632526704755442
+  },
+  {
+   "arm": "qwen.R1.26.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 4.6941963101213936e-05
+  },
+  {
+   "arm": "qwen.R1.26.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 5.9466608955144946e-05
+  },
+  {
+   "arm": "qwen.R1.102.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00011631861277392217
+  },
+  {
+   "arm": "qwen.R1.102.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.000134704493614082
+  },
+  {
+   "arm": "ad.R2.26.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00017445558072905795
+  },
+  {
+   "arm": "ad.R2.26.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00018129359489841413
+  },
+  {
+   "arm": "ad.R2.102.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.0001367799269592259
+  },
+  {
+   "arm": "ad.R2.102.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.0001669668038344538
+  },
+  {
+   "arm": "qwen.R2.26.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00016609801795842334
+  },
+  {
+   "arm": "qwen.R2.26.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00017132143590225092
+  },
+  {
+   "arm": "qwen.R2.102.live",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.0001457573638458677
+  },
+  {
+   "arm": "qwen.R2.102.center",
+   "name": "normal_same_minus_shift_H",
+   "source": "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+   "split": "discovery-X-reuse",
+   "task": "O7",
+   "unit": "conditional probability difference",
+   "value": 0.00015860402189357754
+  }
+ ],
+ "model_revision": {
+  "ad_copilot": "0081f9363ad871e84475a250cf371cf4b1e53c42",
+  "qwen": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+ },
+ "note": "Real-IAD X reused within 18 training discovery products. O7 is a CPU diagnostic. Preserve all failed attempts. All authorized holds released after final O6. See REPORT-RESUME.md and RUNBOOK-RESUME.md for interpretation, limitations and evidence.",
+ "parent_run_ids": [
+  "20261229T061109Z-gpu41-df226ce91cc8434aae8dc2eb01494eae"
+ ],
+ "run_id": "20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85",
+ "snapshot_uri": "ssh://gpu41/home/zengzx/vtc-runs/lightweight-training/E002-model-guided-routing/20261230T024259Z-gpu41-554524b5f01645379b35c522ef725b85/provenance/final/source.tar.gz",
+ "source_records": [
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-examples.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-heads.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/affinity-regions.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-arms.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-contrasts.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-flips.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-geometry.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-strata.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-task-deltas.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-task-overlap.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-thresholds.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/compete-workers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/cost.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-capture.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-delivery.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-direction.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-examples.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-flips.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/history-readers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-dose.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-examples.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-model-diff.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-origin.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-parsers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-product.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/sender-strength.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-answers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-changes.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-decision.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-direction.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-examples.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-first.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-flips.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-layers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-main.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-products.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/spacing-readers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/waves.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/workers.csv",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/readout.html",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/manifest.json",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/results/continuation/README.md",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/RESUME.md",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/REPORT-RESUME.md",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/RUNBOOK-RESUME.md",
+  "topics/projects/lightweight-training/experiments/E002-model-guided-routing/ROUTING.md"
+ ],
+ "status": "passed",
+ "working_tree_hash": "e340564a228d0ecb4b66aa7710e1a0ac39a2543edd240bf00bcc2dad979bc67b"
+}
