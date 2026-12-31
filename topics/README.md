@@ -13,7 +13,7 @@
 | [Fourier 压缩主干全景](projects/fourier-backbone-landscape/README.md) | 进行中 | 2026-11-30 | 2026-12-23 | bounded-repro-verified | E010 六库主实验已完成，审阅频带定位与 AP 分歧。面积分组和 E008 长训暂缓。 | [STATUS](projects/fourier-backbone-landscape/STATUS.md) |
 | [工业异常检测的视觉证据与计算分配](projects/industrial-ad-evidence/README.md) | 暂缓 | 2026-12-27 | 2026-12-27 | small-scale-eval-done | E001 初探已收口，暂停新实验。保留按字段补读、跨问复用和可复查的定位作为重开方向 | [STATUS](projects/industrial-ad-evidence/STATUS.md) |
 | [工业视觉 Routing 的证据保留与代价](projects/industrial-visual-routing/README.md) | 进行中 | 2026-12-14 | 2026-12-20 | bounded-repro-verified | E006 效率补测保留两项缺测。E007、E008 已收尾归档。待研究者定：独立批次（未参与挑选的图）的质量复验，原始分辨率下的第二轮可选对照（固定 192 行预算、覆盖邻域放大、P61 低侧 16 窗），以及正常库检索优化。 | [STATUS](projects/industrial-visual-routing/STATUS.md) |
-| [Lightweight Training · 工业视觉路由与轻量适配](projects/lightweight-training/README.md) | 进行中 | 2026-12-28 | 2026-12-28 | not-run | 审阅 E001 的预热对照、证据分配与专项训练方案。 | [STATUS](projects/lightweight-training/STATUS.md) |
+| [Lightweight Training · 工业视觉路由与轻量适配](projects/lightweight-training/README.md) | 进行中 | 2026-12-28 | 2027-01-01 | small-scale-eval-done | 审阅 E003 的多参考选格、位置编码和训练对照，确认小试范围。 | [STATUS](projects/lightweight-training/STATUS.md) |
 
 ## 候选方向（5）
 
