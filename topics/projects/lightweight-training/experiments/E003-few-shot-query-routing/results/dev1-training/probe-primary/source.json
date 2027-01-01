@@ -1,0 +1,43 @@
+{
+  "outputs": {
+    "direction-margins.csv": "240393890182ef724b667a495ab0189702ba01e7fee2ec883162fe08b365bea4",
+    "direction-probe.csv": "3c6108d7a5cc8b5f364810bc778abeb535698a348ec51c1896c6f05b74c3938b"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T224451Z-gpu41-81b7a41d86f84230a88c1b03f92a8344/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230824Z-gpu41-5e77911afd04417aa09d072a3ca40cfa/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T233934Z-gpu41-c6060ab59cb7455e80e8456cfcf7c785/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T235259Z-gpu41-e62d7675acb8400daaa8229d27e85d9e/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "c92cc94ca47372be6c24646a85de1be8870d55c4d64a5d9c610ba957c21213bf",
+  "receipt_sha256": "856c9a56e49aa792808411860abc3752b9775b8d9bfa8c826a9ef0f695eb3fb2",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "bootstrap": "paired whole-product bootstrap within each scope, 2,000 draws with seed 42, 2.5th and 97.5th percentiles; rescue and loss intervals divide by the scope size",
+      "direction": "grid quadrant of the top FP32 routed score, with raster order breaking ties",
+      "fixed_control_semantics": "write the named XOR transform of the original quadrant at the original centered RMS",
+      "fixed_controls": {
+        "centered": 0,
+        "centered_lr": 1,
+        "centered_opposite": 3,
+        "centered_ud": 2
+      },
+      "joint": "zero replay's raw Yes and correct raw type, combined with the selected arm's correct raw location",
+      "loc": "recorded full-vocabulary first answer from the selected arm",
+      "loc_without_none": "highest of four quadrant candidate logits, in displayed option order on ties",
+      "margins": "true-location candidate logit minus the largest other quadrant logit or the no-defect logit",
+      "norm_tolerance": 1e-06,
+      "truth_selected": "use visible location truth on CPU to select the matching saved location prediction; this label-selected contrast has no deployable interpretation"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/probe-primary-v1",
+  "split": "dev1"
+}

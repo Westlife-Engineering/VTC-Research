@@ -1,0 +1,46 @@
+{
+  "outputs": {
+    "pairs.csv": "4b44e36a47fe6444ec515bd1a277d205f8c8b804325591f6f5a5c029a5693f5a"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T224451Z-gpu41-81b7a41d86f84230a88c1b03f92a8344/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230824Z-gpu41-5e77911afd04417aa09d072a3ca40cfa/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "b51e27086f56f0416741f796994f0a291af6abe522168e655b6ee04ca9a87cc9",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "metrics_by_visibility": {
+        "first_joint": "visible",
+        "first_loc": "visible",
+        "first_type": "visible",
+        "invisible_fpr": "invisible",
+        "normal_fpr": "normal",
+        "strict_joint": "visible",
+        "strict_loc": "visible",
+        "strict_type": "visible",
+        "visible_recall": "visible"
+      },
+      "net": "Number of paired increases minus paired decreases. CI is a rate difference.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 42,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/loc-only-main-v1",
+  "split": "dev1"
+}

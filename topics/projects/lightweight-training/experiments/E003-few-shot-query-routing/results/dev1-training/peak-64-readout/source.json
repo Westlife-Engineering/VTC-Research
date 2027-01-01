@@ -1,0 +1,39 @@
+{
+  "outputs": {
+    "alarms.csv": "e309cd3b120ad2e8fe3f2c535660a605fe32e8e93a5e955694067a19c53a53a3",
+    "following.csv": "7a84d35805c92ade940ec3e8512f0e26566250ceba3ec40aacd4d16f75196ba6",
+    "transitions.csv": "2b65091c91931f7504286f85145896ed1f6e93eaa1d239e303a37e802ffdef78"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213222Z-gpu41-132f073c737141ee8d4b75e4152aa71c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230002Z-gpu41-41fe5a9c663646548316739efbf3ce9b/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "a69a7f380cbf778c8d7f292b6685f07f8089a367250ee0e7e6bc0e222e32ddef",
+  "receipt_sha256": "c27f732c9371a5f79804f66419b165712b0e27a287f2da8530a9a25aeaf84ed1",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "controls_semantics": "the opposite row and Gaussian random vector are defined by the locked forward path",
+      "controls_verified": "accepted checkpoint and control config, routed peak and realized FP32 hint norm",
+      "equal_amplitude_atol": 1e-06,
+      "focus": "opposite on transitions into opposite replay; original peak for other transitions",
+      "gate": "raw Yes and correct raw type on a visible workpiece",
+      "margin": "quadrant logit minus highest other quadrant logit; zero is a tie for best",
+      "norm": "mean per-cell FP32 hint/pre-hint norm ratio before BF16 rounding",
+      "p0": "independent no-head model: T1 for T2 and matched T3 P0 for T3",
+      "peak_correct": "cohort defined by the original routed peak versus annotated quadrant",
+      "raw": "recorded full-vocabulary greedy answer",
+      "without_none": "highest of four semantic quadrant logits; locked option order breaks exact ties",
+      "written_semantic_cue": "peak writes the original cue; opposite writes its diagonal; random is Gaussian in feature space",
+      "zero": "same fitted P5 checkpoint with zero hint"
+    },
+    "reorder": false,
+    "seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/peak64-readout-v1",
+  "split": "dev1"
+}

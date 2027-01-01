@@ -1,0 +1,92 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 8
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512",
+  "attempts": [
+    {
+      "config": "f503e2903eb29b497af3ac0b83d43f1444fa1ebc3ff8cb58cd5573550e9bd737",
+      "devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "ended": "2026-12-31T20:46:37.239722+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 9506.1256,
+      "source": "3eccabcddb1b0f2bfd151e517fe61298d22403055cc22192813d029718a10431",
+      "started": "2026-12-31T20:15:41.167493+00:00",
+      "status": "passed",
+      "wall_s": 1856.0722,
+      "worker_s": 9334.0065
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing/configs/initial.json",
+  "config_hash": "f503e2903eb29b497af3ac0b83d43f1444fa1ebc3ff8cb58cd5573550e9bd737",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "089ed76d120bb862bee1fb06f684cdf9c961831dd8214047fd361196701e4031",
+      "size_bytes": 24925,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 2.6405904,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6",
+      "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233",
+      "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a",
+      "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f",
+      "GPU-0944de37-be30-db09-0684-03a22cc09a0a",
+      "GPU-6e109c83-ea54-8cbf-10b0-747242abca5b",
+      "GPU-a757517c-3c80-566b-f574-4f8d6d4e8ce4",
+      "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192"
+    ]
+  },
+  "hypothesis": "Independent full parents at fixed seeds. Train Wide(A) and Wide(A+B) at deployment budgets as matched controls. Fit mask heads separately.",
+  "kind": "evaluation",
+  "label": "T1, planned Wide specialists and R3 supervision",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6"
+  ],
+  "run_id": "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 9334.0065,
+  "working_tree_hash": "3eccabcddb1b0f2bfd151e517fe61298d22403055cc22192813d029718a10431"
+}

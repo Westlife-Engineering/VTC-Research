@@ -1,0 +1,73 @@
+{
+  "acceptance": {
+    "action": "evaluate",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211051Z-gpu41-7a08c3906e2c4816b13cff5d2fe12395",
+  "attempts": [
+    {
+      "config": "00fa6f23643ebf1ef96fc3a186a97f86be11a518aa2beb8efab294467a0a5c54",
+      "devices": [
+        7
+      ],
+      "ended": "2026-12-31T21:16:59.681780+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 363.9565,
+      "source": "ab5c882942c4f4aa08726cb162e4a0cfe03e27497b1289752dc7f169381e7c22",
+      "started": "2026-12-31T21:10:55.714230+00:00",
+      "status": "passed",
+      "wall_s": 363.9675,
+      "worker_s": 345.2093
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/t2evalp4-g7.json",
+  "config_hash": "00fa6f23643ebf1ef96fc3a186a97f86be11a518aa2beb8efab294467a0a5c54",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "b3f8f1687d21756525d7f5cfb3d7fa325513912be608c8549b436f765ad9e313",
+      "size_bytes": 11453,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211051Z-gpu41-7a08c3906e2c4816b13cff5d2fe12395/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.101099,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      7
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192"
+    ]
+  },
+  "hypothesis": "Do direct learned rotary coordinates help beyond global and static coordinate offsets at fixed T1?",
+  "kind": "evaluation",
+  "label": "T2 rotary phase transfer",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T204650Z-gpu41-ae783db87e96485292aebd8983392634",
+    "20261231T204650Z-gpu41-f79313a423934bcd8fe858a849fb598a"
+  ],
+  "run_id": "20261231T211051Z-gpu41-7a08c3906e2c4816b13cff5d2fe12395",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211051Z-gpu41-7a08c3906e2c4816b13cff5d2fe12395/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 345.2093,
+  "working_tree_hash": "ab5c882942c4f4aa08726cb162e4a0cfe03e27497b1289752dc7f169381e7c22"
+}

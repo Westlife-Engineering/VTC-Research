@@ -1,0 +1,41 @@
+{
+  "outputs": {
+    "candidate-ties.csv": "c2f5ec9c56362949879ba2fda3e6d93893dd18340c35ede465e5b9d166e98395"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205442Z-gpu41-3e4b7d7e0fed4cbe91b79f81c10aaba5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205442Z-gpu41-9e6950f64d094d57bdfdf0f561dfe65b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220547Z-gpu41-593a60677be649829d852daf0d51066e/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220547Z-gpu41-c708999811e64784be217dde9fc041c4/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230710Z-gpu41-c0db430b7e7242f7af28709cc7b26edd/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T232431Z-gpu41-4819cbd0a09a485fa59926a493076dc4/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T005455Z-gpu41-c177293c42e94eef86445a3161842ea6/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T011635Z-gpu41-651905deb4e24e0c8f8dfa784c656bd4/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013212Z-gpu41-d42dbb10d8774aa4b75ad4af53fb835e/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "2b1890371424eb3db9621074e5d30f02f6941ff310d804d7e72c3c619811519e",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 1,
+    "condition": "b1",
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 42,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/ties-dev1-b1",
+  "split": "dev1"
+}

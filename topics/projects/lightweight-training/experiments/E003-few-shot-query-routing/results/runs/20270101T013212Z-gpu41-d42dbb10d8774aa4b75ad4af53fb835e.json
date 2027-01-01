@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "action": "evaluate",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013212Z-gpu41-d42dbb10d8774aa4b75ad4af53fb835e",
+  "attempts": [
+    {
+      "config": "3b6c92e03cea4d23ae838849f23c79d35e065688dd90f976aedefecf65c03372",
+      "devices": [
+        3
+      ],
+      "ended": "2027-01-01T01:33:54.878468+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 96.4867,
+      "source": "6002a30624ffa997e71de22f575a4bdbf78f94aa1ebf83d4b9c80b4f0bf59304",
+      "started": "2027-01-01T01:32:18.381451+00:00",
+      "status": "passed",
+      "wall_s": 96.497,
+      "worker_s": 81.4239
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/onlybtestb1-g3.json",
+  "config_hash": "3b6c92e03cea4d23ae838849f23c79d35e065688dd90f976aedefecf65c03372",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f3327d490a54e96a6874e72501d1e913c809f4eb53461ef1eec26402cdc2b4df",
+      "size_bytes": 25134,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013212Z-gpu41-d42dbb10d8774aa4b75ad4af53fb835e/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.0268019,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      3
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f"
+    ]
+  },
+  "hypothesis": "Does scoring these questions separately reverse the one-piece difference against AB continuation?",
+  "kind": "evaluation",
+  "label": "Only B in continuation search, B1",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20270101T012438Z-gpu41-44dbcf6cc7b44d318f2e187ae9013946"
+  ],
+  "run_id": "20270101T013212Z-gpu41-d42dbb10d8774aa4b75ad4af53fb835e",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013212Z-gpu41-d42dbb10d8774aa4b75ad4af53fb835e/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 81.4239,
+  "working_tree_hash": "6002a30624ffa997e71de22f575a4bdbf78f94aa1ebf83d4b9c80b4f0bf59304"
+}

@@ -1,0 +1,73 @@
+{
+  "acceptance": {
+    "action": "evaluate",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-045ddc6c74bd49328aae03ef0dd981fe",
+  "attempts": [
+    {
+      "config": "a0b063555d57c0fcc7b0ee77be4fa47f3bf2f6306c47ddaa19024cd12fe9b631",
+      "devices": [
+        7
+      ],
+      "ended": "2026-12-31T22:01:15.116356+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 628.6303,
+      "source": "929b234e32b0e0513dcf459f1d42b9496737802e52815129c72ad3429d85efe8",
+      "started": "2026-12-31T21:50:46.473352+00:00",
+      "status": "passed",
+      "wall_s": 628.643,
+      "worker_s": 611.1422
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/supportl3gb-g7.json",
+  "config_hash": "a0b063555d57c0fcc7b0ee77be4fa47f3bf2f6306c47ddaa19024cd12fe9b631",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "dbc7071dc05fae6fddd1cb7f345ad826dc43bb442de50991b9145e231349cfb6",
+      "size_bytes": 14440,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-045ddc6c74bd49328aae03ef0dd981fe/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.1746195,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      7
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-3393c1d2-8347-32b3-7ef9-e81bbf8a0192"
+    ]
+  },
+  "hypothesis": "Check change after substituting all references or a fixed semantic-preserving option permutation. Is B alone enough to explain Global dual-reference gains with A unchanged in the prompt?",
+  "kind": "evaluation",
+  "label": "dev1 support main routing & P1 3/4 + Global B",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512",
+    "20261231T201654Z-gpu41-df5708c387c244939620f711a5efb0a3"
+  ],
+  "run_id": "20261231T210137Z-gpu41-045ddc6c74bd49328aae03ef0dd981fe",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-045ddc6c74bd49328aae03ef0dd981fe/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 611.1422,
+  "working_tree_hash": "929b234e32b0e0513dcf459f1d42b9496737802e52815129c72ad3429d85efe8"
+}

@@ -1,0 +1,40 @@
+{
+  "outputs": {
+    "answer-changes.csv": "19f2b1da206419aba6ddda0e3734e8ce33c411a81aef875aa4f138a7c1c92c98",
+    "arm-attribution.csv": "7f68cca74a3e29255265c0f66bf85f93b61af4f994361acf9328cff20a8787db",
+    "location-transitions.csv": "3b02e8bb7910eba40e3e8375ad5e43555d90f6a8caae159ddf8cd517ea6f4abd",
+    "pair-attribution.csv": "a72118d51eef6ef402a9d99733fa2bb1b1e7752ef8999f62106a6966b2d6d883"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212346Z-gpu41-490a7d47fca54341adfb4d731ac936c8/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T235912Z-gpu41-3a3cbfe027f8470a993269d044c0ffa2/attempt-01"
+    ],
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-094fdee1e4854b4583fa7b0efe99fd8b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T235912Z-gpu41-bda1067941b6418cb930f254e9472aaf/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "e398c60433ab4bd17469d15c868875102780f41bade5b851475de8ad75a08366",
+  "receipt_sha256": "156dce1a26a87eb024760dcc0f7e4f424933fac36be2ee86ee9a9a85c270dfa1",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "combination_bits": "vis, type, loc; 0 uses original and 1 rotated option order",
+      "common_screen": "intersection of the two arms' original_screen sets",
+      "hybrids": "per-item AND of recorded single-turn correctness; no hybrid inference",
+      "near_either": "first minus second candidate logit <= cutoff in original or rotated order, including none",
+      "no_alarm": "explicit visibility No; illegal answer accounted for separately",
+      "original_screen": "fixed visible items with original-order semantic Yes and correct type",
+      "pair_columns": "other minus base for each hybrid; joint_change and Shapley are rotated minus original",
+      "without_none": "highest non-none candidate logit, ties follow the recorded letter order",
+      "wrong_specific_location": "wrong quadrant with an explicit location option"
+    },
+    "near_tie_cutoff": 0.125,
+    "shapley_denominator": 6,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/location-options-attribution-v1",
+  "split": "dev1"
+}

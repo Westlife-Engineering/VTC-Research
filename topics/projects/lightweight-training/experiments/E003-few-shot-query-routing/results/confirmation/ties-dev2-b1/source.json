@@ -1,0 +1,34 @@
+{
+  "outputs": {
+    "candidate-ties.csv": "680f2a787ecaf6b33b6738406cc95b0102ffbf6525a9362b8101bc0e036b73cd"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-b7cb3088a3ae4f82b89b96083d293d76/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-33098d16bb6c4a92ae18684a6f8896f3/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "a0f75060e7192ff96aaa06c71f884eeaf1f4b3bb4be48709915399cf03ae45d8",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 1,
+    "condition": "b1",
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 42,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/ties-dev2-b1",
+  "split": "dev2"
+}

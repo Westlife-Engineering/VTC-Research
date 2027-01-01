@@ -2,7 +2,7 @@
 
 [主计划](PLAN.md) · [方法定义](METHODS.md) · [公平评测](../../../../../protocols/benchmark-evaluation.md) · [测速](../../../../../protocols/latency-measurement.md) · [复现](../../../../../protocols/reproducibility.md)
 
-以下参数为 E003 拟定值。当前为静态准备，未核验服务器资源，未运行新实验。
+以下为 E003 的预设协议。GPU41 的实际命令与复核入口见 [RUNBOOK](RUNBOOK.md)，增补对照见[决策记录](records/DECISIONS.md)。
 
 ## 1　先锁输入
 
@@ -63,7 +63,7 @@ R3 先独立学习权重头，按 [R3](METHODS.md) 的有效图在训练序列�
 
 同 K 比 Wide 与新方法，另比 Full，锁定参考 A 的语言输入及缓存策略。待检图必须在线编码。主测正常库预建常驻显卡，另测按需上传和冷建库，分别记录每张正常图特征、额外关系缓存的字节及建库时间。视觉塔仍完整执行，节省来自缩短 LLM 输入，检索与位置头算入开销。测量前记录 UUID、同卡进程、精度、环境及实际长度。OOM 保存失败与峰值，正式测速不降配混报。
 
-按仓库 Run 规范保存父项、提交与差异、解析配置、命令、环境、清单及摘要、权重、选区、位置、逐题输出、耗时、资源账与失败原因。建议执行端根目录 `~/vtc-runs/lightweight-training/E003-few-shot-query-routing/`。仓库回收轻量表、对照说明、关键例子和证据定位。Tier 3 启动前另核对授权、可用资源和停止条件。当前没有已验证的 E003 启动命令。
+按仓库 Run 规范保存父项、提交与差异、解析配置、命令、环境、清单及摘要、权重、选区、位置、逐题输出、耗时、资源账与失败原因。建议执行端根目录 `~/vtc-runs/lightweight-training/E003-few-shot-query-routing/`。仓库回收轻量表、对照说明、关键例子和证据定位。Tier 3 派发前核对授权、可用资源和停止条件。
 
 [locks]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/lt/locks.py
 [panel]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/records/TRAIN-EXTENSION.md

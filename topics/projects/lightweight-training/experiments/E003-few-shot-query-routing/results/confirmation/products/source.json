@@ -1,0 +1,77 @@
+{
+  "definitions": {
+    "differences": "Other minus base. J counts visible pieces with all three raw first-token answers correct. The two FPR columns count raw visibility false-positive differences.",
+    "leave_one_out": "Drop one product at a time from the paired workpieces. A deletion passes when the remaining J difference is positive and both FP differences are nonpositive.",
+    "scope": "One main-condition row per directed deployment pair and split. Model initialization must be checked in the upstream confirmation receipts when absent from publication metadata.",
+    "sign_flip_holm_p": "Holm step-down adjustment across all locked directed deployment pairs within each split. Dev1 selection and both splits' historical exposure limit interpretation to a sensitivity diagnostic.",
+    "sign_flip_p": "Sensitivity diagnostic. Under independent, sign-exchangeable product deltas under the null, the integer dynamic program computes the probability that the signed J sum is at least the observed sum, including equality and zero deltas."
+  },
+  "implementation": {
+    "path": "../../../product_stability.py",
+    "sha256": "17c6d558a8f292214c60d5bc9bf62fcfe3d136a82e5b9ba239272afba1317783"
+  },
+  "inputs": {
+    "dev1": {
+      "pairs.csv": {
+        "path": "../dev1/pairs.csv",
+        "sha256": "72220b7b40217036b952f56a2595710834cc58397687c9fb267d99d445471a82"
+      },
+      "source.json": {
+        "path": "../dev1/source.json",
+        "sha256": "8a2dbd987b352906830171690d9a18bb2dfa323d5c96ff0d72c04b6318df5bbb"
+      },
+      "strata.csv": {
+        "path": "../dev1/strata.csv",
+        "sha256": "a1c31fc20f52694ebfb6e8f6fc3d3c758a7c9e7bcecf3c3fc7246d1c90371314"
+      }
+    },
+    "dev2": {
+      "pairs.csv": {
+        "path": "../dev2/pairs.csv",
+        "sha256": "2b43908c8b13c7c84036406b0a8b896c0d6078864896df193099085cbfb016c7"
+      },
+      "source.json": {
+        "path": "../dev2/source.json",
+        "sha256": "057519ad2c88b5866eddee9aec2aa48ed7093fc563623b6d0600b39599c2277c"
+      },
+      "strata.csv": {
+        "path": "../dev2/strata.csv",
+        "sha256": "cca770b3ecd5ce25aa2adc109c0d597cd649c8b08c243ca8103eecdc8b907884"
+      }
+    },
+    "selection": {
+      "path": "../../../configs/dev2-selection.json",
+      "sha256": "d0d1436df0c3bfc48db1108dc3fad017bba2260c80f9a41924ec6f49094dcd54"
+    }
+  },
+  "outputs": {
+    "products.csv": "d6fad39232340eb46fbd816491e31f579304509bee4690405cac8beb344a56c3"
+  },
+  "path_base": "directory containing source.json",
+  "products": [
+    "audiojack",
+    "bottle_cap",
+    "button_battery",
+    "end_cap",
+    "fire_hood",
+    "mounts",
+    "pcb",
+    "phone_battery",
+    "plastic_nut",
+    "plastic_plug",
+    "porcelain_doll",
+    "sim_card_set",
+    "switch",
+    "tape",
+    "terminalblock",
+    "toothbrush",
+    "toy",
+    "toy_brick",
+    "u_block",
+    "usb_adaptor",
+    "vcpill",
+    "wooden_beads",
+    "woodstick",
+    "zipper"
+  ]
+}

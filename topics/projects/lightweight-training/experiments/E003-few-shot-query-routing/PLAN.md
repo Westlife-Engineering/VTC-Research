@@ -84,7 +84,7 @@ P2、P3 属于特征写入，P1、P4 直接改变旋转位置。四类结果分�
 
 ## 范围
 
-2027-01-01 · Tier 2，未运行。方法与样本数为拟定协议。服务器、执行阶段、时长、磁盘和资源上限待明确授权。只读父实验，保护既有清单、权重和封存数据。共享基线登记、目标端同步和执行分开进行。
+2027-01-01 · 初版为 Tier 2。后续 Tier 3 授权覆盖 GPU41 的准备、计时、全部计划内开发实验和增量探索。保留上文预设，另记[执行决定](records/DECISIONS.md)。父实验只读，封存复核和外部评测不在本轮范围。
 
 [train]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/records/ADAPTATION-FACTOR.md
 [geo]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/records/GEOMETRY.md

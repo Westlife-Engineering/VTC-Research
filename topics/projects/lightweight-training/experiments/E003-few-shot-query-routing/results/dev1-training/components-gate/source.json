@@ -1,0 +1,30 @@
+{
+  "outputs": {
+    "gate-pairs.csv": "d230e610847ba79e2f7a3587406bd9fe554d1765a82f05c8729f20127b1d9314"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T224451Z-gpu41-81b7a41d86f84230a88c1b03f92a8344/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230002Z-gpu41-41fe5a9c663646548316739efbf3ce9b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230824Z-gpu41-5e77911afd04417aa09d072a3ca40cfa/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "a69a7f380cbf778c8d7f292b6685f07f8089a367250ee0e7e6bc0e222e32ddef",
+  "receipt_sha256": "2fd8ad14dcc890bb6e2792bc750f47ebee4892a474c9cfd789e6cfd5677412d3",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "delta": "other minus base on the same workpieces, with fixed thresholds in every draw",
+      "joint": "thresholded visibility and original greedy first-answer type and location",
+      "rates": "fractions within the metric's visibility stratum",
+      "visibility": "Yes minus No candidate logits strictly above the arm's dev1-normal cutoff"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 42,
+    "threshold_source": "sealed_dev1_reverified"
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/fg-components-v1",
+  "split": "dev1"
+}

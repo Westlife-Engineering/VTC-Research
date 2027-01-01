@@ -1,0 +1,48 @@
+{
+  "outputs": {
+    "joint-factor-exceptions.csv": "16c41d5d166241fea53cf01ade51ad0832104c4375be1b14899596eb25ac6f8b",
+    "joint-factors.csv": "2b4affc4d91995cd8cfa1435b13f94e61f4d8ffdb9e64ed1a8f2e813122c6040"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-b5041dc25fcf4947902ecd0982621bc6/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-e00ad80201604f4b8ed05adabb36e5c2/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-045ddc6c74bd49328aae03ef0dd981fe/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-9fece795d2214014be8af178a722d9dd/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-40ff047c33a444fd8f365ae4a0e7d19b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-8d38e826d2d9401d9245fbb46a7ba525/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-d7265b2b3e91418ca3a2c0b18246abac/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T222607Z-gpu41-2e01fdbde78e4ffd99c035a58c225357/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230710Z-gpu41-513fd79c7cb94d3999eb2e70086f83bf/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T232431Z-gpu41-5943e8ca11c94704ab8cef3b1b4cde84/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T232535Z-gpu41-c71690a439cb4bf6ab1ca6165f2f3df6/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T233525Z-gpu41-e5ce7b1e19e64357a3f6d65ff00c38c8/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T233955Z-gpu41-7a911448750544629a85178c9f46481f/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T012910Z-gpu41-e88fae7166c64655b20099aa0daf6871/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "f4c5d7a0d40df5740c0a8cac4f20487f40fd082a50013bd600154688c494326c",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "crosses": "g0d0 and g1d1 use each arm's own factors; g0d1 uses base G and other D, and g1d0 the reverse",
+      "d_both_gate": "D change conditional on both gates passing, denominator that subset",
+      "detail": "both top non-empty detail options are correct using E001 option order to resolve ties",
+      "effects": "gate and detail contributions average the two replacement orders per workpiece; divide each effect numerator by 2 for counts, or by twice the sample size for rates",
+      "fixed_gate": "D change with base or other gate fixed, denominator all visible workpieces",
+      "gate": "original Yes and both original detail answers are legal specific options",
+      "joint": "original first-answer Yes and both original detail answers correct",
+      "rates": "other minus base as a fraction of the named denominator",
+      "residual": "original joint minus gate times detail; its paired change closes the original joint difference",
+      "ties": "full_vocab_tie_break records a legal first answer choosing a different tied specific option from E001's first displayed maximum"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 2027,
+    "shapley_denominator": 2
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/factors-mirror-support",
+  "split": "dev1"
+}

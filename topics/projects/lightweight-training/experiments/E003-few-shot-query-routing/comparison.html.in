@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E003 · 同件对照</title>
+<style>
+:root{font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:#182a38;background:#f4f6f6;--blue:#245985;--green:#066251;--red:#9d3623}
+*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:30px 24px 60px}
+header{display:flex;gap:20px;align-items:center;justify-content:space-between}
+h1,h2,p{margin:0}h1{font-weight:700;font-size:32px}h2{font-size:18px;margin-bottom:5px}
+a{color:var(--blue);text-underline-offset:3px}p,small,summary{color:#4d606b}small{display:block}
+header b{font:700 13px monospace;letter-spacing:1px;color:var(--green)}
+section,.filters,.card{background:white;border:1px solid #d9e1e4;border-radius:9px;padding:18px;margin-top:18px}
+.filters{display:grid;grid-template-columns:134px 100px minmax(140px,2fr) minmax(200px,4fr);gap:15px;align-items:end}
+label{font-size:13px;font-weight:600;color:#415867}
+input,select,button{border:1px solid #b7c7cf;border-radius:5px;background:#fff;color:#12324a;margin-top:4px;padding:8px 9px;font:inherit;font-weight:500;width:100%;min-height:41px}
+button{cursor:pointer;width:auto;min-height:0;margin:9px 7px 0 0;font-size:13px}
+button:hover,button:focus{background:#e3eff7}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{font-variant-numeric:tabular-nums;font-weight:600}
+.big{display:flex;align-items:center;gap:12px;font-size:27px}.big b{margin-left:auto;font-size:23px}
+.track{height:6px;width:100%;background:#ecf0f1;border-radius:2px;margin:5px 0}.bar{background:var(--blue);height:100%;border-radius:2px}.before{background:#9eb5c3}
+.good{color:var(--green)}.bad{color:var(--red)}.gate strong,.gate a{white-space:nowrap}
+.cards+.wrap,.cards+p,section details+.wrap,section p+.wrap{margin-top:16px}.wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #e6ebed;font-size:14px}
+th{color:#445a68;font-size:13px;background:#f6f9fa}td:first-child,th:first-child{text-align:left}
+td b{margin-left:6px;display:inline-block;min-width:2.1em}
+code{font:14px/1.5 monospace;color:#203b52;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap}#lead{margin-top:17px}#lead small{margin-top:7px}
+details{margin-top:14px}summary{cursor:pointer;font-size:14px}details p{margin:8px auto 0}#terms{margin-top:20px;font-size:14px;max-width:960px}
+@media(max-width:780px){main{padding:20px 12px}header{align-items:flex-start}h1{font-size:25px}.cards{gap:4px}.card{padding:10px 6px;font-size:12px}.big{gap:5px;font-size:18px;flex-wrap:wrap} .big b{display:block;width:100%;font-size:16px;margin:0}.filters{display:block}label{display:block;margin:8px 0}section{padding:12px}.track{height:4px}header a{white-space:nowrap}}
+#gridBox{border:1px solid #ccdadd;border-radius:9px;background:white;padding:12px 18px}
+#gridBox>summary{font-weight:650;color:var(--blue)}
+.gridTools{display:grid;grid-template-columns:1.2fr .7fr 1fr 1.6fr;gap:10px;padding-top:8px}
+#gridLegend{font-size:14px}
+#overview{margin:8px 0}
+#overview .wrap{max-height:472px;border:1px solid #dae2e5;border-radius:5px}
+#overview table{border-collapse:separate;border-spacing:0}
+#overview thead th{position:sticky;top:0;z-index:2;background:#ebf1f3}
+#overview th,#overview td{padding:6px;font-size:13px}
+#overview .firstCol{min-width:202px;max-width:280px;position:sticky;left:0;z-index:1;background:white;box-shadow:1px 0 #dfe7ea}
+#overview th.firstCol{z-index:3;background:#ebf1f3}
+#overview tr[aria-current] .firstCol{background:#eaf2fa}
+#overview .split{border-right:2px solid #b8c8cf}
+#overview button{padding:0;border:0;text-align:left;margin:0;display:block;color:var(--blue);background:none;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
+#overview button:hover,#overview button:focus{text-decoration:underline}
+#overview .number{text-align:center;min-width:42px;font-weight:600}
+#overview td.blank,#overview td.zero{color:#758792;font-weight:400}
+#overview [data-change="up"]{color:#065444;background:rgba(43,171,138,var(--tone))}
+#overview [data-change="down"]{color:#832e22;background:rgba(212,87,68,var(--tone))}
+@media(max-width:780px){.gridTools{grid-template-columns:1fr 1fr}#gridBox{padding:10px}.gridTools label{min-width:0;margin:0}.gridTools label:last-child{grid-column:1/-1}#overview .firstCol{min-width:140px;max-width:140px}#overview .wrap{max-height:55vh}}
+</style>
+<main>
+<header><div><b>LIGHTWEIGHT TRAINING　/　E003</b><h1>同件三问与误报对照</h1></div><a href="../README.md">实验入口</a></header>
+<p>看两种配置各答对多少件、怎样改变报警，以及换参考、题序或训练种子后差异是否保持。</p>
+<details id="gridBox" hidden>
+<summary>查看 <span id="reviewCount"></span> 对预定部署比较</summary>
+<div class="gridTools">
+<label>方向<select id="family"><option value="">全部方向</option></select></label>
+<label>待检格数<select id="gridK"><option value="">两档</option><option>16</option><option>64</option></select></label>
+<label>比较指标<select id="measure"><option value="2">三问全对 / 96</option><option value="3">正常误报 / 48</option><option value="4">不可见误报 / 48</option><option value="5">可见检出 / 96</option><option value="6">类型 / 96</option><option value="7">定位 / 96</option><option value="8">去空类型 / 96</option><option value="9">去空定位 / 96</option><option value="10">锁阈检出 / 96</option><option value="11">锁阈正常误报 / 48</option><option value="12">锁阈不可见误报 / 48</option></select></label>
+<label>按两个拆分的主条件筛选<select id="subset"><option value="">所有预定比较</option><option value="up">三问都增加</option><option value="clean">三问都增加且两类误报均不增</option><option value="trade">三问都增加但有误报增加</option><option value="flip">三问方向相反</option></select></label>
+</div>
+<p id="gridLegend"></p>
+<div id="overview"></div>
+<small>锁阈指标沿用每一条件下各配置在 dev1 正常件锁定的阈值。左右滑动查看两个拆分。表格为右侧配置减左侧配置的工件数。绿色表示该指标改善，红色表示恶化，空档符号“·”表示未预设。重复条件与原题共用工件。点击配置名，下方显示详细对照。<a href="confirmation/overview/pairs.csv">复核源表</a> · <a href="../records/CONFIRMATION.md">判断标准</a></small>
+</details>
+<div class="filters">
+<label>比较范围<select id="scope"><option value="all">所有已测</option><option value="both" disabled>双拆分复查</option><option value="deploy" disabled>部署比较</option></select></label>
+<label>右侧待检 K<select id="k"><option>16</option><option>64</option><option>256</option><option value="">全部</option></select></label>
+<label>查找配置<input type="search" id="q" placeholder="如 r2 p4 或 wide_ab" autocomplete="off"></label>
+<label><span id="total">同件对照</span><select id="pair"></select></label>
+</div>
+<nav id="shortcuts" aria-label="预设对照"></nav>
+<div aria-live="polite" id="result"></div>
+<div id="terms">
+<p>每组开发数据各 192 件。不同训练路径可能同时改变曝光量、权重和部署布局。正常图 A 固定 16 格，K 只计待检图进入语言模型的格数。三问全对指可见性、类型和定位的全词表首词均正确。两类误报均看可见性问题。表中差值为右侧减左侧。换参考、选项、题目批量和初始化沿用同批工件，不能相加分母。</p>
+<details><summary>配置、阈值和统计边界</summary>
+<p>Full 为 256 格。A、AB、ABCD 标记检索参考。P0 保留原坐标，P1 固定调整旋转位置，P2、P3、P5 提示写入特征，P4 学习旋转位置。T0 为原生模型，T1 用全图训练 384 步，T2 从 T1 冻结适配器后单训位置头，T3 从 T1 续训适配器，T4 按部署布局从头训练，T4c 从 T4 续训。各续训或位置训练使用相同前缀 96 步。ct 项的训练和部署可能不同。具体参见<a href="../records/DECISIONS.md">执行记录</a>。</p>
+<p>区间基于同组产品配对重抽 2,000 次。三问的救、丢、保留均以可见件为单位。去空读数只在具体选项间比较，仍以全部可见工件为分母。诊断阈值用各自 dev1 的正常件按不超过 10% 误报拟合，同一条件原样应用于 dev2。开发验证不等同于外部或封存测试。阈值和区间细则见<a href="../PROTOCOL.md">协议</a>。</p></details>
+</div>
+</main>
+<script>
+'use strict'
+const data=__BOARD__
+const el=id=>document.getElementById(id)
+const names={main:'原题', support:'换支持', options:'换选项', b1:'逐题 B1', s43:'训练 43', s44:'训练 44'}
+const preset=[
+ ['双参考选格','k16.wide_ab k16.r2_ab'],['第二张图','k16.wide_a k16.wide_ab'],
+ ['位置头迁移','k64.r2_ab k64.t2_r2_p3_coords_dynamic'],['等量位置续训','k16.t3_r2_p0 k16.t3_r2_p2'],
+ ['最高分格方向','k16.wide_ab k16.t2_wide_p5_peak_centered'],['按题选端点','k16.t4_wide_ab k16.early_vis_wide_ab'],
+ ['训练搜 AB，部署搜 A','k16.ct_single_a k16.ct_wide_on_a'],['压缩续训','k16.wide_ab k16.t3_wide_p0'],
+ ['专项训练','k16.wide_ab k16.t4_wide_ab'],['重复曝光','k16.wide_ab k16.ct_full_wide_ab'],
+ ['续训布局','k16.ct_full_wide_ab k16.t3_wide_p0'],['全图或专项起点','k16.t3_wide_p0 k16.t4c_wide_ab']]
+const signed=x=>x>0?'+'+x:x<0?'−'+Math.abs(x):'0'
+const style=(n,i)=>n===0?'':n*([3,4].includes(i)?-1:1)>0?'good':'bad'
+const link=(id,t)=>'<a href="'+data.links[id]+'">'+t+'</a>'
+const name=pair=>pair.replace(' ',' → ')
+const header=labels=>'<div class="wrap"><table><thead><tr>'+labels.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'
+const end='</tbody></table></div>'
+const row=cells=>'<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const diff=(x,y,i)=>x[i]+' → '+y[i]+'<b class="'+style(y[i]-x[i],i)+'">'+signed(y[i]-x[i])+'</b>'
+const families={
+ second_reference:'两张与一张',four_references:'四张与两张',four_reference_system:'四参考系统',
+ local_retrieval:'同参考下的局部检索',relation:'邻域关系',fixed_position:'固定位置',
+ position_head:'位置头',joint_position:'位置与适配器联合训练',compression_training:'等曝光压缩训练',
+ continued_system:'共享起点续训',specialist_system:'从头专项训练',matched_training:'同曝光起点',
+ training_support:'训练与部署参考',training_router:'训练与部署路由',field_endpoint:'按题选端点'
+}
+const gridTags=['main','support','options','s43','s44','b1'], gridSplits=['dev1','dev2']
+function valueAt(pair,split,c,i){
+ const [a,b]=pair.split(' '),tab=data.arms[split+'/'+c]
+ return tab[b][0][i]-tab[a][0][i]
+}
+function gridMember(p){
+ const f=el('family').value, k=el('gridK').value
+ if((f&&data.review[p][0]!==f)||(k&&!p.startsWith('k'+k+'.')))return false
+ const gains=gridSplits.map(s=>valueAt(p,s,'main',2))
+ const up=gains.every(v=>v>0), safe=gridSplits.every(s=>[3,4].every(i=>valueAt(p,s,'main',i)<=0))
+ return {'':true,up,clean:up&&safe,trade:up&&!safe,flip:gains[0]*gains[1]<0}[el('subset').value]
+}
+function highlight(){
+ for(const r of document.querySelectorAll('#overview tr[data-pair]')){
+  if(r.dataset.pair===el('pair').value)r.setAttribute('aria-current','true')
+  else r.removeAttribute('aria-current')
+ }
+}
+function grid(){
+ const i=Number(el('measure').value),keys=Object.keys(data.review).filter(gridMember)
+ const dir=[3,4,11,12].includes(i)?-1:1
+ el('gridLegend').textContent=keys.length+' 对 · '+el('measure').selectedOptions[0].text+'，'+(dir<0?'越少越好':'越多越好')+'。筛选只使用原题计数，仍需核对区间、复核条件及阈值。'
+ let h='<div class="wrap" role="region" tabindex="0" aria-label="逐对变化"><table><thead><tr><th class="firstCol">比较方向</th>'
+ for(const s of gridSplits)for(const tag of gridTags){
+  h+='<th class="number '+(tag==='b1'?'split':'')+'">'+s+'<br>'+({main:'原题',support:'支持',options:'换序',s43:'43',s44:'44',b1:'B1'})[tag]+'</th>'
+ }
+ h+='</tr></thead><tbody>'
+ for(const p of keys){
+  const [family,,b1]=data.review[p]
+  h+='<tr data-pair="'+p+'"><td class="firstCol"><small>'+families[family]+'</small><button>'+name(p)+'</button></td>'
+  for(const s of gridSplits)for(const c of gridTags){
+   if(c==='b1'&&!b1){h+='<td class="number blank split" aria-label="未预设">·</td>';continue}
+   const n=valueAt(p,s,c,i),change=n===0?'none':n*dir>0?'up':'down'
+   h+='<td class="number '+(c==='b1'?'split ':'')+(n?'':'zero')+'" data-change="'+change+'" style="--tone:'+(0.08+0.24*Math.min(1,Math.abs(n)/8))+'">'+signed(n)+'</td>'
+  }
+  h+='</tr>'
+ }
+ el('overview').innerHTML=keys.length?h+end:'<p>没有符合这一组条件的对照。</p>'
+ for(const b of el('overview').querySelectorAll('button'))b.onclick=()=>{
+  choose(b.closest('tr').dataset.pair)
+  el('pair').focus({preventScroll:true})
+  el('result').scrollIntoView({block:'start'})
+ }
+ highlight()
+}
+if(Object.keys(data.review).length){
+ el('gridBox').hidden=false
+ el('reviewCount').textContent=Object.keys(data.review).length
+ for(const f of new Set(Object.values(data.review).map(r=>r[0])))el('family').add(new Option(families[f],f))
+ for(const id of ['family','gridK','measure','subset'])el(id).onchange=grid
+ el('gridBox').ontoggle=()=>{if(el('gridBox').open)grid()}
+}
+
+function recipesFor(pair){
+ const m=data.methods
+ if(!m?.arms)return ''
+ const entries=pair.split(' ').filter(a=>m.arms[a])
+ if(!entries.length)return ''
+ const mode={r2:'R2',wide:'Wide',global:'Global',div:'DIV',full:'Full',pool:'均匀池化',average:'跨参考平均',
+  mixed:'逐块混库',r2_shuffle:'R2 错排',r2_periphery_joint:'中心与外围联合匹配',r2_periphery_weight:'外围选参考',
+  r2_mean:'R2 均值',r3_r2:'R3 关系',r3_r2_center:'R3 中心',r3_wide:'R3 Wide',r2_center:'中心'}
+ const position={p0:'原位',scale:'图内缩放',scale_shuffle:'缩放错排',shift:'后缀 +2',global_shift:'整体 +2',text_shift:'后文 +2'}
+ const signal={coords:'坐标',coords_dynamic:'按选区调整',shuffled:'错排',shuffled_dynamic:'动态错排',
+  constant:'常量',global:'全局',peak:'最高分格方向',count:'计数'}
+ const component={zero:'清零',opposite:'对角',centered_opposite:'去均值并转到等幅对角',centered:'去均值',common:'共有向量'}
+ const direction=v=>[position[v.position],v.head&&v.head.toUpperCase(),signal[v.input_mode],component[v.output_mode]].filter(Boolean).join(' · ')
+ const model=v=>(mode[v.mode]||v.mode)+(v.weight_override?' 关系权重 '+v.weight_override:'')+' · '+(v.which?'搜 '+v.which:'无参考检索')
+ function fit(n){
+  if(n==='T0')return 'T0 原生模型'
+  const f=m.fits[n], t=f.type==='t4c'?'T4c':f.type.toUpperCase()
+  const source=f.parent?m.fits[f.parent].type.toUpperCase()+' → ':''
+  const train=[source+t+' '+f.steps+' 步',f.k?'K'+f.k:'掩码监督',model(f),direction(f),
+    f.cue_supervision==='loc'?'只保留定位监督':f.cue_supervision==='other'?'只保留可见与类型监督':''].filter(Boolean).join(' · ')
+  return '<a href="runs/'+f.run+'.json">'+train+'</a>'
+ }
+ let h='<details id="recipes"><summary>查看训练来源与部署设置</summary>'
+ for(const arm of entries){
+  const v=m.arms[arm]
+  h+='<p><code>'+arm+'</code><br>部署　'+model(v)+' · '+direction(v)+' · 共用 '+data.arms['dev1/main'][arm][0][1]+' 张不同正常图'
+  h+='<br>'+(v.detail_override?'可见性':'主权重')+'　'+fit(v.adapter)
+  if(v.detail_override)h+='<br>类型及定位　'+fit(v.detail_override)
+  if(v.head_source&&v.head_source!==v.adapter)h+='<br>移植位置头　'+fit(v.head_source)
+  if(v.router_source)h+='<br>选格头　'+fit(v.router_source)
+  h+='</p>'
+ }
+ return h+'<small>仅列冻结主条件。步数为各段自身的步数。T2 只训练位置头。LLM 始终读 A，所以只搜 B 也会使用两张不同的正常图。'+link(m.recipes,'部署清单')+' · '+link(m.branches,'末步来源')+'</small></details>'
+}
+function cards(x,y){
+ return '<div class="cards">'+['三问全对 / 96','正常误报 / 48','不可见误报 / 48'].map((title,j)=>{
+  const i=j+2,delta=y[i]-x[i], bar=(n,cls)=>'<div class="track"><div class="bar '+cls+'" style="width:'+n*100/(j?48:96)+'%"></div></div>'
+  return '<div class="card">'+title+'<div class="big">'+x[i]+' → '+y[i]+'<b class="'+style(delta,i)+'">'+signed(delta)+'</b></div>'+bar(x[i],'before')+bar(y[i],'')+'</div>'
+ }).join('')+'</div>'
+}
+function details(pair,split){
+ const [a,b]=pair.split(' '), [effect,source]=data.pairs[pair][split]
+ const primary=data.arms[split+'/main']
+ const x=primary[a][0],y=primary[b][0]
+ let body='<section><h2>'+split+' · '+link(source,'同件配对')+'</h2>'
+ body+='<p>原对保留 '+effect[0]+' / '+x[2]+'，救回 '+effect[1]+' / '+(96-x[2])+'，丢失 '+effect[2]+' / '+x[2]+'。净变化的 95% 区间为 '+effect[3].toFixed(2)+' 至 '+effect[4].toFixed(2)+' 个百分点。</p>'
+ body+=cards(x,y)
+ const tie=data.ties[pair]?.[split]
+ if(tie){
+  const [[a1,b1,a2,b2,rescued,lost],i]=tie
+  body+='<p>'+link(i,'同分检查')+'　要求原本正确的答案在合法选项中得分唯一最高，三问全对 '+a1+' → '+b1+'，定位 '+a2+' → '+b2+'。原先救回的工件中有 '+rescued+' 件、丢失的工件中有 '+lost+' 件在答对时出现并列。</p>'
+ }
+ const gate=data.gates[pair]?.[split]
+ if(gate){
+  const [[j0,j1,won,lost,lo,hi],i]=gate
+  const alarm=Math.max(x[11],y[11])>4?' <strong class="bad">超过 4 件</strong>':''
+  body+='<details class="gate"><summary>锁定阈值后三问 '+j0+' → '+j1+'，正常误报 '+x[11]+' → '+y[11]+alarm+'</summary>'
+  body+='<p>按每个配置在 dev1 锁定的阈值，只替换可见性答案。分差严格大于阈值才报警，目标是 48 件正常样本中最多误报 4 件。检出 '+x[10]+' → '+y[10]+'，不可见误报 '+x[12]+' → '+y[12]+'。三问救回 '+won+' 件、丢失 '+lost+' 件，净差的 95% 区间为 '+lo.toFixed(2)+' 至 '+hi.toFixed(2)+' 个百分点。'+link(i,'锁阈配对')+'</p></details>'
+ }
+ const product=data.products[pair]?.[split]
+ if(product){
+  const [[up,down,equal,lo,hi,passed,p],i]=product
+  body+='<details><summary>24 类产品中，三问提高 '+up+' 类，下降 '+down+' 类，持平 '+equal+' 类</summary><p>逐一去掉一类产品，三问净变化为 '+signed(lo)+' 至 '+signed(hi)+' 件。其中 '+passed+' / 24 次三问多对且两类误报均不增加。产品符号翻转的单侧概率经 Holm 校正为 '+(p<0.001?'&lt; 0.001':p.toFixed(3))+'。检验假设及限制见<a href="../records/CONFIRMATION.md">复查设计</a>。'+link(i,'产品检查表')+'</p></details>'
+ }
+ body+=header(['条件','三问全对','正常误报','不可见误报','检出 / 96','类型 / 96','定位 / 96','源表'])
+ let extra=header(['条件','配置','去空类型','去空定位','可见对正常 AUROC','阈值','阈值检出','阈值正常误报','阈值不可见误报','非法回答'])
+ for(const [c,tag] of Object.entries(names)){
+  const t=data.arms[split+'/'+c]
+  if(!t||!t[a]||!t[b])continue
+  const refs=[...new Set([t[a][1],t[b][1]])]
+  body+=row([tag,...[2,3,4,5,6,7].map(i=>diff(t[a][0],t[b][0],i)),refs.map((v,i)=>link(v,'表'+(i+1))).join(' ')])
+  for(const arm of [a,b]){
+   const r=t[arm][0]
+   extra+=row([tag,'<code>'+arm+'</code>',r[8],r[9],r[14].toFixed(3),r[15],r[10],r[11],r[12],r[13]])
+  }
+ }
+ return body+end+'<small>仅列两臂都已核验的条件。点击表号可查看原始汇总。两个配置都测过时可看件数差，正式配对和复核以冻结清单为准。</small><details><summary>查看去空分项、阈值与非法回答</summary>'+extra+end+'</details></section>'
+}
+function render(){
+ const p=el('pair').value
+ highlight()
+ if(!p){el('result').innerHTML='<section>没有匹配的已核验对照。可更换预算或清空关键词。</section>';return}
+ const [a,b]=p.split(' ')
+ let s='<div id="lead"><code>'+name(p)+'</code></div>'
+ const meta=data.review[p]
+ if(meta){
+  const state={strict_screen:'通过预设数值条件，仍需核对方法对照',pending_review:'待复核',no_gain:'未持续增加'}[meta[1]]
+  s+='<small>'+families[meta[0]]+' · '+state+'。<a href="../records/CONFIRMATION.md">复查规则</a> · <a href="confirmation/overview/pairs.csv">跨条件表</a></small>'
+ }
+ s+='<small><a href="#'+p.replace(' ','~')+'">此对照的固定链接</a></small>'
+ s+=recipesFor(p)
+ for(const split of ['dev1','dev2'])if(data.pairs[p][split])s+=details(p,split)
+ let t=''
+ for(const arm of [a,b])for(const [i,med,tail,mem] of data.timing[arm]||[]){
+  t+=row(['<code>'+arm+'</code>',link(i,data.links[i].split('/')[0]),med.toFixed(2),tail.toFixed(2),mem.toFixed(2)])
+ }
+ if(t)s+='<section><h2>dev1 · 常驻参考库首词延迟</h2><small>单张 RTX 3090，B1，从 RGB 到首词。三轮分位数取中位数，仅列已计时的同名主配置。显存为同进程峰值。</small>'+header(['配置','计时组','P50 毫秒','P95 毫秒','峰值 GiB'])+t+end+'</section>'
+ el('result').innerHTML=s
+}
+function fill(want){
+ const budget=el('k').value, words=el('q').value.toLowerCase().trim().split(/\s+/)
+ const scope=el('scope').value
+ const keys=Object.keys(data.pairs).filter(p=>
+  (scope==='all'||(scope==='both'?data.pairs[p].dev1&&data.pairs[p].dev2:data.products[p]))&&(!budget||p.split(' ')[1].startsWith('k'+budget+'.'))&&words.every(w=>p.toLowerCase().includes(w))).sort()
+ el('total').textContent='已核验对照 · '+keys.length+' 组'
+ el('pair').innerHTML=keys.map(p=>'<option value="'+p+'">'+name(p)+'</option>').join('')
+ if(keys.includes(want))el('pair').value=want
+ render()
+}
+function choose(p){
+ if((el('scope').value==='deploy'&&!data.products[p])||(el('scope').value==='both'&&!data.pairs[p]?.dev2))el('scope').value='all'
+ el('q').value='';el('k').value=p.split(' ')[1].split('.')[0].slice(1);fill(p)}
+for(const [t,p] of preset)if(data.pairs[p]){
+ const b=document.createElement('button')
+ b.textContent=t;b.onclick=()=>choose(p);el('shortcuts').append(b)
+}
+el('scope').options[1].disabled=!Object.values(data.pairs).some(v=>v.dev1&&v.dev2)
+el('scope').options[2].disabled=!Object.keys(data.products).length
+el('scope').onchange=()=>fill(el('pair').value)
+el('k').onchange=()=>fill('')
+el('q').oninput=()=>fill(el('pair').value)
+el('pair').onchange=render
+function fromHash(){
+ const p=location.hash.slice(1).replace('~',' ')
+ if(Object.prototype.hasOwnProperty.call(data.pairs,p)){choose(p);return true}
+ return false
+}
+window.addEventListener('hashchange',fromHash)
+if(!fromHash())choose('k16.wide_ab k16.t3_wide_p0')
+</script>
+</html>

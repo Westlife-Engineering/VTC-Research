@@ -1,0 +1,73 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230033Z-gpu41-950e5a0a68b14227859bfb18e1ca1a77",
+  "attempts": [
+    {
+      "config": "28b55eebe95b56dfbf84ada727a270e76ea82d0d983ae2066ed131e81bce38af",
+      "devices": [
+        1
+      ],
+      "ended": "2027-01-01T00:21:12.219531+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 563.9735,
+      "source": "b1940f3f3c9228033a0e89822bae663005ea172738ad62815aba00afb5edc74f",
+      "started": "2027-01-01T00:11:48.237339+00:00",
+      "status": "passed",
+      "wall_s": 563.9822,
+      "worker_s": 440.5376
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/t4c43l1-g1.json",
+  "config_hash": "28b55eebe95b56dfbf84ada727a270e76ea82d0d983ae2066ed131e81bce38af",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "12400fcbd815ca6f61a7eaf57fe23cbc02168c619725f12cda5e8fcbab5ddddf",
+      "size_bytes": 24613,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230033Z-gpu41-950e5a0a68b14227859bfb18e1ca1a77/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.1566593,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      1
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233"
+    ]
+  },
+  "hypothesis": "With identical 480-step exposure and optimizer restart, what is the effect of using compressed rather than dense inputs in the first 384 steps?",
+  "kind": "evaluation",
+  "label": "Specialist repeated prefix 1/2",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T203202Z-gpu41-d7b0ed51d5574818baf190db2a78188f",
+    "20261231T205854Z-gpu41-237906730b814c27b57392a33a8ccb93"
+  ],
+  "run_id": "20261231T230033Z-gpu41-950e5a0a68b14227859bfb18e1ca1a77",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230033Z-gpu41-950e5a0a68b14227859bfb18e1ca1a77/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 440.5376,
+  "working_tree_hash": "b1940f3f3c9228033a0e89822bae663005ea172738ad62815aba00afb5edc74f"
+}

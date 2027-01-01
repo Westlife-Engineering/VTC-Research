@@ -1,0 +1,40 @@
+{
+  "outputs": {
+    "candidate-ties.csv": "7ce1609e914334d29aef2f60351d6732e46e594511be61389d4e2b5f5aa0fae4"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-b981b0405dff4e73afd6fa76c5f3ff14/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-88856eb969dc4bffba5f8543fd237800/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-e9fb01b799c54bbb9be4617d2b207de7/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-91309a16d9dd49e0951bb625017ad3ca/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-ce5018045cd34cd8b8a44e53904f698f/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-d3ce7764cd64463bbd155073f09dc932/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-59551e95c02249408b63318e990f1a98/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T013848Z-gpu41-264b9e382bac49a5aabf637fcbceee2d/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "5b3d0143981ac3cd271791d555c4037fb4982ce02e4ed04ccb34452a9fe3df48",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "condition": "options",
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 42,
+    "reorder": true,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/ties-dev2-options",
+  "split": "dev2"
+}

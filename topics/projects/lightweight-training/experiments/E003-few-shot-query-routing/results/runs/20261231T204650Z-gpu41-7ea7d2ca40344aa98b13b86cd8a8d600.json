@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-7ea7d2ca40344aa98b13b86cd8a8d600",
+  "attempts": [
+    {
+      "config": "e1037089a71f95996c31ecd949f3e9977f28e63c2f623a98129b4a2aee65fd86",
+      "devices": [
+        2
+      ],
+      "ended": "2026-12-31T21:06:52.112642+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 728.226,
+      "source": "57a8ceafb1c6ce69f14c3e7a4ca8a9b8194c13f35f12d6d85df9e9af073dca68",
+      "started": "2026-12-31T20:54:43.876370+00:00",
+      "status": "passed",
+      "wall_s": 728.2363,
+      "worker_s": 710.0496
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/t2l4-g2.json",
+  "config_hash": "e1037089a71f95996c31ecd949f3e9977f28e63c2f623a98129b4a2aee65fd86",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "9c8f7d0cdc53df1c1b308d1bf86f38a496ee17094e1b8c1bdaede640f6007e75",
+      "size_bytes": 13292,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-7ea7d2ca40344aa98b13b86cd8a8d600/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.202285,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      2
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a"
+    ]
+  },
+  "hypothesis": "Hold T1 and selected Wide(A+B) cells fixed. Compare coordinate hints, geometry-conditioned hints and direct rotary offsets against equal-exposure controls.",
+  "kind": "evaluation",
+  "label": "T2 heads, lane 4 of 6",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20261231T204650Z-gpu41-7ea7d2ca40344aa98b13b86cd8a8d600",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-7ea7d2ca40344aa98b13b86cd8a8d600/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 710.0496,
+  "working_tree_hash": "57a8ceafb1c6ce69f14c3e7a4ca8a9b8194c13f35f12d6d85df9e9af073dca68"
+}

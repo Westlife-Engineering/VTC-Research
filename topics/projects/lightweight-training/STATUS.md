@@ -6,22 +6,24 @@ status: active
 execution_milestone: small-scale-eval-done
 started: '2026-12-28'
 updated: '2027-01-01'
-next_step: 审阅 E003 的多参考选格、位置编码和训练对照，确认小试范围。
+next_step: E003 保留 K16 单参考 Wide 研究基线，独立校准误报并明确漏检代价。
 ---
 
 # 当前决定
 
-2027-01-01 · Tier 2 · [E003 计划](experiments/E003-few-shot-query-routing/PLAN.md)待审阅。多张正常图引导单张待检图压缩，正常侧的 LLM 输入固定。训练纳入主基线。选格和位置各自独立测，再交叉验证。待确认下一阶段的小试范围和资源授权。E003 未实现、未运行。
+2027-01-01 · Tier 3 · GPU41 上的 [E003 开发实验](experiments/E003-few-shot-query-routing/REPORT.md)及[冻结复查](experiments/E003-few-shot-query-routing/results/confirmation/README.md)已完成，执行核验通过。**保留 K16 单参考 Wide 作为研究基线。** 100 对部署比较中，8 对在两份题单上三问全对件数均净增、两类误报均不增，但没有一对的两个 95% 配对区间下界都大于零。
 
-课题里程碑来自已核对的 [E001、E002 分支成果](experiments/E003-few-shot-query-routing/README.md#父实验和可复用材料)。当前主线中父实验目录保留早期计划。开发样本上的位置敏感性和工业模型的参照关系为 E003 提供假设，多参考互补与可学习位置的收益尚待验证。
+去均值方向提示改善了定位。压缩续训减少了误报，也增加了漏检。下一步用独立样本校准误报，明确漏检代价后再验证。封存集和外部评测未使用。[时间与显存](experiments/E003-few-shot-query-routing/results/cost/README.md) · [E001、E002 分支成果](experiments/E003-few-shot-query-routing/README.md#父实验和可复用材料)
 
 ## 早期计划
+
+2027-01-01 · E003 从 [48 件工程小试](experiments/E003-few-shot-query-routing/results/pilot/README.md)扩大到全部开发实验。[冻结前最后决定](experiments/E003-few-shot-query-routing/records/LOCK.md)限定了 dev2 的问题、阈值及配对。此阶段已完成。
 
 2026-12-28 · Tier 2 · [E002 首轮计划](experiments/E002-model-guided-routing/PLAN.md)已细化到[抽样、题面与评分](experiments/E002-model-guided-routing/README.md)和[小试配置](experiments/E002-model-guided-routing/pilot.json)。下一步由执行端准备代码和数据，冻结两模型，跑一轮后停。以八个方向的有效样本、同题得失、稳定性与分项耗时决定后续基础实验。Routing 规律在本地提炼。E001 的独立探索安排保留。
 
 2026-12-28 · Tier 2 · [E001 计划](experiments/E001-routing-adaptation/PLAN.md)待审阅。首轮主力从 0.92M 调为 **3.67M 残差 MLP**，三档 MLP 和近等参数的单层 Transformer 同题比较，观察路由排名后再定后续结构。Real-IAD 以 1-shot 起步，2-shot 单列。先做大量路由探索和代表方案成对短调，有潜力再进[最终评测](experiments/E001-routing-adaptation/EVALUATION.md)。工业教师暂不启动。
 
-文献 partial，代码入口 docs-browsed，资源 requirements-listed，执行 not-run，最近运行 n/a。当前只做本地设计。按[仓库约定](../../../AGENTS.md)在共享基线确认编号、核对目标端状态并获执行授权后方可启动。
+初版设计时文献 partial，代码入口 docs-browsed，资源 requirements-listed，执行 not-run，最近运行 n/a。按[仓库约定](../../../AGENTS.md)在共享基线确认编号、核对目标端状态并获执行授权后方可启动。
 
 ## 计划复核
 

@@ -1,0 +1,39 @@
+{
+  "outputs": {
+    "joint-factor-exceptions.csv": "95c339da62dc12150cd0e5512874a23fa8c21e0fb30571568223317f0106d378",
+    "joint-factors.csv": "f73220820281f6a4002c23573e6bcd93f8761f63a63122fb7c1c8e710f6cbaf1"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-ea970f172a344a0490f62a4acd44ff89/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-a64193f7198548218b81d81723b72b24/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-094fdee1e4854b4583fa7b0efe99fd8b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-eebe6038692a4258af640490d79029ef/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T222607Z-gpu41-290d166d5e974a10a07eeeee55986841/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "a69a7f380cbf778c8d7f292b6685f07f8089a367250ee0e7e6bc0e222e32ddef",
+  "receipt_sha256": "bae50c26f5e198aed1f5ae21cd11275ba74fb988b6770f3842e65d94d978d09b",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "crosses": "g0d0 and g1d1 use each arm's own factors; g0d1 uses base G and other D, and g1d0 the reverse",
+      "d_both_gate": "D change conditional on both gates passing, denominator that subset",
+      "detail": "both top non-empty detail options are correct using E001 option order to resolve ties",
+      "effects": "gate and detail contributions average the two replacement orders per workpiece; divide each effect numerator by 2 for counts, or by twice the sample size for rates",
+      "fixed_gate": "D change with base or other gate fixed, denominator all visible workpieces",
+      "gate": "original Yes and both original detail answers are legal specific options",
+      "joint": "original first-answer Yes and both original detail answers correct",
+      "rates": "other minus base as a fraction of the named denominator",
+      "residual": "original joint minus gate times detail; its paired change closes the original joint difference",
+      "ties": "full_vocab_tie_break records a legal first answer choosing a different tied specific option from E001's first displayed maximum"
+    },
+    "draws": 2000,
+    "reorder": true,
+    "seed": 42,
+    "shapley_denominator": 2
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/factors-options-v1",
+  "split": "dev1"
+}

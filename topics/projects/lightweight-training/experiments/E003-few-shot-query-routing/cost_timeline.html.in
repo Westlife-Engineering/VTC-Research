@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E003 · GPU 交接时间线</title>
+<style>
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  background: #f4f6f6;
+  color: #182a38;
+  --muted: #49606d;
+  --rule: #d9e1e4;
+  --surface: #fff;
+  --tint: #f5f8f9;
+  --link: #245985;
+  --worker: #245985;
+  --startup: #9f590d;
+  --restore: #087564;
+  --return: #8a9eab;
+  --failed: #a03a2a;
+  --wait: repeating-linear-gradient(135deg, #9caab2 0 1px, #e8edef 1px 4px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1280px; margin: auto; padding: 24px 24px 52px; }
+h1, h2, p, dl, dd, ul { margin: 0; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.15rem); line-height: 1.15; }
+h2 { font-size: 1.125rem; }
+a { color: var(--link); text-underline-offset: 3px; }
+small, .muted { color: var(--muted); }
+header, .chart-head, .detail-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+header .experiment { font: 700 .85rem ui-monospace, monospace; color: #066251; margin-bottom: 6px; }
+header a { white-space: nowrap; margin-top: 8px; }
+header .range { margin-top: 6px; font-size: .875rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 12px; }
+.card, section {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 9px;
+}
+.card { padding: 12px 14px; }
+.card dt { font-size: .85rem; color: var(--muted); }
+.card dd { font-size: clamp(1.13rem, 2.5vw, 1.5rem); font-weight: 700; margin: 2px 0; }
+.card small { font-size: .75rem; display: block; }
+.card dd, .axis, .values dd { font-variant-numeric: tabular-nums; }
+section { padding: 14px; margin-top: 12px; }
+.overview-note {
+  display: flex; flex-wrap: wrap; gap: 3px 14px; color: var(--muted);
+  padding: 0; list-style: none; font-size: .8rem;
+}
+.overview-note b { color: #243f50; font-variant-numeric: tabular-nums; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 14px; }
+.filters label { flex: 0 1 auto; }
+.filters label:last-of-type { flex: 1 1 175px; }
+label, .status { color: var(--muted); font-size: .8rem; font-weight: 600; }
+input, select, button {
+  font: inherit; color: #183b52; background: #fff; border: 1px solid #b7c7cf;
+  border-radius: 5px; min-height: 35px; padding: 5px 8px;
+}
+input, select { display: block; width: 100%; margin-top: 3px; font-size: .875rem; }
+button { cursor: pointer; }
+button:hover { background-color: #e6f0f5; }
+:focus-visible { outline: 2px solid #155c91; outline-offset: 3px; }
+.chart-head { align-items: center; flex-wrap: wrap; }
+.chart-head > div:last-child { display: flex; align-items: center; gap: 6px; }
+.chart-head button, .chart-head select { margin: 0; font-size: .8rem; min-height: 32px; }
+.chart-head select { width: auto; }
+.legend {
+  display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 4px;
+  padding: 0; margin: 10px 0; list-style: none; color: var(--muted); font-size: .8rem;
+}
+.legend li { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.wait { background: var(--wait); }
+.startup { background: var(--startup); }
+.worker { background: var(--worker); }
+.restore { background: var(--restore); }
+.return { background: var(--return); }
+.swatch.failed { background: white; outline: 1.5px dashed var(--failed); }
+.scroller {
+  --lane-label: 63px;
+  overflow: auto; isolation: isolate; border: 1px solid var(--rule);
+  border-radius: 6px; overscroll-behavior-x: contain;
+}
+.chart { width: calc(var(--plot-width, 760px) + var(--lane-label)); }
+.chart-row {
+  display: grid; grid-template-columns: var(--lane-label) var(--plot-width, 760px);
+  min-height: 35px;
+}
+.chart-row + .chart-row { border-top: 1px solid #e3eaee; }
+.lane-label {
+  position: sticky; left: 0; z-index: 4; display: flex; align-items: center; padding-left: 10px;
+  background: #f2f6f7; border-right: 1px solid var(--rule); color: #3c5667;
+  font: 650 .75rem ui-monospace, monospace;
+}
+.axis .lane-label { color: var(--muted); }
+.lane { position: relative; background: #fbfcfc; }
+.chart-row:nth-child(even) .lane { background: var(--surface); }
+.axis .lane { background: #f2f6f7; }
+.tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid #e4ebee; pointer-events: none; }
+.tick span { white-space: nowrap; display: block; margin: 8px 0 0 4px; color: #415665; font-size: .72rem; }
+.wait-mark, .return-mark { position: absolute; top: 14px; height: 6px; pointer-events: none; }
+.task {
+  position: absolute; top: 7px; min-height: 0; height: 20px; min-width: 2px;
+  display: flex; overflow: hidden; padding: 0; border: 0; border-radius: 2px;
+}
+.task span { height: 100%; flex-shrink: 0; }
+.task-caption {
+  position: absolute; inset: 0 4px; overflow: hidden; color: white;
+  text-align: left; text-overflow: ellipsis; white-space: nowrap;
+  font-size: .68rem; line-height: 20px; text-shadow: 0 1px 1px #162c3a;
+}
+.task.failed { outline: 1.5px dashed var(--failed); outline-offset: 1px; }
+.task[aria-pressed="true"], .task:hover { z-index: 1; outline: 2px solid #162d39; outline-offset: 2px; }
+.task.failed[aria-pressed="true"], .task.failed:hover { outline-color: var(--failed); }
+.task:focus-visible { z-index: 3; outline: 2px solid #155c91; outline-offset: 3px; }
+.selected-line { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; padding-top: 9px; }
+.selected-line p { overflow-wrap: anywhere; font-size: .85rem; }
+.selected-line a { flex: none; font-size: .8rem; }
+.empty { padding: 10px 0; color: var(--muted); font-size: .875rem; }
+#jobs { min-width: 0; }
+.detail-head > div:first-child { min-width: 0; }
+#task-name { font-size: 1.06rem; overflow-wrap: anywhere; }
+#task-meta { font-size: .83rem; color: var(--muted); margin-top: 4px; }
+#detail label { max-width: 360px; }
+.detail-head label { flex: 0 1 300px; min-width: 0; }
+.detail-head select { overflow: hidden; text-overflow: ellipsis; }
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin: 12px 0; }
+.values > div { background: var(--tint); border-radius: 5px; padding: 7px 9px; min-width: 0; }
+.values dt { font-size: .75rem; color: var(--muted); }
+.values dd { font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; }
+.values dd small { font-size: .74rem; font-weight: 400; display: block; }
+#subphases { display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
+.details-note { color: var(--muted); font-size: .8rem; margin-top: 8px; }
+.failure { color: var(--failed); }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: #395467; font-size: .875rem; font-weight: 600; }
+.table-wrap { overflow: auto; margin-top: 7px; }
+table { width: 100%; white-space: nowrap; border-collapse: collapse; font-size: .8rem; }
+td, th { padding: 6px 8px; border-bottom: 1px solid #e4eaed; text-align: right; }
+th { background: var(--tint); }
+td:first-child, th:first-child { text-align: left; }
+.provenance { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 8px 0; font-size: .82rem; }
+code { overflow-wrap: anywhere; }
+footer { margin: 16px 2px 0; font-size: .83rem; color: var(--muted); }
+footer .provenance { gap: 7px 15px; }
+@media (max-width: 740px) {
+  main { padding: 15px 10px 36px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 12px 0 9px; }
+  .card, section { padding: 10px; }
+  .filters { padding: 8px 10px; }
+  .filters label:last-of-type { flex-basis: 100%; }
+  .detail-head { display: block; }
+  .detail-head label { display: block; margin-top: 8px; }
+  .scroller { --lane-label: 53px; }
+  .lane-label { padding-left: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="experiment">LIGHTWEIGHT TRAINING / E003</p>
+      <h1>GPU 交接时间线</h1>
+      <p class="range">gpu41 · RTX 3090 · 上海时间（UTC+08:00）<br><span id="date-range"></span></p>
+    </div>
+    <a id="experiment">实验入口</a>
+  </header>
+  <noscript><p>请开启浏览器 JavaScript 查看时间线。页面可离线使用。</p></noscript>
+  <dl class="cards" id="overview" aria-label="全局计时摘要"></dl>
+  <ul id="overview-note" class="overview-note" aria-label="计时分项"></ul>
+  <section class="filters" aria-label="筛选任务">
+    <label>GPU<select id="gpu"><option value="">全部</option></select></label>
+    <label>任务类别<select id="kind"><option value="">全部</option><option value="timing">延迟计时</option><option value="training">训练</option><option value="inference">推理评估</option><option value="other">准备与核验</option></select></label>
+    <label>结果<select id="outcome"><option value="">全部</option><option value="accepted">已通过</option><option value="failed">未通过</option></select></label>
+    <label>搜索任务<input id="search" type="search" placeholder="任务名、批次、run ID、训练配置" autocomplete="off"></label>
+  </section>
+  <section aria-labelledby="timeline-title">
+    <div class="chart-head">
+      <div><h2 id="timeline-title">逐卡任务</h2><p class="status" id="count" role="status"></p></div>
+      <div>
+        <select id="zoom" aria-label="横向缩放">
+          <option value="1">全时段</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option>
+        </select>
+        <button id="earlier" type="button" aria-label="向更早时间移动">←</button>
+        <button id="later" type="button" aria-label="向更晚时间移动">→</button>
+      </div>
+    </div>
+    <ul class="legend" aria-label="图例">
+      <li><span class="swatch wait"></span>交接前等待</li>
+      <li><span class="swatch startup"></span>启动</li>
+      <li><span class="swatch worker"></span>工作进程</li>
+      <li><span class="swatch restore"></span>恢复并核实</li>
+      <li><span class="swatch return"></span>核实后返回</li>
+      <li><span class="swatch failed"></span>任务未通过</li>
+    </ul>
+    <div class="scroller" id="scroller" tabindex="0" aria-label="可横向滚动的 GPU 时间线" aria-describedby="chart-help">
+      <div class="chart" id="chart"></div>
+    </div>
+    <p class="details-note" id="chart-help">点击任务条查看明细。键盘可用方向键在任务间移动，以 Enter 选择。等待期间原占位仍在。</p>
+    <div class="selected-line"><p id="selected-line" aria-live="polite"></p><a id="details-link" href="#detail">任务明细 ↓</a></div>
+  </section>
+  <section id="detail" tabindex="-1" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <div>
+        <h2 id="detail-title">任务明细</h2>
+        <p id="task-name"></p>
+        <p id="task-meta"></p>
+      </div>
+      <label>切换任务<select id="jobs"></select></label>
+    </div>
+    <div id="detail-body"></div>
+  </section>
+  <footer>
+    <p>实测区间由每卡从交接到核实续占构成，累计卡时逐卡相加。多卡同时运行的时间在去重后只计一次。日历跨度从首条调度记录到末条返回，包括等待和空档。工作进程区间以启动和退出事件为界。</p>
+    <nav class="provenance" id="tables" aria-label="计时源表"></nav>
+    <details><summary>源表校验</summary><p>生成时已核对来源清单和导出表的 SHA-256，以及逐卡区间和汇总口径。来源清单 SHA-256 <code id="source-hash"></code></p></details>
+  </footer>
+</main>
+<script type="application/json" id="source-data">__TIMELINE_DATA__</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const data = JSON.parse(el('source-data').textContent)
+const {overview, jobs} = data
+const phaseClass = ['wait', 'startup', 'worker', 'restore', 'return']
+const phaseNames = ['交接前等待', '启动', '工作进程', '恢复并核实', '核实后返回']
+const actions = {
+  train: ['训练', 'training'], r3: ['R3 监督训练', 'training'],
+  r4: ['R4 监督训练', 'training'], evaluate: ['推理评估', 'inference'],
+  timing_cold: ['冷启动计时', 'timing'], timing_resident: ['常驻计时', 'timing'],
+  timing_upload: ['上传计时', 'timing'], profile: ['分段计时', 'timing'],
+  pilot: ['计时与一致性试跑', 'timing'], cache: ['构建缓存', 'other'],
+  p4_check: ['P4 兼容性检查', 'other'], replay: ['批次复查', 'other']
+}
+const clockNames = [
+  '特征和路由', '适配器及打包', '前向与交叉熵', '反向', '证据处理',
+  '优化器与步内开销', '检查点与循环开销'
+]
+const measurements = {
+  model_load_s: '加载模型', cache_s: '构建缓存', cache_images: '缓存图数',
+  bank_s: '构建参考库', bank_images: '参考图数', request_s: '计时请求累计',
+  feature_reads_s: '特征读取', eval_s: '评估过程', questions: '问题数',
+  warmup_requests: '预热请求', timed_requests: '计时请求',
+  timed_loop_s: '计时循环', eval_arms: '评估配置数',
+  reported_peak_gib: '峰值分配', reported_reserved_gib: '峰值保留'
+}
+const dateOptions = {timeZone: 'Asia/Shanghai', hourCycle: 'h23'}
+const date = new Intl.DateTimeFormat('zh-CN', {
+  ...dateOptions, year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit'
+})
+const axisDate = new Intl.DateTimeFormat('zh-CN', {
+  ...dateOptions, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+})
+const number = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2})
+const fmtDate = seconds => date.format(seconds * 1000)
+function seconds(value) {
+  if (value > 0 && value < .001) return '< 0.001 秒'
+  return value.toFixed(value < 1 ? 3 : 2) + ' 秒'
+}
+function duration(value) {
+  const rounded = Math.round(value)
+  const hours = Math.floor(rounded / 3600)
+  const minutes = Math.floor(rounded % 3600 / 60)
+  const tail = rounded % 60
+  return hours ? hours + ' 小时 ' + minutes + ' 分 ' + tail + ' 秒'
+    : minutes ? minutes + ' 分 ' + tail + ' 秒' : seconds(value)
+}
+function element(tag, contents, className) {
+  const node = document.createElement(tag)
+  if (contents !== undefined) node.textContent = contents
+  if (className) node.className = className
+  return node
+}
+function link(label, href) {
+  const node = element('a', label)
+  node.href = href
+  return node
+}
+function valueCard(label, value, note, className) {
+  const card = element('div', undefined, className)
+  const dd = element('dd', value)
+  if (note) dd.append(element('small', note))
+  card.append(element('dt', label), dd)
+  return card
+}
+const action = job => (actions[job.action] || [job.action, 'other'])[0]
+const category = job => (actions[job.action] || ['', 'other'])[1]
+const title = job => 'GPU ' + job.gpu + ' · ' + action(job) + ' · ' + job.label
+const idFor = job => [job.run, job.attempt, job.worker].join('/')
+const span = overview.calendar
+const percent = t => (t - overview.first) / span * 100
+const sourceLabels = {
+  'handoffs.csv': '交接逐条', 'summary.json': '全局汇总', 'tasks.csv': '批次汇总',
+  'fits.csv': '训练分支', 'steps.csv': '每步分项', 'forecast.csv': '试跑预测',
+  'mask-training.csv': '监督训练', 'source.json': '来源清单'
+}
+const indexed = new Map(jobs.map(job => [idFor(job), job]))
+const searchable = new Map(jobs.map(job => [idFor(job),
+  [...[job.run, job.label, title(job), job.action, job.split,
+    job.batch ? 'b' + job.batch : '', job.error],
+    ...job.fits.map(fit => fit.name), ...job.masks.map(fit => fit.name)].join(' ').toLowerCase()
+]))
+let visible = []
+let selected = ''
+let chartButtons = new Map()
+let plotWidth
+
+el('experiment').href = data.links.experiment
+el('date-range').textContent = fmtDate(overview.first) + ' 至 ' + fmtDate(overview.last)
+el('source-hash').textContent = data.source_sha256
+for (const [file, label] of Object.entries(sourceLabels)) {
+  el('tables').append(link(label, data.links[file]))
+}
+const actualHours = overview.phase.slice(1, 4).reduce((a, b) => a + b, 0) / 3600
+el('overview').append(
+  valueCard('累计占卡时间', actualHours.toFixed(2) + ' 卡时', '从交接到核实续占', 'card'),
+  valueCard('去重后的占用时长', duration(overview.active_wall), '至少一张卡在用', 'card'),
+  valueCard('恢复核实中位数', seconds(overview.restore_p50), '最长 ' + seconds(overview.restore_max), 'card'),
+  valueCard('交接批次', number.format(overview.leases) + ' 次',
+    number.format(overview.runs) + ' 个运行 · ' + overview.failed + ' 次未通过', 'card')
+)
+for (const [label, value, suffix] of [
+  ['工作进程', overview.phase[2] / 3600, ' 卡时'],
+  ['启动', overview.phase[1] / 60, ' GPU·min'],
+  ['恢复并核实', overview.phase[3] / 60, ' GPU·min'],
+  ['交接前等待（原占位）', overview.phase[0] / 60, ' GPU·min']
+]) {
+  const term = element('li', label + ' ')
+  term.append(element('b', value.toFixed(2) + suffix))
+  el('overview-note').append(term)
+}
+for (let gpu = 0; gpu < 8; gpu++) el('gpu').add(new Option('GPU ' + gpu, String(gpu)))
+
+function position(node, start, width) {
+  node.style.left = percent(start) + '%'
+  node.style.width = width / span * 100 + '%'
+}
+function ticks(width) {
+  const minGap = span / Math.max(1, width / 115)
+  const interval = [30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14400, 28800, 86400]
+    .find(t => t >= minGap) || Math.ceil(minGap / 86400) * 86400
+  const times = []
+  for (let t = Math.ceil(overview.first / interval) * interval;
+       t < overview.last - 80 * span / width; t += interval) times.push(t)
+  return times
+}
+function track(label, ticks, axis = false) {
+  const row = element('div', undefined, 'chart-row' + (axis ? ' axis' : ''))
+  const lane = element('div', undefined, 'lane')
+  ticks.forEach(t => {
+    const tick = element('div', undefined, 'tick')
+    tick.style.left = percent(t) + '%'
+    if (axis) tick.append(element('span', axisDate.format(t * 1000)))
+    lane.append(tick)
+  })
+  row.append(element('div', label, 'lane-label'), lane)
+  el('chart').append(row)
+  return lane
+}
+function drawTask(lane, job) {
+  const [wait, startup, worker, restore, tail] = job.phases
+  if (wait > 0) {
+    const marker = element('span', undefined, 'wait-mark wait')
+    position(marker, job.start, wait)
+    lane.append(marker)
+  }
+  if (tail > 0) {
+    const marker = element('span', undefined, 'return-mark return')
+    position(marker, job.verified, tail)
+    lane.append(marker)
+  }
+  const bar = element('button', undefined, 'task' + (job.accepted ? '' : ' failed'))
+  bar.type = 'button'
+  bar.tabIndex = -1
+  const status = job.accepted ? '已通过' : '未通过'
+  bar.title = title(job) + ' · ' + fmtDate(job.handoff) + ' · ' + seconds(job.seconds) + ' · ' + status
+  bar.setAttribute('aria-label', bar.title)
+  bar.setAttribute('aria-pressed', 'false')
+  position(bar, job.handoff, job.verified - job.handoff)
+  for (const [index, phase] of [startup, worker, restore].entries()) {
+    const piece = element('span', undefined, phaseClass[index + 1])
+    piece.style.width = phase / job.seconds * 100 + '%'
+    bar.append(piece)
+  }
+  if (job.seconds / span * plotWidth >= 65) {
+    const caption = element('b', action(job) + ' · ' + job.label, 'task-caption')
+    caption.setAttribute('aria-hidden', 'true')
+    bar.append(caption)
+  }
+  const id = idFor(job)
+  bar.addEventListener('click', () => choose(id))
+  bar.addEventListener('keydown', event => navigate(event, job))
+  chartButtons.set(id, bar)
+  lane.append(bar)
+}
+
+function drawChart(center) {
+  const scroller = el('scroller')
+  const labelWidth = parseFloat(getComputedStyle(scroller).getPropertyValue('--lane-label'))
+  plotWidth = Math.max(730, scroller.clientWidth - labelWidth - 2) * Number(el('zoom').value)
+  el('chart').style.setProperty('--plot-width', plotWidth + 'px')
+  const marks = ticks(plotWidth)
+  const onlyGpu = el('gpu').value
+  el('chart').replaceChildren()
+  chartButtons = new Map()
+  track('GPU', marks, true)
+  for (let gpu = 0; gpu < 8; gpu++) {
+    if (onlyGpu && gpu !== Number(onlyGpu)) continue
+    const lane = track('GPU ' + gpu, marks)
+    for (const job of visible) {
+      if (job.gpu === gpu) drawTask(lane, job)
+    }
+  }
+  if (center !== undefined) {
+    scroller.scrollLeft = center * plotWidth - (scroller.clientWidth - labelWidth) / 2
+  }
+  setPressed()
+}
+function setPressed() {
+  const active = chartButtons.get(selected)
+  for (const button of chartButtons.values()) {
+    button.setAttribute('aria-pressed', String(button === active))
+    button.tabIndex = button === active ? 0 : -1
+  }
+}
+function reveal(job) {
+  const scroller = el('scroller')
+  const labelWidth = parseFloat(getComputedStyle(scroller).getPropertyValue('--lane-label'))
+  const begin = percent(job.handoff) * plotWidth / 100
+  const end = percent(job.verified) * plotWidth / 100
+  const viewWidth = scroller.clientWidth - labelWidth
+  if (begin < scroller.scrollLeft || (end > scroller.scrollLeft + viewWidth &&
+      begin > scroller.scrollLeft + viewWidth * .5)) {
+    scroller.scrollLeft = Math.max(0, begin - viewWidth * .2)
+  }
+}
+function navigate(event, job) {
+  const lane = visible.filter(item => item.gpu === job.gpu)
+  const index = lane.indexOf(job)
+  let next
+  switch (event.key) {
+    case 'ArrowLeft': next = lane[index - 1]; break
+    case 'ArrowRight': next = lane[index + 1]; break
+    case 'Home': next = lane[0]; break
+    case 'End': next = lane.at(-1); break
+    case 'ArrowUp':
+    case 'ArrowDown': {
+      const cards = visible.map(item => item.gpu).filter(gpu =>
+        event.key === 'ArrowUp' ? gpu < job.gpu : gpu > job.gpu)
+      const target = event.key === 'ArrowUp' ? Math.max(...cards) : Math.min(...cards)
+      next = visible.filter(item => item.gpu === target).reduce((nearest, item) =>
+        !nearest || Math.abs(item.handoff - job.handoff) < Math.abs(nearest.handoff - job.handoff)
+          ? item : nearest, null)
+      break
+    }
+    default: return
+  }
+  event.preventDefault()
+  if (next) {
+    const id = idFor(next)
+    choose(id, true)
+    chartButtons.get(id).focus({preventScroll: true})
+  }
+}
+
+function textStatus(job) {
+  return job.accepted ? '已通过' : '未通过' + (job.error ? ' · ' + job.error : '')
+}
+function choose(id, scroll = false) {
+  selected = id
+  const job = indexed.get(id)
+  el('jobs').value = id
+  el('details-link').hidden = !job
+  el('selected-line').textContent = job
+    ? title(job) + ' · ' + seconds(job.seconds) + ' · ' + textStatus(job)
+    : '当前条件没有匹配的任务。'
+  setPressed()
+  showDetail(job)
+  if (scroll && job) reveal(job)
+}
+function applyFilters() {
+  const gpu = el('gpu').value
+  const kind = el('kind').value
+  const outcome = el('outcome').value
+  const words = el('search').value.trim().toLowerCase().split(/\s+/)
+  visible = jobs.filter(job =>
+    (!gpu || String(job.gpu) === gpu) &&
+    (!kind || category(job) === kind) &&
+    (!outcome || job.accepted === (outcome === 'accepted')) &&
+    words.every(word => searchable.get(idFor(job)).includes(word)))
+  el('count').textContent = visible.length + ' / ' + jobs.length + ' 次交接'
+  const menu = el('jobs')
+  menu.replaceChildren(...visible.map(job => new Option(
+    fmtDate(job.handoff) + ' · ' + title(job) + (job.accepted ? '' : ' · 未通过'), idFor(job))))
+  menu.disabled = !visible.length
+  const prior = visible.find(job => idFor(job) === selected)
+  const preferred = prior || visible[0]
+  drawChart()
+  choose(preferred ? idFor(preferred) : '', !prior)
+}
+
+function evidence(job) {
+  const section = element('details')
+  section.append(element('summary', '运行记录与交接证据'))
+  const refs = element('nav', undefined, 'provenance')
+  refs.append(
+    link('运行记录', data.run_links[job.run]), link('交接逐条表', data.links['handoffs.csv']),
+    link('来源清单', data.links['source.json'])
+  )
+  section.append(refs)
+  for (const [label, value] of [
+    ['运行 ID', job.run],
+    ['运行记录 SHA-256', data.record_hashes[job.run]],
+    ['服务器日志', job.log],
+    ['服务器日志 SHA-256', job.log_sha256],
+    ['GPU UUID', job.uuid],
+    ['看门狗理由', job.watchdog],
+    ['恢复核实显存', number.format(job.restored_mib) + ' MiB']
+  ]) {
+    const line = element('p', label + ' ', 'details-note')
+    line.append(element('code', value))
+    section.append(line)
+  }
+  return section
+}
+function training(job) {
+  if (!job.fits.length && !job.masks.length) return null
+  const section = element('details')
+  section.append(element('summary', '训练分支与每步时钟'))
+  const fits = job.fits
+  const wrap = element('div', undefined, 'table-wrap')
+  const table = element('table')
+  const head = table.createTHead().insertRow()
+  const body = table.createTBody()
+  const columns = fits.length
+    ? ['配置', '种子', '步数', '训练总秒', '峰值 GiB', ...clockNames.map(name => name + '（秒/步）')]
+    : ['监督配置', '步数', '同批共享秒', '峰值 GiB']
+  for (const label of columns) {
+    const cell = element('th', label)
+    cell.scope = 'col'
+    head.append(cell)
+  }
+  const rows = fits.length
+    ? fits.map(fit => [fit.name, fit.seed, fit.steps, fit.seconds.toFixed(2),
+      fit.peak_gib.toFixed(2), ...fit.clocks.map(clock => (clock / fit.steps).toFixed(4))])
+    : job.masks.map(fit => [fit.name, fit.steps, fit.shared_seconds.toFixed(2), fit.peak_gib.toFixed(2)])
+  for (const row of rows) {
+    const tr = body.insertRow()
+    for (const value of row) tr.append(element('td', value))
+  }
+  wrap.append(table)
+  section.append(wrap)
+  const refs = element('nav', undefined, 'provenance')
+  if (fits.length) {
+    refs.append(link('训练分支源表', data.links['fits.csv']), link('每步汇总源表', data.links['steps.csv']))
+  } else {
+    section.append(element('p', '监督配置共享同一工作进程，表中共享秒数按进程计一次。', 'details-note'))
+    refs.append(link('监督训练源表', data.links['mask-training.csv']))
+  }
+  section.append(refs)
+  return section
+}
+function showDetail(job) {
+  const detail = el('detail-body')
+  const meta = el('task-meta')
+  detail.replaceChildren()
+  meta.classList.toggle('failure', Boolean(job && !job.accepted))
+  if (!job) {
+    el('task-name').textContent = ''
+    meta.textContent = '调整筛选条件后选择任务。'
+    return
+  }
+  el('task-name').textContent = title(job)
+  meta.textContent = [
+    textStatus(job), fmtDate(job.handoff) + ' 至 ' + fmtDate(job.verified),
+    job.split, job.batch ? 'B' + job.batch : '', '尝试 ' + job.attempt, 'worker ' + job.worker
+  ].filter(Boolean).join(' · ')
+
+  const phases = element('dl', undefined, 'values')
+  phases.append(valueCard('实际交接', seconds(job.seconds), '从交接到核实续占'))
+  for (const [index, phase] of job.phases.entries()) {
+    const note = [
+      '原占位仍在', '交接至进程启动', '进程启动至退出', '退出至核实恢复', '核实恢复至调度返回'
+    ][index]
+    phases.append(valueCard(phaseNames[index], seconds(phase), note))
+  }
+  const track = element('div')
+  track.id = 'subphases'
+  track.setAttribute('aria-hidden', 'true')
+  for (const [index, phase] of job.phases.slice(1, 4).entries()) {
+    const piece = element('span', undefined, phaseClass[index + 1])
+    piece.style.width = phase / job.seconds * 100 + '%'
+    track.append(piece)
+  }
+  detail.append(phases, track)
+
+  const work = element('dl', undefined, 'values')
+  const recorded = job.measurements
+  if ('worker_s' in recorded) {
+    work.append(valueCard('进程内部计时', seconds(recorded.worker_s), '工作代码记录'))
+  }
+  for (const [key, label] of Object.entries(measurements)) {
+    if (!(key in recorded)) continue
+    const measured = key.endsWith('_s') ? seconds(recorded[key])
+      : key.endsWith('_gib') ? recorded[key].toFixed(2) + ' GiB' : number.format(recorded[key])
+    work.append(valueCard(label, measured))
+  }
+  detail.append(work, element('p',
+    '内部计时与计数来自进程记录。子项口径可能重叠，交接总长以事件区间为准。', 'details-note'))
+  const train = training(job)
+  if (train) detail.append(train)
+  detail.append(evidence(job))
+}
+
+const scroller = el('scroller')
+function viewportCenter() {
+  const labelWidth = parseFloat(getComputedStyle(scroller).getPropertyValue('--lane-label'))
+  return (scroller.scrollLeft + (scroller.clientWidth - labelWidth) / 2) / plotWidth
+}
+for (const key of ['gpu', 'kind', 'outcome']) el(key).addEventListener('change', applyFilters)
+el('search').addEventListener('input', applyFilters)
+el('jobs').addEventListener('change', () => choose(el('jobs').value, true))
+el('zoom').addEventListener('change', () => drawChart(viewportCenter()))
+el('earlier').addEventListener('click', () => { scroller.scrollLeft -= scroller.clientWidth * .8 })
+el('later').addEventListener('click', () => { scroller.scrollLeft += scroller.clientWidth * .8 })
+window.addEventListener('resize', () => drawChart(viewportCenter()))
+applyFilters()
+</script>
+</body>
+</html>

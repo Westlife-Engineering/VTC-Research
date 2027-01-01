@@ -1,0 +1,7 @@
+{
+  "label": "48 object timing and invariance pilot",
+  "hypothesis": "A-only LLM + A/B router. Full K, original Wide and trainable zero heads reproduce controls before formal experiments.",
+  "scope": "8 steps smoke Full then separate 8 steps per K for P2 and continued Adapter, K16/64; Full + 9 arms per K, B1 RGB to first ID on one of three prompts, no quality ranking",
+  "jobs":[{"module":"pilot","seed":42,"initial":"m512 zero-up random seed 42, old E001 weights absent","k":[16,64],"train":64,"dev":48,"fields":["vis","type","loc"],"steps":8,"objects_per_step":8,"optimizer":"AdamW 1e-4 wd0"}],
+  "files":["train64.jsonl","pilot48.jsonl","train64-main.jsonl","train64-router.jsonl","pilot48-main.jsonl","pilot48-router.jsonl"]
+}

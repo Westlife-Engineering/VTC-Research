@@ -1,0 +1,93 @@
+{
+  "acceptance": {
+    "action": "p4_check",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T200142Z-gpu41-f2b0b8962c74430d82d1b1531bd482bc",
+  "attempts": [
+    {
+      "config": "88bf72bd5b170be8deadf0b010ac0c07e9c0a83fe73821127178f0680375aecf",
+      "devices": [
+        0
+      ],
+      "ended": "2026-12-31T20:01:57.714357+00:00",
+      "failures": [
+        "RuntimeError device conflict"
+      ],
+      "index": 1,
+      "lease_s": 15.2401,
+      "source": "8607988802316bd9587671677c7b0789b011d4aec99ec660072d5d11d43e3af6",
+      "started": "2026-12-31T20:01:42.467278+00:00",
+      "status": "failed",
+      "wall_s": 15.2471,
+      "worker_s": 0.6261
+    },
+    {
+      "config": "ea0e3ee81b2d279d21db56757f0fa58ad79af543c400f4148885c3b285f305fe",
+      "devices": [
+        0
+      ],
+      "ended": "2026-12-31T20:02:40.523269+00:00",
+      "failures": [],
+      "index": 2,
+      "lease_s": 34.964,
+      "source": "580226a78064ccc730ea0574fcb9749f3f86c3b257236c11c9f376faf879a486",
+      "started": "2026-12-31T20:02:05.552284+00:00",
+      "status": "passed",
+      "wall_s": 34.971,
+      "worker_s": 17.2347
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/p4check-retry.json",
+  "config_hash": "ea0e3ee81b2d279d21db56757f0fa58ad79af543c400f4148885c3b285f305fe",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "bd0871c3ce55a597897841abde87e0bf000d4660ae99b4a47a62b205901b15f5",
+      "size_bytes": 4338,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T200142Z-gpu41-f2b0b8962c74430d82d1b1531bd482bc/attempt-01/evidence.json"
+    },
+    {
+      "retention": "key",
+      "sha256": "69bed02582278b25c771085711ed71a8c7ff9ad19df2a1c166e7f7105f9affed",
+      "size_bytes": 5801,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T200142Z-gpu41-f2b0b8962c74430d82d1b1531bd482bc/attempt-02/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.0139456,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      0
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6"
+    ]
+  },
+  "hypothesis": "BF16 SDPA frozen and gradient-enabled phases replay zero and integer offsets, and propagate a nonzero finite candidate CE gradient",
+  "kind": "evaluation",
+  "label": "P4 compatibility on train64 first two objects",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [],
+  "run_id": "20261231T200142Z-gpu41-f2b0b8962c74430d82d1b1531bd482bc",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T200142Z-gpu41-f2b0b8962c74430d82d1b1531bd482bc/attempt-02/src",
+  "status": "passed",
+  "worker_seconds": 17.8608,
+  "working_tree_hash": "580226a78064ccc730ea0574fcb9749f3f86c3b257236c11c9f376faf879a486"
+}

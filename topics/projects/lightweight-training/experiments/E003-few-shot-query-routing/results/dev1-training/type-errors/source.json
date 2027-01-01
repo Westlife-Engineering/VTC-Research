@@ -1,0 +1,43 @@
+{
+  "outputs": {
+    "arms.csv": "48460ca71dcb6fc5212c39a572346ba4c34b8b98dfc98adf57d614b716045a79",
+    "near_misses.csv": "03a2e5f6353d187dc0ba30ed4b999f6a96846fab7c6f938c6f38c04e93c98a24",
+    "near_overlap.csv": "a57db6073ed542ac43e8b62dbfbab7bfaa6f8dcb53cd43ff491e70ebceb888d0",
+    "overlap.csv": "5b05f919815857d6bb378c81eb56ee51f8f108413e19fdc5b58be596ef000556",
+    "type_confusion.csv": "d5e92c8b6dfc9349633bb1fbda6352b833b8bb60cfb44e302ffdb453d7f847cc",
+    "type_distribution.csv": "4f164d21b0c758f48f7bc95d20e02a8161e3792896192de4983f4d9d4c1ee8c5"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212346Z-gpu41-490a7d47fca54341adfb4d731ac936c8/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T222429Z-gpu41-110fb15e10ee4117976efdb869e18ae4/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "aa34501c4650f73ccb70a1e65f23e3015ccd19dbbfa38328ee98905a479d2c68",
+  "receipt_sha256": "af365357b16874a90cb432041a83e3d693af41cda22fb04bfa3d55a0d69786cb",
+  "selection": "all products pooled for type breakdowns",
+  "settings": {
+    "batch": 3,
+    "bit_order": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "definitions": {
+      "candidate_gap": "candidate raw logit minus the correct candidate logit; positive favors the competitor",
+      "forced": "first highest non-empty type/location candidate in locked option order",
+      "joint_answer": "full three-answer tuple",
+      "pairing": "routing/head/budget are settings labels; model_identical marks identical model specs",
+      "raw_answer": "decoded candidate semantic or the first token ID for an illegal answer",
+      "same_wrong": "same semantic answer or same illegal token on workpieces both arms get wrong",
+      "threshold": 0.125,
+      "type_candidate_n": "visible workpieces in this cohort offering this specific type choice",
+      "type_cohorts": "sole type error uses the raw 101 bit pattern",
+      "wrong_candidate": "highest wrong candidate, including the no-defect option where present"
+    },
+    "reorder": false,
+    "seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/type-v1-errors",
+  "split": "dev1"
+}

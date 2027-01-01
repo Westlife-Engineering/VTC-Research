@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "action": "evaluate",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-caf83f6b95ab4544b9dd3e6e852c895d",
+  "attempts": [
+    {
+      "config": "5f231d56c2fc89d59bd40f4f270872995b04e6e29384ef508883ea046169d541",
+      "devices": [
+        2
+      ],
+      "ended": "2026-12-31T22:28:20.544604+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 658.2616,
+      "source": "739c5b65e5cfe77bf1fca065493e7808ced951cb4cec73ba776813fb90e29781",
+      "started": "2026-12-31T22:17:22.271165+00:00",
+      "status": "passed",
+      "wall_s": 658.2734,
+      "worker_s": 531.6556
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/s43l1-g2.json",
+  "config_hash": "5f231d56c2fc89d59bd40f4f270872995b04e6e29384ef508883ea046169d541",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "49ee0beac71fc92b3879e0296f76af55e0b1ac946c8f9735e6fd0a92bace3725",
+      "size_bytes": 16582,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-caf83f6b95ab4544b9dd3e6e852c895d/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.1828504,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      2
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a"
+    ]
+  },
+  "hypothesis": "Check directional agreement as only the Full Adapter initialization changes. Mask heads remain locked.",
+  "kind": "evaluation",
+  "label": "dev1 T1 seed 43 1/4",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20261231T204939Z-gpu41-caf83f6b95ab4544b9dd3e6e852c895d",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-caf83f6b95ab4544b9dd3e6e852c895d/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 531.6556,
+  "working_tree_hash": "739c5b65e5cfe77bf1fca065493e7808ced951cb4cec73ba776813fb90e29781"
+}

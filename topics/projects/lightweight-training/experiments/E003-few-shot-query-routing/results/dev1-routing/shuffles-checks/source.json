@@ -1,0 +1,40 @@
+{
+  "outputs": {
+    "relationship-summary.csv": "47e5b31d4ebab365d090136a2afe283a8b63d2ad1f4f4800a6779f728c82e795",
+    "relationship.csv": "890c6083081fc8b0aaa2f505311a7492e9e4cfe5bec1a3d5b105730a868678d3"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230033Z-gpu41-bde37966e5224c479c4c07faecd741c7/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "c92cc94ca47372be6c24646a85de1be8870d55c4d64a5d9c610ba957c21213bf",
+  "receipt_sha256": "4e20de972b3edcc978c096d976018179e520d3e116711ecc118af8f597e3f79f",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "changed_layouts": "workpieces with a different original raster cell set relative to R2",
+      "ci95": "2.5th and 97.5th percentiles of 2000 product cluster resamples, seed 42",
+      "comparison": "each wrong pairing minus unchanged R2 at the same K",
+      "false_positive_rates": "first-token Yes among normal or invisible workpieces respectively",
+      "mask_hit_workpieces": "visible workpieces with at least one selected positive cell",
+      "mean_delta": "mean of the per-workpiece differences averaged over the eight fixed permutations",
+      "model": "fixed T1 initialization 42, P0, original A+B support, relation weight .25",
+      "permutation_counts": "above/tied/below unchanged R2 numerically, including for false alarms",
+      "repeated_rescue": "for visible_joint, workpieces increased in at least two permutations",
+      "scope": "descriptive fixed panel, checkpoint and permutations",
+      "selected_positive_cells": "selected cells overlapping a locked defect mask, summed over visible workpieces",
+      "swapped_cells": "total entered cells relative to R2, equal to the total dropped",
+      "visible_joint": "all three first-token answers correct on a visibly defective workpiece",
+      "visible_recall": "first-token Yes on visibly defective workpieces"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/shuffle-v1-checks",
+  "split": "dev1"
+}

@@ -1,0 +1,43 @@
+{
+  "outputs": {
+    "answer-changes.csv": "581f05a966ee45d9c0076702866628dfdb9c4fcd6b8f9298231e9b28ef7a9263",
+    "arm-attribution.csv": "052ed119d464eb816776a764aa6855c60574f30d10789eeb3c3257ee0c433cac",
+    "location-transitions.csv": "5a4a9c8f7a42db13547a01e0a4338adb5b1369ce6c250b56b8edc88b337cf03f",
+    "pair-attribution.csv": "00024a94b14bbcb9837289c5dab98c6a9d9493c5a7cea048bb0636af7a35516d"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T203109Z-gpu41-dced476fa3c647b59dea70ec1368bea7/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T203244Z-gpu41-afa82de79d9f4a0a89a6e3bdff08932a/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5/attempt-01"
+    ],
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-c31b01d178ea4472976cac37c02dd173/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-8431ffec2d624fda91424892bbbb1966/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-ea970f172a344a0490f62a4acd44ff89/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "aa34501c4650f73ccb70a1e65f23e3015ccd19dbbfa38328ee98905a479d2c68",
+  "receipt_sha256": "a237047bdace1f20f6e26efdff67b1e5bc27a972dcd252db89745da73bbae815",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "combination_bits": "vis, type, loc; 0 uses original and 1 rotated option order",
+      "common_screen": "intersection of the two arms' original_screen sets",
+      "hybrids": "per-item AND of recorded single-turn correctness; no hybrid inference",
+      "near_either": "first minus second candidate logit <= cutoff in original or rotated order, including none",
+      "no_alarm": "explicit visibility No; illegal answer accounted for separately",
+      "original_screen": "fixed visible items with original-order semantic Yes and correct type",
+      "pair_columns": "other minus base for each hybrid; joint_change and Shapley are rotated minus original",
+      "without_none": "highest non-none candidate logit, ties follow the recorded letter order",
+      "wrong_specific_location": "wrong quadrant with an explicit location option"
+    },
+    "near_tie_cutoff": 0.125,
+    "shapley_denominator": 6,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/option-attribution-v1",
+  "split": "dev1"
+}

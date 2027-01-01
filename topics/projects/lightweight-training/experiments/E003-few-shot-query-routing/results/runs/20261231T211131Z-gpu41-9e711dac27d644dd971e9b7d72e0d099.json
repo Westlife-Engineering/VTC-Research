@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "action": "timing",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211131Z-gpu41-9e711dac27d644dd971e9b7d72e0d099",
+  "attempts": [
+    {
+      "config": "dff1807f5e7829a2c06d7becb1cda16eb5b45c498d440e577075a24d8870098a",
+      "devices": [
+        0
+      ],
+      "ended": "2026-12-31T22:29:47.415213+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 2040.1489,
+      "source": "7b3b53d43b2f00c60820fc0516d5064cb93c27c60046aa3898ac94f44c27707b",
+      "started": "2026-12-31T21:55:47.254550+00:00",
+      "status": "passed",
+      "wall_s": 2040.1607,
+      "worker_s": 2024.6743
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/timebank-g0.json",
+  "config_hash": "dff1807f5e7829a2c06d7becb1cda16eb5b45c498d440e577075a24d8870098a",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "b24362d52b69a78692ff5e0b89dcc4812fd4d481bafa5c0e95e265e109e684b9",
+      "size_bytes": 15307,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211131Z-gpu41-9e711dac27d644dd971e9b7d72e0d099/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.566708,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      0
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6"
+    ]
+  },
+  "hypothesis": "Measure the incremental cost of matched supports, routing and position under the same backend.",
+  "kind": "inference",
+  "label": "RGB to first token, resident, end to end",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20261231T211131Z-gpu41-9e711dac27d644dd971e9b7d72e0d099",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T211131Z-gpu41-9e711dac27d644dd971e9b7d72e0d099/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 2024.6743,
+  "working_tree_hash": "7b3b53d43b2f00c60820fc0516d5064cb93c27c60046aa3898ac94f44c27707b"
+}

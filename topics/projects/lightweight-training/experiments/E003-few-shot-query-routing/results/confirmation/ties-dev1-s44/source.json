@@ -1,0 +1,48 @@
+{
+  "outputs": {
+    "candidate-ties.csv": "19865d1afb9a1dce187cd711f36b83a0b475578b90386e1e4a1441e1a170d500"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-4bdb46bfa5584ad59ca2c6d1fe3bdcd6/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204939Z-gpu41-b198ef6a4f8449a8ad1366b6a75fadbb/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-764ac2876c2b4430adf03553e69d170a/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-bd8760f365c84386aaedf966d047124c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213745Z-gpu41-32687a5a94f44166b18a64cd44f6245e/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T233427Z-gpu41-0e43c4ef0c9547918769212498be03fa/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T235130Z-gpu41-bbb720478f82411d8402840ff68fd60c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T000635Z-gpu41-3a22b338b4084de99b0dfadbf182ce7d/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T003606Z-gpu41-1afff962004d4d6e97ce538026c33d04/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T003607Z-gpu41-579430c53dc64e84b19ae7fdd456f3f2/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T003607Z-gpu41-c5fd8cc4aefe4b0a906286552d4605b5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T004023Z-gpu41-82c24f1eef5a4cc4935fb672178bcca0/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T005540Z-gpu41-3bdad1e63d954976a830269f15611b56/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T005858Z-gpu41-ee59bbccfe844f9ba3d2e24ab964fd19/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T010653Z-gpu41-85621d723c2447699bc44241b00d1658/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T012910Z-gpu41-24ed2a3b541c491ab12bf68c44c5cf83/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "a42f28e8ba024a93df38e10905f93fc70c67bacfbca93147691c8d16d29a6c90",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "condition": "s44",
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 44,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/ties-dev1-s44",
+  "split": "dev1"
+}

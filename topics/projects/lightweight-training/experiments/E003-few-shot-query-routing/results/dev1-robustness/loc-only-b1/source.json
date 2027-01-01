@@ -1,0 +1,47 @@
+{
+  "outputs": {
+    "pairs.csv": "f5f3045884e0685113563350c7760149f25e08f6bafc31e1c1aa69c532589d25"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205442Z-gpu41-9e6950f64d094d57bdfdf0f561dfe65b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205442Z-gpu41-3e4b7d7e0fed4cbe91b79f81c10aaba5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T005455Z-gpu41-c177293c42e94eef86445a3161842ea6/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230710Z-gpu41-c0db430b7e7242f7af28709cc7b26edd/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "64f1e682f4038b1c92a6be790eb87c520953c7dfb7af87295c358c50c9a26586",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 1,
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "metrics_by_visibility": {
+        "first_joint": "visible",
+        "first_loc": "visible",
+        "first_type": "visible",
+        "invisible_fpr": "invisible",
+        "normal_fpr": "normal",
+        "strict_joint": "visible",
+        "strict_loc": "visible",
+        "strict_type": "visible",
+        "visible_recall": "visible"
+      },
+      "net": "Number of paired increases minus paired decreases. CI is a rate difference.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 42,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/loc-only-b1-v1",
+  "split": "dev1"
+}

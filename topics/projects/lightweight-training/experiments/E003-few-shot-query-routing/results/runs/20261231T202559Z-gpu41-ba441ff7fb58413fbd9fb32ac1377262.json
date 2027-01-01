@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "action": "evaluate",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T202559Z-gpu41-ba441ff7fb58413fbd9fb32ac1377262",
+  "attempts": [
+    {
+      "config": "b300941bb3b3a54ea16ef69c09f6c5c25591138679bfc1ca6eb53b8581aef4a0",
+      "devices": [
+        3
+      ],
+      "ended": "2026-12-31T20:33:51.906520+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 188.949,
+      "source": "c75b3b7fb2c2ae025a244adf991b98cf4928bcb802afb79e6f7d09451127ac90",
+      "started": "2026-12-31T20:30:42.949330+00:00",
+      "status": "passed",
+      "wall_s": 188.9572,
+      "worker_s": 171.3057
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/native.json",
+  "config_hash": "b300941bb3b3a54ea16ef69c09f6c5c25591138679bfc1ca6eb53b8581aef4a0",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "885ac1f4e4fd2b521472853533ac20b457e6a1b43191ae6b5e09a851c6a28247",
+      "size_bytes": 9336,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T202559Z-gpu41-ba441ff7fb58413fbd9fb32ac1377262/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.0524858,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      3
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f"
+    ]
+  },
+  "hypothesis": "Establish unadapted Qwen Full, Wide(A), and Wide(A+B) at both budgets before interpreting new training.",
+  "kind": "evaluation",
+  "label": "T0 original system reference",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6"
+  ],
+  "run_id": "20261231T202559Z-gpu41-ba441ff7fb58413fbd9fb32ac1377262",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T202559Z-gpu41-ba441ff7fb58413fbd9fb32ac1377262/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 171.3057,
+  "working_tree_hash": "c75b3b7fb2c2ae025a244adf991b98cf4928bcb802afb79e6f7d09451127ac90"
+}

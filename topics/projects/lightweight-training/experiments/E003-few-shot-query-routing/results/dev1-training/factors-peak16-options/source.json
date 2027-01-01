@@ -1,0 +1,36 @@
+{
+  "outputs": {
+    "joint-factor-exceptions.csv": "4fe476f9baabd91d5e6f20c48d8bb4b6ea0b48315e5ea35c184cfe1c0b526de1",
+    "joint-factors.csv": "bb209055e6afbb1a60010631a18023b06369d0dc1e1af09e7309da5d9989f5d4"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-ea970f172a344a0490f62a4acd44ff89/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230710Z-gpu41-8703610eb2a1444cab4758eb30fff15c/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "6efaba3bff73bb5a185ce55273bfca0cf2e40b02e18c248c261558f4ae8d29dc",
+  "receipt_sha256": "54e1f4c938dbc97d2e95b8479823acdea8a8d16535006c218b9095ebe411fb5f",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "crosses": "g0d0 and g1d1 use each arm's own factors; g0d1 uses base G and other D, and g1d0 the reverse",
+      "d_both_gate": "D change conditional on both gates passing, denominator that subset",
+      "detail": "both top non-empty detail options are correct using E001 option order to resolve ties",
+      "effects": "gate and detail contributions average the two replacement orders per workpiece; divide each effect numerator by 2 for counts, or by twice the sample size for rates",
+      "fixed_gate": "D change with base or other gate fixed, denominator all visible workpieces",
+      "gate": "original Yes and both original detail answers are legal specific options",
+      "joint": "original first-answer Yes and both original detail answers correct",
+      "rates": "other minus base as a fraction of the named denominator",
+      "residual": "original joint minus gate times detail; its paired change closes the original joint difference",
+      "ties": "full_vocab_tie_break records a legal first answer choosing a different tied specific option from E001's first displayed maximum"
+    },
+    "draws": 2000,
+    "reorder": true,
+    "seed": 42,
+    "shapley_denominator": 2
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/factors-peak16-options-v1",
+  "split": "dev1"
+}

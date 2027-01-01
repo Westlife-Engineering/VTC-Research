@@ -2,42 +2,42 @@
 experiment_id: E003
 topic_id: lightweight-training
 title: 多张正常图引导的待检图压缩与位置编码
-stage: Tier 2 · 计划待审阅
-finding: 待测。固定已训练的 Adapter，分开检验参考数量、特征关系与位置编码。
-next_step: 核验 E001 题单和权重，先做双参考选格与固定选区的位置对照。
+stage: Tier 3 · 开发实验与冻结复查完成
+finding: K16 Wide 加入第二张正常图后，dev1 和 dev2 三问全对的工件分别少了 2 件和 1 件。100 对部署比较均未通过全部复查。
+next_step: 保留单参考 Wide，在新样本上检验去均值方向提示并独立校准误报。
 ---
 
-# E003 · 多张正常图引导的待检图压缩与位置编码
+# E003 · 多张正常图能否改善压缩后的缺陷判断？
 
-**当模型只能看待检图的 16 或 64 个视觉 token，多看一张正常样本，能不能帮它分清接缝和划痕？如果选中的内容完全相同，只改位置表达能否答得更准？**
+**[实验报告](REPORT.md)** · [质量对照页](results/compare.html) · [GPU 时间线](results/timeline.html) · [成本与显存](results/cost/README.md)
 
-[主计划](PLAN.md) · [方法与公式](METHODS.md) · [数据、训练与验收](PROTOCOL.md) · [课题状态](../../STATUS.md)
+保留 K16 单参考 Wide 作为研究基线。全图适配后，它在两套开发集上分别有 **26/96、22/96** 件可见缺陷的三问全对。加入第二张正常图后降为 **24/96、21/96**。去均值方向提示改善了定位，仍需在独立样本上核验误报与漏检。
 
-| 可以改变 | 始终固定 |
+## 从哪里读结果
+
+| 问题 | 证据 |
 |---|---|
-| Router 读取 1、2 张同机位正常图，条件满足再扩到 4 张 | LLM 始终收到首张正常图 A 的同一份 16 token 输入 |
-| 哪些待检格进入 LLM，怎样告诉模型它们的位置 | 待检图单独计预算，保留原生 merger 输出，按原图顺序读入 |
-| 共享训练权重下筛方法，等量再训练验证 | 冻结 Qwen2.5-VL-7B 的 ViT、merger 和 LLM |
+| 哪些结论在两套开发集都成立 | [100 对部署比较](results/confirmation/README.md) · [选格](results/confirmation/ROUTING.md) · [位置](results/confirmation/POSITION.md) · [训练](results/confirmation/TRAINING.md) · [重复与交叉](results/confirmation/REPEATS.md) |
+| 如何选定复查对象 | [探索与反例](records/DECISIONS.md) · [筛查](results/dev1-selection/README.md) · [冻结记录](records/LOCK.md) |
+| 怎样复算 | [数据与历史曝光](records/DATA.md) · [48 件小试](results/pilot/README.md) · [执行手册](RUNBOOK.md) · [证据核验](records/REVIEW.md) |
 
-以 [Wide 的实现][wide] 和 [E001 的训练对照][train] 为起点。[E002 的逐格参照实验][ad]提供假设。AD-Copilot 不参与 E003 的选格、训练和推理。暂不研究正常图压缩、多图预算调配或增加 LLM 图像槽。
+两张 HTML 页面下载后可离线打开。要核对方法与约束，见[计划](PLAN.md)、[公式](METHODS.md)、[协议](PROTOCOL.md)和[课题状态](../../STATUS.md)。
+
+<details>
+<summary>开发集探索和分项计时</summary>
+
+- dev1 的[选格与覆盖](results/dev1-routing/README.md)、[固定选格改位置](results/dev1-position/README.md)、[训练交叉](results/dev1-training/README.md)及[稳定性](results/dev1-robustness/README.md)。
+- 单卡[首词主测](results/timing-main/README.md)、[参考库](results/timing-bank/README.md)、[位置](results/timing-position/README.md)、[完整提示](results/timing-peak/README.md)、[去均值](results/timing-centered/README.md)、[压缩适配](results/timing-adaptation/README.md)及[按题选权重](results/timing-fields/README.md)。
+
+</details>
 
 ## 父实验和可复用材料
 
-当前 main 只有父实验早期计划。以下链接固定到已核对的 GitHub 成果提交。实现前从这些提交定位源码，在 E003 记录依赖方式、实际版本、运行清单和摘要。
-
-| 材料 | 对应内容 |
-|---|---|
-| [E001 报告][report] · [原始汇总表][tables] | R4、X1、G1、Z8，计时与误报对照 |
-| [E001 实现][host] · [训练配置][a2] | `Host.visual/pack`、`Adapter`、`make_slots`、A2-full |
-| [E002 增量结果][ad] · [最后一轮][resume] | C8、O5–O7 的证据及反例。R1、R2 分开运行，未验证多参考合用 |
+复用 E001 的 [Wide][wide]、[模型入口][host]和[适配配置][a2]。[训练对照][train]、[父实验报告][report]及[来源表][tables]给出基线依据。E002 的[逐格参照][ad]与[增量结果][resume]提供假设。AD-Copilot 未参与 E003 训练、选格或推理。
 
 ## 在 GPU41 复用 E001
 
-在本目录执行 `bash with-e001.sh --check`。该[入口](with-e001.sh)核对 E001 工作树版本、模块路径和语法，不初始化 GPU。默认依赖 `~/VTC-Research-lt-e001`，也可用 `E001_TREE` 指定同一提交的独立工作树。E001 的 `lt` 包只读。新增实现放在 E003，用 `bash with-e001.sh -m 模块名` 调用（示意，unverified）。默认 CPU，仅透传显式指定的 `CUDA_VISIBLE_DEVICES`。运行输出根固定为 `~/vtc-runs/lightweight-training/E003-few-shot-query-routing`，避免写入父实验。
-
-父实验运行产物与代码分开核验。缺题单时，根据 [基础制题][data]、[扩展与分层][ext] 在新目录重建，先核对工件角色和摘要。缺 A2-full 权重时按[小试协议](PROTOCOL.md)用 8 步临时 Adapter 计时，记录实际初始化。不把临时权重当成父基线，不在小试中自动启动 384 步训练。
-
-2027-01-01 · Tier 2。E003 方法未实现，资源 requirements-listed，执行 not-run，最近运行 n/a。
+在实验目录执行 `bash with-e001.sh --check`，只读核验 `~/VTC-Research-lt-e001`。可用 `E001_TREE` 指向相同提交的独立工作树。旧缓存缺失时按[制题][data]与[分层][ext]重建，再核对题单摘要。本轮缺少旧 A2-full 文件，小试用 8 步临时权重。正式训练另从头开始，初始化 42 的 Adapter 参数摘要与历史一致。
 
 [wide]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/lt/routes_map.py
 [train]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/records/ADAPTATION-FACTOR.md

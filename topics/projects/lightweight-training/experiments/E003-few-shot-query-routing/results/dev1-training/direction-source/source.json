@@ -1,0 +1,39 @@
+{
+  "outputs": {
+    "direction-source.csv": "3314fa30a219f5baaccdd6af242077a1acfa9e498f4542c6aa02ea1c107fe606"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T224451Z-gpu41-81b7a41d86f84230a88c1b03f92a8344/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T230824Z-gpu41-5e77911afd04417aa09d072a3ca40cfa/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T233934Z-gpu41-c6060ab59cb7455e80e8456cfcf7c785/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T235259Z-gpu41-e62d7675acb8400daaa8229d27e85d9e/attempt-01"
+    ],
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "e398c60433ab4bd17469d15c868875102780f41bade5b851475de8ad75a08366",
+  "receipt_sha256": "927edb71af4cd64ce0e12808fdca375cf9dc562e5831fc7373e064a21537a9f7",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "assignment": "XOR the source quadrant with the original AB peak quadrant to choose a saved centered arm; retain the original AB centered RMS and use no labels or model answers to choose the arm",
+      "bank_comparison": "A, B, AB and ABCD supply only the direction; the forward always reads AB-selected content",
+      "bootstrap": "paired whole-product bootstrap within each scope, 2,000 draws from seed 42; rescue and loss intervals use the size of the named scope as denominator",
+      "direction": "quadrant of the highest original FP32 score from the named retrieval bank; raster ties",
+      "direction_changed": "subset with unequal source quadrants on the same visible workpiece",
+      "joint": "zero AB replay's raw visibility and type plus the mapped AB forward's raw location",
+      "loc": "recorded full-vocabulary location answer from the mapped AB forward",
+      "loc_without_none": "highest of four saved quadrant candidate logits using displayed option order on ties",
+      "scope": "offline fixed Wide AB probe; every forward uses AB-selected query cells and language image A"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/direction-source-v1",
+  "split": "dev1"
+}

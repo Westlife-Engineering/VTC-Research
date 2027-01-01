@@ -1,0 +1,138 @@
+{
+  "files": [
+    "a2_stratified_3072.jsonl",
+    "a2_stratified_3072-main.jsonl",
+    "a2_stratified_3072-router.jsonl",
+    "a2_stratified_3072-masks.jsonl"
+  ],
+  "hypothesis": "Independent full parents at fixed seeds. Train Wide(A) and Wide(A+B) at deployment budgets as matched controls. Fit mask heads separately.",
+  "jobs": [
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 256,
+          "mode": "full",
+          "name": "t1-s42",
+          "position": "p0",
+          "seed": 42,
+          "type": "t1",
+          "which": ""
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 256,
+          "mode": "full",
+          "name": "t1-s43",
+          "position": "p0",
+          "seed": 43,
+          "type": "t1",
+          "which": ""
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 256,
+          "mode": "full",
+          "name": "t1-s44",
+          "position": "p0",
+          "seed": 44,
+          "type": "t1",
+          "which": ""
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 16,
+          "mode": "wide",
+          "name": "t4-k16-wide_a-s42",
+          "position": "p0",
+          "seed": 42,
+          "type": "t4",
+          "which": "A"
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 16,
+          "mode": "wide",
+          "name": "t4-k16-wide_ab-s42",
+          "position": "p0",
+          "seed": 42,
+          "type": "t4",
+          "which": "AB"
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 64,
+          "mode": "wide",
+          "name": "t4-k64-wide_a-s42",
+          "position": "p0",
+          "seed": 42,
+          "type": "t4",
+          "which": "A"
+        }
+      ]
+    },
+    {
+      "action": "train",
+      "module": "full",
+      "runs": [
+        {
+          "k": 64,
+          "mode": "wide",
+          "name": "t4-k64-wide_ab-s42",
+          "position": "p0",
+          "seed": 42,
+          "type": "t4",
+          "which": "AB"
+        }
+      ]
+    },
+    {
+      "action": "r3",
+      "module": "full"
+    }
+  ],
+  "label": "T1, planned Wide specialists and R3 supervision",
+  "parents": [],
+  "train": {
+    "LR": 0.0001,
+    "fields": [
+      "vis",
+      "type",
+      "loc"
+    ],
+    "image_batch": 1,
+    "loss": "candidate-CE mean over questions and objects",
+    "optimizer": "AdamW",
+    "r3": "mask pair loss, fixed positive grid, images 8/step or partial final step, LR .001",
+    "step_objects": 8,
+    "text_batch": 3,
+    "trainable": "new heads only in T2, m512 + optional heads in T3, fresh m512 in T1/T4",
+    "wd": 0
+  }
+}

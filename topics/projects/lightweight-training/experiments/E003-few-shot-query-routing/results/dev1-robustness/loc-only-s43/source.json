@@ -1,0 +1,45 @@
+{
+  "outputs": {
+    "pairs.csv": "3adfaf5492681fb776b4ac9817304e551952da143d55de7380e645987e390e8e"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T000259Z-gpu41-69a39609a5434939b7e8f134226c0e83/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-48c24b20bfeb4851a15a16913a37e29d/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "abbfc2bcf3354814a081f94d7a6b1bb25d0120d646ebcab07e9ec60d8abb2ec7",
+  "receipt_sha256": "27500c9c17ddd6b3d4f577b91b9b4c1381efda0a9b492afe14eea5850bffcd6c",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "first_joint": "Correct full-vocabulary first answer on all three questions.",
+      "first_loc": "Correct full-vocabulary first answer on the location question.",
+      "interval": "95% percentile interval for paired rate differences by product-cluster bootstrap.",
+      "metrics_by_visibility": {
+        "first_joint": "visible",
+        "first_loc": "visible",
+        "first_type": "visible",
+        "invisible_fpr": "invisible",
+        "normal_fpr": "normal",
+        "strict_joint": "visible",
+        "strict_loc": "visible",
+        "strict_type": "visible",
+        "visible_recall": "visible"
+      },
+      "net": "Number of paired increases minus paired decreases. CI is a rate difference.",
+      "raw_transition_ties": "Count ties in the correct arm within the original first-answer rescues or losses.",
+      "strict_joint": "First joint, with each correct logit strictly above all other legal candidate logits.",
+      "strict_loc": "First loc, with the correct logit strictly above all other legal candidate logits.",
+      "target_tie": "Exact equality between the correct candidate and the highest other legal candidate, with the no-defect option retained. Noncandidate logits are unavailable."
+    },
+    "draws": 2000,
+    "model_seed": 43,
+    "reorder": false,
+    "seed": 43,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/loc-only-s43-v1",
+  "split": "dev1"
+}

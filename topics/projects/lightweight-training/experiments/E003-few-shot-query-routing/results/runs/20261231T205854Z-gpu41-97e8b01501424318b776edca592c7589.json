@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205854Z-gpu41-97e8b01501424318b776edca592c7589",
+  "attempts": [
+    {
+      "config": "7747b9ece7dc4c1e7f189f5ae4cbd27ceb39b810400bde0b3eac24c305b383b9",
+      "devices": [
+        1
+      ],
+      "ended": "2026-12-31T23:13:21.232549+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 892.8089,
+      "source": "ee31ad0fdbb61762328ef1fb161de6735917827dcdec7b756c571994deb46ed5",
+      "started": "2026-12-31T22:58:28.413332+00:00",
+      "status": "passed",
+      "wall_s": 892.8192,
+      "worker_s": 875.2772
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/wide16ref44-g1.json",
+  "config_hash": "7747b9ece7dc4c1e7f189f5ae4cbd27ceb39b810400bde0b3eac24c305b383b9",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "bfb06a71319843a16bc56ae8fc61ff5edb031b3b32929803ad52a93705d2700c",
+      "size_bytes": 20201,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205854Z-gpu41-97e8b01501424318b776edca592c7589/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.2480025,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      1
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233"
+    ]
+  },
+  "hypothesis": "Replicate the deployment crossover on independent initializations and the identical 3072 workpieces.",
+  "kind": "evaluation",
+  "label": "T4 repeated wide A K16 seed 44",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6"
+  ],
+  "run_id": "20261231T205854Z-gpu41-97e8b01501424318b776edca592c7589",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T205854Z-gpu41-97e8b01501424318b776edca592c7589/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 875.2772,
+  "working_tree_hash": "ee31ad0fdbb61762328ef1fb161de6735917827dcdec7b756c571994deb46ed5"
+}

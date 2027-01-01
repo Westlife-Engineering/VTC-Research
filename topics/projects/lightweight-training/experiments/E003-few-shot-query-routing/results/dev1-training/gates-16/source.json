@@ -1,0 +1,36 @@
+{
+  "outputs": {
+    "gates.csv": "84e7c51aff53ccccd1b9df83d8d25acfd95000aaea961b38812201ae98e022c7",
+    "overlap.csv": "0589f68dd988dd9bb918ba56e6a461301ebe98ea2848c7847bc23086bf5d3062",
+    "rescue_baselines.csv": "964c8e456522efb1a228edcb2cb933f2db05f3de8718b19fd360b79db2cb7824",
+    "silent_margins.csv": "5a5b57e25732c69d9697465b415baa4e5fa1265b55464554c6b4fb6902947bd5",
+    "silent_trace.csv": "425ce7e514d86bc591512eda2a03337d6bf5d9ca3addd19330e108cd6fa9ce2a"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T203109Z-gpu41-dced476fa3c647b59dea70ec1368bea7/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212346Z-gpu41-490a7d47fca54341adfb4d731ac936c8/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "7384b4e674d818e7b6eb91eda7279daa6c6ae91a4defae5ce1fb288019d3ddff",
+  "receipt_sha256": "7a779f57bb58246d2d120f88bc4f9e221d87f548f2b845d7b8371916eb1b1405",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "baselines": "fixed T1, T3 P0 and T4 with matching supports, raster selection and raw features",
+      "forced_specific": "diagnostic only; preserve each visibility gate and select type and location by highest saved non-empty candidate logit; ties choose the first candidate",
+      "margins": "correct specific logit minus no-defect logit or highest wrong specific logit; ties are zero and blank means no wrong specific candidate",
+      "raw_joint": "greedy first-token visibility, type and location all correct on visible workpieces",
+      "silent_cohort": "visible; original visibility does not alarm, and both forced specifics are correct",
+      "threshold_joint": "dev1-normal 10% visibility threshold with original greedy type and location"
+    },
+    "reorder": false,
+    "seed": 42,
+    "threshold_source": "sealed_dev1_reverified"
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/gate16-v1",
+  "split": "dev1"
+}

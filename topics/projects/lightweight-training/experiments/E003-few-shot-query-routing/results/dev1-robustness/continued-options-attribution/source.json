@@ -1,0 +1,47 @@
+{
+  "outputs": {
+    "answer-changes.csv": "11c866e80225cb5792e9b9d89506380c007808656ee730cfb4e646d787113a38",
+    "arm-attribution.csv": "c24e518bac27a5b347135b359accf7152f92ceb26abbeaea75b7792d26e40ac6",
+    "location-transitions.csv": "05213bdb6c19def89517f2870b42b5b362a80c34d9ffb429371dfa181e8359b4",
+    "pair-attribution.csv": "c222123d7a792678f0ffcb0ad61f0047b8ead8f0df44c91cf42e6e22dc539b7c"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212346Z-gpu41-490a7d47fca54341adfb4d731ac936c8/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213222Z-gpu41-132f073c737141ee8d4b75e4152aa71c/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T214942Z-gpu41-9dba04941dd1484e8c20106ee3d6d490/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T221859Z-gpu41-24e6462f548d4d7e8728690e30f26200/attempt-01"
+    ],
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T210137Z-gpu41-ea970f172a344a0490f62a4acd44ff89/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-a64193f7198548218b81d81723b72b24/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-094fdee1e4854b4583fa7b0efe99fd8b/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T220546Z-gpu41-eebe6038692a4258af640490d79029ef/attempt-01",
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T222607Z-gpu41-290d166d5e974a10a07eeeee55986841/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "e71153d12ee7e694924a08e36157002cf6959052adf19bbebd2a83aebe22f63c",
+  "receipt_sha256": "08a880f083b90cf0e3a691ba6bee3e23cb82b31eaf347124d8da4e287252744b",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "combination_bits": "vis, type, loc; 0 uses original and 1 rotated option order",
+      "common_screen": "intersection of the two arms' original_screen sets",
+      "hybrids": "per-item AND of recorded single-turn correctness; no hybrid inference",
+      "near_either": "first minus second candidate logit <= cutoff in original or rotated order, including none",
+      "no_alarm": "explicit visibility No; illegal answer accounted for separately",
+      "original_screen": "fixed visible items with original-order semantic Yes and correct type",
+      "pair_columns": "other minus base for each hybrid; joint_change and Shapley are rotated minus original",
+      "without_none": "highest non-none candidate logit, ties follow the recorded letter order",
+      "wrong_specific_location": "wrong quadrant with an explicit location option"
+    },
+    "near_tie_cutoff": 0.125,
+    "shapley_denominator": 6,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/continued-options-attribution-v1",
+  "split": "dev1"
+}

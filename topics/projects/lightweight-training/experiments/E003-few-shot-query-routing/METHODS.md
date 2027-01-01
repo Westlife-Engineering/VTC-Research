@@ -85,6 +85,39 @@ $$
 
 单测必须覆盖零偏移复现 P0、固定整数偏移复现同位置表、非零有限梯度与小规模 FP32 有限差分。检查宿主是否把坐标转为整数或在无梯度区域构造旋转表。若实现需要替换该路径，单独进程用相同后端重跑零偏移基线。未通过就标为实现阻塞，不能把断梯度写成位置无效。
 
+## 在 dev1 增加的探索方法
+
+以下方法在上述主设计完成后逐项增加。提出原因、基线、触发重复和停止条件见[增量决策](records/DECISIONS.md)。指标、原始题文和数据角色沿用 [PROTOCOL](PROTOCOL.md)，新增监督单列。
+
+### R4 与 R5　扩大可以改变选格的范围
+
+- **R4** 沿用 R3 的匹配、训练掩码、网络和优化步数。把跨参考的凸组合改为 $S_i=\operatorname{mean}_r(D_{ir})+\operatorname{mean}_r f(x_{ir})$。零初始化末层使起点仍为均值。检验额外范围是否必要时，已入选格取两个参考距离中的较大值，其余格取较小值，按原规则重选。这个检查只用模型选区和正常参考分数，无需缺陷标签。[R4Head 和投影](routing_extra.py) · [配对设计](residual_router.py)
+- **R5** 固定双参考 Wide。每个待检格选择可提供较好匹配的正常图，令 $D_i$ 为 Wide 分数。取决定 $D_i$ 的最差子块在该参考中的最近正常子块。记该正常子块到另一张参考的最小余弦距离为 $h_i$，改按 $D_i-h_i$ 选格。两张参考给出相同分数时取两条路径惩罚的平均。按原 Wide 排名每 16 格分一段，保持 R5 在各段的名额，分别改用段内循环错排的惩罚或按原 Wide 顺序取满，检查仅靠改变排名分布能否获益。[校正](normal_calibration.py) · [复算](calibration_audit.py)
+
+### P5　选中内容不变，只给出检索峰值的象限
+
+以 16 × 16 格中心相对图像中线的位置定义四个象限，依次为左上、右上、左下、右下。保留原入选顺序、待检向量和 M-RoPE。最高检索分数的入选格提供象限 $q$，并列时取原网格顺序靠前的格。提示头只有四行零初始化的 $3584$ 维向量 $v_q$。令 $z_i$ 为 Adapter 输出，在进入 LLM 前写入
+
+$$
+u_q=0.1\,v_q\big/\sqrt{\operatorname{mean}(v_q^2)+0.003^2},
+\qquad
+z'_i=z_i+\operatorname{stopgrad}(\operatorname{RMS}(z_i))\,u_q .
+$$
+
+四行共享同一写入规则。每张图所有待检格使用同一个方向，但缩放取各自向量的 RMS。归一化和加法用 FP32，结果转回 BF16。T2 冻结 T1，仅训练提示头。T3 在相同前缀上联合更新 Adapter 和提示头。方向头也可在同一初始化的另一末步上使用，单列两次训练开销。
+
+- 清零后核对同一 Adapter 下的输入、位置和首选。T3 清零保留了联合训练更新的权重，与单独训练的 P0 分开。重训控制包括以入选格数最多的象限作提示、在入选位置之间打乱分数、固定只用第 0 行。最后一项只有 3,584 个能从任务得到梯度的参数，低于完整表的 14,336 个。
+- 在归一化后分别取 $\bar u=\frac14\sum_q u_q$ 和 $u_q-\bar u$。对角、左右及上下翻转先换到另一个象限，再把翻转后的向量缩放至原方向向量的范数。打乱及反向结果用于归因，不参加推荐。
+- 保持同题同顺序，另做只保留定位梯度或去掉定位梯度的 T2。每个更新仍见 8 件、24 个单题损失，保留项系数固定 $1/24$。此对照改变了实际梯度来源。
+
+[位置写入](position_extra.py) · [主路径](peak_direction.py) · [供体和接收端](transfer_cue.py) · [分量核验](peak_components.py) · [监督控制](cue_supervision.py)
+
+### 训练增补
+
+同一 T1 后追加 96 步，分别保留全图、使用原位压缩及更换等长布局。将训练参考和部署参考、训练路由和部署路由、训练 K 和部署 K 分开。T4c 是对应 T4 的第 384 步后重启优化器，再用相同前缀训练 96 步。按题使用早期与末期权重时，只由已知题目字段决定权重。另做定位选项分配与类型辅助损失的独立对照，保留原训练流并显式记录额外监督。
+
+[全图和压缩交叉](continuation.py) · [等长控制](layout_transfer.py) · [按题选末步](endpoint_fields.py) · [定位选项](locmenus.py) · [类型损失](type_losses.py)
+
 [wide]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/lt/routes_map.py
 [routes]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/lt/routes.py
 [host]: https://github.com/Westlife-Engineering/VTC-Research/blob/70ba7cca95057dcd2e529e8f83dc0f9a04570046/topics/projects/lightweight-training/experiments/E001-routing-adaptation/lt/host.py

@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213035Z-gpu41-56e64c87afc7447e90672b3cc7137e90",
+  "attempts": [
+    {
+      "config": "b184e000defdd2633d7f4e44a5dc198af21aa018cf9eba75c8035691cd02c72a",
+      "devices": [
+        2
+      ],
+      "ended": "2026-12-31T23:30:53.660956+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 485.8234,
+      "source": "f42af1dec6c2bd544d9e9e1733213e03c346ebcd030992acb93f9dcb943f5d68",
+      "started": "2026-12-31T23:22:47.830529+00:00",
+      "status": "passed",
+      "wall_s": 485.8304,
+      "worker_s": 467.2426
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/ctfull43-g2.json",
+  "config_hash": "b184e000defdd2633d7f4e44a5dc198af21aa018cf9eba75c8035691cd02c72a",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f6c196e69b7bd92e93185ffd029e733d21f1c3c5cc212bae3c595568ad4705b5",
+      "size_bytes": 21735,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213035Z-gpu41-56e64c87afc7447e90672b3cc7137e90/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.1349509,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      2
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a"
+    ]
+  },
+  "hypothesis": "Do the effects of 96 additional steps persist when the training layout is held dense or uses just A?",
+  "kind": "evaluation",
+  "label": "Extra exposure full, seed 43",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20261231T213035Z-gpu41-56e64c87afc7447e90672b3cc7137e90",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T213035Z-gpu41-56e64c87afc7447e90672b3cc7137e90/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 467.2426,
+  "working_tree_hash": "f42af1dec6c2bd544d9e9e1733213e03c346ebcd030992acb93f9dcb943f5d68"
+}

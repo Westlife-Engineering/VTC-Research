@@ -1,0 +1,36 @@
+{
+  "outputs": {
+    "peak-margin.csv": "f7cfb395ce422486c4b4ea3726af9120e2175a355e9a4e5258546253ebb4d213",
+    "peak-strata.csv": "a8a8499c52c84c00a8c472ca1ae60f4c9448a8de952dc5d3c14cb9d5e6eb72c2"
+  },
+  "parents": [
+    [
+      "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T224451Z-gpu41-81b7a41d86f84230a88c1b03f92a8344/attempt-01"
+    ]
+  ],
+  "publisher_sha256": "6efaba3bff73bb5a185ce55273bfca0cf2e40b02e18c248c261558f4ae8d29dc",
+  "receipt_sha256": "e56801f2d639083c3d87cae6b5daaed0689a3dd557f56b7822eebcd51546125c",
+  "selection": "all aggregate rows",
+  "settings": {
+    "batch": 3,
+    "definitions": {
+      "alarm": "recorded full-vocabulary first answer is Yes; normal and invisible workpieces stay separate",
+      "auc": "higher confidence favors the named positive role; each tied positive-negative pair receives 0.5",
+      "bootstrap": "product clusters sampled with replacement from the complete panel, seed 42, 2,000 draws; 2.5th and 97.5th percentiles over nonzero denominators. Each drawn cluster contributes its within-product pairs once per occurrence.",
+      "confidence": "clip((maximum grid score minus best other-quadrant score) / (maximum grid score minus 17th-ranked grid score), 0, 1); zero when span is zero",
+      "delta": "peak minus constant; transition counts and rates use the named stratum as denominator",
+      "direction": "raster quadrant of the top cell, compared with the manifest location on visible workpieces",
+      "scores": "original 256 FP32 scores, descending with raster-order ties; both arms match per workpiece",
+      "strata": "high is confidence >= 0.5; stratum_share divides by all workpieces in the same visibility role",
+      "visible_joint": "all three recorded full-vocabulary first answers correct on a visible workpiece",
+      "visible_loc_without_none": "highest quadrant candidate logit in displayed option order, excluding only the no-defect choice",
+      "within_product": "sum of pair wins divided by sum of pair counts within products"
+    },
+    "draws": 2000,
+    "reorder": false,
+    "seed": 42,
+    "support_seed": 42
+  },
+  "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/margin-main-v1",
+  "split": "dev1"
+}

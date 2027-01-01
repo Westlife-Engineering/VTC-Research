@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212101Z-gpu41-50cc9003be304d2e927943d06ba62ed2",
+  "attempts": [
+    {
+      "config": "c8a6858a9ed9e05646d7460b7a8255928c819032b83e8c93bc12b0625752a162",
+      "devices": [
+        4
+      ],
+      "ended": "2026-12-31T22:02:01.481320+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 774.4467,
+      "source": "195602736fd61637598d3d77dd148eb9cf2bc6dcc8b88a6f1a38bc5d12c4c423",
+      "started": "2026-12-31T21:49:07.026954+00:00",
+      "status": "passed",
+      "wall_s": 774.4544,
+      "worker_s": 755.8327
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/jointp3l4-g4.json",
+  "config_hash": "c8a6858a9ed9e05646d7460b7a8255928c819032b83e8c93bc12b0625752a162",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "f61ae3a99a9494d29707689c38c352cf14a0f848cc966723c25be59a0731e06e",
+      "size_bytes": 16939,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212101Z-gpu41-50cc9003be304d2e927943d06ba62ed2/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.2151241,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      4
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-0944de37-be30-db09-0684-03a22cc09a0a"
+    ]
+  },
+  "hypothesis": "Does the dev1 position effect survive joint adapter adaptation and transfer to R2?",
+  "kind": "evaluation",
+  "label": "T3 p3 with controls, lane 4",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20261231T212101Z-gpu41-50cc9003be304d2e927943d06ba62ed2",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T212101Z-gpu41-50cc9003be304d2e927943d06ba62ed2/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 755.8327,
+  "working_tree_hash": "195602736fd61637598d3d77dd148eb9cf2bc6dcc8b88a6f1a38bc5d12c4c423"
+}

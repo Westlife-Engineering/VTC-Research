@@ -1,0 +1,84 @@
+{
+  "acceptance": {
+    "action": "cache",
+    "passed": true,
+    "workers": 6
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+  "attempts": [
+    {
+      "config": "b0cb19738c40bdac5d345d0ef6d7a05a4b0c74ed011b14ae0f3c13e0e77a7cd5",
+      "devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ended": "2026-12-31T20:14:07.686714+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 830.8062,
+      "source": "20462fa9b70ee84316f241740d4294bb52bd1d100ca0ccb6508492bdb1a5987b",
+      "started": "2026-12-31T20:11:47.473648+00:00",
+      "status": "passed",
+      "wall_s": 140.2131,
+      "worker_s": 673.5482
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing/configs/cache-train-dev1.json",
+  "config_hash": "b0cb19738c40bdac5d345d0ef6d7a05a4b0c74ed011b14ae0f3c13e0e77a7cd5",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "eb944d4f13b0e8515237ea1325db8fb1afbb9a1b42ecfbf48d3e699010f808c4",
+      "size_bytes": 12446,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.2307795,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-35f143fb-349e-472c-ca50-1f0c7a86f6b6",
+      "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233",
+      "GPU-179c8652-84be-bc83-6eda-6f47f5c7a56a",
+      "GPU-1ca5eeee-d6ae-1d3f-b995-2e8206ca190f",
+      "GPU-0944de37-be30-db09-0684-03a22cc09a0a",
+      "GPU-6e109c83-ea54-8cbf-10b0-747242abca5b"
+    ]
+  },
+  "hypothesis": "All branches consume identical B1 H16 and native merger features",
+  "kind": "inference",
+  "label": "Frozen train and dev1 inputs",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [],
+  "run_id": "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 673.5482,
+  "working_tree_hash": "20462fa9b70ee84316f241740d4294bb52bd1d100ca0ccb6508492bdb1a5987b"
+}

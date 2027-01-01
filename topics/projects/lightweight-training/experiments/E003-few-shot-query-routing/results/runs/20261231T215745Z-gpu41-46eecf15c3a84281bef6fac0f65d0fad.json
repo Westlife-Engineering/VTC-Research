@@ -1,0 +1,617 @@
+{
+  "acceptance": {
+    "numeric_tolerance": {
+      "absolute": 1e-15,
+      "relative": 1e-12
+    },
+    "panel_workpieces": 192,
+    "parent_runs": 5,
+    "passed": true,
+    "registered_metric_arms": [
+      "k16.t3_r3_r2",
+      "k16.t3_r3_r2_center",
+      "k16.t3_r3_wide",
+      "k64.t3_r3_r2",
+      "k64.t3_r3_r2_center",
+      "k64.t3_r3_wide"
+    ],
+    "replayed_arms": 24,
+    "report_files": [
+      "arms.csv",
+      "controls.json",
+      "coverage.json.gz",
+      "interactions.json",
+      "paired.json.gz",
+      "pairs.csv",
+      "thresholds.json"
+    ]
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && env CUDA_VISIBLE_DEVICES= bash with-e001.sh -m analysis_record /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/scores/joint-r3-v1/receipt.json /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1 --split dev1 --arm k16.t3_r3_r2 --arm k16.t3_r3_r2_center --arm k16.t3_r3_wide --arm k64.t3_r3_r2 --arm k64.t3_r3_r2_center --arm k64.t3_r3_wide",
+  "config_hash": "9dbd33b0ca228be6ebfd64d379bad78c450aebb60f16f978a5d5ff81021e0559",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "ended": "2026-12-31T21:58:01.735315+00:00",
+  "environment": {
+    "Pillow": "10.4.0",
+    "executable": "/home/zengzx/vtc-envs/block-local-official/s2prune/bin/python",
+    "numpy": "1.24.4",
+    "python": "3.10.18",
+    "torch": "2.4.1+cu121"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "baf2c9f0215c0a701c27ca51bc17ec1da3faec5b38c4c83415df2a050b4e8401",
+      "size_bytes": 8676,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0,
+  "hardware": {
+    "device": "CPU",
+    "gpus": [],
+    "host": "gpu41"
+  },
+  "kind": "score-only",
+  "label": "CPU quality replay: joint-r3-v1",
+  "metrics": [
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 26
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 68
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 2
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 6
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 53
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 48
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 66
+    },
+    {
+      "arm": "k16.t3_r3_r2",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.375
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 28
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 66
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 3
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 8
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 57
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 46
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 67
+    },
+    {
+      "arm": "k16.t3_r3_r2_center",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.25
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 26
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 8
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 70
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 4
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 7
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 55
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 47
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 64
+    },
+    {
+      "arm": "k16.t3_r3_wide",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.375
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 29
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 11
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 11
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 60
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 3
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 3
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 47
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 51
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 59
+    },
+    {
+      "arm": "k64.t3_r3_r2",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.5
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 29
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 11
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 12
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 60
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 4
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 5
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 51
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 51
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 58
+    },
+    {
+      "arm": "k64.t3_r3_r2_center",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.375
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "visible_joint",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 27
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 9
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 10
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 60
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "threshold_normal_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 4
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "threshold_invisible_fpr",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 3
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "threshold_visible_recall",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 52
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "visible_type_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 51
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "visible_loc_without_none",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "workpiece count",
+      "value": 58
+    },
+    {
+      "arm": "k64.t3_r3_wide",
+      "name": "threshold",
+      "source": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/replay/arms.csv",
+      "split": "dev1",
+      "task": "inspection QA",
+      "unit": "Yes-No logit margin",
+      "value": 0.375
+    }
+  ],
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T204650Z-gpu41-eb7ff65c7276497bb907f8b91a1fa55c",
+    "20261231T204758Z-gpu41-2482ac55ecc04c86839ba7ce1d5a69e5",
+    "20261231T212346Z-gpu41-490a7d47fca54341adfb4d731ac936c8",
+    "20261231T213222Z-gpu41-132f073c737141ee8d4b75e4152aa71c",
+    "20261231T213508Z-gpu41-178304c3ff0046f7b6c4fe2518caa022"
+  ],
+  "run_id": "20261231T215745Z-gpu41-46eecf15c3a84281bef6fac0f65d0fad",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/analysis/joint-r3-v1/src",
+  "started": "2026-12-31T21:57:45.437906+00:00",
+  "status": "passed",
+  "wall_seconds": 16.2974,
+  "working_tree_hash": "fc0be2549d7de572da6de57236ecc1f9280debc0f88f31fae38ca268e70e5d0c"
+}

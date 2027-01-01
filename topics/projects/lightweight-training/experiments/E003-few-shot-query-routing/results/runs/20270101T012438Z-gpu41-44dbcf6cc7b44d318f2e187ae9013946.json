@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "action": "train",
+    "passed": true,
+    "workers": 1
+  },
+  "artifact_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T012438Z-gpu41-44dbcf6cc7b44d318f2e187ae9013946",
+  "attempts": [
+    {
+      "config": "4b1cca45540c77212734a2fc63415c33f870f269f77e7d1fc14d750804870f33",
+      "devices": [
+        1
+      ],
+      "ended": "2027-01-01T01:28:52.920218+00:00",
+      "failures": [],
+      "index": 1,
+      "lease_s": 246.9066,
+      "source": "183c6f2f50d5ba4f44c93fe89a75b38e05099598d36102dee9fb514394d9f425",
+      "started": "2027-01-01T01:24:46.005753+00:00",
+      "status": "passed",
+      "wall_s": 246.9145,
+      "worker_s": 230.8301
+    }
+  ],
+  "budget_scope": "Per-GPU handoff through restored occupancy, including failed attempts. Worker seconds reported separately.",
+  "command": "cd /home/zengzx/VTC-Research-lt-e003/topics/projects/lightweight-training/experiments/E003-few-shot-query-routing && E003_OPS=/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/.ops-20270101 bash with-e001.sh -u -m dispatch /home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/specs/onlyb42-g1.json",
+  "config_hash": "4b1cca45540c77212734a2fc63415c33f870f269f77e7d1fc14d750804870f33",
+  "dataset_revision": "6713deac4c5fb286c2139b2d674258a25af5ddde",
+  "environment": {
+    "backend": "SDPA BF16",
+    "freeze": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/provenance/pip-freeze.txt",
+    "freeze_sha256": "eeaba959fe56e30c4abdb4bbd8db245087e20cda47df45c6392eeecf75f16f14",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.49.0"
+  },
+  "evaluator_revision": "70ba7cca95057dcd2e529e8f83dc0f9a04570046",
+  "evidence": [
+    {
+      "retention": "key",
+      "sha256": "23e8ac606d307aab60f9ab31f847dac490e8f1dd55f85b3c2c3bb381d8dc86c3",
+      "size_bytes": 25249,
+      "state": "available",
+      "uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T012438Z-gpu41-44dbcf6cc7b44d318f2e187ae9013946/attempt-01/evidence.json"
+    }
+  ],
+  "experiment_id": "E003",
+  "git_commit": "d518a7a8e368bff7399479aa9696722909feba98",
+  "gpu_hours": 0.0685852,
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3090 24 GiB",
+    "gpus": [
+      1
+    ],
+    "host": "gpu41",
+    "uuids": [
+      "GPU-e66d1333-7f04-f28c-4b7d-bb013c5c1233"
+    ]
+  },
+  "hypothesis": "Does B alone explain the difference between training with AB and training with A?",
+  "kind": "evaluation",
+  "label": "Only B in the Wide K16 continuation search",
+  "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+  "parent_run_ids": [
+    "20261231T201147Z-gpu41-95bbcd36c0444e5381075a26b02d84f6",
+    "20261231T201541Z-gpu41-56c4385d19394ccfb89f68b7e190d512"
+  ],
+  "run_id": "20270101T012438Z-gpu41-44dbcf6cc7b44d318f2e187ae9013946",
+  "snapshot_uri": "/home/zengzx/vtc-runs/lightweight-training/E003-few-shot-query-routing/runs/20270101T012438Z-gpu41-44dbcf6cc7b44d318f2e187ae9013946/attempt-01/src",
+  "status": "passed",
+  "worker_seconds": 230.8301,
+  "working_tree_hash": "183c6f2f50d5ba4f44c93fe89a75b38e05099598d36102dee9fb514394d9f425"
+}
